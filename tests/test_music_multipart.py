@@ -80,6 +80,14 @@ class TestParseMultipart:
             )
             assert result.audio[: len(SAMPLE_AUDIO)] == SAMPLE_AUDIO
 
+    def test_audio_excludes_closing_boundary(self):
+        for nl in [b"\r\n", b"\n"]:
+            data = _build_multipart(nl)
+            result = self._parse(data)
+            assert result.audio == SAMPLE_AUDIO, (
+                f"Trailing multipart bytes leaked into audio with {nl!r}"
+            )
+
 
 class TestComposeDetailedForwardsEnableLogging:
     class _RawClient:
