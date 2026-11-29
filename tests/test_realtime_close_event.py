@@ -2,6 +2,8 @@
 
 import asyncio
 
+import pytest
+
 from elevenlabs.realtime.connection import RealtimeConnection, RealtimeEvents
 
 
@@ -17,6 +19,26 @@ class FakeWebSocket:
             yield
 
         return _empty()
+
+
+class ClosableWebSocket:
+    """Stays open until close() is called."""
+
+    close_code = 1000
+    close_reason = "User ended conversation"
+
+    def __init__(self):
+        self.closed = None
+
+    async def __aiter__(self):
+        self.closed = asyncio.Event()
+        await self.closed.wait()
+        for message in ():
+            yield message
+
+    async def close(self, code=1000, reason=""):
+        if self.closed is not None:
+            self.closed.set()
 
 
 def run(coro):
@@ -114,3 +136,29 @@ def test_suspended_async_handler_survives_gc():
 
     run(main())
     assert done == [True]
+
+
+@pytest.mark.parametrize("handler_calls_close", [False, True])
+def test_close_waits_for_suspended_async_close_handlers(handler_calls_close):
+    conn = RealtimeConnection(ClosableWebSocket(), 16000)
+    done = []
+
+    async def on_close(info):
+        await asyncio.sleep(0.01)
+        if handler_calls_close:
+            # Must not deadlock, including from a task started by the handler.
+            await asyncio.wait_for(conn.close(), 1)
+        done.append(True)
+
+    conn.on(RealtimeEvents.CLOSE, on_close)
+    conn.on(RealtimeEvents.CLOSE, on_close)
+
+    async def main():
+        conn._message_task = asyncio.ensure_future(conn._start_message_handler())
+        await asyncio.sleep(0)
+        await asyncio.wait_for(conn.close(), 5)
+        if handler_calls_close:
+            await asyncio.sleep(0.05)
+        assert done == [True, True]
+
+    run(main())

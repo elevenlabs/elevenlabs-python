@@ -1,4 +1,5 @@
 import asyncio
+import contextvars
 import inspect
 import json
 import subprocess
@@ -7,6 +8,13 @@ from enum import Enum
 
 if typing.TYPE_CHECKING:
     from websockets.asyncio.client import ClientConnection
+
+
+# Set inside async CLOSE handlers (and the tasks they start) to the connection
+# that emitted the event, so that close() called from there does not wait on itself.
+_closing_connection: "contextvars.ContextVar[typing.Optional[RealtimeConnection]]" = contextvars.ContextVar(
+    "elevenlabs_realtime_closing_connection", default=None
+)
 
 
 class RealtimeEvents(str, Enum):
@@ -76,6 +84,8 @@ class RealtimeConnection:
         self._message_task: typing.Optional[asyncio.Task] = None
         # asyncio only keeps weak references to tasks, so hold them until done.
         self._handler_tasks: typing.Set["asyncio.Future[typing.Any]"] = set()
+        # The subset started by CLOSE handlers, which close() waits for.
+        self._close_tasks: typing.Set["asyncio.Future[typing.Any]"] = set()
 
     def on(self, event: str, callback: typing.Callable) -> None:
         """
@@ -106,14 +116,16 @@ class RealtimeConnection:
                 except Exception as e:
                     print(f"Error in event handler for {event}: {e}")
 
-    def _schedule_if_awaitable(self, result: typing.Any, event: str) -> None:
+    def _schedule_if_awaitable(
+        self, result: typing.Any, event: str
+    ) -> typing.Optional["asyncio.Future[typing.Any]"]:
         """Run the result of an ``async def`` handler on the running loop.
 
         Calling a coroutine function only creates a coroutine object; without
         scheduling it the handler body never executes.
         """
         if not inspect.isawaitable(result):
-            return
+            return None
         task = asyncio.ensure_future(result)
         self._handler_tasks.add(task)
 
@@ -123,6 +135,7 @@ class RealtimeConnection:
                 print(f"Error in event handler for {event}: {t.exception()}")
 
         task.add_done_callback(_report)
+        return task
 
     async def _start_message_handler(self) -> None:
         """Start handling incoming WebSocket messages"""
@@ -198,7 +211,14 @@ class RealtimeConnection:
                     result = handler(close_info)
                 else:
                     result = handler()
-                self._schedule_if_awaitable(result, RealtimeEvents.CLOSE)
+                token = _closing_connection.set(self)
+                try:
+                    task = self._schedule_if_awaitable(result, RealtimeEvents.CLOSE)
+                finally:
+                    _closing_connection.reset(token)
+                if task is not None:
+                    self._close_tasks.add(task)
+                    task.add_done_callback(self._close_tasks.discard)
             except Exception as e:
                 print(f"Error in event handler for {RealtimeEvents.CLOSE}: {e}")
 
@@ -280,6 +300,7 @@ class RealtimeConnection:
         """
         Closes the WebSocket connection and cleans up resources.
         This will terminate any ongoing transcription and stop ffmpeg processes if running.
+        Waits for ``async def`` CLOSE handlers to finish, except when called from one of them.
 
         Remarks:
             After calling close(), this connection cannot be reused.
@@ -302,6 +323,9 @@ class RealtimeConnection:
                 await self._message_task
             except asyncio.CancelledError:
                 pass
+        if self._close_tasks and _closing_connection.get() is not self:
+            # asyncio.wait neither raises handler errors nor cancels the handlers.
+            await asyncio.wait(set(self._close_tasks))
 
     async def _cleanup(self) -> None:
         """Clean up resources like ffmpeg processes"""
