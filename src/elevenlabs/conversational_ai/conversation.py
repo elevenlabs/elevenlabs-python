@@ -696,12 +696,9 @@ class BaseConversation:
         elif message["type"] == "vad_score":
             if message_handler.callback_vad_score:
                 message_handler.handle_vad_score(float(message["vad_score_event"]["vad_score"]))
-        elif message["type"] == "agent_tool_response":
+        elif message["type"] in ("agent_tool_response", "agent_tool_response_full_payload"):
             if message_handler.callback_agent_tool_response:
-                message_handler.handle_agent_tool_response(message["agent_tool_response"])
-        elif message["type"] == "agent_tool_response_full_payload":
-            if message_handler.callback_agent_tool_response_full_payload:
-                message_handler.handle_agent_tool_response_full_payload(message["agent_tool_response_full_payload"])
+                message_handler.handle_agent_tool_response(message[message["type"]])
         elif message["type"] == "mcp_tool_call":
             if message_handler.callback_mcp_tool_call:
                 message_handler.handle_mcp_tool_call(message["mcp_tool_call"])
@@ -795,14 +792,9 @@ class BaseConversation:
         elif message["type"] == "vad_score":
             if message_handler.callback_vad_score:
                 await message_handler.handle_vad_score(float(message["vad_score_event"]["vad_score"]))
-        elif message["type"] == "agent_tool_response":
+        elif message["type"] in ("agent_tool_response", "agent_tool_response_full_payload"):
             if message_handler.callback_agent_tool_response:
-                await message_handler.handle_agent_tool_response(message["agent_tool_response"])
-        elif message["type"] == "agent_tool_response_full_payload":
-            if message_handler.callback_agent_tool_response_full_payload:
-                await message_handler.handle_agent_tool_response_full_payload(
-                    message["agent_tool_response_full_payload"]
-                )
+                await message_handler.handle_agent_tool_response(message[message["type"]])
         elif message["type"] == "mcp_tool_call":
             if message_handler.callback_mcp_tool_call:
                 await message_handler.handle_mcp_tool_call(message["mcp_tool_call"])
@@ -837,7 +829,6 @@ class Conversation(BaseConversation):
     callback_interruption: Optional[Callable[[int], None]]
     callback_vad_score: Optional[Callable[[float], None]]
     callback_agent_tool_response: Optional[Callable[[dict], None]]
-    callback_agent_tool_response_full_payload: Optional[Callable[[dict], None]]
     callback_mcp_tool_call: Optional[Callable[[dict], None]]
     callback_mcp_connection_status: Optional[Callable[[dict], None]]
     callback_guardrail_triggered: Optional[Callable[[str], None]]
@@ -871,7 +862,6 @@ class Conversation(BaseConversation):
         callback_interruption: Optional[Callable[[int], None]] = None,
         callback_vad_score: Optional[Callable[[float], None]] = None,
         callback_agent_tool_response: Optional[Callable[[dict], None]] = None,
-        callback_agent_tool_response_full_payload: Optional[Callable[[dict], None]] = None,
         callback_mcp_tool_call: Optional[Callable[[dict], None]] = None,
         callback_mcp_connection_status: Optional[Callable[[dict], None]] = None,
         callback_guardrail_triggered: Optional[Callable[[str], None]] = None,
@@ -913,10 +903,8 @@ class Conversation(BaseConversation):
             callback_vad_score: Callback for each voice activity detection score of the user's audio.
             callback_agent_tool_response: Callback for the outcome of each tool call the agent made.
                 Receives the agent_tool_response payload (tool_name, tool_call_id, tool_type,
-                is_error, status, ...).
-            callback_agent_tool_response_full_payload: Callback for the full result of each tool call
-                the agent made, when the server sends it. Receives the agent_tool_response_full_payload
-                payload: the fields of callback_agent_tool_response plus full_tool_result and truncated.
+                is_error, status, ...), and also the agent_tool_response_full_payload payload, which
+                adds full_tool_result and truncated, when the server sends the full result.
             callback_mcp_tool_call: Callback for each state change of an MCP tool call. Receives the mcp_tool_call
                 payload, whose state is loading, awaiting_approval, success or failure.
             callback_mcp_connection_status: Callback for the connection state of the agent's MCP
@@ -960,7 +948,6 @@ class Conversation(BaseConversation):
         self.callback_interruption = callback_interruption
         self.callback_vad_score = callback_vad_score
         self.callback_agent_tool_response = callback_agent_tool_response
-        self.callback_agent_tool_response_full_payload = callback_agent_tool_response_full_payload
         self.callback_mcp_tool_call = callback_mcp_tool_call
         self.callback_mcp_connection_status = callback_mcp_connection_status
         self.callback_guardrail_triggered = callback_guardrail_triggered
@@ -1181,7 +1168,6 @@ class Conversation(BaseConversation):
                 self.callback_agent_response_metadata = conversation.callback_agent_response_metadata
                 self.callback_vad_score = conversation.callback_vad_score
                 self.callback_agent_tool_response = conversation.callback_agent_tool_response
-                self.callback_agent_tool_response_full_payload = conversation.callback_agent_tool_response_full_payload
                 self.callback_mcp_tool_call = conversation.callback_mcp_tool_call
                 self.callback_mcp_connection_status = conversation.callback_mcp_connection_status
                 self.callback_guardrail_triggered = conversation.callback_guardrail_triggered
@@ -1245,9 +1231,6 @@ class Conversation(BaseConversation):
             def handle_agent_tool_response(self, response):
                 self.conversation.callback_agent_tool_response(response)
 
-            def handle_agent_tool_response_full_payload(self, response):
-                self.conversation.callback_agent_tool_response_full_payload(response)
-
             def handle_mcp_tool_call(self, tool_call):
                 self.conversation.callback_mcp_tool_call(tool_call)
 
@@ -1282,7 +1265,6 @@ class AsyncConversation(BaseConversation):
     callback_interruption: Optional[Callable[[int], Awaitable[None]]]
     callback_vad_score: Optional[Callable[[float], Awaitable[None]]]
     callback_agent_tool_response: Optional[Callable[[dict], Awaitable[None]]]
-    callback_agent_tool_response_full_payload: Optional[Callable[[dict], Awaitable[None]]]
     callback_mcp_tool_call: Optional[Callable[[dict], Awaitable[None]]]
     callback_mcp_connection_status: Optional[Callable[[dict], Awaitable[None]]]
     callback_guardrail_triggered: Optional[Callable[[str], Awaitable[None]]]
@@ -1316,7 +1298,6 @@ class AsyncConversation(BaseConversation):
         callback_interruption: Optional[Callable[[int], Awaitable[None]]] = None,
         callback_vad_score: Optional[Callable[[float], Awaitable[None]]] = None,
         callback_agent_tool_response: Optional[Callable[[dict], Awaitable[None]]] = None,
-        callback_agent_tool_response_full_payload: Optional[Callable[[dict], Awaitable[None]]] = None,
         callback_mcp_tool_call: Optional[Callable[[dict], Awaitable[None]]] = None,
         callback_mcp_connection_status: Optional[Callable[[dict], Awaitable[None]]] = None,
         callback_guardrail_triggered: Optional[Callable[[str], Awaitable[None]]] = None,
@@ -1358,10 +1339,8 @@ class AsyncConversation(BaseConversation):
             callback_vad_score: Async callback for each voice activity detection score of the user's audio.
             callback_agent_tool_response: Async callback for the outcome of each tool call the agent made.
                 Receives the agent_tool_response payload (tool_name, tool_call_id, tool_type,
-                is_error, status, ...).
-            callback_agent_tool_response_full_payload: Async callback for the full result of each tool call
-                the agent made, when the server sends it. Receives the agent_tool_response_full_payload
-                payload: the fields of callback_agent_tool_response plus full_tool_result and truncated.
+                is_error, status, ...), and also the agent_tool_response_full_payload payload, which
+                adds full_tool_result and truncated, when the server sends the full result.
             callback_mcp_tool_call: Async callback for each state change of an MCP tool call. Receives the mcp_tool_call
                 payload, whose state is loading, awaiting_approval, success or failure.
             callback_mcp_connection_status: Async callback for the connection state of the agent's MCP
@@ -1405,7 +1384,6 @@ class AsyncConversation(BaseConversation):
         self.callback_interruption = callback_interruption
         self.callback_vad_score = callback_vad_score
         self.callback_agent_tool_response = callback_agent_tool_response
-        self.callback_agent_tool_response_full_payload = callback_agent_tool_response_full_payload
         self.callback_mcp_tool_call = callback_mcp_tool_call
         self.callback_mcp_connection_status = callback_mcp_connection_status
         self.callback_guardrail_triggered = callback_guardrail_triggered
@@ -1628,7 +1606,6 @@ class AsyncConversation(BaseConversation):
                 self.callback_agent_response_metadata = conversation.callback_agent_response_metadata
                 self.callback_vad_score = conversation.callback_vad_score
                 self.callback_agent_tool_response = conversation.callback_agent_tool_response
-                self.callback_agent_tool_response_full_payload = conversation.callback_agent_tool_response_full_payload
                 self.callback_mcp_tool_call = conversation.callback_mcp_tool_call
                 self.callback_mcp_connection_status = conversation.callback_mcp_connection_status
                 self.callback_guardrail_triggered = conversation.callback_guardrail_triggered
@@ -1691,9 +1668,6 @@ class AsyncConversation(BaseConversation):
 
             async def handle_agent_tool_response(self, response):
                 await self.conversation.callback_agent_tool_response(response)
-
-            async def handle_agent_tool_response_full_payload(self, response):
-                await self.conversation.callback_agent_tool_response_full_payload(response)
 
             async def handle_mcp_tool_call(self, tool_call):
                 await self.conversation.callback_mcp_tool_call(tool_call)

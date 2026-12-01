@@ -130,7 +130,7 @@ def test_agent_tool_response_reaches_callback_with_is_error():
     )
 
 
-def test_agent_tool_response_full_payload_reaches_callback():
+def test_agent_tool_response_full_payload_reaches_callback_agent_tool_response():
     payload = {
         **agent_tool_response("call_1", is_error=False),
         "full_tool_result": '{"order": "shipped"}',
@@ -142,12 +142,13 @@ def test_agent_tool_response_full_payload_reaches_callback():
         "truncated": True,
     }
     assert_delivered(
-        "callback_agent_tool_response_full_payload",
+        "callback_agent_tool_response",
         [
+            {"type": "agent_tool_response", "agent_tool_response": agent_tool_response("call_1", is_error=False)},
             {"type": "agent_tool_response_full_payload", "agent_tool_response_full_payload": payload},
             {"type": "agent_tool_response_full_payload", "agent_tool_response_full_payload": truncated},
         ],
-        [payload, truncated],
+        [agent_tool_response("call_1", is_error=False), payload, truncated],
     )
 
 
