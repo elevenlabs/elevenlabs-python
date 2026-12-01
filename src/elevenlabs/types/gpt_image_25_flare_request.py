@@ -6,6 +6,7 @@ import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.unchecked_base_model import UncheckedBaseModel
 from .gpt_image_25_flare_request_aspect_ratio import GptImage25FlareRequestAspectRatio
+from .gpt_image_25_flare_request_background import GptImage25FlareRequestBackground
 from .gpt_image_25_flare_request_quality import GptImage25FlareRequestQuality
 from .gpt_image_25_flare_request_resolution import GptImage25FlareRequestResolution
 from .image_reference import ImageReference
@@ -50,6 +51,11 @@ class GptImage25FlareRequest(UncheckedBaseModel):
     resolution: typing.Optional[GptImage25FlareRequestResolution] = pydantic.Field(default=None)
     """
     The resolution of the output image.
+    """
+
+    background: typing.Optional[GptImage25FlareRequestBackground] = pydantic.Field(default=None)
+    """
+    The background of the output image. With `auto`, the model picks the background that suits the image.
     """
 
     if IS_PYDANTIC_V2:

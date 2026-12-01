@@ -19,6 +19,7 @@ from ...types.get_conversations_page_response_model import GetConversationsPageR
 from ...types.get_sip_log_messages_response import GetSipLogMessagesResponse
 from ...types.guardrail_type import GuardrailType
 from ...types.sort_direction import SortDirection
+from ...types.stop_conversation_turn_request import StopConversationTurnRequest
 from ...types.stream_envelope import StreamEnvelope
 from ...types.token_response_model import TokenResponseModel
 from .raw_client import AsyncRawConversationsClient, RawConversationsClient
@@ -922,6 +923,46 @@ class ConversationsClient:
         )
         """
         _response = self._raw_client.get_turn(conversation_id, turn_id, request_options=request_options)
+        return _response.data
+
+    def stop_turn(
+        self,
+        conversation_id: str,
+        *,
+        request: typing.Optional[StopConversationTurnRequest] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> ConversationTurn:
+        """
+        Stop the latest turn of a conversation, and wait until it ends. The turn then has the `interrupted` status, or its own status if it ended before the stop. If the turn does not end in time, the endpoint returns 202 and `in_progress`. This endpoint is in alpha and may change.
+
+        Parameters
+        ----------
+        conversation_id : str
+            The Conversation ID
+
+        request : typing.Optional[StopConversationTurnRequest]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ConversationTurn
+            Successful Response
+
+        Examples
+        --------
+        from elevenlabs import ElevenLabs, StopConversationTurnRequest
+
+        client = ElevenLabs(
+            api_key="YOUR_API_KEY",
+        )
+        client.conversational_ai.conversations.stop_turn(
+            conversation_id="conversation_id",
+            request=StopConversationTurnRequest(),
+        )
+        """
+        _response = self._raw_client.stop_turn(conversation_id, request=request, request_options=request_options)
         return _response.data
 
     def stream_turn_events(
@@ -2014,6 +2055,54 @@ class AsyncConversationsClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.get_turn(conversation_id, turn_id, request_options=request_options)
+        return _response.data
+
+    async def stop_turn(
+        self,
+        conversation_id: str,
+        *,
+        request: typing.Optional[StopConversationTurnRequest] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> ConversationTurn:
+        """
+        Stop the latest turn of a conversation, and wait until it ends. The turn then has the `interrupted` status, or its own status if it ended before the stop. If the turn does not end in time, the endpoint returns 202 and `in_progress`. This endpoint is in alpha and may change.
+
+        Parameters
+        ----------
+        conversation_id : str
+            The Conversation ID
+
+        request : typing.Optional[StopConversationTurnRequest]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ConversationTurn
+            Successful Response
+
+        Examples
+        --------
+        import asyncio
+
+        from elevenlabs import AsyncElevenLabs, StopConversationTurnRequest
+
+        client = AsyncElevenLabs(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.conversational_ai.conversations.stop_turn(
+                conversation_id="conversation_id",
+                request=StopConversationTurnRequest(),
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.stop_turn(conversation_id, request=request, request_options=request_options)
         return _response.data
 
     async def stream_turn_events(

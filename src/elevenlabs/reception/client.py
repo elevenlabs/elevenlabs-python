@@ -16,6 +16,7 @@ if typing.TYPE_CHECKING:
     from .locations.client import AsyncLocationsClient, LocationsClient
     from .phone_numbers.client import AsyncPhoneNumbersClient, PhoneNumbersClient
     from .products.client import AsyncProductsClient, ProductsClient
+    from .pronunciation_rules.client import AsyncPronunciationRulesClient, PronunciationRulesClient
     from .receptionists.client import AsyncReceptionistsClient, ReceptionistsClient
     from .services.client import AsyncServicesClient, ServicesClient
     from .staff.client import AsyncStaffClient, StaffClient
@@ -34,6 +35,7 @@ class ReceptionClient:
         self._products: typing.Optional[ProductsClient] = None
         self._staff: typing.Optional[StaffClient] = None
         self._receptionists: typing.Optional[ReceptionistsClient] = None
+        self._pronunciation_rules: typing.Optional[PronunciationRulesClient] = None
         self._phone_numbers: typing.Optional[PhoneNumbersClient] = None
         self._holidays: typing.Optional[HolidaysClient] = None
         self._locations: typing.Optional[LocationsClient] = None
@@ -95,6 +97,14 @@ class ReceptionClient:
 
             self._receptionists = ReceptionistsClient(client_wrapper=self._client_wrapper)
         return self._receptionists
+
+    @property
+    def pronunciation_rules(self):
+        if self._pronunciation_rules is None:
+            from .pronunciation_rules.client import PronunciationRulesClient  # noqa: E402
+
+            self._pronunciation_rules = PronunciationRulesClient(client_wrapper=self._client_wrapper)
+        return self._pronunciation_rules
 
     @property
     def phone_numbers(self):
@@ -186,6 +196,7 @@ class AsyncReceptionClient:
         self._products: typing.Optional[AsyncProductsClient] = None
         self._staff: typing.Optional[AsyncStaffClient] = None
         self._receptionists: typing.Optional[AsyncReceptionistsClient] = None
+        self._pronunciation_rules: typing.Optional[AsyncPronunciationRulesClient] = None
         self._phone_numbers: typing.Optional[AsyncPhoneNumbersClient] = None
         self._holidays: typing.Optional[AsyncHolidaysClient] = None
         self._locations: typing.Optional[AsyncLocationsClient] = None
@@ -247,6 +258,14 @@ class AsyncReceptionClient:
 
             self._receptionists = AsyncReceptionistsClient(client_wrapper=self._client_wrapper)
         return self._receptionists
+
+    @property
+    def pronunciation_rules(self):
+        if self._pronunciation_rules is None:
+            from .pronunciation_rules.client import AsyncPronunciationRulesClient  # noqa: E402
+
+            self._pronunciation_rules = AsyncPronunciationRulesClient(client_wrapper=self._client_wrapper)
+        return self._pronunciation_rules
 
     @property
     def phone_numbers(self):

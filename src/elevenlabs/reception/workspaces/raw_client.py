@@ -16,6 +16,8 @@ from ...types.provision_reseller_workspace_response import ProvisionResellerWork
 from ...types.provision_reseller_workspace_subscription import ProvisionResellerWorkspaceSubscription
 from ...types.reception_vertical import ReceptionVertical
 from ...types.reseller_workspace_onboarding_response import ResellerWorkspaceOnboardingResponse
+from ...types.reseller_workspace_sort import ResellerWorkspaceSort
+from ...types.reseller_workspace_summary import ResellerWorkspaceSummary
 from ...types.reseller_workspaces_response import ResellerWorkspacesResponse
 from ...types.team_invite_request import TeamInviteRequest
 from pydantic import ValidationError
@@ -33,6 +35,8 @@ class RawWorkspacesClient:
         *,
         cursor: typing.Optional[str] = None,
         page_size: typing.Optional[int] = None,
+        search: typing.Optional[str] = None,
+        sort: typing.Optional[ResellerWorkspaceSort] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[ResellerWorkspacesResponse]:
         """
@@ -45,6 +49,12 @@ class RawWorkspacesClient:
 
         page_size : typing.Optional[int]
             Number of workspaces per page
+
+        search : typing.Optional[str]
+            Case-insensitive substring of the business name
+
+        sort : typing.Optional[ResellerWorkspaceSort]
+            Order of the workspaces, newest first by default
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -60,6 +70,8 @@ class RawWorkspacesClient:
             params={
                 "cursor": cursor,
                 "page_size": page_size,
+                "search": search,
+                "sort": sort,
             },
             request_options=request_options,
         )
@@ -103,6 +115,7 @@ class RawWorkspacesClient:
         phone_number: typing.Optional[str] = OMIT,
         members: typing.Optional[typing.Sequence[TeamInviteRequest]] = OMIT,
         complete_onboarding: typing.Optional[bool] = OMIT,
+        metadata: typing.Optional[typing.Dict[str, str]] = OMIT,
         idempotency_key: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[ProvisionResellerWorkspaceResponse]:
@@ -131,6 +144,9 @@ class RawWorkspacesClient:
         complete_onboarding : typing.Optional[bool]
             Finish setup right away, as `POST /v1/reception/reseller/workspaces/{workspace_id}/complete-onboarding` does. Best-effort: `onboarding_completed_at_unix` stays null on failure, and that call can be retried.
 
+        metadata : typing.Optional[typing.Dict[str, str]]
+            Your own key-value pairs for the workspace, such as your customer or contract id. Up to 20 keys of up to 40 characters, without `.` or `$`, and values of up to 500 characters. Not shown to the workspace's members.
+
         idempotency_key : typing.Optional[str]
             Client-generated key that makes a retry safe. The same key and body within 24 hours returns the first result without running again. While that first request is still running, a retry gets 409 `idempotency_key_in_progress`; a different body with the same key gets 400 `idempotency_key_reused`. A request that fails is not saved, so it can be retried with the same key.
 
@@ -157,6 +173,7 @@ class RawWorkspacesClient:
                     object_=members, annotation=typing.Sequence[TeamInviteRequest], direction="write"
                 ),
                 "complete_onboarding": complete_onboarding,
+                "metadata": metadata,
                 "idempotency_key": idempotency_key,
             },
             headers={
@@ -171,6 +188,74 @@ class RawWorkspacesClient:
                     ProvisionResellerWorkspaceResponse,
                     construct_type(
                         type_=ProvisionResellerWorkspaceResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def update(
+        self,
+        workspace_id: str,
+        *,
+        metadata: typing.Optional[typing.Dict[str, str]] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[ResellerWorkspaceSummary]:
+        """
+        Update a customer workspace. Only the fields sent are changed.
+
+        Parameters
+        ----------
+        workspace_id : str
+            ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+
+        metadata : typing.Optional[typing.Dict[str, str]]
+            Replaces the workspace's whole metadata map; send `{}` to clear it. Omitted leaves it unchanged.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[ResellerWorkspaceSummary]
+            Successful Response
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"v1/reception/reseller/workspaces/{jsonable_encoder(workspace_id)}",
+            method="PATCH",
+            json={
+                "metadata": metadata,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    ResellerWorkspaceSummary,
+                    construct_type(
+                        type_=ResellerWorkspaceSummary,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -259,6 +344,8 @@ class AsyncRawWorkspacesClient:
         *,
         cursor: typing.Optional[str] = None,
         page_size: typing.Optional[int] = None,
+        search: typing.Optional[str] = None,
+        sort: typing.Optional[ResellerWorkspaceSort] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[ResellerWorkspacesResponse]:
         """
@@ -271,6 +358,12 @@ class AsyncRawWorkspacesClient:
 
         page_size : typing.Optional[int]
             Number of workspaces per page
+
+        search : typing.Optional[str]
+            Case-insensitive substring of the business name
+
+        sort : typing.Optional[ResellerWorkspaceSort]
+            Order of the workspaces, newest first by default
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -286,6 +379,8 @@ class AsyncRawWorkspacesClient:
             params={
                 "cursor": cursor,
                 "page_size": page_size,
+                "search": search,
+                "sort": sort,
             },
             request_options=request_options,
         )
@@ -329,6 +424,7 @@ class AsyncRawWorkspacesClient:
         phone_number: typing.Optional[str] = OMIT,
         members: typing.Optional[typing.Sequence[TeamInviteRequest]] = OMIT,
         complete_onboarding: typing.Optional[bool] = OMIT,
+        metadata: typing.Optional[typing.Dict[str, str]] = OMIT,
         idempotency_key: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[ProvisionResellerWorkspaceResponse]:
@@ -357,6 +453,9 @@ class AsyncRawWorkspacesClient:
         complete_onboarding : typing.Optional[bool]
             Finish setup right away, as `POST /v1/reception/reseller/workspaces/{workspace_id}/complete-onboarding` does. Best-effort: `onboarding_completed_at_unix` stays null on failure, and that call can be retried.
 
+        metadata : typing.Optional[typing.Dict[str, str]]
+            Your own key-value pairs for the workspace, such as your customer or contract id. Up to 20 keys of up to 40 characters, without `.` or `$`, and values of up to 500 characters. Not shown to the workspace's members.
+
         idempotency_key : typing.Optional[str]
             Client-generated key that makes a retry safe. The same key and body within 24 hours returns the first result without running again. While that first request is still running, a retry gets 409 `idempotency_key_in_progress`; a different body with the same key gets 400 `idempotency_key_reused`. A request that fails is not saved, so it can be retried with the same key.
 
@@ -383,6 +482,7 @@ class AsyncRawWorkspacesClient:
                     object_=members, annotation=typing.Sequence[TeamInviteRequest], direction="write"
                 ),
                 "complete_onboarding": complete_onboarding,
+                "metadata": metadata,
                 "idempotency_key": idempotency_key,
             },
             headers={
@@ -397,6 +497,74 @@ class AsyncRawWorkspacesClient:
                     ProvisionResellerWorkspaceResponse,
                     construct_type(
                         type_=ProvisionResellerWorkspaceResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def update(
+        self,
+        workspace_id: str,
+        *,
+        metadata: typing.Optional[typing.Dict[str, str]] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[ResellerWorkspaceSummary]:
+        """
+        Update a customer workspace. Only the fields sent are changed.
+
+        Parameters
+        ----------
+        workspace_id : str
+            ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+
+        metadata : typing.Optional[typing.Dict[str, str]]
+            Replaces the workspace's whole metadata map; send `{}` to clear it. Omitted leaves it unchanged.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[ResellerWorkspaceSummary]
+            Successful Response
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"v1/reception/reseller/workspaces/{jsonable_encoder(workspace_id)}",
+            method="PATCH",
+            json={
+                "metadata": metadata,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    ResellerWorkspaceSummary,
+                    construct_type(
+                        type_=ResellerWorkspaceSummary,  # type: ignore
                         object_=_response.json(),
                     ),
                 )

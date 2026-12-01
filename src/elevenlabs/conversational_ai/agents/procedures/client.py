@@ -11,6 +11,8 @@ from ....types.create_procedure_request_model import CreateProcedureRequestModel
 from ....types.create_procedure_response_model import CreateProcedureResponseModel
 from ....types.list_procedures_response_model import ListProceduresResponseModel
 from ....types.procedure_at_version_response_model import ProcedureAtVersionResponseModel
+from ....types.procedure_draft_response_model import ProcedureDraftResponseModel
+from ....types.procedure_visibility_input import ProcedureVisibilityInput
 from .raw_client import AsyncRawProceduresClient, RawProceduresClient
 
 if typing.TYPE_CHECKING:
@@ -273,6 +275,58 @@ class ProceduresClient:
         )
         """
         _response = self._raw_client.remove(agent_id, branch_id, procedure_id, request_options=request_options)
+        return _response.data
+
+    def update_visibility(
+        self,
+        agent_id: str,
+        branch_id: str,
+        procedure_id: str,
+        *,
+        visibility: typing.Optional[ProcedureVisibilityInput] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> ProcedureDraftResponseModel:
+        """
+        Update or clear the visibility of a procedure draft. This is the condition that controls if a procedure is visible to the agent in its procedure menu.
+
+        Parameters
+        ----------
+        agent_id : str
+            Agent ID to get the procedure draft from
+
+        branch_id : str
+            Branch ID to get the procedure draft from
+
+        procedure_id : str
+            The procedure ID
+
+        visibility : typing.Optional[ProcedureVisibilityInput]
+            The condition that controls if the procedure is visible to the agent in its procedure menu. Null clears it, so the procedure is always visible.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ProcedureDraftResponseModel
+            Successful Response
+
+        Examples
+        --------
+        from elevenlabs import ElevenLabs
+
+        client = ElevenLabs(
+            api_key="YOUR_API_KEY",
+        )
+        client.conversational_ai.agents.procedures.update_visibility(
+            agent_id="agent_3701k3ttaq12ewp8b7qv5rfyszkz",
+            branch_id="agtbranch_0901k4aafjxxfxt93gd841r7tv5t",
+            procedure_id="agtprc_6qbpwdq8n01bxhk44bgjy6f10ck3",
+        )
+        """
+        _response = self._raw_client.update_visibility(
+            agent_id, branch_id, procedure_id, visibility=visibility, request_options=request_options
+        )
         return _response.data
 
     @property
@@ -578,6 +632,66 @@ class AsyncProceduresClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.remove(agent_id, branch_id, procedure_id, request_options=request_options)
+        return _response.data
+
+    async def update_visibility(
+        self,
+        agent_id: str,
+        branch_id: str,
+        procedure_id: str,
+        *,
+        visibility: typing.Optional[ProcedureVisibilityInput] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> ProcedureDraftResponseModel:
+        """
+        Update or clear the visibility of a procedure draft. This is the condition that controls if a procedure is visible to the agent in its procedure menu.
+
+        Parameters
+        ----------
+        agent_id : str
+            Agent ID to get the procedure draft from
+
+        branch_id : str
+            Branch ID to get the procedure draft from
+
+        procedure_id : str
+            The procedure ID
+
+        visibility : typing.Optional[ProcedureVisibilityInput]
+            The condition that controls if the procedure is visible to the agent in its procedure menu. Null clears it, so the procedure is always visible.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ProcedureDraftResponseModel
+            Successful Response
+
+        Examples
+        --------
+        import asyncio
+
+        from elevenlabs import AsyncElevenLabs
+
+        client = AsyncElevenLabs(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.conversational_ai.agents.procedures.update_visibility(
+                agent_id="agent_3701k3ttaq12ewp8b7qv5rfyszkz",
+                branch_id="agtbranch_0901k4aafjxxfxt93gd841r7tv5t",
+                procedure_id="agtprc_6qbpwdq8n01bxhk44bgjy6f10ck3",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.update_visibility(
+            agent_id, branch_id, procedure_id, visibility=visibility, request_options=request_options
+        )
         return _response.data
 
     @property

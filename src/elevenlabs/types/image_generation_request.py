@@ -28,9 +28,11 @@ from .gpt_image_15_request_aspect_ratio import GptImage15RequestAspectRatio
 from .gpt_image_15_request_background import GptImage15RequestBackground
 from .gpt_image_15_request_quality import GptImage15RequestQuality
 from .gpt_image_25_flare_request_aspect_ratio import GptImage25FlareRequestAspectRatio
+from .gpt_image_25_flare_request_background import GptImage25FlareRequestBackground
 from .gpt_image_25_flare_request_quality import GptImage25FlareRequestQuality
 from .gpt_image_25_flare_request_resolution import GptImage25FlareRequestResolution
 from .gpt_image_25_sunburst_request_aspect_ratio import GptImage25SunburstRequestAspectRatio
+from .gpt_image_25_sunburst_request_background import GptImage25SunburstRequestBackground
 from .gpt_image_25_sunburst_request_quality import GptImage25SunburstRequestQuality
 from .gpt_image_25_sunburst_request_resolution import GptImage25SunburstRequestResolution
 from .image_reference import ImageReference
@@ -215,6 +217,7 @@ class ImageGenerationRequest_GptImage25Flare(UncheckedBaseModel):
     quality: typing.Optional[GptImage25FlareRequestQuality] = None
     aspect_ratio: typing.Optional[GptImage25FlareRequestAspectRatio] = None
     resolution: typing.Optional[GptImage25FlareRequestResolution] = None
+    background: typing.Optional[GptImage25FlareRequestBackground] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
@@ -235,6 +238,7 @@ class ImageGenerationRequest_GptImage25Sunburst(UncheckedBaseModel):
     quality: typing.Optional[GptImage25SunburstRequestQuality] = None
     aspect_ratio: typing.Optional[GptImage25SunburstRequestAspectRatio] = None
     resolution: typing.Optional[GptImage25SunburstRequestResolution] = None
+    background: typing.Optional[GptImage25SunburstRequestBackground] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -4,12 +4,17 @@ import typing
 
 from ....core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ....core.request_options import RequestOptions
+from ....types.add_leads_response import AddLeadsResponse
 from ....types.campaign_leads_response import CampaignLeadsResponse
 from ....types.lead_detail_response import LeadDetailResponse
+from ....types.submit_campaign_recipient import SubmitCampaignRecipient
 from ....types.suppress_lead_response import SuppressLeadResponse
 from ....types.terminal_disposition import TerminalDisposition
 from .raw_client import AsyncRawLeadsClient, RawLeadsClient
 from .types.leads_list_request_status import LeadsListRequestStatus
+
+# this is used as the default value for optional parameters
+OMIT = typing.cast(typing.Any, ...)
 
 
 class LeadsClient:
@@ -93,6 +98,46 @@ class LeadsClient:
             cursor=cursor,
             request_options=request_options,
         )
+        return _response.data
+
+    def create(
+        self,
+        campaign_id: str,
+        *,
+        recipients: typing.Sequence[SubmitCampaignRecipient],
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AddLeadsResponse:
+        """
+        Add recipients to an outbound campaign that isn't a draft, stopping, stopped or failed. Recipients whose `id` the campaign already has are skipped, and a `completed` campaign becomes `active` again.
+
+        Parameters
+        ----------
+        campaign_id : str
+
+        recipients : typing.Sequence[SubmitCampaignRecipient]
+            Who to add. A recipient whose `id` the campaign already has is skipped, so retrying a request with ids is safe. Recipients without an `id` are always added.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AddLeadsResponse
+            Successful Response
+
+        Examples
+        --------
+        from elevenlabs import ElevenLabs, SubmitCampaignRecipient
+
+        client = ElevenLabs(
+            api_key="YOUR_API_KEY",
+        )
+        client.conversational_ai.outbound_campaigns.leads.create(
+            campaign_id="campaign_id",
+            recipients=[SubmitCampaignRecipient()],
+        )
+        """
+        _response = self._raw_client.create(campaign_id, recipients=recipients, request_options=request_options)
         return _response.data
 
     def get(
@@ -255,6 +300,54 @@ class AsyncLeadsClient:
             cursor=cursor,
             request_options=request_options,
         )
+        return _response.data
+
+    async def create(
+        self,
+        campaign_id: str,
+        *,
+        recipients: typing.Sequence[SubmitCampaignRecipient],
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AddLeadsResponse:
+        """
+        Add recipients to an outbound campaign that isn't a draft, stopping, stopped or failed. Recipients whose `id` the campaign already has are skipped, and a `completed` campaign becomes `active` again.
+
+        Parameters
+        ----------
+        campaign_id : str
+
+        recipients : typing.Sequence[SubmitCampaignRecipient]
+            Who to add. A recipient whose `id` the campaign already has is skipped, so retrying a request with ids is safe. Recipients without an `id` are always added.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AddLeadsResponse
+            Successful Response
+
+        Examples
+        --------
+        import asyncio
+
+        from elevenlabs import AsyncElevenLabs, SubmitCampaignRecipient
+
+        client = AsyncElevenLabs(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.conversational_ai.outbound_campaigns.leads.create(
+                campaign_id="campaign_id",
+                recipients=[SubmitCampaignRecipient()],
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.create(campaign_id, recipients=recipients, request_options=request_options)
         return _response.data
 
     async def get(

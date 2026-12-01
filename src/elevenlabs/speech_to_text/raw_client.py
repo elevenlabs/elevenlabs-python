@@ -65,6 +65,7 @@ class RawSpeechToTextClient:
         no_verbatim: typing.Optional[bool] = OMIT,
         use_speaker_library: typing.Optional[bool] = OMIT,
         detect_speaker_roles: typing.Optional[bool] = OMIT,
+        infer_speaker_names: typing.Optional[bool] = OMIT,
         entity_redaction: typing.Optional[SpeechToTextConvertRequestEntityRedaction] = OMIT,
         entity_redaction_mode: typing.Optional[str] = OMIT,
         keyterms: typing.Optional[typing.List[str]] = OMIT,
@@ -159,6 +160,9 @@ class RawSpeechToTextClient:
         detect_speaker_roles : typing.Optional[bool]
             Whether to detect speaker roles (agent vs customer). Requires diarize=true. Cannot be used with use_multi_channel=true. When enabled, speaker_id values will be 'agent' and 'customer' instead of 'speaker_0', 'speaker_1', etc. Usage incurs an additional 10% surcharge on base transcription cost.
 
+        infer_speaker_names : typing.Optional[bool]
+            Whether to infer the names of diarized speakers from the conversation (introductions, greetings, people addressed by name). Requires diarize=true. Cannot be used with detect_speaker_roles, use_speaker_library or entity_redaction. Not available in data residency environments. When enabled, speaker_names maps each named speaker_id to the inferred name, and additional_formats exports label named speakers by name.
+
         entity_redaction : typing.Optional[SpeechToTextConvertRequestEntityRedaction]
             Redact entities from the transcript text. Accepts the same format as entity_detection: 'all', a category ('pii', 'phi'), or specific entity types. Must be a subset of entity_detection. When redaction is enabled, the entities field will not be returned.
 
@@ -208,6 +212,7 @@ class RawSpeechToTextClient:
                 "no_verbatim": no_verbatim,
                 "use_speaker_library": use_speaker_library,
                 "detect_speaker_roles": detect_speaker_roles,
+                "infer_speaker_names": infer_speaker_names,
                 "entity_redaction": json.dumps(jsonable_encoder(entity_redaction)),
                 "entity_redaction_mode": entity_redaction_mode,
                 "keyterms": keyterms,
@@ -290,6 +295,7 @@ class AsyncRawSpeechToTextClient:
         no_verbatim: typing.Optional[bool] = OMIT,
         use_speaker_library: typing.Optional[bool] = OMIT,
         detect_speaker_roles: typing.Optional[bool] = OMIT,
+        infer_speaker_names: typing.Optional[bool] = OMIT,
         entity_redaction: typing.Optional[SpeechToTextConvertRequestEntityRedaction] = OMIT,
         entity_redaction_mode: typing.Optional[str] = OMIT,
         keyterms: typing.Optional[typing.List[str]] = OMIT,
@@ -384,6 +390,9 @@ class AsyncRawSpeechToTextClient:
         detect_speaker_roles : typing.Optional[bool]
             Whether to detect speaker roles (agent vs customer). Requires diarize=true. Cannot be used with use_multi_channel=true. When enabled, speaker_id values will be 'agent' and 'customer' instead of 'speaker_0', 'speaker_1', etc. Usage incurs an additional 10% surcharge on base transcription cost.
 
+        infer_speaker_names : typing.Optional[bool]
+            Whether to infer the names of diarized speakers from the conversation (introductions, greetings, people addressed by name). Requires diarize=true. Cannot be used with detect_speaker_roles, use_speaker_library or entity_redaction. Not available in data residency environments. When enabled, speaker_names maps each named speaker_id to the inferred name, and additional_formats exports label named speakers by name.
+
         entity_redaction : typing.Optional[SpeechToTextConvertRequestEntityRedaction]
             Redact entities from the transcript text. Accepts the same format as entity_detection: 'all', a category ('pii', 'phi'), or specific entity types. Must be a subset of entity_detection. When redaction is enabled, the entities field will not be returned.
 
@@ -433,6 +442,7 @@ class AsyncRawSpeechToTextClient:
                 "no_verbatim": no_verbatim,
                 "use_speaker_library": use_speaker_library,
                 "detect_speaker_roles": detect_speaker_roles,
+                "infer_speaker_names": infer_speaker_names,
                 "entity_redaction": json.dumps(jsonable_encoder(entity_redaction)),
                 "entity_redaction_mode": entity_redaction_mode,
                 "keyterms": keyterms,

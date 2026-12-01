@@ -10,6 +10,11 @@ from .reseller_workspace_summary import ResellerWorkspaceSummary
 
 class ResellerWorkspacesResponse(UncheckedBaseModel):
     workspaces: typing.List[ResellerWorkspaceSummary]
+    total: int = pydantic.Field()
+    """
+    Workspaces matching the search, across every page.
+    """
+
     next_cursor: typing.Optional[str] = None
     has_more: typing.Optional[bool] = None
 

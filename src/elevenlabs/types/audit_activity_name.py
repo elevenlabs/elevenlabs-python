@@ -5,6 +5,8 @@ import typing
 AuditActivityName = typing.Union[
     typing.Literal[
         "Account Security Change",
+        "Agents User Deleted",
+        "Agents User Exported",
         "Agents User Memory Entity Deleted",
         "Agents User Memory Erased",
         "Agents User Memory Exported",

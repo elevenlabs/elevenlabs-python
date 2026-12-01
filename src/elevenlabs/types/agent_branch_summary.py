@@ -24,7 +24,7 @@ class AgentBranchSummary(UncheckedBaseModel):
     auto_rebase: typing.Optional[bool] = None
     sync_status: typing.Optional[BranchSyncStatus] = pydantic.Field(default=None)
     """
-    Set while the branch is kept in sync with another branch (Main today), pulling in its new versions automatically. Null when it is not synced.
+    Set while the branch is kept in sync with another branch: automatically (`auto_rebase`), or with a chosen branch other than main. Null otherwise.
     """
 
     access_info: typing.Optional[ResourceAccessInfo] = pydantic.Field(default=None)
@@ -40,6 +40,11 @@ class AgentBranchSummary(UncheckedBaseModel):
     parent_branch_id: typing.Optional[str] = pydantic.Field(default=None)
     """
     ID of the parent branch
+    """
+
+    base_branch_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    ID of the branch `commits_ahead` and `commits_behind` compare against: the branch it was created from, or the branch it is kept in sync with while `auto_rebase` is on (main when that branch is archived). Null for main itself.
     """
 
     draft_exists: typing.Optional[bool] = pydantic.Field(default=None)
@@ -64,12 +69,12 @@ class AgentBranchSummary(UncheckedBaseModel):
     ] = None
     commits_ahead: typing.Optional[int] = pydantic.Field(default=None)
     """
-    Number of commits on this branch not yet on main, relative to their common ancestor. Null if it could not be computed (e.g. no common ancestor, or the branch history exceeds the comparison budget).
+    Number of commits on this branch not yet on its base branch: the branch it was created from, or the branch it is kept in sync with while `auto_rebase` is on (main when that branch is archived). Relative to their common ancestor. Null if it could not be computed (e.g. no common ancestor, or the branch history exceeds the comparison budget).
     """
 
     commits_behind: typing.Optional[int] = pydantic.Field(default=None)
     """
-    Number of commits on main not yet incorporated into this branch, relative to their common ancestor. Null if it could not be computed (e.g. no common ancestor, or the branch history exceeds the comparison budget).
+    Number of commits on its base branch not yet incorporated into this branch. The base branch is the branch it was created from, or the branch it is kept in sync with while `auto_rebase` is on (main when that branch is archived). Relative to their common ancestor. Null if it could not be computed (e.g. no common ancestor, or the branch history exceeds the comparison budget).
     """
 
     merged_into_branch_id: typing.Optional[str] = pydantic.Field(default=None)

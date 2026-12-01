@@ -29,6 +29,7 @@ from ...types.get_conversations_page_response_model import GetConversationsPageR
 from ...types.get_sip_log_messages_response import GetSipLogMessagesResponse
 from ...types.guardrail_type import GuardrailType
 from ...types.sort_direction import SortDirection
+from ...types.stop_conversation_turn_request import StopConversationTurnRequest
 from ...types.stream_envelope import StreamEnvelope
 from ...types.token_response_model import TokenResponseModel
 from .types.conversations_get_request_format import ConversationsGetRequestFormat
@@ -1112,6 +1113,70 @@ class RawConversationsClient:
             f"v1/convai/conversations/{jsonable_encoder(conversation_id)}/turns/{jsonable_encoder(turn_id)}",
             method="GET",
             request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    ConversationTurn,
+                    construct_type(
+                        type_=ConversationTurn,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def stop_turn(
+        self,
+        conversation_id: str,
+        *,
+        request: typing.Optional[StopConversationTurnRequest] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[ConversationTurn]:
+        """
+        Stop the latest turn of a conversation, and wait until it ends. The turn then has the `interrupted` status, or its own status if it ended before the stop. If the turn does not end in time, the endpoint returns 202 and `in_progress`. This endpoint is in alpha and may change.
+
+        Parameters
+        ----------
+        conversation_id : str
+            The Conversation ID
+
+        request : typing.Optional[StopConversationTurnRequest]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[ConversationTurn]
+            Successful Response
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"v1/convai/conversations/{jsonable_encoder(conversation_id)}/stop",
+            method="POST",
+            json=convert_and_respect_annotation_metadata(
+                object_=request, annotation=StopConversationTurnRequest, direction="write"
+            ),
+            request_options=request_options,
+            omit=OMIT,
         )
         try:
             if 200 <= _response.status_code < 300:
@@ -2311,6 +2376,70 @@ class AsyncRawConversationsClient:
             f"v1/convai/conversations/{jsonable_encoder(conversation_id)}/turns/{jsonable_encoder(turn_id)}",
             method="GET",
             request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    ConversationTurn,
+                    construct_type(
+                        type_=ConversationTurn,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def stop_turn(
+        self,
+        conversation_id: str,
+        *,
+        request: typing.Optional[StopConversationTurnRequest] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[ConversationTurn]:
+        """
+        Stop the latest turn of a conversation, and wait until it ends. The turn then has the `interrupted` status, or its own status if it ended before the stop. If the turn does not end in time, the endpoint returns 202 and `in_progress`. This endpoint is in alpha and may change.
+
+        Parameters
+        ----------
+        conversation_id : str
+            The Conversation ID
+
+        request : typing.Optional[StopConversationTurnRequest]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[ConversationTurn]
+            Successful Response
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"v1/convai/conversations/{jsonable_encoder(conversation_id)}/stop",
+            method="POST",
+            json=convert_and_respect_annotation_metadata(
+                object_=request, annotation=StopConversationTurnRequest, direction="write"
+            ),
+            request_options=request_options,
+            omit=OMIT,
         )
         try:
             if 200 <= _response.status_code < 300:

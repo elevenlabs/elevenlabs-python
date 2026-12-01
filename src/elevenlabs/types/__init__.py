@@ -10,6 +10,7 @@ if typing.TYPE_CHECKING:
     from .actor_model import ActorModel
     from .add_chapter_response_model import AddChapterResponseModel
     from .add_knowledge_base_response_model import AddKnowledgeBaseResponseModel
+    from .add_leads_response import AddLeadsResponse
     from .add_project_request import AddProjectRequest
     from .add_project_response_model import AddProjectResponseModel
     from .add_pronunciation_dictionary_response_model import AddPronunciationDictionaryResponseModel
@@ -348,6 +349,7 @@ if typing.TYPE_CHECKING:
     from .async_conversation_metadata_platform_metadata import (
         AsyncConversationMetadataPlatformMetadata,
         AsyncConversationMetadataPlatformMetadata_PlainIntegration,
+        AsyncConversationMetadataPlatformMetadata_SlackIntegration,
         AsyncConversationMetadataPlatformMetadata_ZendeskIntegration,
     )
     from .attached_system_data_collection_ref import AttachedSystemDataCollectionRef
@@ -893,10 +895,13 @@ if typing.TYPE_CHECKING:
     from .create_sip_trunk_phone_number_request import CreateSipTrunkPhoneNumberRequest
     from .create_staff_params import CreateStaffParams
     from .create_string_environment_variable_request import CreateStringEnvironmentVariableRequest
+    from .create_ticket_message_response import CreateTicketMessageResponse
     from .create_tool_call_unit_test_request import CreateToolCallUnitTestRequest
     from .create_transcript_request import CreateTranscriptRequest
     from .create_transfer_rule_params import CreateTransferRuleParams
     from .create_twilio_phone_number_request import CreateTwilioPhoneNumberRequest
+    from .creatify_aurora_2_request import CreatifyAurora2Request
+    from .creatify_aurora_2_request_resolution import CreatifyAurora2RequestResolution
     from .creatify_aurora_request import CreatifyAuroraRequest
     from .creatify_aurora_request_resolution import CreatifyAuroraRequestResolution
     from .criteria_scoring_mode import CriteriaScoringMode
@@ -1107,6 +1112,7 @@ if typing.TYPE_CHECKING:
     from .environment_variable_secret_value_request import EnvironmentVariableSecretValueRequest
     from .environment_variables_list_response import EnvironmentVariablesListResponse
     from .environments_list_response import EnvironmentsListResponse
+    from .erase_user_memory_response_model import EraseUserMemoryResponseModel
     from .error_payload import ErrorPayload
     from .evaluation_criteria_summary_result import EvaluationCriteriaSummaryResult
     from .evaluation_result_filter import EvaluationResultFilter
@@ -1164,6 +1170,7 @@ if typing.TYPE_CHECKING:
         ExportOptions_Srt,
         ExportOptions_Txt,
     )
+    from .export_user_memory_response_model import ExportUserMemoryResponseModel
     from .external_file_sync_info import ExternalFileSyncInfo
     from .external_folder_sync_info import ExternalFolderSyncInfo
     from .external_sync_job_trigger import ExternalSyncJobTrigger
@@ -1186,6 +1193,7 @@ if typing.TYPE_CHECKING:
     from .file_refresh_status import FileRefreshStatus
     from .final_output import FinalOutput
     from .final_output_multi import FinalOutputMulti
+    from .find_agents_user_by_identity_response_model import FindAgentsUserByIdentityResponseModel
     from .fine_tuning_response import FineTuningResponse
     from .fine_tuning_response_state_value import FineTuningResponseStateValue
     from .finetune_created_by import FinetuneCreatedBy
@@ -1382,6 +1390,31 @@ if typing.TYPE_CHECKING:
     from .get_test_suite_invocation_response_model import GetTestSuiteInvocationResponseModel
     from .get_tests_page_response_model import GetTestsPageResponseModel
     from .get_tests_summaries_by_ids_response_model import GetTestsSummariesByIdsResponseModel
+    from .get_ticket_response import GetTicketResponse
+    from .get_ticket_response_assignee import (
+        GetTicketResponseAssignee,
+        GetTicketResponseAssignee_AiAgent,
+        GetTicketResponseAssignee_HumanAgent,
+    )
+    from .get_ticket_response_events_item import (
+        GetTicketResponseEventsItem,
+        GetTicketResponseEventsItem_AssigneeChanged,
+        GetTicketResponseEventsItem_DeadlineChanged,
+        GetTicketResponseEventsItem_Message,
+        GetTicketResponseEventsItem_PriorityChanged,
+        GetTicketResponseEventsItem_SecondaryAssigneeChanged,
+        GetTicketResponseEventsItem_StatusChanged,
+        GetTicketResponseEventsItem_SubjectChanged,
+        GetTicketResponseEventsItem_SubscribersChanged,
+        GetTicketResponseEventsItem_TagIdsChanged,
+        GetTicketResponseEventsItem_TicketCreated,
+        GetTicketResponseEventsItem_TicketDeleted,
+    )
+    from .get_ticket_response_secondary_assignee import (
+        GetTicketResponseSecondaryAssignee,
+        GetTicketResponseSecondaryAssignee_AiAgent,
+        GetTicketResponseSecondaryAssignee_HumanAgent,
+    )
     from .get_tool_call_unit_test_response_model import GetToolCallUnitTestResponseModel
     from .get_tool_dependent_agents_response_model import GetToolDependentAgentsResponseModel
     from .get_tool_dependent_agents_response_model_agents_item import (
@@ -1407,10 +1440,12 @@ if typing.TYPE_CHECKING:
     from .gpt_image_1_request_quality import GptImage1RequestQuality
     from .gpt_image_25_flare_request import GptImage25FlareRequest
     from .gpt_image_25_flare_request_aspect_ratio import GptImage25FlareRequestAspectRatio
+    from .gpt_image_25_flare_request_background import GptImage25FlareRequestBackground
     from .gpt_image_25_flare_request_quality import GptImage25FlareRequestQuality
     from .gpt_image_25_flare_request_resolution import GptImage25FlareRequestResolution
     from .gpt_image_25_sunburst_request import GptImage25SunburstRequest
     from .gpt_image_25_sunburst_request_aspect_ratio import GptImage25SunburstRequestAspectRatio
+    from .gpt_image_25_sunburst_request_background import GptImage25SunburstRequestBackground
     from .gpt_image_25_sunburst_request_quality import GptImage25SunburstRequestQuality
     from .gpt_image_25_sunburst_request_resolution import GptImage25SunburstRequestResolution
     from .gpt_image_2_request import GptImage2Request
@@ -1437,6 +1472,10 @@ if typing.TYPE_CHECKING:
     from .http_validation_error import HttpValidationError
     from .icon import Icon
     from .icon_theme import IconTheme
+    from .identity_policy_input import IdentityPolicyInput
+    from .identity_policy_output import IdentityPolicyOutput
+    from .identity_policy_rule import IdentityPolicyRule
+    from .identity_verification_method import IdentityVerificationMethod
     from .image_analysis import ImageAnalysis
     from .image_analysis_result import ImageAnalysisResult
     from .image_analysis_status import ImageAnalysisStatus
@@ -1754,9 +1793,15 @@ if typing.TYPE_CHECKING:
     from .o_tel_status import OTelStatus
     from .o_tel_trace_payload import OTelTracePayload
     from .object_json_schema_property_input import ObjectJsonSchemaPropertyInput
+    from .object_json_schema_property_input_additional_properties import (
+        ObjectJsonSchemaPropertyInputAdditionalProperties,
+    )
     from .object_json_schema_property_input_properties_value import ObjectJsonSchemaPropertyInputPropertiesValue
     from .object_json_schema_property_input_property_kind import ObjectJsonSchemaPropertyInputPropertyKind
     from .object_json_schema_property_output import ObjectJsonSchemaPropertyOutput
+    from .object_json_schema_property_output_additional_properties import (
+        ObjectJsonSchemaPropertyOutputAdditionalProperties,
+    )
     from .object_json_schema_property_output_properties_value import ObjectJsonSchemaPropertyOutputPropertiesValue
     from .object_schema import ObjectSchema
     from .omit_schema_override import OmitSchemaOverride
@@ -1838,6 +1883,10 @@ if typing.TYPE_CHECKING:
     from .owner_list_services_params import OwnerListServicesParams
     from .owner_list_staff_params import OwnerListStaffParams
     from .paginated_result_agent_merge_proposal_response import PaginatedResultAgentMergeProposalResponse
+    from .paginated_result_ticket_list_item_response import PaginatedResultTicketListItemResponse
+    from .paginated_result_ticket_requester_response import PaginatedResultTicketRequesterResponse
+    from .paginated_result_ticket_sla_policy_response import PaginatedResultTicketSlaPolicyResponse
+    from .paginated_result_ticket_tag_response import PaginatedResultTicketTagResponse
     from .paired_languages_response import PairedLanguagesResponse
     from .partial_transcript_payload import PartialTranscriptPayload
     from .patch_workspace_webhook_response_model import PatchWorkspaceWebhookResponseModel
@@ -1925,6 +1974,8 @@ if typing.TYPE_CHECKING:
     from .procedure_type import ProcedureType
     from .procedure_validation_error import ProcedureValidationError
     from .procedure_version_ref import ProcedureVersionRef
+    from .procedure_visibility_input import ProcedureVisibilityInput
+    from .procedure_visibility_output import ProcedureVisibilityOutput
     from .project_creation_meta_response_model import ProjectCreationMetaResponseModel
     from .project_creation_meta_response_model_status import ProjectCreationMetaResponseModelStatus
     from .project_creation_meta_type import ProjectCreationMetaType
@@ -2101,6 +2152,8 @@ if typing.TYPE_CHECKING:
     from .reception_procedure import ReceptionProcedure
     from .reception_procedure_response import ReceptionProcedureResponse
     from .reception_product import ReceptionProduct
+    from .reception_pronunciation_rule import ReceptionPronunciationRule
+    from .reception_pronunciation_rules_response import ReceptionPronunciationRulesResponse
     from .reception_service import ReceptionService
     from .reception_service_kind import ReceptionServiceKind
     from .reception_service_promotion import ReceptionServicePromotion
@@ -2133,6 +2186,8 @@ if typing.TYPE_CHECKING:
     from .render import Render
     from .render_status import RenderStatus
     from .render_type import RenderType
+    from .rendered_user_memory_entity import RenderedUserMemoryEntity
+    from .rendered_user_memory_fact import RenderedUserMemoryFact
     from .replicate_voice_to_isolated_environment_response_model import ReplicateVoiceToIsolatedEnvironmentResponseModel
     from .report_knowledge_gap_params import ReportKnowledgeGapParams
     from .request_pvc_manual_verification_response_model import RequestPvcManualVerificationResponseModel
@@ -2150,6 +2205,7 @@ if typing.TYPE_CHECKING:
     from .reseller_upcoming_payment import ResellerUpcomingPayment
     from .reseller_upcoming_payments_response import ResellerUpcomingPaymentsResponse
     from .reseller_workspace_onboarding_response import ResellerWorkspaceOnboardingResponse
+    from .reseller_workspace_sort import ResellerWorkspaceSort
     from .reseller_workspace_subscription import ResellerWorkspaceSubscription
     from .reseller_workspace_subscription_billing_period import ResellerWorkspaceSubscriptionBillingPeriod
     from .reseller_workspace_summary import ResellerWorkspaceSummary
@@ -2245,12 +2301,22 @@ if typing.TYPE_CHECKING:
     from .single_use_token_response_model import SingleUseTokenResponseModel
     from .single_use_token_type import SingleUseTokenType
     from .sip_cold_conference_transfer_config_input import SipColdConferenceTransferConfigInput
+    from .sip_cold_conference_transfer_config_input_custom_sip_headers_item import (
+        SipColdConferenceTransferConfigInputCustomSipHeadersItem,
+        SipColdConferenceTransferConfigInputCustomSipHeadersItem_Dynamic,
+        SipColdConferenceTransferConfigInputCustomSipHeadersItem_Static,
+    )
     from .sip_cold_conference_transfer_config_input_transfer_destination import (
         SipColdConferenceTransferConfigInputTransferDestination,
         SipColdConferenceTransferConfigInputTransferDestination_Phone,
         SipColdConferenceTransferConfigInputTransferDestination_PhoneDynamicVariable,
     )
     from .sip_cold_conference_transfer_config_output import SipColdConferenceTransferConfigOutput
+    from .sip_cold_conference_transfer_config_output_custom_sip_headers_item import (
+        SipColdConferenceTransferConfigOutputCustomSipHeadersItem,
+        SipColdConferenceTransferConfigOutputCustomSipHeadersItem_Dynamic,
+        SipColdConferenceTransferConfigOutputCustomSipHeadersItem_Static,
+    )
     from .sip_cold_conference_transfer_config_output_transfer_destination import (
         SipColdConferenceTransferConfigOutputTransferDestination,
         SipColdConferenceTransferConfigOutputTransferDestination_Phone,
@@ -2308,7 +2374,9 @@ if typing.TYPE_CHECKING:
     from .sip_uri_transfer_destination import SipUriTransferDestination
     from .skip_turn_tool_config import SkipTurnToolConfig
     from .skip_turn_tool_response_model import SkipTurnToolResponseModel
+    from .sla_metric import SlaMetric
     from .slack_bot_auth_response import SlackBotAuthResponse
+    from .slack_platform_metadata import SlackPlatformMetadata
     from .smb_agent_type import SmbAgentType
     from .smb_client_access_config import SmbClientAccessConfig
     from .sms_conversation_info import SmsConversationInfo
@@ -2361,9 +2429,12 @@ if typing.TYPE_CHECKING:
     from .start_procedure_tool_result_success_model import StartProcedureToolResultSuccessModel
     from .start_pvc_voice_training_response_model import StartPvcVoiceTrainingResponseModel
     from .start_speaker_separation_response_model import StartSpeakerSeparationResponseModel
+    from .state_update_input import StateUpdateInput
+    from .state_update_output import StateUpdateOutput
     from .static_asset_reference import StaticAssetReference
     from .status_id import StatusId
     from .stop_all_campaigns_response import StopAllCampaignsResponse
+    from .stop_conversation_turn_request import StopConversationTurnRequest
     from .stored_usage_platform_limit import StoredUsagePlatformLimit
     from .stream_ended_data import StreamEndedData
     from .stream_ended_event import StreamEndedEvent
@@ -2439,6 +2510,7 @@ if typing.TYPE_CHECKING:
     from .supported_lang import SupportedLang
     from .supported_voice import SupportedVoice
     from .suppress_lead_response import SuppressLeadResponse
+    from .sync_slack_requesters_response import SyncSlackRequestersResponse
     from .system_data_collection_id import SystemDataCollectionId
     from .system_evaluation_id import SystemEvaluationId
     from .system_tool_config_input import SystemToolConfigInput
@@ -2570,11 +2642,145 @@ if typing.TYPE_CHECKING:
     from .text_to_speech_stream_with_timestamps_request import TextToSpeechStreamWithTimestampsRequest
     from .text_to_speech_with_timestamps_request import TextToSpeechWithTimestampsRequest
     from .threshold_guardrail import ThresholdGuardrail
+    from .ticket_ai_agent_assignee_request import TicketAiAgentAssigneeRequest
+    from .ticket_ai_agent_assignee_response import TicketAiAgentAssigneeResponse
+    from .ticket_assignee_changed_event_response import TicketAssigneeChangedEventResponse
+    from .ticket_assignee_changed_event_response_after import (
+        TicketAssigneeChangedEventResponseAfter,
+        TicketAssigneeChangedEventResponseAfter_AiAgent,
+        TicketAssigneeChangedEventResponseAfter_HumanAgent,
+    )
+    from .ticket_assignee_changed_event_response_author import (
+        TicketAssigneeChangedEventResponseAuthor,
+        TicketAssigneeChangedEventResponseAuthor_AiAgent,
+        TicketAssigneeChangedEventResponseAuthor_HumanAgent,
+        TicketAssigneeChangedEventResponseAuthor_Requester,
+    )
+    from .ticket_assignee_changed_event_response_before import (
+        TicketAssigneeChangedEventResponseBefore,
+        TicketAssigneeChangedEventResponseBefore_AiAgent,
+        TicketAssigneeChangedEventResponseBefore_HumanAgent,
+    )
     from .ticket_comment_response_model import TicketCommentResponseModel
+    from .ticket_created_event_response import TicketCreatedEventResponse
+    from .ticket_created_event_response_author import (
+        TicketCreatedEventResponseAuthor,
+        TicketCreatedEventResponseAuthor_AiAgent,
+        TicketCreatedEventResponseAuthor_HumanAgent,
+        TicketCreatedEventResponseAuthor_Requester,
+    )
+    from .ticket_deadline_changed_event_response import TicketDeadlineChangedEventResponse
+    from .ticket_deadline_changed_event_response_author import (
+        TicketDeadlineChangedEventResponseAuthor,
+        TicketDeadlineChangedEventResponseAuthor_AiAgent,
+        TicketDeadlineChangedEventResponseAuthor_HumanAgent,
+        TicketDeadlineChangedEventResponseAuthor_Requester,
+    )
+    from .ticket_deadline_status import TicketDeadlineStatus
+    from .ticket_deleted_event_response import TicketDeletedEventResponse
+    from .ticket_deleted_event_response_author import (
+        TicketDeletedEventResponseAuthor,
+        TicketDeletedEventResponseAuthor_AiAgent,
+        TicketDeletedEventResponseAuthor_HumanAgent,
+        TicketDeletedEventResponseAuthor_Requester,
+    )
+    from .ticket_event_ai_agent_author_response import TicketEventAiAgentAuthorResponse
+    from .ticket_event_human_agent_author_response import TicketEventHumanAgentAuthorResponse
+    from .ticket_event_requester_author_response import TicketEventRequesterAuthorResponse
+    from .ticket_event_visibility import TicketEventVisibility
+    from .ticket_human_agent_assignee_request import TicketHumanAgentAssigneeRequest
+    from .ticket_human_agent_assignee_response import TicketHumanAgentAssigneeResponse
+    from .ticket_human_agent_author_request import TicketHumanAgentAuthorRequest
+    from .ticket_list_item_response import TicketListItemResponse
+    from .ticket_list_item_response_assignee import (
+        TicketListItemResponseAssignee,
+        TicketListItemResponseAssignee_AiAgent,
+        TicketListItemResponseAssignee_HumanAgent,
+    )
+    from .ticket_list_item_response_secondary_assignee import (
+        TicketListItemResponseSecondaryAssignee,
+        TicketListItemResponseSecondaryAssignee_AiAgent,
+        TicketListItemResponseSecondaryAssignee_HumanAgent,
+    )
+    from .ticket_message_event_response import TicketMessageEventResponse
+    from .ticket_message_event_response_author import (
+        TicketMessageEventResponseAuthor,
+        TicketMessageEventResponseAuthor_AiAgent,
+        TicketMessageEventResponseAuthor_HumanAgent,
+        TicketMessageEventResponseAuthor_Requester,
+    )
+    from .ticket_priority import TicketPriority
     from .ticket_priority_change_response_model import TicketPriorityChangeResponseModel
+    from .ticket_priority_changed_event_response import TicketPriorityChangedEventResponse
+    from .ticket_priority_changed_event_response_author import (
+        TicketPriorityChangedEventResponseAuthor,
+        TicketPriorityChangedEventResponseAuthor_AiAgent,
+        TicketPriorityChangedEventResponseAuthor_HumanAgent,
+        TicketPriorityChangedEventResponseAuthor_Requester,
+    )
+    from .ticket_requester_author_request import TicketRequesterAuthorRequest
+    from .ticket_requester_by_email_request import TicketRequesterByEmailRequest
+    from .ticket_requester_by_slack_request import TicketRequesterBySlackRequest
+    from .ticket_requester_by_user_id_request import TicketRequesterByUserIdRequest
+    from .ticket_requester_response import TicketRequesterResponse
     from .ticket_search_match_field import TicketSearchMatchField
     from .ticket_search_match_response_model import TicketSearchMatchResponseModel
+    from .ticket_secondary_assignee_changed_event_response import TicketSecondaryAssigneeChangedEventResponse
+    from .ticket_secondary_assignee_changed_event_response_after import (
+        TicketSecondaryAssigneeChangedEventResponseAfter,
+        TicketSecondaryAssigneeChangedEventResponseAfter_AiAgent,
+        TicketSecondaryAssigneeChangedEventResponseAfter_HumanAgent,
+    )
+    from .ticket_secondary_assignee_changed_event_response_author import (
+        TicketSecondaryAssigneeChangedEventResponseAuthor,
+        TicketSecondaryAssigneeChangedEventResponseAuthor_AiAgent,
+        TicketSecondaryAssigneeChangedEventResponseAuthor_HumanAgent,
+        TicketSecondaryAssigneeChangedEventResponseAuthor_Requester,
+    )
+    from .ticket_secondary_assignee_changed_event_response_before import (
+        TicketSecondaryAssigneeChangedEventResponseBefore,
+        TicketSecondaryAssigneeChangedEventResponseBefore_AiAgent,
+        TicketSecondaryAssigneeChangedEventResponseBefore_HumanAgent,
+    )
+    from .ticket_sla_policy_response import TicketSlaPolicyResponse
+    from .ticket_sla_policy_target_input import TicketSlaPolicyTargetInput
+    from .ticket_sla_policy_target_output import TicketSlaPolicyTargetOutput
+    from .ticket_sla_status import TicketSlaStatus
+    from .ticket_sla_summary_response import TicketSlaSummaryResponse
+    from .ticket_sort_by import TicketSortBy
+    from .ticket_status import TicketStatus
     from .ticket_status_change_response_model import TicketStatusChangeResponseModel
+    from .ticket_status_changed_event_response import TicketStatusChangedEventResponse
+    from .ticket_status_changed_event_response_author import (
+        TicketStatusChangedEventResponseAuthor,
+        TicketStatusChangedEventResponseAuthor_AiAgent,
+        TicketStatusChangedEventResponseAuthor_HumanAgent,
+        TicketStatusChangedEventResponseAuthor_Requester,
+    )
+    from .ticket_subject_changed_event_response import TicketSubjectChangedEventResponse
+    from .ticket_subject_changed_event_response_author import (
+        TicketSubjectChangedEventResponseAuthor,
+        TicketSubjectChangedEventResponseAuthor_AiAgent,
+        TicketSubjectChangedEventResponseAuthor_HumanAgent,
+        TicketSubjectChangedEventResponseAuthor_Requester,
+    )
+    from .ticket_subscriber_request import TicketSubscriberRequest
+    from .ticket_subscriber_response import TicketSubscriberResponse
+    from .ticket_subscribers_changed_event_response import TicketSubscribersChangedEventResponse
+    from .ticket_subscribers_changed_event_response_author import (
+        TicketSubscribersChangedEventResponseAuthor,
+        TicketSubscribersChangedEventResponseAuthor_AiAgent,
+        TicketSubscribersChangedEventResponseAuthor_HumanAgent,
+        TicketSubscribersChangedEventResponseAuthor_Requester,
+    )
+    from .ticket_tag_ids_changed_event_response import TicketTagIdsChangedEventResponse
+    from .ticket_tag_ids_changed_event_response_author import (
+        TicketTagIdsChangedEventResponseAuthor,
+        TicketTagIdsChangedEventResponseAuthor_AiAgent,
+        TicketTagIdsChangedEventResponseAuthor_HumanAgent,
+        TicketTagIdsChangedEventResponseAuthor_Requester,
+    )
+    from .ticket_tag_response import TicketTagResponse
     from .time_off_type import TimeOffType
     from .time_range import TimeRange
     from .time_range_model import TimeRangeModel
@@ -2873,6 +3079,9 @@ if typing.TYPE_CHECKING:
     )
     from .user_feedback import UserFeedback
     from .user_feedback_score import UserFeedbackScore
+    from .user_memory_scale import UserMemoryScale
+    from .user_memory_settings_input import UserMemorySettingsInput
+    from .user_memory_settings_output import UserMemorySettingsOutput
     from .user_message_input_item import UserMessageInputItem
     from .user_message_input_item_content_item import (
         UserMessageInputItemContentItem,
@@ -2917,6 +3126,7 @@ if typing.TYPE_CHECKING:
         VideoGenerationRequest_BytedanceSeedanceV2Fast,
         VideoGenerationRequest_BytedanceSeedanceV2Mini,
         VideoGenerationRequest_CreatifyAurora,
+        VideoGenerationRequest_CreatifyAurora2,
         VideoGenerationRequest_Veo31FastGenerate001,
         VideoGenerationRequest_Veo31Generate001,
     )
@@ -3049,6 +3259,7 @@ if typing.TYPE_CHECKING:
     from .widget_feedback_mode import WidgetFeedbackMode
     from .widget_language_preset import WidgetLanguagePreset
     from .widget_language_preset_response import WidgetLanguagePresetResponse
+    from .widget_layout import WidgetLayout
     from .widget_placement import WidgetPlacement
     from .widget_styles import WidgetStyles
     from .widget_terms_translation import WidgetTermsTranslation
@@ -3238,6 +3449,7 @@ if typing.TYPE_CHECKING:
     from .workspace_resource_type import WorkspaceResourceType
     from .workspace_service_account_list_response_model import WorkspaceServiceAccountListResponseModel
     from .workspace_service_account_response_model import WorkspaceServiceAccountResponseModel
+    from .workspace_user_memory_settings import WorkspaceUserMemorySettings
     from .workspace_webhook_event_type import WorkspaceWebhookEventType
     from .workspace_webhook_list_response_model import WorkspaceWebhookListResponseModel
     from .workspace_webhook_response_model import WorkspaceWebhookResponseModel
@@ -3248,6 +3460,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ActorModel": ".actor_model",
     "AddChapterResponseModel": ".add_chapter_response_model",
     "AddKnowledgeBaseResponseModel": ".add_knowledge_base_response_model",
+    "AddLeadsResponse": ".add_leads_response",
     "AddProjectRequest": ".add_project_request",
     "AddProjectResponseModel": ".add_project_response_model",
     "AddPronunciationDictionaryResponseModel": ".add_pronunciation_dictionary_response_model",
@@ -3547,6 +3760,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AsyncConversationMetadataDeliveryStatus": ".async_conversation_metadata_delivery_status",
     "AsyncConversationMetadataPlatformMetadata": ".async_conversation_metadata_platform_metadata",
     "AsyncConversationMetadataPlatformMetadata_PlainIntegration": ".async_conversation_metadata_platform_metadata",
+    "AsyncConversationMetadataPlatformMetadata_SlackIntegration": ".async_conversation_metadata_platform_metadata",
     "AsyncConversationMetadataPlatformMetadata_ZendeskIntegration": ".async_conversation_metadata_platform_metadata",
     "AttachedSystemDataCollectionRef": ".attached_system_data_collection_ref",
     "AttachedSystemEvaluationRef": ".attached_system_evaluation_ref",
@@ -4005,10 +4219,13 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateSipTrunkPhoneNumberRequest": ".create_sip_trunk_phone_number_request",
     "CreateStaffParams": ".create_staff_params",
     "CreateStringEnvironmentVariableRequest": ".create_string_environment_variable_request",
+    "CreateTicketMessageResponse": ".create_ticket_message_response",
     "CreateToolCallUnitTestRequest": ".create_tool_call_unit_test_request",
     "CreateTranscriptRequest": ".create_transcript_request",
     "CreateTransferRuleParams": ".create_transfer_rule_params",
     "CreateTwilioPhoneNumberRequest": ".create_twilio_phone_number_request",
+    "CreatifyAurora2Request": ".creatify_aurora_2_request",
+    "CreatifyAurora2RequestResolution": ".creatify_aurora_2_request_resolution",
     "CreatifyAuroraRequest": ".creatify_aurora_request",
     "CreatifyAuroraRequestResolution": ".creatify_aurora_request_resolution",
     "CriteriaScoringMode": ".criteria_scoring_mode",
@@ -4217,6 +4434,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "EnvironmentVariableSecretValueRequest": ".environment_variable_secret_value_request",
     "EnvironmentVariablesListResponse": ".environment_variables_list_response",
     "EnvironmentsListResponse": ".environments_list_response",
+    "EraseUserMemoryResponseModel": ".erase_user_memory_response_model",
     "ErrorPayload": ".error_payload",
     "EvaluationCriteriaSummaryResult": ".evaluation_criteria_summary_result",
     "EvaluationResultFilter": ".evaluation_result_filter",
@@ -4260,6 +4478,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ExportOptions_SegmentedJson": ".export_options",
     "ExportOptions_Srt": ".export_options",
     "ExportOptions_Txt": ".export_options",
+    "ExportUserMemoryResponseModel": ".export_user_memory_response_model",
     "ExternalFileSyncInfo": ".external_file_sync_info",
     "ExternalFolderSyncInfo": ".external_folder_sync_info",
     "ExternalSyncJobTrigger": ".external_sync_job_trigger",
@@ -4280,6 +4499,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FileRefreshStatus": ".file_refresh_status",
     "FinalOutput": ".final_output",
     "FinalOutputMulti": ".final_output_multi",
+    "FindAgentsUserByIdentityResponseModel": ".find_agents_user_by_identity_response_model",
     "FineTuningResponse": ".fine_tuning_response",
     "FineTuningResponseStateValue": ".fine_tuning_response_state_value",
     "FinetuneCreatedBy": ".finetune_created_by",
@@ -4438,6 +4658,25 @@ _dynamic_imports: typing.Dict[str, str] = {
     "GetTestSuiteInvocationResponseModel": ".get_test_suite_invocation_response_model",
     "GetTestsPageResponseModel": ".get_tests_page_response_model",
     "GetTestsSummariesByIdsResponseModel": ".get_tests_summaries_by_ids_response_model",
+    "GetTicketResponse": ".get_ticket_response",
+    "GetTicketResponseAssignee": ".get_ticket_response_assignee",
+    "GetTicketResponseAssignee_AiAgent": ".get_ticket_response_assignee",
+    "GetTicketResponseAssignee_HumanAgent": ".get_ticket_response_assignee",
+    "GetTicketResponseEventsItem": ".get_ticket_response_events_item",
+    "GetTicketResponseEventsItem_AssigneeChanged": ".get_ticket_response_events_item",
+    "GetTicketResponseEventsItem_DeadlineChanged": ".get_ticket_response_events_item",
+    "GetTicketResponseEventsItem_Message": ".get_ticket_response_events_item",
+    "GetTicketResponseEventsItem_PriorityChanged": ".get_ticket_response_events_item",
+    "GetTicketResponseEventsItem_SecondaryAssigneeChanged": ".get_ticket_response_events_item",
+    "GetTicketResponseEventsItem_StatusChanged": ".get_ticket_response_events_item",
+    "GetTicketResponseEventsItem_SubjectChanged": ".get_ticket_response_events_item",
+    "GetTicketResponseEventsItem_SubscribersChanged": ".get_ticket_response_events_item",
+    "GetTicketResponseEventsItem_TagIdsChanged": ".get_ticket_response_events_item",
+    "GetTicketResponseEventsItem_TicketCreated": ".get_ticket_response_events_item",
+    "GetTicketResponseEventsItem_TicketDeleted": ".get_ticket_response_events_item",
+    "GetTicketResponseSecondaryAssignee": ".get_ticket_response_secondary_assignee",
+    "GetTicketResponseSecondaryAssignee_AiAgent": ".get_ticket_response_secondary_assignee",
+    "GetTicketResponseSecondaryAssignee_HumanAgent": ".get_ticket_response_secondary_assignee",
     "GetToolCallUnitTestResponseModel": ".get_tool_call_unit_test_response_model",
     "GetToolDependentAgentsResponseModel": ".get_tool_dependent_agents_response_model",
     "GetToolDependentAgentsResponseModelAgentsItem": ".get_tool_dependent_agents_response_model_agents_item",
@@ -4461,10 +4700,12 @@ _dynamic_imports: typing.Dict[str, str] = {
     "GptImage1RequestQuality": ".gpt_image_1_request_quality",
     "GptImage25FlareRequest": ".gpt_image_25_flare_request",
     "GptImage25FlareRequestAspectRatio": ".gpt_image_25_flare_request_aspect_ratio",
+    "GptImage25FlareRequestBackground": ".gpt_image_25_flare_request_background",
     "GptImage25FlareRequestQuality": ".gpt_image_25_flare_request_quality",
     "GptImage25FlareRequestResolution": ".gpt_image_25_flare_request_resolution",
     "GptImage25SunburstRequest": ".gpt_image_25_sunburst_request",
     "GptImage25SunburstRequestAspectRatio": ".gpt_image_25_sunburst_request_aspect_ratio",
+    "GptImage25SunburstRequestBackground": ".gpt_image_25_sunburst_request_background",
     "GptImage25SunburstRequestQuality": ".gpt_image_25_sunburst_request_quality",
     "GptImage25SunburstRequestResolution": ".gpt_image_25_sunburst_request_resolution",
     "GptImage2Request": ".gpt_image_2_request",
@@ -4491,6 +4732,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "HttpValidationError": ".http_validation_error",
     "Icon": ".icon",
     "IconTheme": ".icon_theme",
+    "IdentityPolicyInput": ".identity_policy_input",
+    "IdentityPolicyOutput": ".identity_policy_output",
+    "IdentityPolicyRule": ".identity_policy_rule",
+    "IdentityVerificationMethod": ".identity_verification_method",
     "ImageAnalysis": ".image_analysis",
     "ImageAnalysisResult": ".image_analysis_result",
     "ImageAnalysisStatus": ".image_analysis_status",
@@ -4786,9 +5031,11 @@ _dynamic_imports: typing.Dict[str, str] = {
     "OTelStatus": ".o_tel_status",
     "OTelTracePayload": ".o_tel_trace_payload",
     "ObjectJsonSchemaPropertyInput": ".object_json_schema_property_input",
+    "ObjectJsonSchemaPropertyInputAdditionalProperties": ".object_json_schema_property_input_additional_properties",
     "ObjectJsonSchemaPropertyInputPropertiesValue": ".object_json_schema_property_input_properties_value",
     "ObjectJsonSchemaPropertyInputPropertyKind": ".object_json_schema_property_input_property_kind",
     "ObjectJsonSchemaPropertyOutput": ".object_json_schema_property_output",
+    "ObjectJsonSchemaPropertyOutputAdditionalProperties": ".object_json_schema_property_output_additional_properties",
     "ObjectJsonSchemaPropertyOutputPropertiesValue": ".object_json_schema_property_output_properties_value",
     "ObjectSchema": ".object_schema",
     "OmitSchemaOverride": ".omit_schema_override",
@@ -4860,6 +5107,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "OwnerListServicesParams": ".owner_list_services_params",
     "OwnerListStaffParams": ".owner_list_staff_params",
     "PaginatedResultAgentMergeProposalResponse": ".paginated_result_agent_merge_proposal_response",
+    "PaginatedResultTicketListItemResponse": ".paginated_result_ticket_list_item_response",
+    "PaginatedResultTicketRequesterResponse": ".paginated_result_ticket_requester_response",
+    "PaginatedResultTicketSlaPolicyResponse": ".paginated_result_ticket_sla_policy_response",
+    "PaginatedResultTicketTagResponse": ".paginated_result_ticket_tag_response",
     "PairedLanguagesResponse": ".paired_languages_response",
     "PartialTranscriptPayload": ".partial_transcript_payload",
     "PatchWorkspaceWebhookResponseModel": ".patch_workspace_webhook_response_model",
@@ -4941,6 +5192,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ProcedureType": ".procedure_type",
     "ProcedureValidationError": ".procedure_validation_error",
     "ProcedureVersionRef": ".procedure_version_ref",
+    "ProcedureVisibilityInput": ".procedure_visibility_input",
+    "ProcedureVisibilityOutput": ".procedure_visibility_output",
     "ProjectCreationMetaResponseModel": ".project_creation_meta_response_model",
     "ProjectCreationMetaResponseModelStatus": ".project_creation_meta_response_model_status",
     "ProjectCreationMetaType": ".project_creation_meta_type",
@@ -5091,6 +5344,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ReceptionProcedure": ".reception_procedure",
     "ReceptionProcedureResponse": ".reception_procedure_response",
     "ReceptionProduct": ".reception_product",
+    "ReceptionPronunciationRule": ".reception_pronunciation_rule",
+    "ReceptionPronunciationRulesResponse": ".reception_pronunciation_rules_response",
     "ReceptionService": ".reception_service",
     "ReceptionServiceKind": ".reception_service_kind",
     "ReceptionServicePromotion": ".reception_service_promotion",
@@ -5123,6 +5378,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "Render": ".render",
     "RenderStatus": ".render_status",
     "RenderType": ".render_type",
+    "RenderedUserMemoryEntity": ".rendered_user_memory_entity",
+    "RenderedUserMemoryFact": ".rendered_user_memory_fact",
     "ReplicateVoiceToIsolatedEnvironmentResponseModel": ".replicate_voice_to_isolated_environment_response_model",
     "ReportKnowledgeGapParams": ".report_knowledge_gap_params",
     "RequestPvcManualVerificationResponseModel": ".request_pvc_manual_verification_response_model",
@@ -5140,6 +5397,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ResellerUpcomingPayment": ".reseller_upcoming_payment",
     "ResellerUpcomingPaymentsResponse": ".reseller_upcoming_payments_response",
     "ResellerWorkspaceOnboardingResponse": ".reseller_workspace_onboarding_response",
+    "ResellerWorkspaceSort": ".reseller_workspace_sort",
     "ResellerWorkspaceSubscription": ".reseller_workspace_subscription",
     "ResellerWorkspaceSubscriptionBillingPeriod": ".reseller_workspace_subscription_billing_period",
     "ResellerWorkspaceSummary": ".reseller_workspace_summary",
@@ -5233,10 +5491,16 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SingleUseTokenResponseModel": ".single_use_token_response_model",
     "SingleUseTokenType": ".single_use_token_type",
     "SipColdConferenceTransferConfigInput": ".sip_cold_conference_transfer_config_input",
+    "SipColdConferenceTransferConfigInputCustomSipHeadersItem": ".sip_cold_conference_transfer_config_input_custom_sip_headers_item",
+    "SipColdConferenceTransferConfigInputCustomSipHeadersItem_Dynamic": ".sip_cold_conference_transfer_config_input_custom_sip_headers_item",
+    "SipColdConferenceTransferConfigInputCustomSipHeadersItem_Static": ".sip_cold_conference_transfer_config_input_custom_sip_headers_item",
     "SipColdConferenceTransferConfigInputTransferDestination": ".sip_cold_conference_transfer_config_input_transfer_destination",
     "SipColdConferenceTransferConfigInputTransferDestination_Phone": ".sip_cold_conference_transfer_config_input_transfer_destination",
     "SipColdConferenceTransferConfigInputTransferDestination_PhoneDynamicVariable": ".sip_cold_conference_transfer_config_input_transfer_destination",
     "SipColdConferenceTransferConfigOutput": ".sip_cold_conference_transfer_config_output",
+    "SipColdConferenceTransferConfigOutputCustomSipHeadersItem": ".sip_cold_conference_transfer_config_output_custom_sip_headers_item",
+    "SipColdConferenceTransferConfigOutputCustomSipHeadersItem_Dynamic": ".sip_cold_conference_transfer_config_output_custom_sip_headers_item",
+    "SipColdConferenceTransferConfigOutputCustomSipHeadersItem_Static": ".sip_cold_conference_transfer_config_output_custom_sip_headers_item",
     "SipColdConferenceTransferConfigOutputTransferDestination": ".sip_cold_conference_transfer_config_output_transfer_destination",
     "SipColdConferenceTransferConfigOutputTransferDestination_Phone": ".sip_cold_conference_transfer_config_output_transfer_destination",
     "SipColdConferenceTransferConfigOutputTransferDestination_PhoneDynamicVariable": ".sip_cold_conference_transfer_config_output_transfer_destination",
@@ -5280,7 +5544,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SipUriTransferDestination": ".sip_uri_transfer_destination",
     "SkipTurnToolConfig": ".skip_turn_tool_config",
     "SkipTurnToolResponseModel": ".skip_turn_tool_response_model",
+    "SlaMetric": ".sla_metric",
     "SlackBotAuthResponse": ".slack_bot_auth_response",
+    "SlackPlatformMetadata": ".slack_platform_metadata",
     "SmbAgentType": ".smb_agent_type",
     "SmbClientAccessConfig": ".smb_client_access_config",
     "SmsConversationInfo": ".sms_conversation_info",
@@ -5329,9 +5595,12 @@ _dynamic_imports: typing.Dict[str, str] = {
     "StartProcedureToolResultSuccessModel": ".start_procedure_tool_result_success_model",
     "StartPvcVoiceTrainingResponseModel": ".start_pvc_voice_training_response_model",
     "StartSpeakerSeparationResponseModel": ".start_speaker_separation_response_model",
+    "StateUpdateInput": ".state_update_input",
+    "StateUpdateOutput": ".state_update_output",
     "StaticAssetReference": ".static_asset_reference",
     "StatusId": ".status_id",
     "StopAllCampaignsResponse": ".stop_all_campaigns_response",
+    "StopConversationTurnRequest": ".stop_conversation_turn_request",
     "StoredUsagePlatformLimit": ".stored_usage_platform_limit",
     "StreamEndedData": ".stream_ended_data",
     "StreamEndedEvent": ".stream_ended_event",
@@ -5401,6 +5670,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SupportedLang": ".supported_lang",
     "SupportedVoice": ".supported_voice",
     "SuppressLeadResponse": ".suppress_lead_response",
+    "SyncSlackRequestersResponse": ".sync_slack_requesters_response",
     "SystemDataCollectionId": ".system_data_collection_id",
     "SystemEvaluationId": ".system_evaluation_id",
     "SystemToolConfigInput": ".system_tool_config_input",
@@ -5520,11 +5790,111 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TextToSpeechStreamWithTimestampsRequest": ".text_to_speech_stream_with_timestamps_request",
     "TextToSpeechWithTimestampsRequest": ".text_to_speech_with_timestamps_request",
     "ThresholdGuardrail": ".threshold_guardrail",
+    "TicketAiAgentAssigneeRequest": ".ticket_ai_agent_assignee_request",
+    "TicketAiAgentAssigneeResponse": ".ticket_ai_agent_assignee_response",
+    "TicketAssigneeChangedEventResponse": ".ticket_assignee_changed_event_response",
+    "TicketAssigneeChangedEventResponseAfter": ".ticket_assignee_changed_event_response_after",
+    "TicketAssigneeChangedEventResponseAfter_AiAgent": ".ticket_assignee_changed_event_response_after",
+    "TicketAssigneeChangedEventResponseAfter_HumanAgent": ".ticket_assignee_changed_event_response_after",
+    "TicketAssigneeChangedEventResponseAuthor": ".ticket_assignee_changed_event_response_author",
+    "TicketAssigneeChangedEventResponseAuthor_AiAgent": ".ticket_assignee_changed_event_response_author",
+    "TicketAssigneeChangedEventResponseAuthor_HumanAgent": ".ticket_assignee_changed_event_response_author",
+    "TicketAssigneeChangedEventResponseAuthor_Requester": ".ticket_assignee_changed_event_response_author",
+    "TicketAssigneeChangedEventResponseBefore": ".ticket_assignee_changed_event_response_before",
+    "TicketAssigneeChangedEventResponseBefore_AiAgent": ".ticket_assignee_changed_event_response_before",
+    "TicketAssigneeChangedEventResponseBefore_HumanAgent": ".ticket_assignee_changed_event_response_before",
     "TicketCommentResponseModel": ".ticket_comment_response_model",
+    "TicketCreatedEventResponse": ".ticket_created_event_response",
+    "TicketCreatedEventResponseAuthor": ".ticket_created_event_response_author",
+    "TicketCreatedEventResponseAuthor_AiAgent": ".ticket_created_event_response_author",
+    "TicketCreatedEventResponseAuthor_HumanAgent": ".ticket_created_event_response_author",
+    "TicketCreatedEventResponseAuthor_Requester": ".ticket_created_event_response_author",
+    "TicketDeadlineChangedEventResponse": ".ticket_deadline_changed_event_response",
+    "TicketDeadlineChangedEventResponseAuthor": ".ticket_deadline_changed_event_response_author",
+    "TicketDeadlineChangedEventResponseAuthor_AiAgent": ".ticket_deadline_changed_event_response_author",
+    "TicketDeadlineChangedEventResponseAuthor_HumanAgent": ".ticket_deadline_changed_event_response_author",
+    "TicketDeadlineChangedEventResponseAuthor_Requester": ".ticket_deadline_changed_event_response_author",
+    "TicketDeadlineStatus": ".ticket_deadline_status",
+    "TicketDeletedEventResponse": ".ticket_deleted_event_response",
+    "TicketDeletedEventResponseAuthor": ".ticket_deleted_event_response_author",
+    "TicketDeletedEventResponseAuthor_AiAgent": ".ticket_deleted_event_response_author",
+    "TicketDeletedEventResponseAuthor_HumanAgent": ".ticket_deleted_event_response_author",
+    "TicketDeletedEventResponseAuthor_Requester": ".ticket_deleted_event_response_author",
+    "TicketEventAiAgentAuthorResponse": ".ticket_event_ai_agent_author_response",
+    "TicketEventHumanAgentAuthorResponse": ".ticket_event_human_agent_author_response",
+    "TicketEventRequesterAuthorResponse": ".ticket_event_requester_author_response",
+    "TicketEventVisibility": ".ticket_event_visibility",
+    "TicketHumanAgentAssigneeRequest": ".ticket_human_agent_assignee_request",
+    "TicketHumanAgentAssigneeResponse": ".ticket_human_agent_assignee_response",
+    "TicketHumanAgentAuthorRequest": ".ticket_human_agent_author_request",
+    "TicketListItemResponse": ".ticket_list_item_response",
+    "TicketListItemResponseAssignee": ".ticket_list_item_response_assignee",
+    "TicketListItemResponseAssignee_AiAgent": ".ticket_list_item_response_assignee",
+    "TicketListItemResponseAssignee_HumanAgent": ".ticket_list_item_response_assignee",
+    "TicketListItemResponseSecondaryAssignee": ".ticket_list_item_response_secondary_assignee",
+    "TicketListItemResponseSecondaryAssignee_AiAgent": ".ticket_list_item_response_secondary_assignee",
+    "TicketListItemResponseSecondaryAssignee_HumanAgent": ".ticket_list_item_response_secondary_assignee",
+    "TicketMessageEventResponse": ".ticket_message_event_response",
+    "TicketMessageEventResponseAuthor": ".ticket_message_event_response_author",
+    "TicketMessageEventResponseAuthor_AiAgent": ".ticket_message_event_response_author",
+    "TicketMessageEventResponseAuthor_HumanAgent": ".ticket_message_event_response_author",
+    "TicketMessageEventResponseAuthor_Requester": ".ticket_message_event_response_author",
+    "TicketPriority": ".ticket_priority",
     "TicketPriorityChangeResponseModel": ".ticket_priority_change_response_model",
+    "TicketPriorityChangedEventResponse": ".ticket_priority_changed_event_response",
+    "TicketPriorityChangedEventResponseAuthor": ".ticket_priority_changed_event_response_author",
+    "TicketPriorityChangedEventResponseAuthor_AiAgent": ".ticket_priority_changed_event_response_author",
+    "TicketPriorityChangedEventResponseAuthor_HumanAgent": ".ticket_priority_changed_event_response_author",
+    "TicketPriorityChangedEventResponseAuthor_Requester": ".ticket_priority_changed_event_response_author",
+    "TicketRequesterAuthorRequest": ".ticket_requester_author_request",
+    "TicketRequesterByEmailRequest": ".ticket_requester_by_email_request",
+    "TicketRequesterBySlackRequest": ".ticket_requester_by_slack_request",
+    "TicketRequesterByUserIdRequest": ".ticket_requester_by_user_id_request",
+    "TicketRequesterResponse": ".ticket_requester_response",
     "TicketSearchMatchField": ".ticket_search_match_field",
     "TicketSearchMatchResponseModel": ".ticket_search_match_response_model",
+    "TicketSecondaryAssigneeChangedEventResponse": ".ticket_secondary_assignee_changed_event_response",
+    "TicketSecondaryAssigneeChangedEventResponseAfter": ".ticket_secondary_assignee_changed_event_response_after",
+    "TicketSecondaryAssigneeChangedEventResponseAfter_AiAgent": ".ticket_secondary_assignee_changed_event_response_after",
+    "TicketSecondaryAssigneeChangedEventResponseAfter_HumanAgent": ".ticket_secondary_assignee_changed_event_response_after",
+    "TicketSecondaryAssigneeChangedEventResponseAuthor": ".ticket_secondary_assignee_changed_event_response_author",
+    "TicketSecondaryAssigneeChangedEventResponseAuthor_AiAgent": ".ticket_secondary_assignee_changed_event_response_author",
+    "TicketSecondaryAssigneeChangedEventResponseAuthor_HumanAgent": ".ticket_secondary_assignee_changed_event_response_author",
+    "TicketSecondaryAssigneeChangedEventResponseAuthor_Requester": ".ticket_secondary_assignee_changed_event_response_author",
+    "TicketSecondaryAssigneeChangedEventResponseBefore": ".ticket_secondary_assignee_changed_event_response_before",
+    "TicketSecondaryAssigneeChangedEventResponseBefore_AiAgent": ".ticket_secondary_assignee_changed_event_response_before",
+    "TicketSecondaryAssigneeChangedEventResponseBefore_HumanAgent": ".ticket_secondary_assignee_changed_event_response_before",
+    "TicketSlaPolicyResponse": ".ticket_sla_policy_response",
+    "TicketSlaPolicyTargetInput": ".ticket_sla_policy_target_input",
+    "TicketSlaPolicyTargetOutput": ".ticket_sla_policy_target_output",
+    "TicketSlaStatus": ".ticket_sla_status",
+    "TicketSlaSummaryResponse": ".ticket_sla_summary_response",
+    "TicketSortBy": ".ticket_sort_by",
+    "TicketStatus": ".ticket_status",
     "TicketStatusChangeResponseModel": ".ticket_status_change_response_model",
+    "TicketStatusChangedEventResponse": ".ticket_status_changed_event_response",
+    "TicketStatusChangedEventResponseAuthor": ".ticket_status_changed_event_response_author",
+    "TicketStatusChangedEventResponseAuthor_AiAgent": ".ticket_status_changed_event_response_author",
+    "TicketStatusChangedEventResponseAuthor_HumanAgent": ".ticket_status_changed_event_response_author",
+    "TicketStatusChangedEventResponseAuthor_Requester": ".ticket_status_changed_event_response_author",
+    "TicketSubjectChangedEventResponse": ".ticket_subject_changed_event_response",
+    "TicketSubjectChangedEventResponseAuthor": ".ticket_subject_changed_event_response_author",
+    "TicketSubjectChangedEventResponseAuthor_AiAgent": ".ticket_subject_changed_event_response_author",
+    "TicketSubjectChangedEventResponseAuthor_HumanAgent": ".ticket_subject_changed_event_response_author",
+    "TicketSubjectChangedEventResponseAuthor_Requester": ".ticket_subject_changed_event_response_author",
+    "TicketSubscriberRequest": ".ticket_subscriber_request",
+    "TicketSubscriberResponse": ".ticket_subscriber_response",
+    "TicketSubscribersChangedEventResponse": ".ticket_subscribers_changed_event_response",
+    "TicketSubscribersChangedEventResponseAuthor": ".ticket_subscribers_changed_event_response_author",
+    "TicketSubscribersChangedEventResponseAuthor_AiAgent": ".ticket_subscribers_changed_event_response_author",
+    "TicketSubscribersChangedEventResponseAuthor_HumanAgent": ".ticket_subscribers_changed_event_response_author",
+    "TicketSubscribersChangedEventResponseAuthor_Requester": ".ticket_subscribers_changed_event_response_author",
+    "TicketTagIdsChangedEventResponse": ".ticket_tag_ids_changed_event_response",
+    "TicketTagIdsChangedEventResponseAuthor": ".ticket_tag_ids_changed_event_response_author",
+    "TicketTagIdsChangedEventResponseAuthor_AiAgent": ".ticket_tag_ids_changed_event_response_author",
+    "TicketTagIdsChangedEventResponseAuthor_HumanAgent": ".ticket_tag_ids_changed_event_response_author",
+    "TicketTagIdsChangedEventResponseAuthor_Requester": ".ticket_tag_ids_changed_event_response_author",
+    "TicketTagResponse": ".ticket_tag_response",
     "TimeOffType": ".time_off_type",
     "TimeRange": ".time_range",
     "TimeRangeModel": ".time_range_model",
@@ -5779,6 +6149,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UserEvaluationAnalysisItemScoring_NumericUniform": ".user_evaluation_analysis_item_scoring",
     "UserFeedback": ".user_feedback",
     "UserFeedbackScore": ".user_feedback_score",
+    "UserMemoryScale": ".user_memory_scale",
+    "UserMemorySettingsInput": ".user_memory_settings_input",
+    "UserMemorySettingsOutput": ".user_memory_settings_output",
     "UserMessageInputItem": ".user_message_input_item",
     "UserMessageInputItemContentItem": ".user_message_input_item_content_item",
     "UserMessageInputItemContentItem_File": ".user_message_input_item_content_item",
@@ -5818,6 +6191,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "VideoGenerationRequest_BytedanceSeedanceV2Fast": ".video_generation_request",
     "VideoGenerationRequest_BytedanceSeedanceV2Mini": ".video_generation_request",
     "VideoGenerationRequest_CreatifyAurora": ".video_generation_request",
+    "VideoGenerationRequest_CreatifyAurora2": ".video_generation_request",
     "VideoGenerationRequest_Veo31FastGenerate001": ".video_generation_request",
     "VideoGenerationRequest_Veo31Generate001": ".video_generation_request",
     "VideoKeyMoment": ".video_key_moment",
@@ -5937,6 +6311,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "WidgetFeedbackMode": ".widget_feedback_mode",
     "WidgetLanguagePreset": ".widget_language_preset",
     "WidgetLanguagePresetResponse": ".widget_language_preset_response",
+    "WidgetLayout": ".widget_layout",
     "WidgetPlacement": ".widget_placement",
     "WidgetStyles": ".widget_styles",
     "WidgetTermsTranslation": ".widget_terms_translation",
@@ -6080,6 +6455,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "WorkspaceResourceType": ".workspace_resource_type",
     "WorkspaceServiceAccountListResponseModel": ".workspace_service_account_list_response_model",
     "WorkspaceServiceAccountResponseModel": ".workspace_service_account_response_model",
+    "WorkspaceUserMemorySettings": ".workspace_user_memory_settings",
     "WorkspaceWebhookEventType": ".workspace_webhook_event_type",
     "WorkspaceWebhookListResponseModel": ".workspace_webhook_list_response_model",
     "WorkspaceWebhookResponseModel": ".workspace_webhook_response_model",
@@ -6114,6 +6490,7 @@ __all__ = [
     "ActorModel",
     "AddChapterResponseModel",
     "AddKnowledgeBaseResponseModel",
+    "AddLeadsResponse",
     "AddProjectRequest",
     "AddProjectResponseModel",
     "AddPronunciationDictionaryResponseModel",
@@ -6413,6 +6790,7 @@ __all__ = [
     "AsyncConversationMetadataDeliveryStatus",
     "AsyncConversationMetadataPlatformMetadata",
     "AsyncConversationMetadataPlatformMetadata_PlainIntegration",
+    "AsyncConversationMetadataPlatformMetadata_SlackIntegration",
     "AsyncConversationMetadataPlatformMetadata_ZendeskIntegration",
     "AttachedSystemDataCollectionRef",
     "AttachedSystemEvaluationRef",
@@ -6871,10 +7249,13 @@ __all__ = [
     "CreateSipTrunkPhoneNumberRequest",
     "CreateStaffParams",
     "CreateStringEnvironmentVariableRequest",
+    "CreateTicketMessageResponse",
     "CreateToolCallUnitTestRequest",
     "CreateTranscriptRequest",
     "CreateTransferRuleParams",
     "CreateTwilioPhoneNumberRequest",
+    "CreatifyAurora2Request",
+    "CreatifyAurora2RequestResolution",
     "CreatifyAuroraRequest",
     "CreatifyAuroraRequestResolution",
     "CriteriaScoringMode",
@@ -7083,6 +7464,7 @@ __all__ = [
     "EnvironmentVariableSecretValueRequest",
     "EnvironmentVariablesListResponse",
     "EnvironmentsListResponse",
+    "EraseUserMemoryResponseModel",
     "ErrorPayload",
     "EvaluationCriteriaSummaryResult",
     "EvaluationResultFilter",
@@ -7126,6 +7508,7 @@ __all__ = [
     "ExportOptions_SegmentedJson",
     "ExportOptions_Srt",
     "ExportOptions_Txt",
+    "ExportUserMemoryResponseModel",
     "ExternalFileSyncInfo",
     "ExternalFolderSyncInfo",
     "ExternalSyncJobTrigger",
@@ -7146,6 +7529,7 @@ __all__ = [
     "FileRefreshStatus",
     "FinalOutput",
     "FinalOutputMulti",
+    "FindAgentsUserByIdentityResponseModel",
     "FineTuningResponse",
     "FineTuningResponseStateValue",
     "FinetuneCreatedBy",
@@ -7304,6 +7688,25 @@ __all__ = [
     "GetTestSuiteInvocationResponseModel",
     "GetTestsPageResponseModel",
     "GetTestsSummariesByIdsResponseModel",
+    "GetTicketResponse",
+    "GetTicketResponseAssignee",
+    "GetTicketResponseAssignee_AiAgent",
+    "GetTicketResponseAssignee_HumanAgent",
+    "GetTicketResponseEventsItem",
+    "GetTicketResponseEventsItem_AssigneeChanged",
+    "GetTicketResponseEventsItem_DeadlineChanged",
+    "GetTicketResponseEventsItem_Message",
+    "GetTicketResponseEventsItem_PriorityChanged",
+    "GetTicketResponseEventsItem_SecondaryAssigneeChanged",
+    "GetTicketResponseEventsItem_StatusChanged",
+    "GetTicketResponseEventsItem_SubjectChanged",
+    "GetTicketResponseEventsItem_SubscribersChanged",
+    "GetTicketResponseEventsItem_TagIdsChanged",
+    "GetTicketResponseEventsItem_TicketCreated",
+    "GetTicketResponseEventsItem_TicketDeleted",
+    "GetTicketResponseSecondaryAssignee",
+    "GetTicketResponseSecondaryAssignee_AiAgent",
+    "GetTicketResponseSecondaryAssignee_HumanAgent",
     "GetToolCallUnitTestResponseModel",
     "GetToolDependentAgentsResponseModel",
     "GetToolDependentAgentsResponseModelAgentsItem",
@@ -7327,10 +7730,12 @@ __all__ = [
     "GptImage1RequestQuality",
     "GptImage25FlareRequest",
     "GptImage25FlareRequestAspectRatio",
+    "GptImage25FlareRequestBackground",
     "GptImage25FlareRequestQuality",
     "GptImage25FlareRequestResolution",
     "GptImage25SunburstRequest",
     "GptImage25SunburstRequestAspectRatio",
+    "GptImage25SunburstRequestBackground",
     "GptImage25SunburstRequestQuality",
     "GptImage25SunburstRequestResolution",
     "GptImage2Request",
@@ -7357,6 +7762,10 @@ __all__ = [
     "HttpValidationError",
     "Icon",
     "IconTheme",
+    "IdentityPolicyInput",
+    "IdentityPolicyOutput",
+    "IdentityPolicyRule",
+    "IdentityVerificationMethod",
     "ImageAnalysis",
     "ImageAnalysisResult",
     "ImageAnalysisStatus",
@@ -7652,9 +8061,11 @@ __all__ = [
     "OTelStatus",
     "OTelTracePayload",
     "ObjectJsonSchemaPropertyInput",
+    "ObjectJsonSchemaPropertyInputAdditionalProperties",
     "ObjectJsonSchemaPropertyInputPropertiesValue",
     "ObjectJsonSchemaPropertyInputPropertyKind",
     "ObjectJsonSchemaPropertyOutput",
+    "ObjectJsonSchemaPropertyOutputAdditionalProperties",
     "ObjectJsonSchemaPropertyOutputPropertiesValue",
     "ObjectSchema",
     "OmitSchemaOverride",
@@ -7726,6 +8137,10 @@ __all__ = [
     "OwnerListServicesParams",
     "OwnerListStaffParams",
     "PaginatedResultAgentMergeProposalResponse",
+    "PaginatedResultTicketListItemResponse",
+    "PaginatedResultTicketRequesterResponse",
+    "PaginatedResultTicketSlaPolicyResponse",
+    "PaginatedResultTicketTagResponse",
     "PairedLanguagesResponse",
     "PartialTranscriptPayload",
     "PatchWorkspaceWebhookResponseModel",
@@ -7807,6 +8222,8 @@ __all__ = [
     "ProcedureType",
     "ProcedureValidationError",
     "ProcedureVersionRef",
+    "ProcedureVisibilityInput",
+    "ProcedureVisibilityOutput",
     "ProjectCreationMetaResponseModel",
     "ProjectCreationMetaResponseModelStatus",
     "ProjectCreationMetaType",
@@ -7957,6 +8374,8 @@ __all__ = [
     "ReceptionProcedure",
     "ReceptionProcedureResponse",
     "ReceptionProduct",
+    "ReceptionPronunciationRule",
+    "ReceptionPronunciationRulesResponse",
     "ReceptionService",
     "ReceptionServiceKind",
     "ReceptionServicePromotion",
@@ -7989,6 +8408,8 @@ __all__ = [
     "Render",
     "RenderStatus",
     "RenderType",
+    "RenderedUserMemoryEntity",
+    "RenderedUserMemoryFact",
     "ReplicateVoiceToIsolatedEnvironmentResponseModel",
     "ReportKnowledgeGapParams",
     "RequestPvcManualVerificationResponseModel",
@@ -8006,6 +8427,7 @@ __all__ = [
     "ResellerUpcomingPayment",
     "ResellerUpcomingPaymentsResponse",
     "ResellerWorkspaceOnboardingResponse",
+    "ResellerWorkspaceSort",
     "ResellerWorkspaceSubscription",
     "ResellerWorkspaceSubscriptionBillingPeriod",
     "ResellerWorkspaceSummary",
@@ -8099,10 +8521,16 @@ __all__ = [
     "SingleUseTokenResponseModel",
     "SingleUseTokenType",
     "SipColdConferenceTransferConfigInput",
+    "SipColdConferenceTransferConfigInputCustomSipHeadersItem",
+    "SipColdConferenceTransferConfigInputCustomSipHeadersItem_Dynamic",
+    "SipColdConferenceTransferConfigInputCustomSipHeadersItem_Static",
     "SipColdConferenceTransferConfigInputTransferDestination",
     "SipColdConferenceTransferConfigInputTransferDestination_Phone",
     "SipColdConferenceTransferConfigInputTransferDestination_PhoneDynamicVariable",
     "SipColdConferenceTransferConfigOutput",
+    "SipColdConferenceTransferConfigOutputCustomSipHeadersItem",
+    "SipColdConferenceTransferConfigOutputCustomSipHeadersItem_Dynamic",
+    "SipColdConferenceTransferConfigOutputCustomSipHeadersItem_Static",
     "SipColdConferenceTransferConfigOutputTransferDestination",
     "SipColdConferenceTransferConfigOutputTransferDestination_Phone",
     "SipColdConferenceTransferConfigOutputTransferDestination_PhoneDynamicVariable",
@@ -8146,7 +8574,9 @@ __all__ = [
     "SipUriTransferDestination",
     "SkipTurnToolConfig",
     "SkipTurnToolResponseModel",
+    "SlaMetric",
     "SlackBotAuthResponse",
+    "SlackPlatformMetadata",
     "SmbAgentType",
     "SmbClientAccessConfig",
     "SmsConversationInfo",
@@ -8195,9 +8625,12 @@ __all__ = [
     "StartProcedureToolResultSuccessModel",
     "StartPvcVoiceTrainingResponseModel",
     "StartSpeakerSeparationResponseModel",
+    "StateUpdateInput",
+    "StateUpdateOutput",
     "StaticAssetReference",
     "StatusId",
     "StopAllCampaignsResponse",
+    "StopConversationTurnRequest",
     "StoredUsagePlatformLimit",
     "StreamEndedData",
     "StreamEndedEvent",
@@ -8267,6 +8700,7 @@ __all__ = [
     "SupportedLang",
     "SupportedVoice",
     "SuppressLeadResponse",
+    "SyncSlackRequestersResponse",
     "SystemDataCollectionId",
     "SystemEvaluationId",
     "SystemToolConfigInput",
@@ -8386,11 +8820,111 @@ __all__ = [
     "TextToSpeechStreamWithTimestampsRequest",
     "TextToSpeechWithTimestampsRequest",
     "ThresholdGuardrail",
+    "TicketAiAgentAssigneeRequest",
+    "TicketAiAgentAssigneeResponse",
+    "TicketAssigneeChangedEventResponse",
+    "TicketAssigneeChangedEventResponseAfter",
+    "TicketAssigneeChangedEventResponseAfter_AiAgent",
+    "TicketAssigneeChangedEventResponseAfter_HumanAgent",
+    "TicketAssigneeChangedEventResponseAuthor",
+    "TicketAssigneeChangedEventResponseAuthor_AiAgent",
+    "TicketAssigneeChangedEventResponseAuthor_HumanAgent",
+    "TicketAssigneeChangedEventResponseAuthor_Requester",
+    "TicketAssigneeChangedEventResponseBefore",
+    "TicketAssigneeChangedEventResponseBefore_AiAgent",
+    "TicketAssigneeChangedEventResponseBefore_HumanAgent",
     "TicketCommentResponseModel",
+    "TicketCreatedEventResponse",
+    "TicketCreatedEventResponseAuthor",
+    "TicketCreatedEventResponseAuthor_AiAgent",
+    "TicketCreatedEventResponseAuthor_HumanAgent",
+    "TicketCreatedEventResponseAuthor_Requester",
+    "TicketDeadlineChangedEventResponse",
+    "TicketDeadlineChangedEventResponseAuthor",
+    "TicketDeadlineChangedEventResponseAuthor_AiAgent",
+    "TicketDeadlineChangedEventResponseAuthor_HumanAgent",
+    "TicketDeadlineChangedEventResponseAuthor_Requester",
+    "TicketDeadlineStatus",
+    "TicketDeletedEventResponse",
+    "TicketDeletedEventResponseAuthor",
+    "TicketDeletedEventResponseAuthor_AiAgent",
+    "TicketDeletedEventResponseAuthor_HumanAgent",
+    "TicketDeletedEventResponseAuthor_Requester",
+    "TicketEventAiAgentAuthorResponse",
+    "TicketEventHumanAgentAuthorResponse",
+    "TicketEventRequesterAuthorResponse",
+    "TicketEventVisibility",
+    "TicketHumanAgentAssigneeRequest",
+    "TicketHumanAgentAssigneeResponse",
+    "TicketHumanAgentAuthorRequest",
+    "TicketListItemResponse",
+    "TicketListItemResponseAssignee",
+    "TicketListItemResponseAssignee_AiAgent",
+    "TicketListItemResponseAssignee_HumanAgent",
+    "TicketListItemResponseSecondaryAssignee",
+    "TicketListItemResponseSecondaryAssignee_AiAgent",
+    "TicketListItemResponseSecondaryAssignee_HumanAgent",
+    "TicketMessageEventResponse",
+    "TicketMessageEventResponseAuthor",
+    "TicketMessageEventResponseAuthor_AiAgent",
+    "TicketMessageEventResponseAuthor_HumanAgent",
+    "TicketMessageEventResponseAuthor_Requester",
+    "TicketPriority",
     "TicketPriorityChangeResponseModel",
+    "TicketPriorityChangedEventResponse",
+    "TicketPriorityChangedEventResponseAuthor",
+    "TicketPriorityChangedEventResponseAuthor_AiAgent",
+    "TicketPriorityChangedEventResponseAuthor_HumanAgent",
+    "TicketPriorityChangedEventResponseAuthor_Requester",
+    "TicketRequesterAuthorRequest",
+    "TicketRequesterByEmailRequest",
+    "TicketRequesterBySlackRequest",
+    "TicketRequesterByUserIdRequest",
+    "TicketRequesterResponse",
     "TicketSearchMatchField",
     "TicketSearchMatchResponseModel",
+    "TicketSecondaryAssigneeChangedEventResponse",
+    "TicketSecondaryAssigneeChangedEventResponseAfter",
+    "TicketSecondaryAssigneeChangedEventResponseAfter_AiAgent",
+    "TicketSecondaryAssigneeChangedEventResponseAfter_HumanAgent",
+    "TicketSecondaryAssigneeChangedEventResponseAuthor",
+    "TicketSecondaryAssigneeChangedEventResponseAuthor_AiAgent",
+    "TicketSecondaryAssigneeChangedEventResponseAuthor_HumanAgent",
+    "TicketSecondaryAssigneeChangedEventResponseAuthor_Requester",
+    "TicketSecondaryAssigneeChangedEventResponseBefore",
+    "TicketSecondaryAssigneeChangedEventResponseBefore_AiAgent",
+    "TicketSecondaryAssigneeChangedEventResponseBefore_HumanAgent",
+    "TicketSlaPolicyResponse",
+    "TicketSlaPolicyTargetInput",
+    "TicketSlaPolicyTargetOutput",
+    "TicketSlaStatus",
+    "TicketSlaSummaryResponse",
+    "TicketSortBy",
+    "TicketStatus",
     "TicketStatusChangeResponseModel",
+    "TicketStatusChangedEventResponse",
+    "TicketStatusChangedEventResponseAuthor",
+    "TicketStatusChangedEventResponseAuthor_AiAgent",
+    "TicketStatusChangedEventResponseAuthor_HumanAgent",
+    "TicketStatusChangedEventResponseAuthor_Requester",
+    "TicketSubjectChangedEventResponse",
+    "TicketSubjectChangedEventResponseAuthor",
+    "TicketSubjectChangedEventResponseAuthor_AiAgent",
+    "TicketSubjectChangedEventResponseAuthor_HumanAgent",
+    "TicketSubjectChangedEventResponseAuthor_Requester",
+    "TicketSubscriberRequest",
+    "TicketSubscriberResponse",
+    "TicketSubscribersChangedEventResponse",
+    "TicketSubscribersChangedEventResponseAuthor",
+    "TicketSubscribersChangedEventResponseAuthor_AiAgent",
+    "TicketSubscribersChangedEventResponseAuthor_HumanAgent",
+    "TicketSubscribersChangedEventResponseAuthor_Requester",
+    "TicketTagIdsChangedEventResponse",
+    "TicketTagIdsChangedEventResponseAuthor",
+    "TicketTagIdsChangedEventResponseAuthor_AiAgent",
+    "TicketTagIdsChangedEventResponseAuthor_HumanAgent",
+    "TicketTagIdsChangedEventResponseAuthor_Requester",
+    "TicketTagResponse",
     "TimeOffType",
     "TimeRange",
     "TimeRangeModel",
@@ -8645,6 +9179,9 @@ __all__ = [
     "UserEvaluationAnalysisItemScoring_NumericUniform",
     "UserFeedback",
     "UserFeedbackScore",
+    "UserMemoryScale",
+    "UserMemorySettingsInput",
+    "UserMemorySettingsOutput",
     "UserMessageInputItem",
     "UserMessageInputItemContentItem",
     "UserMessageInputItemContentItem_File",
@@ -8684,6 +9221,7 @@ __all__ = [
     "VideoGenerationRequest_BytedanceSeedanceV2Fast",
     "VideoGenerationRequest_BytedanceSeedanceV2Mini",
     "VideoGenerationRequest_CreatifyAurora",
+    "VideoGenerationRequest_CreatifyAurora2",
     "VideoGenerationRequest_Veo31FastGenerate001",
     "VideoGenerationRequest_Veo31Generate001",
     "VideoKeyMoment",
@@ -8803,6 +9341,7 @@ __all__ = [
     "WidgetFeedbackMode",
     "WidgetLanguagePreset",
     "WidgetLanguagePresetResponse",
+    "WidgetLayout",
     "WidgetPlacement",
     "WidgetStyles",
     "WidgetTermsTranslation",
@@ -8946,6 +9485,7 @@ __all__ = [
     "WorkspaceResourceType",
     "WorkspaceServiceAccountListResponseModel",
     "WorkspaceServiceAccountResponseModel",
+    "WorkspaceUserMemorySettings",
     "WorkspaceWebhookEventType",
     "WorkspaceWebhookListResponseModel",
     "WorkspaceWebhookResponseModel",
