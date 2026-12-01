@@ -102,7 +102,7 @@ class RawPhoneNumbersClient:
             The receptionist that answers calls to the number.
 
         area_codes : typing.Optional[typing.Sequence[str]]
-            Preferred US or Canadian area codes, e.g. `["415", "628"]`. Codes outside the business's country are ignored, and any number is given when none of these is available.
+            Preferred area codes, e.g. `["415", "628"]`. In the US and Canada, codes outside the business's country are ignored, and any number is given when none of these is available. For a local number in a country that requires paperwork, give the code as dialed in that country, e.g. `["020"]` for London, and only a number in one of the first five of these areas is issued. Ignored where a local number has to be in the business address's own area, or where numbers have no area.
 
         number_type : typing.Optional[ApplicationNumberType]
             Local or mobile, in a country that requires paperwork before a number takes calls. Leave unset to try mobile first. Ignored in the US and Canada.
@@ -373,7 +373,7 @@ class AsyncRawPhoneNumbersClient:
             The receptionist that answers calls to the number.
 
         area_codes : typing.Optional[typing.Sequence[str]]
-            Preferred US or Canadian area codes, e.g. `["415", "628"]`. Codes outside the business's country are ignored, and any number is given when none of these is available.
+            Preferred area codes, e.g. `["415", "628"]`. In the US and Canada, codes outside the business's country are ignored, and any number is given when none of these is available. For a local number in a country that requires paperwork, give the code as dialed in that country, e.g. `["020"]` for London, and only a number in one of the first five of these areas is issued. Ignored where a local number has to be in the business address's own area, or where numbers have no area.
 
         number_type : typing.Optional[ApplicationNumberType]
             Local or mobile, in a country that requires paperwork before a number takes calls. Leave unset to try mobile first. Ignored in the US and Canada.

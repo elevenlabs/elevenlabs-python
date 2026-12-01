@@ -106,7 +106,7 @@ class OutboundCampaignsClient:
         )
         client.conversational_ai.outbound_campaigns.list(
             page_size=1,
-            status=["active"],
+            status=["draft"],
             agent_id="agent_id",
             channel="phone",
             mode="voice",
@@ -576,7 +576,7 @@ class AsyncOutboundCampaignsClient:
         async def main() -> None:
             await client.conversational_ai.outbound_campaigns.list(
                 page_size=1,
-                status=["active"],
+                status=["draft"],
                 agent_id="agent_id",
                 channel="phone",
                 mode="voice",

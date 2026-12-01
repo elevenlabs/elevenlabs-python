@@ -34,6 +34,7 @@ ConversationInitiationSource = typing.Union[
         "genesys_bot_connector",
         "subagent_tool",
         "agent_messages_api",
+        "websocket_api",
     ],
     typing.Any,
 ]

@@ -3,5 +3,5 @@
 import typing
 
 CampaignStatus = typing.Union[
-    typing.Literal["active", "paused", "stopping", "stopped", "completed", "failed", "attention"], typing.Any
+    typing.Literal["draft", "active", "paused", "stopping", "stopped", "completed", "failed", "attention"], typing.Any
 ]

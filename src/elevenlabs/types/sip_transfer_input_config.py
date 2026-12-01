@@ -8,6 +8,9 @@ import pydantic
 import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.unchecked_base_model import UncheckedBaseModel, UnionMetadata
+from .sip_cold_conference_transfer_config_input_custom_sip_headers_item import (
+    SipColdConferenceTransferConfigInputCustomSipHeadersItem,
+)
 from .sip_cold_conference_transfer_config_input_transfer_destination import (
     SipColdConferenceTransferConfigInputTransferDestination,
 )
@@ -22,6 +25,7 @@ from .uui_transfer_config import UuiTransferConfig
 
 class SipTransferInputConfig_SipColdConferenceTransfer(UncheckedBaseModel):
     type: typing.Literal["sip_cold_conference_transfer"] = "sip_cold_conference_transfer"
+    custom_sip_headers: typing.Optional[typing.List[SipColdConferenceTransferConfigInputCustomSipHeadersItem]] = None
     transfer_destination: SipColdConferenceTransferConfigInputTransferDestination
 
     if IS_PYDANTIC_V2:

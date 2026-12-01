@@ -18,6 +18,11 @@ class ResellerWorkspaceSubscription(UncheckedBaseModel):
     """
 
     tier_id: str
+    subscription_price_usd: typing.Optional[float] = pydantic.Field(default=None)
+    """
+    Price frozen at grant for the current billing cadence, not the live catalog price.
+    """
+
     billing_period: typing.Optional[ResellerWorkspaceSubscriptionBillingPeriod] = pydantic.Field(default=None)
     """
     Cadence being billed. None only for a subscription mid-provisioning.

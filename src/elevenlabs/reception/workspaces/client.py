@@ -8,6 +8,8 @@ from ...types.provision_reseller_workspace_response import ProvisionResellerWork
 from ...types.provision_reseller_workspace_subscription import ProvisionResellerWorkspaceSubscription
 from ...types.reception_vertical import ReceptionVertical
 from ...types.reseller_workspace_onboarding_response import ResellerWorkspaceOnboardingResponse
+from ...types.reseller_workspace_sort import ResellerWorkspaceSort
+from ...types.reseller_workspace_summary import ResellerWorkspaceSummary
 from ...types.reseller_workspaces_response import ResellerWorkspacesResponse
 from ...types.team_invite_request import TeamInviteRequest
 from .raw_client import AsyncRawWorkspacesClient, RawWorkspacesClient
@@ -36,6 +38,8 @@ class WorkspacesClient:
         *,
         cursor: typing.Optional[str] = None,
         page_size: typing.Optional[int] = None,
+        search: typing.Optional[str] = None,
+        sort: typing.Optional[ResellerWorkspaceSort] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> ResellerWorkspacesResponse:
         """
@@ -48,6 +52,12 @@ class WorkspacesClient:
 
         page_size : typing.Optional[int]
             Number of workspaces per page
+
+        search : typing.Optional[str]
+            Case-insensitive substring of the business name
+
+        sort : typing.Optional[ResellerWorkspaceSort]
+            Order of the workspaces, newest first by default
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -67,9 +77,13 @@ class WorkspacesClient:
         client.reception.workspaces.list(
             cursor="cursor",
             page_size=1,
+            search="search",
+            sort="newest",
         )
         """
-        _response = self._raw_client.list(cursor=cursor, page_size=page_size, request_options=request_options)
+        _response = self._raw_client.list(
+            cursor=cursor, page_size=page_size, search=search, sort=sort, request_options=request_options
+        )
         return _response.data
 
     def create(
@@ -82,6 +96,7 @@ class WorkspacesClient:
         phone_number: typing.Optional[str] = OMIT,
         members: typing.Optional[typing.Sequence[TeamInviteRequest]] = OMIT,
         complete_onboarding: typing.Optional[bool] = OMIT,
+        metadata: typing.Optional[typing.Dict[str, str]] = OMIT,
         idempotency_key: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> ProvisionResellerWorkspaceResponse:
@@ -109,6 +124,9 @@ class WorkspacesClient:
 
         complete_onboarding : typing.Optional[bool]
             Finish setup right away, as `POST /v1/reception/reseller/workspaces/{workspace_id}/complete-onboarding` does. Best-effort: `onboarding_completed_at_unix` stays null on failure, and that call can be retried.
+
+        metadata : typing.Optional[typing.Dict[str, str]]
+            Your own key-value pairs for the workspace, such as your customer or contract id. Up to 20 keys of up to 40 characters, without `.` or `$`, and values of up to 500 characters. Not shown to the workspace's members.
 
         idempotency_key : typing.Optional[str]
             Client-generated key that makes a retry safe. The same key and body within 24 hours returns the first result without running again. While that first request is still running, a retry gets 409 `idempotency_key_in_progress`; a different body with the same key gets 400 `idempotency_key_reused`. A request that fails is not saved, so it can be retried with the same key.
@@ -140,9 +158,50 @@ class WorkspacesClient:
             phone_number=phone_number,
             members=members,
             complete_onboarding=complete_onboarding,
+            metadata=metadata,
             idempotency_key=idempotency_key,
             request_options=request_options,
         )
+        return _response.data
+
+    def update(
+        self,
+        workspace_id: str,
+        *,
+        metadata: typing.Optional[typing.Dict[str, str]] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> ResellerWorkspaceSummary:
+        """
+        Update a customer workspace. Only the fields sent are changed.
+
+        Parameters
+        ----------
+        workspace_id : str
+            ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+
+        metadata : typing.Optional[typing.Dict[str, str]]
+            Replaces the workspace's whole metadata map; send `{}` to clear it. Omitted leaves it unchanged.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ResellerWorkspaceSummary
+            Successful Response
+
+        Examples
+        --------
+        from elevenlabs import ElevenLabs
+
+        client = ElevenLabs(
+            api_key="YOUR_API_KEY",
+        )
+        client.reception.workspaces.update(
+            workspace_id="3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93",
+        )
+        """
+        _response = self._raw_client.update(workspace_id, metadata=metadata, request_options=request_options)
         return _response.data
 
     def complete_onboarding(
@@ -199,6 +258,8 @@ class AsyncWorkspacesClient:
         *,
         cursor: typing.Optional[str] = None,
         page_size: typing.Optional[int] = None,
+        search: typing.Optional[str] = None,
+        sort: typing.Optional[ResellerWorkspaceSort] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> ResellerWorkspacesResponse:
         """
@@ -211,6 +272,12 @@ class AsyncWorkspacesClient:
 
         page_size : typing.Optional[int]
             Number of workspaces per page
+
+        search : typing.Optional[str]
+            Case-insensitive substring of the business name
+
+        sort : typing.Optional[ResellerWorkspaceSort]
+            Order of the workspaces, newest first by default
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -235,12 +302,16 @@ class AsyncWorkspacesClient:
             await client.reception.workspaces.list(
                 cursor="cursor",
                 page_size=1,
+                search="search",
+                sort="newest",
             )
 
 
         asyncio.run(main())
         """
-        _response = await self._raw_client.list(cursor=cursor, page_size=page_size, request_options=request_options)
+        _response = await self._raw_client.list(
+            cursor=cursor, page_size=page_size, search=search, sort=sort, request_options=request_options
+        )
         return _response.data
 
     async def create(
@@ -253,6 +324,7 @@ class AsyncWorkspacesClient:
         phone_number: typing.Optional[str] = OMIT,
         members: typing.Optional[typing.Sequence[TeamInviteRequest]] = OMIT,
         complete_onboarding: typing.Optional[bool] = OMIT,
+        metadata: typing.Optional[typing.Dict[str, str]] = OMIT,
         idempotency_key: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> ProvisionResellerWorkspaceResponse:
@@ -280,6 +352,9 @@ class AsyncWorkspacesClient:
 
         complete_onboarding : typing.Optional[bool]
             Finish setup right away, as `POST /v1/reception/reseller/workspaces/{workspace_id}/complete-onboarding` does. Best-effort: `onboarding_completed_at_unix` stays null on failure, and that call can be retried.
+
+        metadata : typing.Optional[typing.Dict[str, str]]
+            Your own key-value pairs for the workspace, such as your customer or contract id. Up to 20 keys of up to 40 characters, without `.` or `$`, and values of up to 500 characters. Not shown to the workspace's members.
 
         idempotency_key : typing.Optional[str]
             Client-generated key that makes a retry safe. The same key and body within 24 hours returns the first result without running again. While that first request is still running, a retry gets 409 `idempotency_key_in_progress`; a different body with the same key gets 400 `idempotency_key_reused`. A request that fails is not saved, so it can be retried with the same key.
@@ -319,9 +394,58 @@ class AsyncWorkspacesClient:
             phone_number=phone_number,
             members=members,
             complete_onboarding=complete_onboarding,
+            metadata=metadata,
             idempotency_key=idempotency_key,
             request_options=request_options,
         )
+        return _response.data
+
+    async def update(
+        self,
+        workspace_id: str,
+        *,
+        metadata: typing.Optional[typing.Dict[str, str]] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> ResellerWorkspaceSummary:
+        """
+        Update a customer workspace. Only the fields sent are changed.
+
+        Parameters
+        ----------
+        workspace_id : str
+            ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+
+        metadata : typing.Optional[typing.Dict[str, str]]
+            Replaces the workspace's whole metadata map; send `{}` to clear it. Omitted leaves it unchanged.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ResellerWorkspaceSummary
+            Successful Response
+
+        Examples
+        --------
+        import asyncio
+
+        from elevenlabs import AsyncElevenLabs
+
+        client = AsyncElevenLabs(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.reception.workspaces.update(
+                workspace_id="3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.update(workspace_id, metadata=metadata, request_options=request_options)
         return _response.data
 
     async def complete_onboarding(

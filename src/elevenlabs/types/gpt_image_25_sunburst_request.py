@@ -6,6 +6,7 @@ import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.unchecked_base_model import UncheckedBaseModel
 from .gpt_image_25_sunburst_request_aspect_ratio import GptImage25SunburstRequestAspectRatio
+from .gpt_image_25_sunburst_request_background import GptImage25SunburstRequestBackground
 from .gpt_image_25_sunburst_request_quality import GptImage25SunburstRequestQuality
 from .gpt_image_25_sunburst_request_resolution import GptImage25SunburstRequestResolution
 from .image_reference import ImageReference
@@ -50,6 +51,11 @@ class GptImage25SunburstRequest(UncheckedBaseModel):
     resolution: typing.Optional[GptImage25SunburstRequestResolution] = pydantic.Field(default=None)
     """
     The resolution of the output image.
+    """
+
+    background: typing.Optional[GptImage25SunburstRequestBackground] = pydantic.Field(default=None)
+    """
+    The background of the output image. With `auto`, the model picks the background that suits the image.
     """
 
     if IS_PYDANTIC_V2:

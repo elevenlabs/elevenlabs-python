@@ -9,14 +9,20 @@ from ....core.http_response import AsyncHttpResponse, HttpResponse
 from ....core.jsonable_encoder import jsonable_encoder
 from ....core.parse_error import ParsingError
 from ....core.request_options import RequestOptions
+from ....core.serialization import convert_and_respect_annotation_metadata
 from ....core.unchecked_base_model import construct_type
 from ....errors.unprocessable_entity_error import UnprocessableEntityError
+from ....types.add_leads_response import AddLeadsResponse
 from ....types.campaign_leads_response import CampaignLeadsResponse
 from ....types.lead_detail_response import LeadDetailResponse
+from ....types.submit_campaign_recipient import SubmitCampaignRecipient
 from ....types.suppress_lead_response import SuppressLeadResponse
 from ....types.terminal_disposition import TerminalDisposition
 from .types.leads_list_request_status import LeadsListRequestStatus
 from pydantic import ValidationError
+
+# this is used as the default value for optional parameters
+OMIT = typing.cast(typing.Any, ...)
 
 
 class RawLeadsClient:
@@ -82,6 +88,75 @@ class RawLeadsClient:
                     CampaignLeadsResponse,
                     construct_type(
                         type_=CampaignLeadsResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def create(
+        self,
+        campaign_id: str,
+        *,
+        recipients: typing.Sequence[SubmitCampaignRecipient],
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[AddLeadsResponse]:
+        """
+        Add recipients to an outbound campaign that isn't a draft, stopping, stopped or failed. Recipients whose `id` the campaign already has are skipped, and a `completed` campaign becomes `active` again.
+
+        Parameters
+        ----------
+        campaign_id : str
+
+        recipients : typing.Sequence[SubmitCampaignRecipient]
+            Who to add. A recipient whose `id` the campaign already has is skipped, so retrying a request with ids is safe. Recipients without an `id` are always added.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[AddLeadsResponse]
+            Successful Response
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"v1/convai/outbound-campaigns/campaigns/{jsonable_encoder(campaign_id)}/leads",
+            method="POST",
+            json={
+                "recipients": convert_and_respect_annotation_metadata(
+                    object_=recipients, annotation=typing.Sequence[SubmitCampaignRecipient], direction="write"
+                ),
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    AddLeadsResponse,
+                    construct_type(
+                        type_=AddLeadsResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -280,6 +355,75 @@ class AsyncRawLeadsClient:
                     CampaignLeadsResponse,
                     construct_type(
                         type_=CampaignLeadsResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def create(
+        self,
+        campaign_id: str,
+        *,
+        recipients: typing.Sequence[SubmitCampaignRecipient],
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[AddLeadsResponse]:
+        """
+        Add recipients to an outbound campaign that isn't a draft, stopping, stopped or failed. Recipients whose `id` the campaign already has are skipped, and a `completed` campaign becomes `active` again.
+
+        Parameters
+        ----------
+        campaign_id : str
+
+        recipients : typing.Sequence[SubmitCampaignRecipient]
+            Who to add. A recipient whose `id` the campaign already has is skipped, so retrying a request with ids is safe. Recipients without an `id` are always added.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[AddLeadsResponse]
+            Successful Response
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"v1/convai/outbound-campaigns/campaigns/{jsonable_encoder(campaign_id)}/leads",
+            method="POST",
+            json={
+                "recipients": convert_and_respect_annotation_metadata(
+                    object_=recipients, annotation=typing.Sequence[SubmitCampaignRecipient], direction="write"
+                ),
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    AddLeadsResponse,
+                    construct_type(
+                        type_=AddLeadsResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )

@@ -31,6 +31,12 @@ class ObjectJsonSchemaPropertyOutput(UncheckedBaseModel):
     required: typing.Optional[typing.List[str]] = None
     properties: typing.Optional[typing.Dict[str, "ObjectJsonSchemaPropertyOutputPropertiesValue"]] = None
     required_constraints: typing.Optional[RequiredConstraints] = None
+    additional_properties: typing.Optional["ObjectJsonSchemaPropertyOutputAdditionalProperties"] = pydantic.Field(
+        default=None
+    )
+    """
+    Makes the object a map: the LLM may add keys beyond `properties`, and each of their values follows this schema, which the LLM must fill. Only for an LLM-provided nested object; ignored on a tool's top-level schema.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
@@ -45,6 +51,7 @@ class ObjectJsonSchemaPropertyOutput(UncheckedBaseModel):
 from .any_of_json_schema_property_output import AnyOfJsonSchemaPropertyOutput  # noqa: E402, I001
 from .array_json_schema_property_output import ArrayJsonSchemaPropertyOutput  # noqa: E402, I001
 from .array_json_schema_property_output_items import ArrayJsonSchemaPropertyOutputItems  # noqa: E402, I001
+from .object_json_schema_property_output_additional_properties import ObjectJsonSchemaPropertyOutputAdditionalProperties  # noqa: E402, I001
 from .object_json_schema_property_output_properties_value import ObjectJsonSchemaPropertyOutputPropertiesValue  # noqa: E402, I001
 
 update_forward_refs(
@@ -52,5 +59,6 @@ update_forward_refs(
     AnyOfJsonSchemaPropertyOutput=AnyOfJsonSchemaPropertyOutput,
     ArrayJsonSchemaPropertyOutput=ArrayJsonSchemaPropertyOutput,
     ArrayJsonSchemaPropertyOutputItems=ArrayJsonSchemaPropertyOutputItems,
+    ObjectJsonSchemaPropertyOutputAdditionalProperties=ObjectJsonSchemaPropertyOutputAdditionalProperties,
     ObjectJsonSchemaPropertyOutputPropertiesValue=ObjectJsonSchemaPropertyOutputPropertiesValue,
 )

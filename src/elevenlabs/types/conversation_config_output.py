@@ -22,6 +22,11 @@ class ConversationConfigOutput(UncheckedBaseModel):
     The maximum duration of a conversation in seconds
     """
 
+    max_duration_warning_seconds: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    How many seconds before the maximum duration the agent tells the user the conversation is about to end. Must be less than max_duration_seconds. Null disables the warning.
+    """
+
     client_events: typing.Optional[typing.List[ClientEvent]] = pydantic.Field(default=None)
     """
     The events that will be sent to the client

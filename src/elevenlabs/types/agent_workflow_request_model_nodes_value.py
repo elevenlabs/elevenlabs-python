@@ -90,6 +90,29 @@ class AgentWorkflowRequestModelNodesValue_PhoneNumber(UncheckedBaseModel):
             extra = pydantic.Extra.allow
 
 
+class AgentWorkflowRequestModelNodesValue_Say(UncheckedBaseModel):
+    type: typing.Literal["say"] = "say"
+    position: typing.Optional[PositionInput] = None
+    edge_order: typing.Optional[typing.List[str]] = None
+    conversation_config: typing.Optional[ConversationalConfigApiModelWorkflowOverrideInput] = None
+    additional_prompt: typing.Optional[str] = None
+    additional_knowledge_base: typing.Optional[typing.List[KnowledgeBaseLocator]] = None
+    additional_tool_ids: typing.Optional[typing.List[str]] = None
+    label: str
+    message: WorkflowSayNodeModelInputMessage
+    wait_for_speech_completion: typing.Optional[bool] = None
+    wait_for_user_response: typing.Optional[bool] = None
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
 class AgentWorkflowRequestModelNodesValue_StandaloneAgent(UncheckedBaseModel):
     type: typing.Literal["standalone_agent"] = "standalone_agent"
     position: typing.Optional[PositionInput] = None
@@ -160,29 +183,6 @@ class AgentWorkflowRequestModelNodesValue_Tool(UncheckedBaseModel):
             extra = pydantic.Extra.allow
 
 
-class AgentWorkflowRequestModelNodesValue_Say(UncheckedBaseModel):
-    type: typing.Literal["say"] = "say"
-    position: typing.Optional[PositionInput] = None
-    edge_order: typing.Optional[typing.List[str]] = None
-    conversation_config: typing.Optional[ConversationalConfigApiModelWorkflowOverrideInput] = None
-    additional_prompt: typing.Optional[str] = None
-    additional_knowledge_base: typing.Optional[typing.List[KnowledgeBaseLocator]] = None
-    additional_tool_ids: typing.Optional[typing.List[str]] = None
-    label: str
-    message: WorkflowSayNodeModelInputMessage
-    wait_for_speech_completion: typing.Optional[bool] = None
-    wait_for_user_response: typing.Optional[bool] = None
-
-    if IS_PYDANTIC_V2:
-        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
-    else:
-
-        class Config:
-            frozen = True
-            smart_union = True
-            extra = pydantic.Extra.allow
-
-
 class AgentWorkflowRequestModelNodesValue_UpdateState(UncheckedBaseModel):
     type: typing.Literal["update_state"] = "update_state"
     position: typing.Optional[PositionInput] = None
@@ -205,11 +205,11 @@ AgentWorkflowRequestModelNodesValue = typing_extensions.Annotated[
         AgentWorkflowRequestModelNodesValue_End,
         AgentWorkflowRequestModelNodesValue_OverrideAgent,
         AgentWorkflowRequestModelNodesValue_PhoneNumber,
+        AgentWorkflowRequestModelNodesValue_Say,
         AgentWorkflowRequestModelNodesValue_StandaloneAgent,
         AgentWorkflowRequestModelNodesValue_Start,
         AgentWorkflowRequestModelNodesValue_StartProcedure,
         AgentWorkflowRequestModelNodesValue_Tool,
-        AgentWorkflowRequestModelNodesValue_Say,
         AgentWorkflowRequestModelNodesValue_UpdateState,
     ],
     UnionMetadata(discriminant="type"),
