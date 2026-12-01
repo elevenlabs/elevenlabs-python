@@ -12,6 +12,7 @@ class TransferToNumberResultSipSuccessModel(UncheckedBaseModel):
     transfer_number: str
     reason: typing.Optional[str] = None
     note: typing.Optional[str] = None
+    conference_transfer_sip_call_id: typing.Optional[str] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

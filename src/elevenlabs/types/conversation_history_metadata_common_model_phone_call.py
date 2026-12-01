@@ -41,6 +41,7 @@ class ConversationHistoryMetadataCommonModelPhoneCall_SipTrunking(UncheckedBaseM
     call_result: typing.Optional[CallResult] = None
     call_id: typing.Optional[str] = None
     call_sid: str
+    conference_transfer_sip_call_id: typing.Optional[str] = None
     sip_header_dynamic_variables: typing.Optional[typing.Dict[str, str]] = None
 
     if IS_PYDANTIC_V2:

@@ -3,5 +3,5 @@
 import typing
 
 AgentOutputStatus = typing.Union[
-    typing.Literal["in_progress", "completed", "requires_action", "failed", "timed_out"], typing.Any
+    typing.Literal["in_progress", "completed", "requires_action", "failed", "timed_out", "interrupted"], typing.Any
 ]

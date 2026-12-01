@@ -30,9 +30,19 @@ class WidgetTextContents(UncheckedBaseModel):
     Text and ARIA label for the new call button. Displayed when the caller already finished at least one call in order ot start the next one.
     """
 
+    resume_call: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Text and ARIA label for the button that resumes the conversation.
+    """
+
     end_call: typing.Optional[str] = pydantic.Field(default=None)
     """
     Text and ARIA label for the end call button.
+    """
+
+    end_chat: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Text and ARIA label for the end chat button.
     """
 
     mute_microphone: typing.Optional[str] = pydantic.Field(default=None)
@@ -55,6 +65,26 @@ class WidgetTextContents(UncheckedBaseModel):
     ARIA label for the expand button.
     """
 
+    expand_widget: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    ARIA label for the header button that expands the widget.
+    """
+
+    collapse_widget: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    ARIA label for the header button that collapses the widget back to its compact size.
+    """
+
+    dismiss: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    ARIA label for the button that hides a dismissible widget.
+    """
+
+    open_chat: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    ARIA label for the launcher button that reopens a dismissed widget.
+    """
+
     copied: typing.Optional[str] = pydantic.Field(default=None)
     """
     Text displayed when the user copies a value using the copy button.
@@ -70,6 +100,36 @@ class WidgetTextContents(UncheckedBaseModel):
     Text and ARIA label for the cancel terms button.
     """
 
+    end_chat_confirmation_title: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Title displayed in the confirmation dialog before ending a chat.
+    """
+
+    end_chat_confirmation_description: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Description displayed in the confirmation dialog before ending a chat.
+    """
+
+    end_call_confirmation_title: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Title displayed in the confirmation dialog before ending a call.
+    """
+
+    end_call_confirmation_description: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Description displayed in the confirmation dialog before ending a call.
+    """
+
+    end_call_confirm: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Text and ARIA label for the button that confirms ending a call.
+    """
+
+    cancel_end_confirmation: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Text and ARIA label for the button that cancels ending a chat or call.
+    """
+
     listening_status: typing.Optional[str] = pydantic.Field(default=None)
     """
     Status displayed when the agent is listening.
@@ -83,6 +143,11 @@ class WidgetTextContents(UncheckedBaseModel):
     connecting_status: typing.Optional[str] = pydantic.Field(default=None)
     """
     Status displayed when the agent is connecting.
+    """
+
+    reconnecting_status: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Status displayed when the agent is reconnecting.
     """
 
     chatting_status: typing.Optional[str] = pydantic.Field(default=None)
@@ -200,6 +265,16 @@ class WidgetTextContents(UncheckedBaseModel):
     Text and ARIA label for the switch to voice mode button.
     """
 
+    voice_mode_label: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Label for the voice option in the conversation mode toggle.
+    """
+
+    text_mode_label: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Label for the text option in the conversation mode toggle.
+    """
+
     switched_to_text_mode: typing.Optional[str] = pydantic.Field(default=None)
     """
     Toast notification displayed when switching to text mode.
@@ -275,9 +350,34 @@ class WidgetTextContents(UncheckedBaseModel):
     Status text displayed while the agent is typing.
     """
 
+    thinking_status: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Status text displayed while the agent is thinking.
+    """
+
     rich_content_unavailable: typing.Optional[str] = pydantic.Field(default=None)
     """
     Fallback message displayed when rich content cannot be rendered.
+    """
+
+    carousel_previous: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    ARIA label for the previous button in a rich content carousel.
+    """
+
+    carousel_next: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    ARIA label for the next button in a rich content carousel.
+    """
+
+    new_message: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Label for the button that scrolls to one new message.
+    """
+
+    new_messages: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Label for the button that scrolls to new messages. Keep the count placeholder from the default, which is replaced with the number of messages.
     """
 
     if IS_PYDANTIC_V2:

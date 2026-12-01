@@ -5,12 +5,22 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.unchecked_base_model import UncheckedBaseModel
+from .sip_cold_conference_transfer_config_input_custom_sip_headers_item import (
+    SipColdConferenceTransferConfigInputCustomSipHeadersItem,
+)
 from .sip_cold_conference_transfer_config_input_transfer_destination import (
     SipColdConferenceTransferConfigInputTransferDestination,
 )
 
 
 class SipColdConferenceTransferConfigInput(UncheckedBaseModel):
+    custom_sip_headers: typing.Optional[typing.List[SipColdConferenceTransferConfigInputCustomSipHeadersItem]] = (
+        pydantic.Field(default=None)
+    )
+    """
+    Custom SIP headers to include when transferring the call. Each header can be either a static value or a dynamic variable reference.
+    """
+
     transfer_destination: SipColdConferenceTransferConfigInputTransferDestination
 
     if IS_PYDANTIC_V2:

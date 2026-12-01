@@ -294,6 +294,7 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelInputResult_Transf
     status: typing.Optional[typing.Literal["error"]] = None
     error: str
     details: typing.Optional[str] = None
+    conference_transfer_sip_call_id: typing.Optional[str] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
@@ -333,6 +334,7 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelInputResult_Transf
     transfer_number: str
     reason: typing.Optional[str] = None
     note: typing.Optional[str] = None
+    conference_transfer_sip_call_id: typing.Optional[str] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

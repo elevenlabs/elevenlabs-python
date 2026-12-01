@@ -6,6 +6,7 @@ import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.unchecked_base_model import UncheckedBaseModel
 from .conversation_history_redaction_config import ConversationHistoryRedactionConfig
+from .user_memory_settings_output import UserMemorySettingsOutput
 
 
 class PrivacyConfigOutput(UncheckedBaseModel):
@@ -42,6 +43,11 @@ class PrivacyConfigOutput(UncheckedBaseModel):
     conversation_history_redaction: typing.Optional[ConversationHistoryRedactionConfig] = pydantic.Field(default=None)
     """
     Config for PII redaction in the conversation history
+    """
+
+    user_memory: typing.Optional[UserMemorySettingsOutput] = pydantic.Field(default=None)
+    """
+    Whether this agent remembers returning end users, and how much. Only workspace admins can change these settings, though anyone can turn memories off. Not available in zero retention mode.
     """
 
     if IS_PYDANTIC_V2:

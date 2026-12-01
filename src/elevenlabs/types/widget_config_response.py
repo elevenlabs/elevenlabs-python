@@ -14,6 +14,7 @@ from .widget_end_feedback_config import WidgetEndFeedbackConfig
 from .widget_expandable import WidgetExpandable
 from .widget_feedback_mode import WidgetFeedbackMode
 from .widget_language_preset_response import WidgetLanguagePresetResponse
+from .widget_layout import WidgetLayout
 from .widget_placement import WidgetPlacement
 from .widget_styles import WidgetStyles
 from .widget_text_contents import WidgetTextContents
@@ -258,6 +259,11 @@ class WidgetConfigResponse(UncheckedBaseModel):
     transcript_speech_sync_enabled: typing.Optional[bool] = pydantic.Field(default=None)
     """
     Whether voice call transcripts are revealed as the agent speaks
+    """
+
+    layout: typing.Optional[WidgetLayout] = pydantic.Field(default=None)
+    """
+    Whether the widget floats over a corner of the page or opens as a full-height side panel
     """
 
     language: str

@@ -25,6 +25,25 @@ class AsyncConversationMetadataPlatformMetadata_PlainIntegration(UncheckedBaseMo
             extra = pydantic.Extra.allow
 
 
+class AsyncConversationMetadataPlatformMetadata_SlackIntegration(UncheckedBaseModel):
+    conversation_initiation_source: typing.Literal["slack_integration"] = "slack_integration"
+    channel_id: str
+    thread_ts: str
+    slack_user_id: str
+    team_id: str
+    trigger_message_ts: str
+    channel_type: typing.Optional[str] = None
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
 class AsyncConversationMetadataPlatformMetadata_ZendeskIntegration(UncheckedBaseModel):
     conversation_initiation_source: typing.Literal["zendesk_integration"] = "zendesk_integration"
     ticket_id: str
@@ -42,6 +61,7 @@ class AsyncConversationMetadataPlatformMetadata_ZendeskIntegration(UncheckedBase
 AsyncConversationMetadataPlatformMetadata = typing_extensions.Annotated[
     typing.Union[
         AsyncConversationMetadataPlatformMetadata_PlainIntegration,
+        AsyncConversationMetadataPlatformMetadata_SlackIntegration,
         AsyncConversationMetadataPlatformMetadata_ZendeskIntegration,
     ],
     UnionMetadata(discriminant="conversation_initiation_source"),

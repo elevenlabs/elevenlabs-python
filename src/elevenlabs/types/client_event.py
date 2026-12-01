@@ -27,6 +27,7 @@ ClientEvent = typing.Union[
         "dtmf_request",
         "agent_response_complete",
         "context_usage",
+        "agent_speaker",
         "internal_turn_probability",
         "internal_tentative_agent_response",
     ],

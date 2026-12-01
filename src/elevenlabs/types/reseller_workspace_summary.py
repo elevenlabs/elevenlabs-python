@@ -30,9 +30,19 @@ class ResellerWorkspaceSummary(UncheckedBaseModel):
     A charge for this workspace is unpaid. Assigning or changing a tier is refused until it clears, so surface it rather than letting it fail.
     """
 
+    owner_email: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The customer's main contact: the email of the workspace's earliest admin that is a person. None until someone invited as admin joins.
+    """
+
     onboarding_completed_at_unix: typing.Optional[int] = pydantic.Field(default=None)
     """
     When onboarding finished. Until then the onboarding wizard may replace or remove the workspace's business data.
+    """
+
+    metadata: typing.Optional[typing.Dict[str, str]] = pydantic.Field(default=None)
+    """
+    Your own key-value pairs for the workspace.
     """
 
     if IS_PYDANTIC_V2:

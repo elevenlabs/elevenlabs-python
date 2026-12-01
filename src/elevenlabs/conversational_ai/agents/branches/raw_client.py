@@ -35,6 +35,7 @@ class RawBranchesClient:
         *,
         include_archived: typing.Optional[bool] = None,
         limit: typing.Optional[int] = None,
+        page: typing.Optional[int] = None,
         include_commit_status: typing.Optional[bool] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[ListResponseAgentBranchSummary]:
@@ -52,8 +53,11 @@ class RawBranchesClient:
         limit : typing.Optional[int]
             How many results at most should be returned
 
+        page : typing.Optional[int]
+            Page number, starting at 1. Each page holds up to `limit` branches, and `meta.total` in the response is the number of branches across all pages.
+
         include_commit_status : typing.Optional[bool]
-            Whether to compute how far each branch has diverged from main (commits_ahead/commits_behind). This walks the version DAG of every branch, so it is slow on agents with long histories and is off by default, leaving those fields null.
+            Whether to compute how far each branch has diverged from its base branch: the branch it was created from, or the branch it is kept in sync with while `auto_rebase` is on (commits_ahead/commits_behind). This walks the version DAG of every branch, so it is slow on agents with long histories and is off by default, leaving those fields null.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -69,6 +73,7 @@ class RawBranchesClient:
             params={
                 "include_archived": include_archived,
                 "limit": limit,
+                "page": page,
                 "include_commit_status": include_commit_status,
             },
             request_options=request_options,
@@ -270,10 +275,11 @@ class RawBranchesClient:
         is_archived: typing.Optional[bool] = OMIT,
         protection_status: typing.Optional[BranchProtectionStatus] = OMIT,
         auto_rebase: typing.Optional[bool] = OMIT,
+        sync_branch_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[AgentBranchResponse]:
         """
-        Update agent branch properties such as name, description, archiving status, protection level, and auto-rebase onto main
+        Update agent branch properties such as name, description, archiving status, protection level, auto-rebase, and the branch it is kept in sync with
 
         Parameters
         ----------
@@ -296,7 +302,10 @@ class RawBranchesClient:
             The protection level for the branch
 
         auto_rebase : typing.Optional[bool]
-            When true, rebase this branch onto main automatically after each new main version. Cannot be enabled on the main branch.
+            When true, rebase this branch automatically after each new version of the branch it is kept in sync with (`sync_branch_id`, main by default). Cannot be enabled on the main branch, or while this branch is more protected than a non-main branch it is kept in sync with.
+
+        sync_branch_id : typing.Optional[str]
+            ID of the branch to keep this branch in sync with: while `auto_rebase` is on, its new versions are pulled in automatically and commit counts compare against it. Pass the main branch's ID to sync with main again. Must be the main branch or the active branch this branch was created from (`parent_branch_id`). At most 10 branches can be kept in sync with one another in a row. Cannot be set on the main branch.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -315,6 +324,7 @@ class RawBranchesClient:
                 "is_archived": is_archived,
                 "protection_status": protection_status,
                 "auto_rebase": auto_rebase,
+                "sync_branch_id": sync_branch_id,
             },
             headers={
                 "content-type": "application/json",
@@ -618,7 +628,7 @@ class RawBranchesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[typing.Any]:
         """
-        Pull changes from a source branch (defaults to main) into this branch as a new version. If both branches changed the same field, the rebase returns 409 unless `conflict_resolutions` settles every conflict the rebase preview reports.
+        Pull changes from a source branch (defaults to main) into this branch as a new version. If both branches changed the same field, the rebase returns 409 unless `conflict_resolutions` settles every conflict the rebase preview reports. Callers with only propose access can pull into their own branch from its parent branch (their default source).
 
         Parameters
         ----------
@@ -710,6 +720,7 @@ class AsyncRawBranchesClient:
         *,
         include_archived: typing.Optional[bool] = None,
         limit: typing.Optional[int] = None,
+        page: typing.Optional[int] = None,
         include_commit_status: typing.Optional[bool] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[ListResponseAgentBranchSummary]:
@@ -727,8 +738,11 @@ class AsyncRawBranchesClient:
         limit : typing.Optional[int]
             How many results at most should be returned
 
+        page : typing.Optional[int]
+            Page number, starting at 1. Each page holds up to `limit` branches, and `meta.total` in the response is the number of branches across all pages.
+
         include_commit_status : typing.Optional[bool]
-            Whether to compute how far each branch has diverged from main (commits_ahead/commits_behind). This walks the version DAG of every branch, so it is slow on agents with long histories and is off by default, leaving those fields null.
+            Whether to compute how far each branch has diverged from its base branch: the branch it was created from, or the branch it is kept in sync with while `auto_rebase` is on (commits_ahead/commits_behind). This walks the version DAG of every branch, so it is slow on agents with long histories and is off by default, leaving those fields null.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -744,6 +758,7 @@ class AsyncRawBranchesClient:
             params={
                 "include_archived": include_archived,
                 "limit": limit,
+                "page": page,
                 "include_commit_status": include_commit_status,
             },
             request_options=request_options,
@@ -945,10 +960,11 @@ class AsyncRawBranchesClient:
         is_archived: typing.Optional[bool] = OMIT,
         protection_status: typing.Optional[BranchProtectionStatus] = OMIT,
         auto_rebase: typing.Optional[bool] = OMIT,
+        sync_branch_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[AgentBranchResponse]:
         """
-        Update agent branch properties such as name, description, archiving status, protection level, and auto-rebase onto main
+        Update agent branch properties such as name, description, archiving status, protection level, auto-rebase, and the branch it is kept in sync with
 
         Parameters
         ----------
@@ -971,7 +987,10 @@ class AsyncRawBranchesClient:
             The protection level for the branch
 
         auto_rebase : typing.Optional[bool]
-            When true, rebase this branch onto main automatically after each new main version. Cannot be enabled on the main branch.
+            When true, rebase this branch automatically after each new version of the branch it is kept in sync with (`sync_branch_id`, main by default). Cannot be enabled on the main branch, or while this branch is more protected than a non-main branch it is kept in sync with.
+
+        sync_branch_id : typing.Optional[str]
+            ID of the branch to keep this branch in sync with: while `auto_rebase` is on, its new versions are pulled in automatically and commit counts compare against it. Pass the main branch's ID to sync with main again. Must be the main branch or the active branch this branch was created from (`parent_branch_id`). At most 10 branches can be kept in sync with one another in a row. Cannot be set on the main branch.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -990,6 +1009,7 @@ class AsyncRawBranchesClient:
                 "is_archived": is_archived,
                 "protection_status": protection_status,
                 "auto_rebase": auto_rebase,
+                "sync_branch_id": sync_branch_id,
             },
             headers={
                 "content-type": "application/json",
@@ -1293,7 +1313,7 @@ class AsyncRawBranchesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[typing.Any]:
         """
-        Pull changes from a source branch (defaults to main) into this branch as a new version. If both branches changed the same field, the rebase returns 409 unless `conflict_resolutions` settles every conflict the rebase preview reports.
+        Pull changes from a source branch (defaults to main) into this branch as a new version. If both branches changed the same field, the rebase returns 409 unless `conflict_resolutions` settles every conflict the rebase preview reports. Callers with only propose access can pull into their own branch from its parent branch (their default source).
 
         Parameters
         ----------

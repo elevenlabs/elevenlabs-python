@@ -18,6 +18,8 @@ from ....types.create_procedure_request_model import CreateProcedureRequestModel
 from ....types.create_procedure_response_model import CreateProcedureResponseModel
 from ....types.list_procedures_response_model import ListProceduresResponseModel
 from ....types.procedure_at_version_response_model import ProcedureAtVersionResponseModel
+from ....types.procedure_draft_response_model import ProcedureDraftResponseModel
+from ....types.procedure_visibility_input import ProcedureVisibilityInput
 from pydantic import ValidationError
 
 # this is used as the default value for optional parameters
@@ -376,6 +378,84 @@ class RawProceduresClient:
             )
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
+    def update_visibility(
+        self,
+        agent_id: str,
+        branch_id: str,
+        procedure_id: str,
+        *,
+        visibility: typing.Optional[ProcedureVisibilityInput] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[ProcedureDraftResponseModel]:
+        """
+        Update or clear the visibility of a procedure draft. This is the condition that controls if a procedure is visible to the agent in its procedure menu.
+
+        Parameters
+        ----------
+        agent_id : str
+            Agent ID to get the procedure draft from
+
+        branch_id : str
+            Branch ID to get the procedure draft from
+
+        procedure_id : str
+            The procedure ID
+
+        visibility : typing.Optional[ProcedureVisibilityInput]
+            The condition that controls if the procedure is visible to the agent in its procedure menu. Null clears it, so the procedure is always visible.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[ProcedureDraftResponseModel]
+            Successful Response
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"v1/convai/agents/{jsonable_encoder(agent_id)}/branches/{jsonable_encoder(branch_id)}/procedures/{jsonable_encoder(procedure_id)}/visibility",
+            method="PATCH",
+            json={
+                "visibility": convert_and_respect_annotation_metadata(
+                    object_=visibility, annotation=ProcedureVisibilityInput, direction="write"
+                ),
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    ProcedureDraftResponseModel,
+                    construct_type(
+                        type_=ProcedureDraftResponseModel,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
 
 class AsyncRawProceduresClient:
     def __init__(self, *, client_wrapper: AsyncClientWrapper):
@@ -705,6 +785,84 @@ class AsyncRawProceduresClient:
                     typing.Any,
                     construct_type(
                         type_=typing.Any,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def update_visibility(
+        self,
+        agent_id: str,
+        branch_id: str,
+        procedure_id: str,
+        *,
+        visibility: typing.Optional[ProcedureVisibilityInput] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[ProcedureDraftResponseModel]:
+        """
+        Update or clear the visibility of a procedure draft. This is the condition that controls if a procedure is visible to the agent in its procedure menu.
+
+        Parameters
+        ----------
+        agent_id : str
+            Agent ID to get the procedure draft from
+
+        branch_id : str
+            Branch ID to get the procedure draft from
+
+        procedure_id : str
+            The procedure ID
+
+        visibility : typing.Optional[ProcedureVisibilityInput]
+            The condition that controls if the procedure is visible to the agent in its procedure menu. Null clears it, so the procedure is always visible.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[ProcedureDraftResponseModel]
+            Successful Response
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"v1/convai/agents/{jsonable_encoder(agent_id)}/branches/{jsonable_encoder(branch_id)}/procedures/{jsonable_encoder(procedure_id)}/visibility",
+            method="PATCH",
+            json={
+                "visibility": convert_and_respect_annotation_metadata(
+                    object_=visibility, annotation=ProcedureVisibilityInput, direction="write"
+                ),
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    ProcedureDraftResponseModel,
+                    construct_type(
+                        type_=ProcedureDraftResponseModel,  # type: ignore
                         object_=_response.json(),
                     ),
                 )

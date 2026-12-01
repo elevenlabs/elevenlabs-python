@@ -33,6 +33,12 @@ class ObjectJsonSchemaPropertyInput(UncheckedBaseModel):
     required: typing.Optional[typing.List[str]] = None
     properties: typing.Optional[typing.Dict[str, "ObjectJsonSchemaPropertyInputPropertiesValue"]] = None
     required_constraints: typing.Optional[RequiredConstraints] = None
+    additional_properties: typing.Optional["ObjectJsonSchemaPropertyInputAdditionalProperties"] = pydantic.Field(
+        default=None
+    )
+    """
+    Makes the object a map: the LLM may add keys beyond `properties`, and each of their values follows this schema, which the LLM must fill. Only for an LLM-provided nested object; ignored on a tool's top-level schema.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
@@ -47,6 +53,7 @@ class ObjectJsonSchemaPropertyInput(UncheckedBaseModel):
 from .any_of_json_schema_property_input import AnyOfJsonSchemaPropertyInput  # noqa: E402, I001
 from .array_json_schema_property_input import ArrayJsonSchemaPropertyInput  # noqa: E402, I001
 from .array_json_schema_property_input_items import ArrayJsonSchemaPropertyInputItems  # noqa: E402, I001
+from .object_json_schema_property_input_additional_properties import ObjectJsonSchemaPropertyInputAdditionalProperties  # noqa: E402, I001
 from .object_json_schema_property_input_properties_value import ObjectJsonSchemaPropertyInputPropertiesValue  # noqa: E402, I001
 
 update_forward_refs(
@@ -54,5 +61,6 @@ update_forward_refs(
     AnyOfJsonSchemaPropertyInput=AnyOfJsonSchemaPropertyInput,
     ArrayJsonSchemaPropertyInput=ArrayJsonSchemaPropertyInput,
     ArrayJsonSchemaPropertyInputItems=ArrayJsonSchemaPropertyInputItems,
+    ObjectJsonSchemaPropertyInputAdditionalProperties=ObjectJsonSchemaPropertyInputAdditionalProperties,
     ObjectJsonSchemaPropertyInputPropertiesValue=ObjectJsonSchemaPropertyInputPropertiesValue,
 )

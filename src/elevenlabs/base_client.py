@@ -17,6 +17,7 @@ if typing.TYPE_CHECKING:
     from .audio_native.client import AsyncAudioNativeClient, AudioNativeClient
     from .content_provenance.client import AsyncContentProvenanceClient, ContentProvenanceClient
     from .conversational_ai.client import AsyncConversationalAiClient, ConversationalAiClient
+    from .customer_support.client import AsyncCustomerSupportClient, CustomerSupportClient
     from .dubbing.client import AsyncDubbingClient, DubbingClient
     from .environment_variables.client import AsyncEnvironmentVariablesClient, EnvironmentVariablesClient
     from .environments.client import AsyncEnvironmentsClient, EnvironmentsClient
@@ -146,6 +147,7 @@ class BaseElevenLabs:
         self._environment_variables: typing.Optional[EnvironmentVariablesClient] = None
         self._environments: typing.Optional[EnvironmentsClient] = None
         self._assets: typing.Optional[AssetsClient] = None
+        self._customer_support: typing.Optional[CustomerSupportClient] = None
         self._flows: typing.Optional[FlowsClient] = None
         self._productions: typing.Optional[ProductionsClient] = None
         self._reception: typing.Optional[ReceptionClient] = None
@@ -385,6 +387,14 @@ class BaseElevenLabs:
         return self._assets
 
     @property
+    def customer_support(self):
+        if self._customer_support is None:
+            from .customer_support.client import CustomerSupportClient  # noqa: E402
+
+            self._customer_support = CustomerSupportClient(client_wrapper=self._client_wrapper)
+        return self._customer_support
+
+    @property
     def flows(self):
         if self._flows is None:
             from .flows.client import FlowsClient  # noqa: E402
@@ -524,6 +534,7 @@ class AsyncBaseElevenLabs:
         self._environment_variables: typing.Optional[AsyncEnvironmentVariablesClient] = None
         self._environments: typing.Optional[AsyncEnvironmentsClient] = None
         self._assets: typing.Optional[AsyncAssetsClient] = None
+        self._customer_support: typing.Optional[AsyncCustomerSupportClient] = None
         self._flows: typing.Optional[AsyncFlowsClient] = None
         self._productions: typing.Optional[AsyncProductionsClient] = None
         self._reception: typing.Optional[AsyncReceptionClient] = None
@@ -761,6 +772,14 @@ class AsyncBaseElevenLabs:
 
             self._assets = AsyncAssetsClient(client_wrapper=self._client_wrapper)
         return self._assets
+
+    @property
+    def customer_support(self):
+        if self._customer_support is None:
+            from .customer_support.client import AsyncCustomerSupportClient  # noqa: E402
+
+            self._customer_support = AsyncCustomerSupportClient(client_wrapper=self._client_wrapper)
+        return self._customer_support
 
     @property
     def flows(self):
