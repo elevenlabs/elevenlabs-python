@@ -663,6 +663,18 @@ class TestToolObjects:
         assert "tool_other" in built
         assert 'tool_1"' not in built
 
+    def test_from_json_reports_different_tools_with_one_name(self) -> None:
+        wf = Workflow()
+        a = wf.converse("a", "A", tool_ids=["tool_a"])
+        a.when("next").converse("b", "B", tool_ids=["tool_b"]).when("done").end()
+        loaded = Workflow.from_json(
+            wf.to_json(),
+            tools_by_id={"tool_a": Tool.client("lookup", "First"), "tool_b": Tool.client("lookup", "Second")},
+        )
+        with pytest.raises(WorkflowValidationError) as info:
+            loaded.to_json(tool_ids={"lookup": "tool_9"})
+        assert [issue.code for issue in info.value.issues] == ["duplicate_tool_name"]
+
     def test_tool_nodes_take_tool_objects_with_overrides_keyed_by_name(self) -> None:
         get_order = Tool.client("get_order", "Look up an order")
         wf = Workflow()
