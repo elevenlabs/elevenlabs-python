@@ -17,10 +17,19 @@ class DefaultAudioInterface(AudioInterface):
             raise ImportError("To use DefaultAudioInterface you must install pyaudio.")
         self.pyaudio = pyaudio
         self._running = False
+        self._lock = threading.Lock()
 
     def start(self, input_callback: Callable[[bytes], None]):
-        if self._running:
-            self.stop()
+        with self._lock:
+            self._stop()
+            self._start(input_callback)
+
+    def stop(self):
+        with self._lock:
+            self._stop()
+
+    def _start(self, input_callback: Callable[[bytes], None]):
+        self.input_callback = input_callback
 
         # Audio output is buffered so we can handle interruptions.
         # Start a separate thread to handle writing to the output stream.
@@ -56,7 +65,9 @@ class DefaultAudioInterface(AudioInterface):
         self.output_thread.start()
         self._running = True
 
-    def stop(self):
+    def _stop(self):
+        if not self._running:
+            return
         self._running = False
         self.should_stop.set()
         self.output_thread.join()
@@ -103,6 +114,7 @@ class AsyncDefaultAudioInterface(AsyncAudioInterface):
     async def start(self, input_callback: Callable[[bytes], Awaitable[None]]):
         if self._running:
             await self.stop()
+        self.input_callback = input_callback
 
         # Audio output is buffered so we can handle interruptions.
         # Start a separate task to handle writing to the output stream.
@@ -142,17 +154,26 @@ class AsyncDefaultAudioInterface(AsyncAudioInterface):
         )
 
         # Start the output task
-        self.output_task = asyncio.create_task(self._output_task())
+        self.output_task = asyncio.create_task(self._output_task(should_stop, self.output_queue, self.out_stream))
         self._running = True
 
     async def stop(self):
+        if not self._running:
+            return
         self._running = False
-        self.should_stop.set()
-        await self.output_task
-        self.in_stream.stop_stream()
-        self.in_stream.close()
-        self.out_stream.close()
-        self.p.terminate()
+        should_stop, output_task, in_stream, out_stream, p = (
+            self.should_stop,
+            self.output_task,
+            self.in_stream,
+            self.out_stream,
+            self.p,
+        )
+        should_stop.set()
+        await output_task
+        in_stream.stop_stream()
+        in_stream.close()
+        out_stream.close()
+        p.terminate()
 
     async def output(self, audio: bytes):
         await self.output_queue.put(audio)
@@ -173,10 +194,10 @@ class AsyncDefaultAudioInterface(AsyncAudioInterface):
                 except:
                     break
 
-    async def _output_task(self):
-        while not self.should_stop.is_set():
+    async def _output_task(self, should_stop: asyncio.Event, output_queue: "asyncio.Queue[bytes]", out_stream):
+        while not should_stop.is_set():
             try:
-                audio = await asyncio.wait_for(self.output_queue.get(), timeout=0.25)
-                self.out_stream.write(audio)
+                audio = await asyncio.wait_for(output_queue.get(), timeout=0.25)
+                out_stream.write(audio)
             except asyncio.TimeoutError:
                 pass

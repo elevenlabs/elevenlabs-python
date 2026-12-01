@@ -24,7 +24,7 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 _CALLBACK_END_SESSION_DEPRECATED = "callback_end_session is deprecated, use callback_disconnect instead."
-_ALREADY_STARTED = "This conversation has already been started; create a new conversation to start another session."
+_SINGLE_USE = "This conversation has already been started or ended; create a new conversation to start another session."
 
 
 @dataclass(frozen=True)
@@ -876,7 +876,7 @@ class Conversation(BaseConversation):
         """
         with self._end_session_lock:
             if self._started or self._should_stop.is_set():
-                raise RuntimeError(_ALREADY_STARTED)
+                raise RuntimeError(_SINGLE_USE)
             self._started = True
         try:
             ws_url = self._get_signed_url() if self.requires_auth else self._get_wss_url()
@@ -884,8 +884,11 @@ class Conversation(BaseConversation):
             with self._end_session_lock:
                 self._started = False
             raise
-        self._thread = threading.Thread(target=self._run, args=(ws_url,))
-        self._thread.start()
+        with self._end_session_lock:
+            if self._should_stop.is_set():
+                return
+            self._thread = threading.Thread(target=self._run, args=(ws_url,))
+            self._thread.start()
 
     def end_session(self):
         """Ends the conversation session and cleans up resources."""
@@ -1241,7 +1244,7 @@ class AsyncConversation(BaseConversation):
             RuntimeError: If this conversation has already been started or ended.
         """
         if self._started or self._should_stop.is_set():
-            raise RuntimeError(_ALREADY_STARTED)
+            raise RuntimeError(_SINGLE_USE)
         self._started = True
         try:
             if self.requires_auth:
@@ -1251,6 +1254,8 @@ class AsyncConversation(BaseConversation):
         except BaseException:
             self._started = False
             raise
+        if self._should_stop.is_set():
+            return
         self._task = asyncio.create_task(self._run(ws_url))
 
     async def end_session(self):

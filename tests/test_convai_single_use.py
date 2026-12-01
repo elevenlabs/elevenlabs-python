@@ -256,3 +256,43 @@ async def test_failed_async_signed_url_fetch_can_be_retried(server):
     finally:
         await conversation.end_session()
         await asyncio.wait_for(conversation.wait_for_session_end(), timeout=5)
+
+
+def test_ending_during_signed_url_fetch_opens_no_session(server):
+    url, connections = server
+    conversation = make_conversation(Conversation, url, requires_auth=True)
+    get_signed_url = conversation.client.conversational_ai.conversations.get_signed_url
+    signed_url = get_signed_url.return_value
+
+    def end_then_return(**kwargs):
+        conversation.end_session()
+        return signed_url
+
+    get_signed_url.side_effect = end_then_return
+    conversation.start_session()
+    with pytest.raises(queue.Empty):
+        connections.get(timeout=0.5)
+
+
+@pytest.mark.asyncio
+async def test_ending_async_during_signed_url_fetch_opens_no_session(server):
+    url, connections = server
+    conversation = make_conversation(AsyncConversation, url, requires_auth=True)
+    get_signed_url = conversation.client.conversational_ai.conversations.get_signed_url
+    signed_url = get_signed_url.return_value
+    fetching = threading.Event()
+    release = threading.Event()
+
+    def block_then_return(**kwargs):
+        fetching.set()
+        release.wait(timeout=5)
+        return signed_url
+
+    get_signed_url.side_effect = block_then_return
+    starting = asyncio.ensure_future(conversation.start_session())
+    assert await in_thread(lambda: fetching.wait(timeout=5))
+    await conversation.end_session()
+    release.set()
+    await starting
+    with pytest.raises(queue.Empty):
+        await in_thread(lambda: connections.get(timeout=0.5))
