@@ -270,6 +270,7 @@ def test_ending_during_signed_url_fetch_opens_no_session(server):
 
     get_signed_url.side_effect = end_then_return
     conversation.start_session()
+    assert conversation.wait_for_session_end() is None
     with pytest.raises(queue.Empty):
         connections.get(timeout=0.5)
 
@@ -294,5 +295,6 @@ async def test_ending_async_during_signed_url_fetch_opens_no_session(server):
     await conversation.end_session()
     release.set()
     await starting
+    assert await conversation.wait_for_session_end() is None
     with pytest.raises(queue.Empty):
         await in_thread(lambda: connections.get(timeout=0.5))

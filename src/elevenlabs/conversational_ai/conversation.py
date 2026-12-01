@@ -923,9 +923,10 @@ class Conversation(BaseConversation):
 
         Returns the conversation ID, if available.
         """
-        if not self._thread:
+        if not self._started:
             raise RuntimeError("Session not started.")
-        self._thread.join()
+        if self._thread:
+            self._thread.join()
         return self._conversation_id
 
     def send_user_message(self, text: str):
@@ -1290,9 +1291,10 @@ class AsyncConversation(BaseConversation):
 
         Returns the conversation ID, if available.
         """
-        if not self._task:
+        if not self._started:
             raise RuntimeError("Session not started.")
-        await self._task
+        if self._task:
+            await self._task
         return self._conversation_id
 
     async def send_user_message(self, text: str):
