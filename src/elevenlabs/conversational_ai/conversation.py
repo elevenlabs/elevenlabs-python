@@ -24,6 +24,7 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 _CALLBACK_END_SESSION_DEPRECATED = "callback_end_session is deprecated, use callback_disconnect instead."
+_ALREADY_STARTED = "This conversation has already been started; create a new conversation to start another session."
 
 
 @dataclass(frozen=True)
@@ -863,13 +864,26 @@ class Conversation(BaseConversation):
         self._should_stop = threading.Event()
         self._end_session_lock = threading.Lock()
         self._audio_started = False
+        self._started = False
 
     def start_session(self):
         """Starts the conversation session.
 
         Will run in background thread until `end_session` is called.
+
+        Raises:
+            RuntimeError: If this conversation has already been started or ended.
         """
-        ws_url = self._get_signed_url() if self.requires_auth else self._get_wss_url()
+        with self._end_session_lock:
+            if self._started or self._should_stop.is_set():
+                raise RuntimeError(_ALREADY_STARTED)
+            self._started = True
+        try:
+            ws_url = self._get_signed_url() if self.requires_auth else self._get_wss_url()
+        except BaseException:
+            with self._end_session_lock:
+                self._started = False
+            raise
         self._thread = threading.Thread(target=self._run, args=(ws_url,))
         self._thread.start()
 
@@ -1216,16 +1230,27 @@ class AsyncConversation(BaseConversation):
         self._ws = None
         self._should_stop = asyncio.Event()
         self._audio_started = False
+        self._started = False
 
     async def start_session(self):
         """Starts the conversation session.
 
         Will run in background task until `end_session` is called.
+
+        Raises:
+            RuntimeError: If this conversation has already been started or ended.
         """
-        if self.requires_auth:
-            ws_url = await asyncio.get_running_loop().run_in_executor(None, self._get_signed_url)
-        else:
-            ws_url = self._get_wss_url()
+        if self._started or self._should_stop.is_set():
+            raise RuntimeError(_ALREADY_STARTED)
+        self._started = True
+        try:
+            if self.requires_auth:
+                ws_url = await asyncio.get_running_loop().run_in_executor(None, self._get_signed_url)
+            else:
+                ws_url = self._get_wss_url()
+        except BaseException:
+            self._started = False
+            raise
         self._task = asyncio.create_task(self._run(ws_url))
 
     async def end_session(self):
