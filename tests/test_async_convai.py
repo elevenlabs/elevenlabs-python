@@ -212,6 +212,44 @@ async def test_async_conversation_with_dynamic_variables():
 
 
 @pytest.mark.asyncio
+async def test_async_conversation_sends_branch_workflow_and_procedure_fields():
+    mock_ws = create_mock_async_websocket()
+    mock_client = MagicMock()
+    mock_client._client_wrapper.get_base_url.return_value = "https://api.elevenlabs.io"
+
+    config = ConversationInitiationData(
+        branch_id="agtbrch_123",
+        starting_workflow_node_id="node_456",
+        procedure_ids=[],
+        start_procedure_ids=["proc_a", "proc_b"],
+    )
+    conversation = AsyncConversation(
+        client=mock_client,
+        config=config,
+        agent_id=TEST_AGENT_ID,
+        requires_auth=False,
+        audio_interface=MockAsyncAudioInterface(),
+    )
+
+    with patch("elevenlabs.conversational_ai.conversation.websockets.connect") as mock_connect:
+        mock_connect.return_value.__aenter__.return_value = mock_ws
+        await conversation.start_session()
+        await asyncio.sleep(0.1)
+        await conversation.end_session()
+        await conversation.wait_for_session_end()
+
+    send_calls = [call[0][0] for call in mock_ws.send.call_args_list]
+    init_messages = [json.loads(call) for call in send_calls if "conversation_initiation_client_data" in call]
+    assert len(init_messages) == 1
+    init_message = init_messages[0]
+
+    assert init_message["branch_id"] == "agtbrch_123"
+    assert init_message["starting_workflow_node_id"] == "node_456"
+    assert init_message["procedure_ids"] == []
+    assert init_message["start_procedure_ids"] == ["proc_a", "proc_b"]
+
+
+@pytest.mark.asyncio
 async def test_async_conversation_with_contextual_update():
     # Mock setup
     mock_ws = create_mock_async_websocket([])
