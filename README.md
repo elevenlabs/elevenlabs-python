@@ -48,6 +48,8 @@ pip install elevenlabs
 
 For speech to text use Scribe v2 (`scribe_v2`, or `scribe_v2_realtime` for live audio), and for music use Eleven Music v2.5 (`music_v2_5`). For more detailed information about these models and others, visit the [ElevenLabs Models documentation](https://elevenlabs.io/docs/overview/models).
 
+The client reads your API key from the `ELEVENLABS_API_KEY` environment variable. The example below loads it from a `.env` file, which needs `pip install python-dotenv`.
+
 ```py
 from dotenv import load_dotenv
 from elevenlabs.client import ElevenLabs
