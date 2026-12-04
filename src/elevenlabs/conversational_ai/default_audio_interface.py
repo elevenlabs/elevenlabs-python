@@ -1,4 +1,5 @@
 from typing import Callable, Awaitable
+from contextlib import ExitStack
 import queue
 import threading
 import asyncio
@@ -43,26 +44,30 @@ class DefaultAudioInterface(AudioInterface):
                 input_callback(in_data)
             return (None, self.pyaudio.paContinue)
 
-        self.p = self.pyaudio.PyAudio()
-        self.in_stream = self.p.open(
-            format=self.pyaudio.paInt16,
-            channels=1,
-            rate=16000,
-            input=True,
-            stream_callback=in_callback,
-            frames_per_buffer=self.INPUT_FRAMES_PER_BUFFER,
-            start=True,
-        )
-        self.out_stream = self.p.open(
-            format=self.pyaudio.paInt16,
-            channels=1,
-            rate=16000,
-            output=True,
-            frames_per_buffer=self.OUTPUT_FRAMES_PER_BUFFER,
-            start=True,
-        )
-
-        self.output_thread.start()
+        with ExitStack() as cleanup:
+            self.p = self.pyaudio.PyAudio()
+            cleanup.callback(self.p.terminate)
+            self.in_stream = self.p.open(
+                format=self.pyaudio.paInt16,
+                channels=1,
+                rate=16000,
+                input=True,
+                stream_callback=in_callback,
+                frames_per_buffer=self.INPUT_FRAMES_PER_BUFFER,
+                start=True,
+            )
+            cleanup.callback(self.in_stream.close)
+            self.out_stream = self.p.open(
+                format=self.pyaudio.paInt16,
+                channels=1,
+                rate=16000,
+                output=True,
+                frames_per_buffer=self.OUTPUT_FRAMES_PER_BUFFER,
+                start=True,
+            )
+            cleanup.callback(self.out_stream.close)
+            self.output_thread.start()
+            cleanup.pop_all()
         self._running = True
 
     def _stop(self):
