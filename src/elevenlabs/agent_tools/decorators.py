@@ -219,6 +219,11 @@ def _schema_for(hint: typing.Any, description: typing.Optional[str]) -> typing.T
         schema = Schema.array(_schema_for(item_args[0], None)[0])
     elif typing_extensions.is_typeddict(hint):
         total = getattr(hint, "__total__", True)
+        # An unmarked key takes the total= of the class that declares it, which can be a base class. The key sets
+        # record that; fall back to this class's total= where they don't settle it (typing.TypedDict on Python 3.8
+        # has no key sets, and older Pythons put a key a subclass redeclares in both).
+        required_keys: typing.FrozenSet[str] = getattr(hint, "__required_keys__", frozenset())
+        optional_keys: typing.FrozenSet[str] = getattr(hint, "__optional_keys__", frozenset())
         _, field_docs = _parse_docstring(hint.__doc__)
         obj = Schema.object()
         for key, field_hint in typing_extensions.get_type_hints(hint, include_extras=True).items():
@@ -228,6 +233,8 @@ def _schema_for(hint: typing.Any, description: typing.Optional[str]) -> typing.T
                 field_optional = False
             elif marker in _NOT_REQUIRED:
                 field_optional = True
+            elif (key in required_keys) != (key in optional_keys):
+                field_optional = type_optional or key in optional_keys
             else:
                 field_optional = type_optional or not total
             obj = obj.property(key, field.optional() if field_optional else field)
