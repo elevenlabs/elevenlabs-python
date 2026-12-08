@@ -22,6 +22,7 @@ if typing.TYPE_CHECKING:
     from .conversations.client import AsyncConversationsClient, ConversationsClient
     from .dashboard.client import AsyncDashboardClient, DashboardClient
     from .exotel.client import AsyncExotelClient, ExotelClient
+    from .issues.client import AsyncIssuesClient, IssuesClient
     from .knowledge_base.client import AsyncKnowledgeBaseClient, KnowledgeBaseClient
     from .llm.client import AsyncLlmClient, LlmClient
     from .llm_usage.client import AsyncLlmUsageClient, LlmUsageClient
@@ -55,6 +56,7 @@ class ConversationalAiClient:
         self._agents: typing.Optional[AgentsClient] = None
         self._tests: typing.Optional[TestsClient] = None
         self._users: typing.Optional[UsersClient] = None
+        self._issues: typing.Optional[IssuesClient] = None
         self._triage_tickets: typing.Optional[TriageTicketsClient] = None
         self._phone_numbers: typing.Optional[PhoneNumbersClient] = None
         self._llm_usage: typing.Optional[LlmUsageClient] = None
@@ -292,6 +294,14 @@ class ConversationalAiClient:
         return self._users
 
     @property
+    def issues(self):
+        if self._issues is None:
+            from .issues.client import IssuesClient  # noqa: E402
+
+            self._issues = IssuesClient(client_wrapper=self._client_wrapper)
+        return self._issues
+
+    @property
     def triage_tickets(self):
         if self._triage_tickets is None:
             from .triage_tickets.client import TriageTicketsClient  # noqa: E402
@@ -455,6 +465,7 @@ class AsyncConversationalAiClient:
         self._agents: typing.Optional[AsyncAgentsClient] = None
         self._tests: typing.Optional[AsyncTestsClient] = None
         self._users: typing.Optional[AsyncUsersClient] = None
+        self._issues: typing.Optional[AsyncIssuesClient] = None
         self._triage_tickets: typing.Optional[AsyncTriageTicketsClient] = None
         self._phone_numbers: typing.Optional[AsyncPhoneNumbersClient] = None
         self._llm_usage: typing.Optional[AsyncLlmUsageClient] = None
@@ -722,6 +733,14 @@ class AsyncConversationalAiClient:
 
             self._users = AsyncUsersClient(client_wrapper=self._client_wrapper)
         return self._users
+
+    @property
+    def issues(self):
+        if self._issues is None:
+            from .issues.client import AsyncIssuesClient  # noqa: E402
+
+            self._issues = AsyncIssuesClient(client_wrapper=self._client_wrapper)
+        return self._issues
 
     @property
     def triage_tickets(self):

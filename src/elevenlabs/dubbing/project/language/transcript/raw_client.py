@@ -258,7 +258,12 @@ class RawTranscriptClient:
         _response = self._client_wrapper.httpx_client.request(
             f"v1/dubbing/project/{jsonable_encoder(project_id)}/language/{jsonable_encoder(language_id)}/transcript/regenerate",
             method="POST",
+            json={},
+            headers={
+                "content-type": "application/json",
+            },
             request_options=request_options,
+            omit=OMIT,
         )
         try:
             if 200 <= _response.status_code < 300:
@@ -526,7 +531,12 @@ class AsyncRawTranscriptClient:
         _response = await self._client_wrapper.httpx_client.request(
             f"v1/dubbing/project/{jsonable_encoder(project_id)}/language/{jsonable_encoder(language_id)}/transcript/regenerate",
             method="POST",
+            json={},
+            headers={
+                "content-type": "application/json",
+            },
             request_options=request_options,
+            omit=OMIT,
         )
         try:
             if 200 <= _response.status_code < 300:

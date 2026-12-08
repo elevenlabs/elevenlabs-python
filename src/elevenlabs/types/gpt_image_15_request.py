@@ -14,7 +14,9 @@ from .webhook_target import WebhookTarget
 
 class GptImage15Request(UncheckedBaseModel):
     """
-    Request body for the OpenAI GPT Image 1.5 model.
+    Request body for the OpenAI GPT Image 1.5 model. This model was retired on
+    December 1, 2026, and requests that name it fail with a `410`
+    `model_retired` error. Use `gpt-image-2.5-sunburst` instead.
     """
 
     webhook: typing.Optional[WebhookTarget] = pydantic.Field(default=None)

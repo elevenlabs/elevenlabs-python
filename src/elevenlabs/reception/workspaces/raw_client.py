@@ -12,6 +12,7 @@ from ...core.request_options import RequestOptions
 from ...core.serialization import convert_and_respect_annotation_metadata
 from ...core.unchecked_base_model import construct_type
 from ...errors.unprocessable_entity_error import UnprocessableEntityError
+from ...types.country_code import CountryCode
 from ...types.provision_reseller_workspace_response import ProvisionResellerWorkspaceResponse
 from ...types.provision_reseller_workspace_subscription import ProvisionResellerWorkspaceSubscription
 from ...types.reception_vertical import ReceptionVertical
@@ -19,6 +20,7 @@ from ...types.reseller_workspace_onboarding_response import ResellerWorkspaceOnb
 from ...types.reseller_workspace_sort import ResellerWorkspaceSort
 from ...types.reseller_workspace_summary import ResellerWorkspaceSummary
 from ...types.reseller_workspaces_response import ResellerWorkspacesResponse
+from ...types.supported_lang import SupportedLang
 from ...types.team_invite_request import TeamInviteRequest
 from pydantic import ValidationError
 
@@ -110,6 +112,8 @@ class RawWorkspacesClient:
         *,
         business_name: str,
         vertical: typing.Optional[ReceptionVertical] = OMIT,
+        business_country: typing.Optional[CountryCode] = OMIT,
+        language: typing.Optional[SupportedLang] = OMIT,
         charge_customer: typing.Optional[bool] = OMIT,
         subscription: typing.Optional[ProvisionResellerWorkspaceSubscription] = OMIT,
         phone_number: typing.Optional[str] = OMIT,
@@ -128,6 +132,12 @@ class RawWorkspacesClient:
 
         vertical : typing.Optional[ReceptionVertical]
             The business's vertical, used with `complete_onboarding`. Without it, onboarding picks the vertical as usual.
+
+        business_country : typing.Optional[CountryCode]
+            The country the business starts in, as a two-letter ISO 3166-1 code (`GB` for the United Kingdom, not `UK`). For a country Reception has a language for, the receptionist starts in its most common one unless `language` is given, and the business's own prices use the country's currency. A `phone_number` has to be from this country. The owner can change it in sign-up.
+
+        language : typing.Optional[SupportedLang]
+            The language the receptionist starts in, as one of Reception's language codes, such as `fr`, or `pt-br` for Brazilian Portuguese; not a locale like `fr-CA` or a name like `French`. Needs `business_country`. A language set by your default template takes precedence.
 
         charge_customer : typing.Optional[bool]
             Bill the workspace's own customer instead of the reseller: it checks out and sees its billing itself, and the reseller earns a commission. Only for a reseller on standard billing.
@@ -164,6 +174,8 @@ class RawWorkspacesClient:
             json={
                 "business_name": business_name,
                 "vertical": vertical,
+                "business_country": business_country,
+                "language": language,
                 "charge_customer": charge_customer,
                 "subscription": convert_and_respect_annotation_metadata(
                     object_=subscription, annotation=ProvisionResellerWorkspaceSubscription, direction="write"
@@ -419,6 +431,8 @@ class AsyncRawWorkspacesClient:
         *,
         business_name: str,
         vertical: typing.Optional[ReceptionVertical] = OMIT,
+        business_country: typing.Optional[CountryCode] = OMIT,
+        language: typing.Optional[SupportedLang] = OMIT,
         charge_customer: typing.Optional[bool] = OMIT,
         subscription: typing.Optional[ProvisionResellerWorkspaceSubscription] = OMIT,
         phone_number: typing.Optional[str] = OMIT,
@@ -437,6 +451,12 @@ class AsyncRawWorkspacesClient:
 
         vertical : typing.Optional[ReceptionVertical]
             The business's vertical, used with `complete_onboarding`. Without it, onboarding picks the vertical as usual.
+
+        business_country : typing.Optional[CountryCode]
+            The country the business starts in, as a two-letter ISO 3166-1 code (`GB` for the United Kingdom, not `UK`). For a country Reception has a language for, the receptionist starts in its most common one unless `language` is given, and the business's own prices use the country's currency. A `phone_number` has to be from this country. The owner can change it in sign-up.
+
+        language : typing.Optional[SupportedLang]
+            The language the receptionist starts in, as one of Reception's language codes, such as `fr`, or `pt-br` for Brazilian Portuguese; not a locale like `fr-CA` or a name like `French`. Needs `business_country`. A language set by your default template takes precedence.
 
         charge_customer : typing.Optional[bool]
             Bill the workspace's own customer instead of the reseller: it checks out and sees its billing itself, and the reseller earns a commission. Only for a reseller on standard billing.
@@ -473,6 +493,8 @@ class AsyncRawWorkspacesClient:
             json={
                 "business_name": business_name,
                 "vertical": vertical,
+                "business_country": business_country,
+                "language": language,
                 "charge_customer": charge_customer,
                 "subscription": convert_and_respect_annotation_metadata(
                     object_=subscription, annotation=ProvisionResellerWorkspaceSubscription, direction="write"

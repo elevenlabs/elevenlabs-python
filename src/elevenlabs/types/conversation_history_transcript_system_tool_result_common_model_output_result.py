@@ -369,6 +369,36 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult_Trans
             extra = pydantic.Extra.allow
 
 
+class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult_UpdateStateError(UncheckedBaseModel):
+    result_type: typing.Literal["update_state_error"] = "update_state_error"
+    status: typing.Literal["error"] = "error"
+    error: str
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
+class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult_UpdateStateSuccess(UncheckedBaseModel):
+    result_type: typing.Literal["update_state_success"] = "update_state_success"
+    status: typing.Literal["success"] = "success"
+    updates: typing.Dict[str, typing.Any]
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
 class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult_VoicemailDetectionSuccess(
     UncheckedBaseModel
 ):
@@ -409,6 +439,8 @@ ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult = typing_ex
         ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult_TransferToNumberExotelSuccess,
         ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult_TransferToNumberSipSuccess,
         ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult_TransferToNumberTwilioSuccess,
+        ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult_UpdateStateError,
+        ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult_UpdateStateSuccess,
         ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult_VoicemailDetectionSuccess,
     ],
     UnionMetadata(discriminant="result_type"),

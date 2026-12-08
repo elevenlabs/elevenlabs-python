@@ -15,6 +15,11 @@ class SpeakersMerged(UncheckedBaseModel):
     """
 
     message_type: typing.Optional[typing.Literal["speakers_merged"]] = None
+    channel_index: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Zero-based audio channel index, present on multichannel sessions.
+    """
+
     from_speaker_id: str
     to_speaker_id: str
 

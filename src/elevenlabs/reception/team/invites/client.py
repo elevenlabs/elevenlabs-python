@@ -4,9 +4,9 @@ import typing
 
 from ....core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ....core.request_options import RequestOptions
+from ....types.create_team_invite_request import CreateTeamInviteRequest
 from ....types.reception_team_invite_response import ReceptionTeamInviteResponse
 from .raw_client import AsyncRawInvitesClient, RawInvitesClient
-from .types.create_team_invite_request_role import CreateTeamInviteRequestRole
 
 # this is used as the default value for optional parameters
 OMIT = typing.cast(typing.Any, ...)
@@ -64,8 +64,7 @@ class InvitesClient:
         self,
         *,
         xi_workspace_id: str,
-        email: str,
-        role: typing.Optional[CreateTeamInviteRequestRole] = OMIT,
+        request: CreateTeamInviteRequest,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> typing.Dict[str, str]:
         """
@@ -76,11 +75,7 @@ class InvitesClient:
         xi_workspace_id : str
             The customer workspace a reseller's API key acts on.
 
-        email : str
-            The email address to invite.
-
-        role : typing.Optional[CreateTeamInviteRequestRole]
-            The role the invitee joins with: 'workspace_admin' or 'workspace_member'.
+        request : CreateTeamInviteRequest
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -92,18 +87,20 @@ class InvitesClient:
 
         Examples
         --------
-        from elevenlabs import ElevenLabs
+        from elevenlabs import CreateTeamInviteRequest, ElevenLabs
 
         client = ElevenLabs(
             api_key="YOUR_API_KEY",
         )
         client.reception.team.invites.create(
             xi_workspace_id="xi-workspace-id",
-            email="sam@example.com",
+            request=CreateTeamInviteRequest(
+                email="sam@example.com",
+            ),
         )
         """
         _response = self._raw_client.create(
-            xi_workspace_id=xi_workspace_id, email=email, role=role, request_options=request_options
+            xi_workspace_id=xi_workspace_id, request=request, request_options=request_options
         )
         return _response.data
 
@@ -207,8 +204,7 @@ class AsyncInvitesClient:
         self,
         *,
         xi_workspace_id: str,
-        email: str,
-        role: typing.Optional[CreateTeamInviteRequestRole] = OMIT,
+        request: CreateTeamInviteRequest,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> typing.Dict[str, str]:
         """
@@ -219,11 +215,7 @@ class AsyncInvitesClient:
         xi_workspace_id : str
             The customer workspace a reseller's API key acts on.
 
-        email : str
-            The email address to invite.
-
-        role : typing.Optional[CreateTeamInviteRequestRole]
-            The role the invitee joins with: 'workspace_admin' or 'workspace_member'.
+        request : CreateTeamInviteRequest
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -237,7 +229,7 @@ class AsyncInvitesClient:
         --------
         import asyncio
 
-        from elevenlabs import AsyncElevenLabs
+        from elevenlabs import AsyncElevenLabs, CreateTeamInviteRequest
 
         client = AsyncElevenLabs(
             api_key="YOUR_API_KEY",
@@ -247,14 +239,16 @@ class AsyncInvitesClient:
         async def main() -> None:
             await client.reception.team.invites.create(
                 xi_workspace_id="xi-workspace-id",
-                email="sam@example.com",
+                request=CreateTeamInviteRequest(
+                    email="sam@example.com",
+                ),
             )
 
 
         asyncio.run(main())
         """
         _response = await self._raw_client.create(
-            xi_workspace_id=xi_workspace_id, email=email, role=role, request_options=request_options
+            xi_workspace_id=xi_workspace_id, request=request, request_options=request_options
         )
         return _response.data
 

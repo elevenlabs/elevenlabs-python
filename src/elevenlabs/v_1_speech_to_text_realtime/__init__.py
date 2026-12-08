@@ -8,12 +8,14 @@ from importlib import import_module
 if typing.TYPE_CHECKING:
     from .types import (
         ReceiveTranscription,
+        SendAudioChunk,
         TextToDialogueCommitStrategy,
         TextToDialogueEntityRedactionMode,
         TextToDialogueModelId,
     )
 _dynamic_imports: typing.Dict[str, str] = {
     "ReceiveTranscription": ".types",
+    "SendAudioChunk": ".types",
     "TextToDialogueCommitStrategy": ".types",
     "TextToDialogueEntityRedactionMode": ".types",
     "TextToDialogueModelId": ".types",
@@ -43,6 +45,7 @@ def __dir__():
 
 __all__ = [
     "ReceiveTranscription",
+    "SendAudioChunk",
     "TextToDialogueCommitStrategy",
     "TextToDialogueEntityRedactionMode",
     "TextToDialogueModelId",

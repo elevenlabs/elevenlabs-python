@@ -18,12 +18,17 @@ class RawUserClient:
     def __init__(self, *, client_wrapper: SyncClientWrapper):
         self._client_wrapper = client_wrapper
 
-    def get(self, *, request_options: typing.Optional[RequestOptions] = None) -> HttpResponse[User]:
+    def get(
+        self, *, include_picture: typing.Optional[bool] = None, request_options: typing.Optional[RequestOptions] = None
+    ) -> HttpResponse[User]:
         """
         Gets information about the user
 
         Parameters
         ----------
+        include_picture : typing.Optional[bool]
+            Whether to include `picture`, the photo from the user's sign-in provider.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -35,6 +40,9 @@ class RawUserClient:
         _response = self._client_wrapper.httpx_client.request(
             "v1/user",
             method="GET",
+            params={
+                "include_picture": include_picture,
+            },
             request_options=request_options,
         )
         try:
@@ -72,12 +80,17 @@ class AsyncRawUserClient:
     def __init__(self, *, client_wrapper: AsyncClientWrapper):
         self._client_wrapper = client_wrapper
 
-    async def get(self, *, request_options: typing.Optional[RequestOptions] = None) -> AsyncHttpResponse[User]:
+    async def get(
+        self, *, include_picture: typing.Optional[bool] = None, request_options: typing.Optional[RequestOptions] = None
+    ) -> AsyncHttpResponse[User]:
         """
         Gets information about the user
 
         Parameters
         ----------
+        include_picture : typing.Optional[bool]
+            Whether to include `picture`, the photo from the user's sign-in provider.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -89,6 +102,9 @@ class AsyncRawUserClient:
         _response = await self._client_wrapper.httpx_client.request(
             "v1/user",
             method="GET",
+            params={
+                "include_picture": include_picture,
+            },
             request_options=request_options,
         )
         try:

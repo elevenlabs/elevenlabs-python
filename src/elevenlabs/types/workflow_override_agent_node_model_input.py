@@ -14,6 +14,11 @@ from .position_input import PositionInput
 
 
 class WorkflowOverrideAgentNodeModelInput(UncheckedBaseModel):
+    label: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Human-readable label for the node used throughout the UI.
+    """
+
     position: typing.Optional[PositionInput] = pydantic.Field(default=None)
     """
     Position of the node in the workflow.
@@ -44,11 +49,6 @@ class WorkflowOverrideAgentNodeModelInput(UncheckedBaseModel):
     additional_tool_ids: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
     """
     IDs of additional tools that the subagent has access to. These will be used in addition to the main agent's tools.
-    """
-
-    label: str = pydantic.Field()
-    """
-    Human-readable label for the node used throughout the UI.
     """
 
     entry_behavior: typing.Optional[EntryBehavior] = pydantic.Field(default=None)

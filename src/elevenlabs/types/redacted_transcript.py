@@ -9,6 +9,11 @@ from ..core.unchecked_base_model import UncheckedBaseModel
 
 class RedactedTranscript(UncheckedBaseModel):
     message_type: typing.Optional[typing.Literal["redacted_transcript"]] = None
+    channel_index: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Zero-based audio channel index, present on multichannel sessions.
+    """
+
     text: str
     redacted_text: str
 
