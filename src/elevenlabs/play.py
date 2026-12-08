@@ -88,18 +88,32 @@ def stream(audio_stream: Iterator[bytes]) -> bytes:
         mpv_command,
         stdin=subprocess.PIPE,
         stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
+        stderr=subprocess.PIPE,
     )
 
     audio = b""
 
-    for chunk in audio_stream:
-        if chunk is not None:
-            mpv_process.stdin.write(chunk)  # type: ignore
-            mpv_process.stdin.flush()  # type: ignore
-            audio += chunk
-    if mpv_process.stdin:
-        mpv_process.stdin.close()
+    try:
+        for chunk in audio_stream:
+            if chunk is not None:
+                mpv_process.stdin.write(chunk)  # type: ignore
+                mpv_process.stdin.flush()  # type: ignore
+                audio += chunk
+    except BrokenPipeError:
+        pass
+    finally:
+        if mpv_process.stdin:
+            try:
+                mpv_process.stdin.close()
+            except BrokenPipeError:
+                pass
+    err = mpv_process.stderr.read() if mpv_process.stderr else b""
     mpv_process.wait()
+    if mpv_process.returncode != 0:
+        detail = err.decode(errors="replace").strip()
+        message = f"mpv exited with status {mpv_process.returncode} and did not play the audio."
+        if detail:
+            message += f" Its error output was:\n{detail[-2000:]}"
+        raise ValueError(message)
 
     return audio

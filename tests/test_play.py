@@ -78,3 +78,28 @@ def test_save_writes_bytes_unchanged(tmp_path):
     play_module.save(b"audio bytes", str(target))
 
     assert target.read_bytes() == b"audio bytes"
+
+
+def test_stream_returns_audio_when_mpv_succeeds(monkeypatch):
+    received = _fake_ffplay(monkeypatch, exit_code=0)
+
+    result = play_module.stream(iter([b"audio ", b"bytes"]))
+
+    assert received["args"][0] == "mpv"
+    assert result == b"audio bytes"
+
+
+def test_stream_raises_when_mpv_fails(monkeypatch):
+    _fake_ffplay(monkeypatch, exit_code=1, stderr="mpv: audio output init failed")
+
+    with pytest.raises(ValueError, match="mpv exited with status 1") as excinfo:
+        play_module.stream(iter([b"audio ", b"bytes"]))
+
+    assert "audio output init failed" in str(excinfo.value)
+
+
+def test_stream_raises_without_error_output(monkeypatch):
+    _fake_ffplay(monkeypatch, exit_code=2)
+
+    with pytest.raises(ValueError, match=r"mpv exited with status 2 and did not play the audio\.$"):
+        play_module.stream(iter([b"audio"]))
