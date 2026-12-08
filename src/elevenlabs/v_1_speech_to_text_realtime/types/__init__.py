@@ -7,11 +7,13 @@ from importlib import import_module
 
 if typing.TYPE_CHECKING:
     from .receive_transcription import ReceiveTranscription
+    from .send_audio_chunk import SendAudioChunk
     from .text_to_dialogue_commit_strategy import TextToDialogueCommitStrategy
     from .text_to_dialogue_entity_redaction_mode import TextToDialogueEntityRedactionMode
     from .text_to_dialogue_model_id import TextToDialogueModelId
 _dynamic_imports: typing.Dict[str, str] = {
     "ReceiveTranscription": ".receive_transcription",
+    "SendAudioChunk": ".send_audio_chunk",
     "TextToDialogueCommitStrategy": ".text_to_dialogue_commit_strategy",
     "TextToDialogueEntityRedactionMode": ".text_to_dialogue_entity_redaction_mode",
     "TextToDialogueModelId": ".text_to_dialogue_model_id",
@@ -41,6 +43,7 @@ def __dir__():
 
 __all__ = [
     "ReceiveTranscription",
+    "SendAudioChunk",
     "TextToDialogueCommitStrategy",
     "TextToDialogueEntityRedactionMode",
     "TextToDialogueModelId",

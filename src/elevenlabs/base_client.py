@@ -139,13 +139,13 @@ class BaseElevenLabs:
         self._workspace: typing.Optional[WorkspaceClient] = None
         self._service_accounts: typing.Optional[ServiceAccountsClient] = None
         self._webhooks: typing.Optional[WebhooksClient] = None
-        self._music: typing.Optional[MusicClient] = None
         self._speech_to_text: typing.Optional[SpeechToTextClient] = None
         self._forced_alignment: typing.Optional[ForcedAlignmentClient] = None
         self._conversational_ai: typing.Optional[ConversationalAiClient] = None
         self._speech_engine: typing.Optional[SpeechEngineClient] = None
         self._environment_variables: typing.Optional[EnvironmentVariablesClient] = None
         self._environments: typing.Optional[EnvironmentsClient] = None
+        self._music: typing.Optional[MusicClient] = None
         self._assets: typing.Optional[AssetsClient] = None
         self._customer_support: typing.Optional[CustomerSupportClient] = None
         self._flows: typing.Optional[FlowsClient] = None
@@ -323,14 +323,6 @@ class BaseElevenLabs:
         return self._webhooks
 
     @property
-    def music(self):
-        if self._music is None:
-            from .music.client import MusicClient  # noqa: E402
-
-            self._music = MusicClient(client_wrapper=self._client_wrapper)
-        return self._music
-
-    @property
     def speech_to_text(self):
         if self._speech_to_text is None:
             from .speech_to_text.client import SpeechToTextClient  # noqa: E402
@@ -377,6 +369,14 @@ class BaseElevenLabs:
 
             self._environments = EnvironmentsClient(client_wrapper=self._client_wrapper)
         return self._environments
+
+    @property
+    def music(self):
+        if self._music is None:
+            from .music.client import MusicClient  # noqa: E402
+
+            self._music = MusicClient(client_wrapper=self._client_wrapper)
+        return self._music
 
     @property
     def assets(self):
@@ -526,13 +526,13 @@ class AsyncBaseElevenLabs:
         self._workspace: typing.Optional[AsyncWorkspaceClient] = None
         self._service_accounts: typing.Optional[AsyncServiceAccountsClient] = None
         self._webhooks: typing.Optional[AsyncWebhooksClient] = None
-        self._music: typing.Optional[AsyncMusicClient] = None
         self._speech_to_text: typing.Optional[AsyncSpeechToTextClient] = None
         self._forced_alignment: typing.Optional[AsyncForcedAlignmentClient] = None
         self._conversational_ai: typing.Optional[AsyncConversationalAiClient] = None
         self._speech_engine: typing.Optional[AsyncSpeechEngineClient] = None
         self._environment_variables: typing.Optional[AsyncEnvironmentVariablesClient] = None
         self._environments: typing.Optional[AsyncEnvironmentsClient] = None
+        self._music: typing.Optional[AsyncMusicClient] = None
         self._assets: typing.Optional[AsyncAssetsClient] = None
         self._customer_support: typing.Optional[AsyncCustomerSupportClient] = None
         self._flows: typing.Optional[AsyncFlowsClient] = None
@@ -710,14 +710,6 @@ class AsyncBaseElevenLabs:
         return self._webhooks
 
     @property
-    def music(self):
-        if self._music is None:
-            from .music.client import AsyncMusicClient  # noqa: E402
-
-            self._music = AsyncMusicClient(client_wrapper=self._client_wrapper)
-        return self._music
-
-    @property
     def speech_to_text(self):
         if self._speech_to_text is None:
             from .speech_to_text.client import AsyncSpeechToTextClient  # noqa: E402
@@ -764,6 +756,14 @@ class AsyncBaseElevenLabs:
 
             self._environments = AsyncEnvironmentsClient(client_wrapper=self._client_wrapper)
         return self._environments
+
+    @property
+    def music(self):
+        if self._music is None:
+            from .music.client import AsyncMusicClient  # noqa: E402
+
+            self._music = AsyncMusicClient(client_wrapper=self._client_wrapper)
+        return self._music
 
     @property
     def assets(self):

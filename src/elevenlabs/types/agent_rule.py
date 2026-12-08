@@ -40,6 +40,11 @@ class AgentRule(UncheckedBaseModel):
     When the rule was created, as a Unix timestamp in seconds.
     """
 
+    updated_at_unix: typing.Optional[UnixTimestamp] = pydantic.Field(default=None)
+    """
+    When the rule was last edited, as a Unix timestamp in seconds; unset until its first edit.
+    """
+
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
     else:

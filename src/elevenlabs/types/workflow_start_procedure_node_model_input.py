@@ -18,6 +18,11 @@ class WorkflowStartProcedureNodeModelInput(UncheckedBaseModel):
     workflow runner hosts this node and evaluates its outgoing edges.
     """
 
+    label: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Human-readable label for the node used throughout the UI.
+    """
+
     position: typing.Optional[PositionInput] = pydantic.Field(default=None)
     """
     Position of the node in the workflow.

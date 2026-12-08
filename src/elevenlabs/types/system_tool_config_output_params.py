@@ -6,13 +6,14 @@ import typing
 
 import pydantic
 import typing_extensions
-from ..core.pydantic_utilities import IS_PYDANTIC_V2
+from ..core.pydantic_utilities import IS_PYDANTIC_V2, update_forward_refs
 from ..core.unchecked_base_model import UncheckedBaseModel, UnionMetadata
 from .agent_transfer_output import AgentTransferOutput
 from .end_procedure_tool_config_procedures_value import EndProcedureToolConfigProceduresValue
 from .phone_number_transfer import PhoneNumberTransfer
 from .search_strategy import SearchStrategy
 from .start_procedure_tool_config_procedures_value import StartProcedureToolConfigProceduresValue
+from .state_update_output import StateUpdateOutput
 from .transfer_rule_output import TransferRuleOutput
 
 
@@ -157,6 +158,20 @@ class SystemToolConfigOutputParams_TransferToNumber(UncheckedBaseModel):
             extra = pydantic.Extra.allow
 
 
+class SystemToolConfigOutputParams_UpdateState(UncheckedBaseModel):
+    system_tool_type: typing.Literal["update_state"] = "update_state"
+    updates: typing.List[StateUpdateOutput]
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
 class SystemToolConfigOutputParams_VoicemailDetection(UncheckedBaseModel):
     system_tool_type: typing.Literal["voicemail_detection"] = "voicemail_detection"
     voicemail_message: typing.Optional[str] = None
@@ -183,7 +198,9 @@ SystemToolConfigOutputParams = typing_extensions.Annotated[
         SystemToolConfigOutputParams_StartProcedure,
         SystemToolConfigOutputParams_TransferToAgent,
         SystemToolConfigOutputParams_TransferToNumber,
+        SystemToolConfigOutputParams_UpdateState,
         SystemToolConfigOutputParams_VoicemailDetection,
     ],
     UnionMetadata(discriminant="system_tool_type"),
 ]
+update_forward_refs(SystemToolConfigOutputParams_UpdateState)

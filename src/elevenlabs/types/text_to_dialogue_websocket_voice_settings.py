@@ -9,12 +9,17 @@ from ..core.unchecked_base_model import UncheckedBaseModel
 
 class TextToDialogueWebsocketVoiceSettings(UncheckedBaseModel):
     """
-    Voice settings for dialogue generation. Only `stability` is supported for `eleven_v3` dialogue models.
+    Voice settings for dialogue generation. Only `stability` is supported for `eleven_v3` dialogue models; `similarity` and `clone_strength` are additionally supported for `eleven_v4` models.
     """
 
     stability: typing.Optional[float] = pydantic.Field(default=None)
     """
     Determines how stable the voice is and the randomness between each generation. Lower values introduce broader emotional range for the voice. Higher values can result in a monotonous voice with limited emotion.
+    """
+
+    similarity: typing.Optional[float] = pydantic.Field(default=None)
+    """
+    Determines how strongly the model is guided while generating. Higher values make the model adhere more closely to the voice, at the cost of variation. Only supported for `eleven_v4` models.
     """
 
     clone_strength: typing.Optional[float] = pydantic.Field(default=None)

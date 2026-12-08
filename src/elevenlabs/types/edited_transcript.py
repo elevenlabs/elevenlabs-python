@@ -9,6 +9,11 @@ from ..core.unchecked_base_model import UncheckedBaseModel
 
 class EditedTranscript(UncheckedBaseModel):
     message_type: typing.Optional[str] = None
+    channel_index: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Zero-based audio channel index, present on multichannel sessions.
+    """
+
     text: str = pydantic.Field()
     """
     The committed transcript text the edit instruction was applied to.

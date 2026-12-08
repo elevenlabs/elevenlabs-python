@@ -12,14 +12,19 @@ from ...core.request_options import RequestOptions
 from ...core.serialization import convert_and_respect_annotation_metadata
 from ...core.unchecked_base_model import construct_type
 from ...errors.unprocessable_entity_error import UnprocessableEntityError
-from ...types.agent_conversation_ticket_priority import AgentConversationTicketPriority
-from ...types.agent_conversation_ticket_response_model import AgentConversationTicketResponseModel
-from ...types.agent_conversation_ticket_sort_by import AgentConversationTicketSortBy
-from ...types.agent_conversation_ticket_source import AgentConversationTicketSource
-from ...types.agent_conversation_ticket_status import AgentConversationTicketStatus
+from ...types.add_issue_comment_request_model import AddIssueCommentRequestModel
+from ...types.add_turn_comment_request_model import AddTurnCommentRequestModel
+from ...types.agent_issue_priority import AgentIssuePriority
+from ...types.agent_issue_response_model import AgentIssueResponseModel
+from ...types.agent_issue_sort_by import AgentIssueSortBy
+from ...types.agent_issue_source import AgentIssueSource
+from ...types.agent_issue_status import AgentIssueStatus
 from ...types.assignable_user_response_model import AssignableUserResponseModel
-from ...types.get_agent_conversation_tickets_page_response_model import GetAgentConversationTicketsPageResponseModel
-from ...types.turn_comment_request_model import TurnCommentRequestModel
+from ...types.create_agent_issue_request_model import CreateAgentIssueRequestModel
+from ...types.create_manual_issue_request_model import CreateManualIssueRequestModel
+from ...types.get_agent_issues_page_response_model import GetAgentIssuesPageResponseModel
+from ...types.merge_agent_issues_request_model import MergeAgentIssuesRequestModel
+from ...types.patch_agent_issue_request_model import PatchAgentIssueRequestModel
 from pydantic import ValidationError
 
 # this is used as the default value for optional parameters
@@ -36,24 +41,21 @@ class RawTriageTicketsClient:
         *,
         page_size: typing.Optional[int] = None,
         conversation_id: typing.Optional[str] = None,
-        status: typing.Optional[AgentConversationTicketStatus] = None,
-        sources: typing.Optional[
-            typing.Union[AgentConversationTicketSource, typing.Sequence[AgentConversationTicketSource]]
-        ] = None,
-        priorities: typing.Optional[
-            typing.Union[AgentConversationTicketPriority, typing.Sequence[AgentConversationTicketPriority]]
-        ] = None,
-        sort_by: typing.Optional[AgentConversationTicketSortBy] = None,
+        status: typing.Optional[AgentIssueStatus] = None,
+        sources: typing.Optional[typing.Union[AgentIssueSource, typing.Sequence[AgentIssueSource]]] = None,
+        priorities: typing.Optional[typing.Union[AgentIssuePriority, typing.Sequence[AgentIssuePriority]]] = None,
+        sort_by: typing.Optional[AgentIssueSortBy] = None,
         owner_user_id: typing.Optional[str] = None,
         assignee_user_id: typing.Optional[str] = None,
         label: typing.Optional[str] = None,
+        merged_into_issue_id: typing.Optional[str] = None,
         merged_into_ticket_id: typing.Optional[str] = None,
         search: typing.Optional[str] = None,
         cursor: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> HttpResponse[GetAgentConversationTicketsPageResponseModel]:
+    ) -> HttpResponse[GetAgentIssuesPageResponseModel]:
         """
-        List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not tickets an agent opens for end users.
+        List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not issues an agent opens for end users.
 
         Parameters
         ----------
@@ -65,16 +67,16 @@ class RawTriageTicketsClient:
         conversation_id : typing.Optional[str]
             Filter agent issues by conversation id.
 
-        status : typing.Optional[AgentConversationTicketStatus]
+        status : typing.Optional[AgentIssueStatus]
             Filter agent issues by status.
 
-        sources : typing.Optional[typing.Union[AgentConversationTicketSource, typing.Sequence[AgentConversationTicketSource]]]
+        sources : typing.Optional[typing.Union[AgentIssueSource, typing.Sequence[AgentIssueSource]]]
             Filter agent issues by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.
 
-        priorities : typing.Optional[typing.Union[AgentConversationTicketPriority, typing.Sequence[AgentConversationTicketPriority]]]
+        priorities : typing.Optional[typing.Union[AgentIssuePriority, typing.Sequence[AgentIssuePriority]]]
             Filter agent issues by priority. Repeat the parameter to filter by multiple priorities.
 
-        sort_by : typing.Optional[AgentConversationTicketSortBy]
+        sort_by : typing.Optional[AgentIssueSortBy]
             Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).
 
         owner_user_id : typing.Optional[str]
@@ -86,8 +88,11 @@ class RawTriageTicketsClient:
         label : typing.Optional[str]
             Filter agent issues by an exact label.
 
-        merged_into_ticket_id : typing.Optional[str]
+        merged_into_issue_id : typing.Optional[str]
             Filter agent issues merged into this issue.
+
+        merged_into_ticket_id : typing.Optional[str]
+            Deprecated: use `merged_into_issue_id`.
 
         search : typing.Optional[str]
             Case-insensitive free-text search across the agent issue's title, description, comments, and turn comments.
@@ -100,7 +105,7 @@ class RawTriageTicketsClient:
 
         Returns
         -------
-        HttpResponse[GetAgentConversationTicketsPageResponseModel]
+        HttpResponse[GetAgentIssuesPageResponseModel]
             Successful Response
         """
         _response = self._client_wrapper.httpx_client.request(
@@ -116,6 +121,7 @@ class RawTriageTicketsClient:
                 "owner_user_id": owner_user_id,
                 "assignee_user_id": assignee_user_id,
                 "label": label,
+                "merged_into_issue_id": merged_into_issue_id,
                 "merged_into_ticket_id": merged_into_ticket_id,
                 "search": search,
                 "cursor": cursor,
@@ -125,9 +131,9 @@ class RawTriageTicketsClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    GetAgentConversationTicketsPageResponseModel,
+                    GetAgentIssuesPageResponseModel,
                     construct_type(
-                        type_=GetAgentConversationTicketsPageResponseModel,  # type: ignore
+                        type_=GetAgentIssuesPageResponseModel,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -156,11 +162,9 @@ class RawTriageTicketsClient:
         self,
         agent_id: str,
         *,
-        qa_comment: str,
-        title: typing.Optional[str] = OMIT,
-        priority: typing.Optional[AgentConversationTicketPriority] = OMIT,
+        request: CreateManualIssueRequestModel,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> HttpResponse[AgentConversationTicketResponseModel]:
+    ) -> HttpResponse[AgentIssueResponseModel]:
         """
         Manually raise a follow-up issue against an agent, not tied to any conversation (for example a task like 'add the KB about X'). Without a title, one is derived from the comment. Requires viewer access to the agent.
 
@@ -168,31 +172,22 @@ class RawTriageTicketsClient:
         ----------
         agent_id : str
 
-        qa_comment : str
-            What the agent issue is about, e.g. a follow-up task for the agent.
-
-        title : typing.Optional[str]
-            One-line headline shown in the issues list. Defaults to one derived from qa_comment.
-
-        priority : typing.Optional[AgentConversationTicketPriority]
-            How urgently the agent issue needs attention.
+        request : CreateManualIssueRequestModel
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        HttpResponse[AgentConversationTicketResponseModel]
+        HttpResponse[AgentIssueResponseModel]
             Successful Response
         """
         _response = self._client_wrapper.httpx_client.request(
             f"v1/convai/agents/{jsonable_encoder(agent_id)}/triage-tickets",
             method="POST",
-            json={
-                "title": title,
-                "qa_comment": qa_comment,
-                "priority": priority,
-            },
+            json=convert_and_respect_annotation_metadata(
+                object_=request, annotation=CreateManualIssueRequestModel, direction="write"
+            ),
             headers={
                 "content-type": "application/json",
             },
@@ -202,9 +197,9 @@ class RawTriageTicketsClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    AgentConversationTicketResponseModel,
+                    AgentIssueResponseModel,
                     construct_type(
-                        type_=AgentConversationTicketResponseModel,  # type: ignore
+                        type_=AgentIssueResponseModel,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -234,22 +229,20 @@ class RawTriageTicketsClient:
         *,
         page_size: typing.Optional[int] = None,
         agent_id: typing.Optional[str] = None,
-        status: typing.Optional[AgentConversationTicketStatus] = None,
-        sources: typing.Optional[
-            typing.Union[AgentConversationTicketSource, typing.Sequence[AgentConversationTicketSource]]
-        ] = None,
-        priorities: typing.Optional[
-            typing.Union[AgentConversationTicketPriority, typing.Sequence[AgentConversationTicketPriority]]
-        ] = None,
-        sort_by: typing.Optional[AgentConversationTicketSortBy] = None,
+        conversation_id: typing.Optional[str] = None,
+        status: typing.Optional[AgentIssueStatus] = None,
+        sources: typing.Optional[typing.Union[AgentIssueSource, typing.Sequence[AgentIssueSource]]] = None,
+        priorities: typing.Optional[typing.Union[AgentIssuePriority, typing.Sequence[AgentIssuePriority]]] = None,
+        sort_by: typing.Optional[AgentIssueSortBy] = None,
         owner_user_id: typing.Optional[str] = None,
         assignee_user_id: typing.Optional[str] = None,
         label: typing.Optional[str] = None,
+        merged_into_issue_id: typing.Optional[str] = None,
         merged_into_ticket_id: typing.Optional[str] = None,
         search: typing.Optional[str] = None,
         cursor: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> HttpResponse[GetAgentConversationTicketsPageResponseModel]:
+    ) -> HttpResponse[GetAgentIssuesPageResponseModel]:
         """
         List agent issues across every agent in the workspace, ordered by most recently created first. Use this to build a workspace-wide view (for example, issues assigned to the caller). Supports the same filters, sorting and search as the per-agent endpoint. Issues for agents the caller cannot access are omitted.
 
@@ -261,16 +254,19 @@ class RawTriageTicketsClient:
         agent_id : typing.Optional[str]
             Only issues for this agent.
 
-        status : typing.Optional[AgentConversationTicketStatus]
+        conversation_id : typing.Optional[str]
+            Filter agent issues by conversation id.
+
+        status : typing.Optional[AgentIssueStatus]
             Filter agent issues by status.
 
-        sources : typing.Optional[typing.Union[AgentConversationTicketSource, typing.Sequence[AgentConversationTicketSource]]]
+        sources : typing.Optional[typing.Union[AgentIssueSource, typing.Sequence[AgentIssueSource]]]
             Filter agent issues by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.
 
-        priorities : typing.Optional[typing.Union[AgentConversationTicketPriority, typing.Sequence[AgentConversationTicketPriority]]]
+        priorities : typing.Optional[typing.Union[AgentIssuePriority, typing.Sequence[AgentIssuePriority]]]
             Filter agent issues by priority. Repeat the parameter to filter by multiple priorities.
 
-        sort_by : typing.Optional[AgentConversationTicketSortBy]
+        sort_by : typing.Optional[AgentIssueSortBy]
             Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).
 
         owner_user_id : typing.Optional[str]
@@ -282,8 +278,11 @@ class RawTriageTicketsClient:
         label : typing.Optional[str]
             Filter agent issues by an exact label.
 
-        merged_into_ticket_id : typing.Optional[str]
+        merged_into_issue_id : typing.Optional[str]
             Filter agent issues merged into this issue.
+
+        merged_into_ticket_id : typing.Optional[str]
+            Deprecated: use `merged_into_issue_id`.
 
         search : typing.Optional[str]
             Case-insensitive free-text search across the agent issue's title, description, comments, and turn comments.
@@ -296,7 +295,7 @@ class RawTriageTicketsClient:
 
         Returns
         -------
-        HttpResponse[GetAgentConversationTicketsPageResponseModel]
+        HttpResponse[GetAgentIssuesPageResponseModel]
             Successful Response
         """
         _response = self._client_wrapper.httpx_client.request(
@@ -305,6 +304,7 @@ class RawTriageTicketsClient:
             params={
                 "page_size": page_size,
                 "agent_id": agent_id,
+                "conversation_id": conversation_id,
                 "status": status,
                 "sources": sources,
                 "priorities": priorities,
@@ -312,6 +312,7 @@ class RawTriageTicketsClient:
                 "owner_user_id": owner_user_id,
                 "assignee_user_id": assignee_user_id,
                 "label": label,
+                "merged_into_issue_id": merged_into_issue_id,
                 "merged_into_ticket_id": merged_into_ticket_id,
                 "search": search,
                 "cursor": cursor,
@@ -321,9 +322,9 @@ class RawTriageTicketsClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    GetAgentConversationTicketsPageResponseModel,
+                    GetAgentIssuesPageResponseModel,
                     construct_type(
-                        type_=GetAgentConversationTicketsPageResponseModel,  # type: ignore
+                        type_=GetAgentIssuesPageResponseModel,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -349,55 +350,29 @@ class RawTriageTicketsClient:
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
     def create(
-        self,
-        *,
-        conversation_id: str,
-        title: typing.Optional[str] = OMIT,
-        qa_comment: typing.Optional[str] = OMIT,
-        turn_comments: typing.Optional[typing.Sequence[TurnCommentRequestModel]] = OMIT,
-        priority: typing.Optional[AgentConversationTicketPriority] = OMIT,
-        request_options: typing.Optional[RequestOptions] = None,
-    ) -> HttpResponse[AgentConversationTicketResponseModel]:
+        self, *, request: CreateAgentIssueRequestModel, request_options: typing.Optional[RequestOptions] = None
+    ) -> HttpResponse[AgentIssueResponseModel]:
         """
         Raise an issue about an agent's performance on a conversation, to work on with Architect. Provide an overall comment and/or turn-level comments describing what went wrong.
 
         Parameters
         ----------
-        conversation_id : str
-            Conversation this agent issue is about.
-
-        title : typing.Optional[str]
-            One-line headline shown in the issues list. Defaults to one derived from the comments, falling back to the conversation's summary title. Ignored when the comment is added to the conversation's open issue.
-
-        qa_comment : typing.Optional[str]
-            The problem this agent issue is about, covering the whole conversation rather than a single turn.
-
-        turn_comments : typing.Optional[typing.Sequence[TurnCommentRequestModel]]
-            Optional turn-level comments on what went wrong.
-
-        priority : typing.Optional[AgentConversationTicketPriority]
-            How urgently the agent issue needs attention. If the conversation already has an open issue, it is raised to this priority when lower.
+        request : CreateAgentIssueRequestModel
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        HttpResponse[AgentConversationTicketResponseModel]
+        HttpResponse[AgentIssueResponseModel]
             Successful Response
         """
         _response = self._client_wrapper.httpx_client.request(
             "v1/convai/triage-tickets",
             method="POST",
-            json={
-                "conversation_id": conversation_id,
-                "title": title,
-                "qa_comment": qa_comment,
-                "turn_comments": convert_and_respect_annotation_metadata(
-                    object_=turn_comments, annotation=typing.Sequence[TurnCommentRequestModel], direction="write"
-                ),
-                "priority": priority,
-            },
+            json=convert_and_respect_annotation_metadata(
+                object_=request, annotation=CreateAgentIssueRequestModel, direction="write"
+            ),
             headers={
                 "content-type": "application/json",
             },
@@ -407,9 +382,9 @@ class RawTriageTicketsClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    AgentConversationTicketResponseModel,
+                    AgentIssueResponseModel,
                     construct_type(
-                        type_=AgentConversationTicketResponseModel,  # type: ignore
+                        type_=AgentIssueResponseModel,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -489,7 +464,7 @@ class RawTriageTicketsClient:
 
     def get(
         self, agentqa_ticket_id: str, *, request_options: typing.Optional[RequestOptions] = None
-    ) -> HttpResponse[AgentConversationTicketResponseModel]:
+    ) -> HttpResponse[AgentIssueResponseModel]:
         """
         Get an agent issue by ID.
 
@@ -502,7 +477,7 @@ class RawTriageTicketsClient:
 
         Returns
         -------
-        HttpResponse[AgentConversationTicketResponseModel]
+        HttpResponse[AgentIssueResponseModel]
             Successful Response
         """
         _response = self._client_wrapper.httpx_client.request(
@@ -513,9 +488,9 @@ class RawTriageTicketsClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    AgentConversationTicketResponseModel,
+                    AgentIssueResponseModel,
                     construct_type(
-                        type_=AgentConversationTicketResponseModel,  # type: ignore
+                        type_=AgentIssueResponseModel,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -589,13 +564,9 @@ class RawTriageTicketsClient:
         self,
         agentqa_ticket_id: str,
         *,
-        title: typing.Optional[str] = OMIT,
-        qa_comment: typing.Optional[str] = OMIT,
-        status: typing.Optional[AgentConversationTicketStatus] = OMIT,
-        assignee_user_id: typing.Optional[str] = OMIT,
-        priority: typing.Optional[AgentConversationTicketPriority] = OMIT,
+        request: PatchAgentIssueRequestModel,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> HttpResponse[AgentConversationTicketResponseModel]:
+    ) -> HttpResponse[AgentIssueResponseModel]:
         """
         Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
 
@@ -603,39 +574,22 @@ class RawTriageTicketsClient:
         ----------
         agentqa_ticket_id : str
 
-        title : typing.Optional[str]
-            If provided, updates the agent issue's title. Omit to leave unchanged.
-
-        qa_comment : typing.Optional[str]
-            If provided, updates the agent issue's description. Omit to leave unchanged.
-
-        status : typing.Optional[AgentConversationTicketStatus]
-            If provided, updates the agent issue's status. Omit to leave unchanged.
-
-        assignee_user_id : typing.Optional[str]
-            If provided, updates who is responsible for resolving this agent issue. Must be a workspace member with at least viewer access to the agent. Pass null to unassign. Omit to leave unchanged.
-
-        priority : typing.Optional[AgentConversationTicketPriority]
-            If provided, updates how urgently the agent issue needs attention. Pass null to clear it. Omit to leave unchanged.
+        request : PatchAgentIssueRequestModel
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        HttpResponse[AgentConversationTicketResponseModel]
+        HttpResponse[AgentIssueResponseModel]
             Successful Response
         """
         _response = self._client_wrapper.httpx_client.request(
             f"v1/convai/triage-tickets/{jsonable_encoder(agentqa_ticket_id)}",
             method="PATCH",
-            json={
-                "title": title,
-                "qa_comment": qa_comment,
-                "status": status,
-                "assignee_user_id": assignee_user_id,
-                "priority": priority,
-            },
+            json=convert_and_respect_annotation_metadata(
+                object_=request, annotation=PatchAgentIssueRequestModel, direction="write"
+            ),
             headers={
                 "content-type": "application/json",
             },
@@ -645,9 +599,9 @@ class RawTriageTicketsClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    AgentConversationTicketResponseModel,
+                    AgentIssueResponseModel,
                     construct_type(
-                        type_=AgentConversationTicketResponseModel,  # type: ignore
+                        type_=AgentIssueResponseModel,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -673,8 +627,12 @@ class RawTriageTicketsClient:
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
     def add_comment(
-        self, agentqa_ticket_id: str, *, comment: str, request_options: typing.Optional[RequestOptions] = None
-    ) -> HttpResponse[AgentConversationTicketResponseModel]:
+        self,
+        agentqa_ticket_id: str,
+        *,
+        request: AddIssueCommentRequestModel,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[AgentIssueResponseModel]:
         """
         Append a comment discussing how to resolve the agent issue. Requires viewer access to the issue's agent.
 
@@ -682,23 +640,22 @@ class RawTriageTicketsClient:
         ----------
         agentqa_ticket_id : str
 
-        comment : str
-            A comment discussing how to resolve the agent issue.
+        request : AddIssueCommentRequestModel
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        HttpResponse[AgentConversationTicketResponseModel]
+        HttpResponse[AgentIssueResponseModel]
             Successful Response
         """
         _response = self._client_wrapper.httpx_client.request(
             f"v1/convai/triage-tickets/{jsonable_encoder(agentqa_ticket_id)}/comments",
             method="POST",
-            json={
-                "comment": comment,
-            },
+            json=convert_and_respect_annotation_metadata(
+                object_=request, annotation=AddIssueCommentRequestModel, direction="write"
+            ),
             headers={
                 "content-type": "application/json",
             },
@@ -708,9 +665,9 @@ class RawTriageTicketsClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    AgentConversationTicketResponseModel,
+                    AgentIssueResponseModel,
                     construct_type(
-                        type_=AgentConversationTicketResponseModel,  # type: ignore
+                        type_=AgentIssueResponseModel,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -739,9 +696,9 @@ class RawTriageTicketsClient:
         self,
         agentqa_ticket_id: str,
         *,
-        source_ticket_ids: typing.Sequence[str],
+        request: MergeAgentIssuesRequestModel,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> HttpResponse[AgentConversationTicketResponseModel]:
+    ) -> HttpResponse[AgentIssueResponseModel]:
         """
         Merge other open issues of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this issue, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the issue's agent.
 
@@ -749,23 +706,22 @@ class RawTriageTicketsClient:
         ----------
         agentqa_ticket_id : str
 
-        source_ticket_ids : typing.Sequence[str]
-            Open issues of the same agent to fold into this one. They are kept with status 'merged', pointing at this issue.
+        request : MergeAgentIssuesRequestModel
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        HttpResponse[AgentConversationTicketResponseModel]
+        HttpResponse[AgentIssueResponseModel]
             Successful Response
         """
         _response = self._client_wrapper.httpx_client.request(
             f"v1/convai/triage-tickets/{jsonable_encoder(agentqa_ticket_id)}/merge",
             method="POST",
-            json={
-                "source_ticket_ids": source_ticket_ids,
-            },
+            json=convert_and_respect_annotation_metadata(
+                object_=request, annotation=MergeAgentIssuesRequestModel, direction="write"
+            ),
             headers={
                 "content-type": "application/json",
             },
@@ -775,9 +731,9 @@ class RawTriageTicketsClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    AgentConversationTicketResponseModel,
+                    AgentIssueResponseModel,
                     construct_type(
-                        type_=AgentConversationTicketResponseModel,  # type: ignore
+                        type_=AgentIssueResponseModel,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -806,10 +762,9 @@ class RawTriageTicketsClient:
         self,
         agentqa_ticket_id: str,
         *,
-        turn_index: int,
-        comment: str,
+        request: AddTurnCommentRequestModel,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> HttpResponse[AgentConversationTicketResponseModel]:
+    ) -> HttpResponse[AgentIssueResponseModel]:
         """
         Append a turn-level comment to an agent issue. Requires viewer access to the issue's agent.
 
@@ -817,27 +772,22 @@ class RawTriageTicketsClient:
         ----------
         agentqa_ticket_id : str
 
-        turn_index : int
-            Zero-based index of the transcript turn this comment refers to.
-
-        comment : str
-            What went wrong at this turn.
+        request : AddTurnCommentRequestModel
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        HttpResponse[AgentConversationTicketResponseModel]
+        HttpResponse[AgentIssueResponseModel]
             Successful Response
         """
         _response = self._client_wrapper.httpx_client.request(
             f"v1/convai/triage-tickets/{jsonable_encoder(agentqa_ticket_id)}/turn-comments",
             method="POST",
-            json={
-                "turn_index": turn_index,
-                "comment": comment,
-            },
+            json=convert_and_respect_annotation_metadata(
+                object_=request, annotation=AddTurnCommentRequestModel, direction="write"
+            ),
             headers={
                 "content-type": "application/json",
             },
@@ -847,9 +797,9 @@ class RawTriageTicketsClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    AgentConversationTicketResponseModel,
+                    AgentIssueResponseModel,
                     construct_type(
-                        type_=AgentConversationTicketResponseModel,  # type: ignore
+                        type_=AgentIssueResponseModel,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -885,24 +835,21 @@ class AsyncRawTriageTicketsClient:
         *,
         page_size: typing.Optional[int] = None,
         conversation_id: typing.Optional[str] = None,
-        status: typing.Optional[AgentConversationTicketStatus] = None,
-        sources: typing.Optional[
-            typing.Union[AgentConversationTicketSource, typing.Sequence[AgentConversationTicketSource]]
-        ] = None,
-        priorities: typing.Optional[
-            typing.Union[AgentConversationTicketPriority, typing.Sequence[AgentConversationTicketPriority]]
-        ] = None,
-        sort_by: typing.Optional[AgentConversationTicketSortBy] = None,
+        status: typing.Optional[AgentIssueStatus] = None,
+        sources: typing.Optional[typing.Union[AgentIssueSource, typing.Sequence[AgentIssueSource]]] = None,
+        priorities: typing.Optional[typing.Union[AgentIssuePriority, typing.Sequence[AgentIssuePriority]]] = None,
+        sort_by: typing.Optional[AgentIssueSortBy] = None,
         owner_user_id: typing.Optional[str] = None,
         assignee_user_id: typing.Optional[str] = None,
         label: typing.Optional[str] = None,
+        merged_into_issue_id: typing.Optional[str] = None,
         merged_into_ticket_id: typing.Optional[str] = None,
         search: typing.Optional[str] = None,
         cursor: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AsyncHttpResponse[GetAgentConversationTicketsPageResponseModel]:
+    ) -> AsyncHttpResponse[GetAgentIssuesPageResponseModel]:
         """
-        List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not tickets an agent opens for end users.
+        List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not issues an agent opens for end users.
 
         Parameters
         ----------
@@ -914,16 +861,16 @@ class AsyncRawTriageTicketsClient:
         conversation_id : typing.Optional[str]
             Filter agent issues by conversation id.
 
-        status : typing.Optional[AgentConversationTicketStatus]
+        status : typing.Optional[AgentIssueStatus]
             Filter agent issues by status.
 
-        sources : typing.Optional[typing.Union[AgentConversationTicketSource, typing.Sequence[AgentConversationTicketSource]]]
+        sources : typing.Optional[typing.Union[AgentIssueSource, typing.Sequence[AgentIssueSource]]]
             Filter agent issues by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.
 
-        priorities : typing.Optional[typing.Union[AgentConversationTicketPriority, typing.Sequence[AgentConversationTicketPriority]]]
+        priorities : typing.Optional[typing.Union[AgentIssuePriority, typing.Sequence[AgentIssuePriority]]]
             Filter agent issues by priority. Repeat the parameter to filter by multiple priorities.
 
-        sort_by : typing.Optional[AgentConversationTicketSortBy]
+        sort_by : typing.Optional[AgentIssueSortBy]
             Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).
 
         owner_user_id : typing.Optional[str]
@@ -935,8 +882,11 @@ class AsyncRawTriageTicketsClient:
         label : typing.Optional[str]
             Filter agent issues by an exact label.
 
-        merged_into_ticket_id : typing.Optional[str]
+        merged_into_issue_id : typing.Optional[str]
             Filter agent issues merged into this issue.
+
+        merged_into_ticket_id : typing.Optional[str]
+            Deprecated: use `merged_into_issue_id`.
 
         search : typing.Optional[str]
             Case-insensitive free-text search across the agent issue's title, description, comments, and turn comments.
@@ -949,7 +899,7 @@ class AsyncRawTriageTicketsClient:
 
         Returns
         -------
-        AsyncHttpResponse[GetAgentConversationTicketsPageResponseModel]
+        AsyncHttpResponse[GetAgentIssuesPageResponseModel]
             Successful Response
         """
         _response = await self._client_wrapper.httpx_client.request(
@@ -965,6 +915,7 @@ class AsyncRawTriageTicketsClient:
                 "owner_user_id": owner_user_id,
                 "assignee_user_id": assignee_user_id,
                 "label": label,
+                "merged_into_issue_id": merged_into_issue_id,
                 "merged_into_ticket_id": merged_into_ticket_id,
                 "search": search,
                 "cursor": cursor,
@@ -974,9 +925,9 @@ class AsyncRawTriageTicketsClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    GetAgentConversationTicketsPageResponseModel,
+                    GetAgentIssuesPageResponseModel,
                     construct_type(
-                        type_=GetAgentConversationTicketsPageResponseModel,  # type: ignore
+                        type_=GetAgentIssuesPageResponseModel,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -1005,11 +956,9 @@ class AsyncRawTriageTicketsClient:
         self,
         agent_id: str,
         *,
-        qa_comment: str,
-        title: typing.Optional[str] = OMIT,
-        priority: typing.Optional[AgentConversationTicketPriority] = OMIT,
+        request: CreateManualIssueRequestModel,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AsyncHttpResponse[AgentConversationTicketResponseModel]:
+    ) -> AsyncHttpResponse[AgentIssueResponseModel]:
         """
         Manually raise a follow-up issue against an agent, not tied to any conversation (for example a task like 'add the KB about X'). Without a title, one is derived from the comment. Requires viewer access to the agent.
 
@@ -1017,31 +966,22 @@ class AsyncRawTriageTicketsClient:
         ----------
         agent_id : str
 
-        qa_comment : str
-            What the agent issue is about, e.g. a follow-up task for the agent.
-
-        title : typing.Optional[str]
-            One-line headline shown in the issues list. Defaults to one derived from qa_comment.
-
-        priority : typing.Optional[AgentConversationTicketPriority]
-            How urgently the agent issue needs attention.
+        request : CreateManualIssueRequestModel
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        AsyncHttpResponse[AgentConversationTicketResponseModel]
+        AsyncHttpResponse[AgentIssueResponseModel]
             Successful Response
         """
         _response = await self._client_wrapper.httpx_client.request(
             f"v1/convai/agents/{jsonable_encoder(agent_id)}/triage-tickets",
             method="POST",
-            json={
-                "title": title,
-                "qa_comment": qa_comment,
-                "priority": priority,
-            },
+            json=convert_and_respect_annotation_metadata(
+                object_=request, annotation=CreateManualIssueRequestModel, direction="write"
+            ),
             headers={
                 "content-type": "application/json",
             },
@@ -1051,9 +991,9 @@ class AsyncRawTriageTicketsClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    AgentConversationTicketResponseModel,
+                    AgentIssueResponseModel,
                     construct_type(
-                        type_=AgentConversationTicketResponseModel,  # type: ignore
+                        type_=AgentIssueResponseModel,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -1083,22 +1023,20 @@ class AsyncRawTriageTicketsClient:
         *,
         page_size: typing.Optional[int] = None,
         agent_id: typing.Optional[str] = None,
-        status: typing.Optional[AgentConversationTicketStatus] = None,
-        sources: typing.Optional[
-            typing.Union[AgentConversationTicketSource, typing.Sequence[AgentConversationTicketSource]]
-        ] = None,
-        priorities: typing.Optional[
-            typing.Union[AgentConversationTicketPriority, typing.Sequence[AgentConversationTicketPriority]]
-        ] = None,
-        sort_by: typing.Optional[AgentConversationTicketSortBy] = None,
+        conversation_id: typing.Optional[str] = None,
+        status: typing.Optional[AgentIssueStatus] = None,
+        sources: typing.Optional[typing.Union[AgentIssueSource, typing.Sequence[AgentIssueSource]]] = None,
+        priorities: typing.Optional[typing.Union[AgentIssuePriority, typing.Sequence[AgentIssuePriority]]] = None,
+        sort_by: typing.Optional[AgentIssueSortBy] = None,
         owner_user_id: typing.Optional[str] = None,
         assignee_user_id: typing.Optional[str] = None,
         label: typing.Optional[str] = None,
+        merged_into_issue_id: typing.Optional[str] = None,
         merged_into_ticket_id: typing.Optional[str] = None,
         search: typing.Optional[str] = None,
         cursor: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AsyncHttpResponse[GetAgentConversationTicketsPageResponseModel]:
+    ) -> AsyncHttpResponse[GetAgentIssuesPageResponseModel]:
         """
         List agent issues across every agent in the workspace, ordered by most recently created first. Use this to build a workspace-wide view (for example, issues assigned to the caller). Supports the same filters, sorting and search as the per-agent endpoint. Issues for agents the caller cannot access are omitted.
 
@@ -1110,16 +1048,19 @@ class AsyncRawTriageTicketsClient:
         agent_id : typing.Optional[str]
             Only issues for this agent.
 
-        status : typing.Optional[AgentConversationTicketStatus]
+        conversation_id : typing.Optional[str]
+            Filter agent issues by conversation id.
+
+        status : typing.Optional[AgentIssueStatus]
             Filter agent issues by status.
 
-        sources : typing.Optional[typing.Union[AgentConversationTicketSource, typing.Sequence[AgentConversationTicketSource]]]
+        sources : typing.Optional[typing.Union[AgentIssueSource, typing.Sequence[AgentIssueSource]]]
             Filter agent issues by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.
 
-        priorities : typing.Optional[typing.Union[AgentConversationTicketPriority, typing.Sequence[AgentConversationTicketPriority]]]
+        priorities : typing.Optional[typing.Union[AgentIssuePriority, typing.Sequence[AgentIssuePriority]]]
             Filter agent issues by priority. Repeat the parameter to filter by multiple priorities.
 
-        sort_by : typing.Optional[AgentConversationTicketSortBy]
+        sort_by : typing.Optional[AgentIssueSortBy]
             Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).
 
         owner_user_id : typing.Optional[str]
@@ -1131,8 +1072,11 @@ class AsyncRawTriageTicketsClient:
         label : typing.Optional[str]
             Filter agent issues by an exact label.
 
-        merged_into_ticket_id : typing.Optional[str]
+        merged_into_issue_id : typing.Optional[str]
             Filter agent issues merged into this issue.
+
+        merged_into_ticket_id : typing.Optional[str]
+            Deprecated: use `merged_into_issue_id`.
 
         search : typing.Optional[str]
             Case-insensitive free-text search across the agent issue's title, description, comments, and turn comments.
@@ -1145,7 +1089,7 @@ class AsyncRawTriageTicketsClient:
 
         Returns
         -------
-        AsyncHttpResponse[GetAgentConversationTicketsPageResponseModel]
+        AsyncHttpResponse[GetAgentIssuesPageResponseModel]
             Successful Response
         """
         _response = await self._client_wrapper.httpx_client.request(
@@ -1154,6 +1098,7 @@ class AsyncRawTriageTicketsClient:
             params={
                 "page_size": page_size,
                 "agent_id": agent_id,
+                "conversation_id": conversation_id,
                 "status": status,
                 "sources": sources,
                 "priorities": priorities,
@@ -1161,6 +1106,7 @@ class AsyncRawTriageTicketsClient:
                 "owner_user_id": owner_user_id,
                 "assignee_user_id": assignee_user_id,
                 "label": label,
+                "merged_into_issue_id": merged_into_issue_id,
                 "merged_into_ticket_id": merged_into_ticket_id,
                 "search": search,
                 "cursor": cursor,
@@ -1170,9 +1116,9 @@ class AsyncRawTriageTicketsClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    GetAgentConversationTicketsPageResponseModel,
+                    GetAgentIssuesPageResponseModel,
                     construct_type(
-                        type_=GetAgentConversationTicketsPageResponseModel,  # type: ignore
+                        type_=GetAgentIssuesPageResponseModel,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -1198,55 +1144,29 @@ class AsyncRawTriageTicketsClient:
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
     async def create(
-        self,
-        *,
-        conversation_id: str,
-        title: typing.Optional[str] = OMIT,
-        qa_comment: typing.Optional[str] = OMIT,
-        turn_comments: typing.Optional[typing.Sequence[TurnCommentRequestModel]] = OMIT,
-        priority: typing.Optional[AgentConversationTicketPriority] = OMIT,
-        request_options: typing.Optional[RequestOptions] = None,
-    ) -> AsyncHttpResponse[AgentConversationTicketResponseModel]:
+        self, *, request: CreateAgentIssueRequestModel, request_options: typing.Optional[RequestOptions] = None
+    ) -> AsyncHttpResponse[AgentIssueResponseModel]:
         """
         Raise an issue about an agent's performance on a conversation, to work on with Architect. Provide an overall comment and/or turn-level comments describing what went wrong.
 
         Parameters
         ----------
-        conversation_id : str
-            Conversation this agent issue is about.
-
-        title : typing.Optional[str]
-            One-line headline shown in the issues list. Defaults to one derived from the comments, falling back to the conversation's summary title. Ignored when the comment is added to the conversation's open issue.
-
-        qa_comment : typing.Optional[str]
-            The problem this agent issue is about, covering the whole conversation rather than a single turn.
-
-        turn_comments : typing.Optional[typing.Sequence[TurnCommentRequestModel]]
-            Optional turn-level comments on what went wrong.
-
-        priority : typing.Optional[AgentConversationTicketPriority]
-            How urgently the agent issue needs attention. If the conversation already has an open issue, it is raised to this priority when lower.
+        request : CreateAgentIssueRequestModel
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        AsyncHttpResponse[AgentConversationTicketResponseModel]
+        AsyncHttpResponse[AgentIssueResponseModel]
             Successful Response
         """
         _response = await self._client_wrapper.httpx_client.request(
             "v1/convai/triage-tickets",
             method="POST",
-            json={
-                "conversation_id": conversation_id,
-                "title": title,
-                "qa_comment": qa_comment,
-                "turn_comments": convert_and_respect_annotation_metadata(
-                    object_=turn_comments, annotation=typing.Sequence[TurnCommentRequestModel], direction="write"
-                ),
-                "priority": priority,
-            },
+            json=convert_and_respect_annotation_metadata(
+                object_=request, annotation=CreateAgentIssueRequestModel, direction="write"
+            ),
             headers={
                 "content-type": "application/json",
             },
@@ -1256,9 +1176,9 @@ class AsyncRawTriageTicketsClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    AgentConversationTicketResponseModel,
+                    AgentIssueResponseModel,
                     construct_type(
-                        type_=AgentConversationTicketResponseModel,  # type: ignore
+                        type_=AgentIssueResponseModel,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -1338,7 +1258,7 @@ class AsyncRawTriageTicketsClient:
 
     async def get(
         self, agentqa_ticket_id: str, *, request_options: typing.Optional[RequestOptions] = None
-    ) -> AsyncHttpResponse[AgentConversationTicketResponseModel]:
+    ) -> AsyncHttpResponse[AgentIssueResponseModel]:
         """
         Get an agent issue by ID.
 
@@ -1351,7 +1271,7 @@ class AsyncRawTriageTicketsClient:
 
         Returns
         -------
-        AsyncHttpResponse[AgentConversationTicketResponseModel]
+        AsyncHttpResponse[AgentIssueResponseModel]
             Successful Response
         """
         _response = await self._client_wrapper.httpx_client.request(
@@ -1362,9 +1282,9 @@ class AsyncRawTriageTicketsClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    AgentConversationTicketResponseModel,
+                    AgentIssueResponseModel,
                     construct_type(
-                        type_=AgentConversationTicketResponseModel,  # type: ignore
+                        type_=AgentIssueResponseModel,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -1438,13 +1358,9 @@ class AsyncRawTriageTicketsClient:
         self,
         agentqa_ticket_id: str,
         *,
-        title: typing.Optional[str] = OMIT,
-        qa_comment: typing.Optional[str] = OMIT,
-        status: typing.Optional[AgentConversationTicketStatus] = OMIT,
-        assignee_user_id: typing.Optional[str] = OMIT,
-        priority: typing.Optional[AgentConversationTicketPriority] = OMIT,
+        request: PatchAgentIssueRequestModel,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AsyncHttpResponse[AgentConversationTicketResponseModel]:
+    ) -> AsyncHttpResponse[AgentIssueResponseModel]:
         """
         Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
 
@@ -1452,39 +1368,22 @@ class AsyncRawTriageTicketsClient:
         ----------
         agentqa_ticket_id : str
 
-        title : typing.Optional[str]
-            If provided, updates the agent issue's title. Omit to leave unchanged.
-
-        qa_comment : typing.Optional[str]
-            If provided, updates the agent issue's description. Omit to leave unchanged.
-
-        status : typing.Optional[AgentConversationTicketStatus]
-            If provided, updates the agent issue's status. Omit to leave unchanged.
-
-        assignee_user_id : typing.Optional[str]
-            If provided, updates who is responsible for resolving this agent issue. Must be a workspace member with at least viewer access to the agent. Pass null to unassign. Omit to leave unchanged.
-
-        priority : typing.Optional[AgentConversationTicketPriority]
-            If provided, updates how urgently the agent issue needs attention. Pass null to clear it. Omit to leave unchanged.
+        request : PatchAgentIssueRequestModel
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        AsyncHttpResponse[AgentConversationTicketResponseModel]
+        AsyncHttpResponse[AgentIssueResponseModel]
             Successful Response
         """
         _response = await self._client_wrapper.httpx_client.request(
             f"v1/convai/triage-tickets/{jsonable_encoder(agentqa_ticket_id)}",
             method="PATCH",
-            json={
-                "title": title,
-                "qa_comment": qa_comment,
-                "status": status,
-                "assignee_user_id": assignee_user_id,
-                "priority": priority,
-            },
+            json=convert_and_respect_annotation_metadata(
+                object_=request, annotation=PatchAgentIssueRequestModel, direction="write"
+            ),
             headers={
                 "content-type": "application/json",
             },
@@ -1494,9 +1393,9 @@ class AsyncRawTriageTicketsClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    AgentConversationTicketResponseModel,
+                    AgentIssueResponseModel,
                     construct_type(
-                        type_=AgentConversationTicketResponseModel,  # type: ignore
+                        type_=AgentIssueResponseModel,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -1522,8 +1421,12 @@ class AsyncRawTriageTicketsClient:
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
     async def add_comment(
-        self, agentqa_ticket_id: str, *, comment: str, request_options: typing.Optional[RequestOptions] = None
-    ) -> AsyncHttpResponse[AgentConversationTicketResponseModel]:
+        self,
+        agentqa_ticket_id: str,
+        *,
+        request: AddIssueCommentRequestModel,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[AgentIssueResponseModel]:
         """
         Append a comment discussing how to resolve the agent issue. Requires viewer access to the issue's agent.
 
@@ -1531,23 +1434,22 @@ class AsyncRawTriageTicketsClient:
         ----------
         agentqa_ticket_id : str
 
-        comment : str
-            A comment discussing how to resolve the agent issue.
+        request : AddIssueCommentRequestModel
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        AsyncHttpResponse[AgentConversationTicketResponseModel]
+        AsyncHttpResponse[AgentIssueResponseModel]
             Successful Response
         """
         _response = await self._client_wrapper.httpx_client.request(
             f"v1/convai/triage-tickets/{jsonable_encoder(agentqa_ticket_id)}/comments",
             method="POST",
-            json={
-                "comment": comment,
-            },
+            json=convert_and_respect_annotation_metadata(
+                object_=request, annotation=AddIssueCommentRequestModel, direction="write"
+            ),
             headers={
                 "content-type": "application/json",
             },
@@ -1557,9 +1459,9 @@ class AsyncRawTriageTicketsClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    AgentConversationTicketResponseModel,
+                    AgentIssueResponseModel,
                     construct_type(
-                        type_=AgentConversationTicketResponseModel,  # type: ignore
+                        type_=AgentIssueResponseModel,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -1588,9 +1490,9 @@ class AsyncRawTriageTicketsClient:
         self,
         agentqa_ticket_id: str,
         *,
-        source_ticket_ids: typing.Sequence[str],
+        request: MergeAgentIssuesRequestModel,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AsyncHttpResponse[AgentConversationTicketResponseModel]:
+    ) -> AsyncHttpResponse[AgentIssueResponseModel]:
         """
         Merge other open issues of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this issue, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the issue's agent.
 
@@ -1598,23 +1500,22 @@ class AsyncRawTriageTicketsClient:
         ----------
         agentqa_ticket_id : str
 
-        source_ticket_ids : typing.Sequence[str]
-            Open issues of the same agent to fold into this one. They are kept with status 'merged', pointing at this issue.
+        request : MergeAgentIssuesRequestModel
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        AsyncHttpResponse[AgentConversationTicketResponseModel]
+        AsyncHttpResponse[AgentIssueResponseModel]
             Successful Response
         """
         _response = await self._client_wrapper.httpx_client.request(
             f"v1/convai/triage-tickets/{jsonable_encoder(agentqa_ticket_id)}/merge",
             method="POST",
-            json={
-                "source_ticket_ids": source_ticket_ids,
-            },
+            json=convert_and_respect_annotation_metadata(
+                object_=request, annotation=MergeAgentIssuesRequestModel, direction="write"
+            ),
             headers={
                 "content-type": "application/json",
             },
@@ -1624,9 +1525,9 @@ class AsyncRawTriageTicketsClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    AgentConversationTicketResponseModel,
+                    AgentIssueResponseModel,
                     construct_type(
-                        type_=AgentConversationTicketResponseModel,  # type: ignore
+                        type_=AgentIssueResponseModel,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -1655,10 +1556,9 @@ class AsyncRawTriageTicketsClient:
         self,
         agentqa_ticket_id: str,
         *,
-        turn_index: int,
-        comment: str,
+        request: AddTurnCommentRequestModel,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AsyncHttpResponse[AgentConversationTicketResponseModel]:
+    ) -> AsyncHttpResponse[AgentIssueResponseModel]:
         """
         Append a turn-level comment to an agent issue. Requires viewer access to the issue's agent.
 
@@ -1666,27 +1566,22 @@ class AsyncRawTriageTicketsClient:
         ----------
         agentqa_ticket_id : str
 
-        turn_index : int
-            Zero-based index of the transcript turn this comment refers to.
-
-        comment : str
-            What went wrong at this turn.
+        request : AddTurnCommentRequestModel
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        AsyncHttpResponse[AgentConversationTicketResponseModel]
+        AsyncHttpResponse[AgentIssueResponseModel]
             Successful Response
         """
         _response = await self._client_wrapper.httpx_client.request(
             f"v1/convai/triage-tickets/{jsonable_encoder(agentqa_ticket_id)}/turn-comments",
             method="POST",
-            json={
-                "turn_index": turn_index,
-                "comment": comment,
-            },
+            json=convert_and_respect_annotation_metadata(
+                object_=request, annotation=AddTurnCommentRequestModel, direction="write"
+            ),
             headers={
                 "content-type": "application/json",
             },
@@ -1696,9 +1591,9 @@ class AsyncRawTriageTicketsClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    AgentConversationTicketResponseModel,
+                    AgentIssueResponseModel,
                     construct_type(
-                        type_=AgentConversationTicketResponseModel,  # type: ignore
+                        type_=AgentIssueResponseModel,  # type: ignore
                         object_=_response.json(),
                     ),
                 )

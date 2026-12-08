@@ -188,4 +188,5 @@ update_forward_refs(
     ObjectJsonSchemaPropertyInputAdditionalProperties=ObjectJsonSchemaPropertyInputAdditionalProperties,
     ObjectJsonSchemaPropertyInputPropertiesValue=ObjectJsonSchemaPropertyInputPropertiesValue,
 )
+update_forward_refs(PromptAgentApiModelInputToolsItem_System)
 update_forward_refs(PromptAgentApiModelInputToolsItem_Webhook)

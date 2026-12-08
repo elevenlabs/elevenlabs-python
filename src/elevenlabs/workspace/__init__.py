@@ -51,6 +51,7 @@ if typing.TYPE_CHECKING:
         AuthConnectionsUpdateResponse_UrlSecret,
         AuthConnectionsUpdateResponse_WhatsappAuth,
     )
+    from .groups import UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit
     from .usage import (
         BodyGetWorkspaceCostUsageV1WorkspaceAnalyticsUsagePostGroupByItem,
         BodyGetWorkspaceUsageV1WorkspaceAnalyticsQueryUsageByProductOverTimePostGroupByItem,
@@ -100,6 +101,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "BodyGetWorkspaceCostUsageV1WorkspaceAnalyticsUsagePostGroupByItem": ".usage",
     "BodyGetWorkspaceUsageV1WorkspaceAnalyticsQueryUsageByProductOverTimePostGroupByItem": ".usage",
     "BodyShareWorkspaceResourceV1WorkspaceResourcesResourceIdSharePostRole": ".resources",
+    "UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit": ".groups",
     "analytics": ".analytics",
     "audit_logs": ".audit_logs",
     "auth_connections": ".auth_connections",
@@ -177,6 +179,7 @@ __all__ = [
     "BodyGetWorkspaceCostUsageV1WorkspaceAnalyticsUsagePostGroupByItem",
     "BodyGetWorkspaceUsageV1WorkspaceAnalyticsQueryUsageByProductOverTimePostGroupByItem",
     "BodyShareWorkspaceResourceV1WorkspaceResourcesResourceIdSharePostRole",
+    "UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit",
     "analytics",
     "audit_logs",
     "auth_connections",

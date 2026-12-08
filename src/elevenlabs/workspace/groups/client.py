@@ -6,12 +6,18 @@ import typing
 
 from ...core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ...core.request_options import RequestOptions
+from ...types.update_workspace_group_usage_limit_response_model import UpdateWorkspaceGroupUsageLimitResponseModel
 from ...types.workspace_group_by_name_response_model import WorkspaceGroupByNameResponseModel
 from ...types.workspace_group_response_model import WorkspaceGroupResponseModel
 from .raw_client import AsyncRawGroupsClient, RawGroupsClient
+from .types.update_workspace_group_usage_limit_request_model_usage_limit import (
+    UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit,
+)
 
 if typing.TYPE_CHECKING:
     from .members.client import AsyncMembersClient, MembersClient
+# this is used as the default value for optional parameters
+OMIT = typing.cast(typing.Any, ...)
 
 
 class GroupsClient:
@@ -90,6 +96,48 @@ class GroupsClient:
         )
         """
         _response = self._raw_client.search(name=name, request_options=request_options)
+        return _response.data
+
+    def update_usage_limit(
+        self,
+        group_id: str,
+        *,
+        usage_limit: UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> UpdateWorkspaceGroupUsageLimitResponseModel:
+        """
+        Sets the monthly credit usage limit of a billing group, or removes it with `unlimited`. Requires admin access.
+
+        Parameters
+        ----------
+        group_id : str
+            The ID of the target group.
+
+        usage_limit : UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit
+            Monthly credit usage limit shared by the billing group. Use `unlimited` to remove the limit.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        UpdateWorkspaceGroupUsageLimitResponseModel
+            Successful Response
+
+        Examples
+        --------
+        from elevenlabs import ElevenLabs
+
+        client = ElevenLabs(
+            api_key="YOUR_API_KEY",
+        )
+        client.workspace.groups.update_usage_limit(
+            group_id="group_id",
+        )
+        """
+        _response = self._raw_client.update_usage_limit(
+            group_id, usage_limit=usage_limit, request_options=request_options
+        )
         return _response.data
 
     @property
@@ -193,6 +241,56 @@ class AsyncGroupsClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.search(name=name, request_options=request_options)
+        return _response.data
+
+    async def update_usage_limit(
+        self,
+        group_id: str,
+        *,
+        usage_limit: UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> UpdateWorkspaceGroupUsageLimitResponseModel:
+        """
+        Sets the monthly credit usage limit of a billing group, or removes it with `unlimited`. Requires admin access.
+
+        Parameters
+        ----------
+        group_id : str
+            The ID of the target group.
+
+        usage_limit : UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit
+            Monthly credit usage limit shared by the billing group. Use `unlimited` to remove the limit.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        UpdateWorkspaceGroupUsageLimitResponseModel
+            Successful Response
+
+        Examples
+        --------
+        import asyncio
+
+        from elevenlabs import AsyncElevenLabs
+
+        client = AsyncElevenLabs(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.workspace.groups.update_usage_limit(
+                group_id="group_id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.update_usage_limit(
+            group_id, usage_limit=usage_limit, request_options=request_options
+        )
         return _response.data
 
     @property

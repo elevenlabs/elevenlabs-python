@@ -11,9 +11,13 @@ from ..core.unchecked_base_model import UncheckedBaseModel, UnionMetadata
 from .agent_chat_response_part_client_event_data import AgentChatResponsePartClientEventData
 from .agent_reasoning_response_part_client_event_data import AgentReasoningResponsePartClientEventData
 from .agent_response_client_event_data import AgentResponseClientEventData
+from .agent_response_metadata_client_event_data import AgentResponseMetadataClientEventData
 from .agent_tool_request_client_event_data import AgentToolRequestClientEventData
 from .agent_tool_response_client_event_data import AgentToolResponseClientEventData
+from .agent_tool_response_full_payload_client_event_data import AgentToolResponseFullPayloadClientEventData
 from .client_tool_call_client_event_data import ClientToolCallClientEventData
+from .context_usage_client_event_data import ContextUsageClientEventData
+from .mcp_tool_call_client_event_mcp_tool_call import McpToolCallClientEventMcpToolCall
 from .stream_ended_data import StreamEndedData
 
 
@@ -59,6 +63,20 @@ class StreamEnvelopeEvent_AgentResponse(UncheckedBaseModel):
             extra = pydantic.Extra.allow
 
 
+class StreamEnvelopeEvent_AgentResponseMetadata(UncheckedBaseModel):
+    type: typing.Literal["agent_response_metadata"] = "agent_response_metadata"
+    agent_response_metadata_event: AgentResponseMetadataClientEventData
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
 class StreamEnvelopeEvent_AgentToolRequest(UncheckedBaseModel):
     type: typing.Literal["agent_tool_request"] = "agent_tool_request"
     agent_tool_request: AgentToolRequestClientEventData
@@ -87,9 +105,51 @@ class StreamEnvelopeEvent_AgentToolResponse(UncheckedBaseModel):
             extra = pydantic.Extra.allow
 
 
+class StreamEnvelopeEvent_AgentToolResponseFullPayload(UncheckedBaseModel):
+    type: typing.Literal["agent_tool_response_full_payload"] = "agent_tool_response_full_payload"
+    agent_tool_response_full_payload: AgentToolResponseFullPayloadClientEventData
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
 class StreamEnvelopeEvent_ClientToolCall(UncheckedBaseModel):
     type: typing.Literal["client_tool_call"] = "client_tool_call"
     client_tool_call: ClientToolCallClientEventData
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
+class StreamEnvelopeEvent_ContextUsage(UncheckedBaseModel):
+    type: typing.Literal["context_usage"] = "context_usage"
+    context_usage_event: ContextUsageClientEventData
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
+class StreamEnvelopeEvent_McpToolCall(UncheckedBaseModel):
+    type: typing.Literal["mcp_tool_call"] = "mcp_tool_call"
+    mcp_tool_call: McpToolCallClientEventMcpToolCall
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
@@ -120,9 +180,13 @@ StreamEnvelopeEvent = typing_extensions.Annotated[
         StreamEnvelopeEvent_AgentChatResponsePart,
         StreamEnvelopeEvent_AgentReasoningResponsePart,
         StreamEnvelopeEvent_AgentResponse,
+        StreamEnvelopeEvent_AgentResponseMetadata,
         StreamEnvelopeEvent_AgentToolRequest,
         StreamEnvelopeEvent_AgentToolResponse,
+        StreamEnvelopeEvent_AgentToolResponseFullPayload,
         StreamEnvelopeEvent_ClientToolCall,
+        StreamEnvelopeEvent_ContextUsage,
+        StreamEnvelopeEvent_McpToolCall,
         StreamEnvelopeEvent_StreamEnded,
     ],
     UnionMetadata(discriminant="type"),
