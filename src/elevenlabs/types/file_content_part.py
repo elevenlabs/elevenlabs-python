@@ -9,6 +9,7 @@ from .file_content_part_source import FileContentPartSource
 
 
 class FileContentPart(UncheckedBaseModel):
+    type: typing.Literal["file"] = "file"
     source: FileContentPartSource
 
     if IS_PYDANTIC_V2:

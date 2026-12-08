@@ -44,6 +44,11 @@ class CustomGuardrailConfig(UncheckedBaseModel):
     """
 
     trigger_action: typing.Optional[CustomGuardrailConfigTriggerAction] = None
+    include_rationale: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Have the LLM write a rationale before each decision. This improves accuracy and records why the guardrail triggered, but adds latency and token cost. Disabling is recommended only for simple rules or models with adaptive reasoning.
+    """
+
     evaluate_full_response_only: typing.Optional[bool] = pydantic.Field(default=None)
     """
     Evaluate once against the complete non-TTS response instead of cumulative partials. Requires blocking mode.

@@ -3595,7 +3595,7 @@ client.text_to_voice.remix(
 </details>
 
 ## User
-<details><summary><code>client.user.<a href="src/elevenlabs/user/client.py">get</a>() -> User</code></summary>
+<details><summary><code>client.user.<a href="src/elevenlabs/user/client.py">get</a>(...) -> User</code></summary>
 <dl>
 <dd>
 
@@ -3629,7 +3629,9 @@ client = ElevenLabs(
     environment=ElevenLabsEnvironment.PRODUCTION,
 )
 
-client.user.get()
+client.user.get(
+    include_picture=True,
+)
 
 ```
 </dd>
@@ -3641,6 +3643,14 @@ client.user.get()
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**include_picture:** `typing.Optional[bool]` — Whether to include `picture`, the photo from the user's sign-in provider.
+    
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -6219,7 +6229,7 @@ client.content_provenance.watermark(
 <dl>
 <dd>
 
-(Deprecated) This endpoint is deprecated. Use /v1/workspace/analytics/query/usage-by-product-over-time instead, which exposes the bucket size as `interval_seconds` (an integer in seconds) rather than `aggregation_interval`. Returns the usage metrics for the current user or the entire workspace they are part of. The response provides a time axis based on the specified aggregation interval (default: day), with usage values for each interval along that axis. Usage is broken down by the selected breakdown type. For example, breakdown type "voice" will return the usage of each voice for each interval along the time axis.
+(Deprecated) This endpoint is deprecated. For self-serve workspaces, use /v1/workspace/analytics/query/usage-by-product-over-time instead, which exposes the bucket size as `interval_seconds` (an integer in seconds) rather than `aggregation_interval`. For enterprise workspaces, use v1/workspace/analytics/usage. Returns the usage metrics for the current user or the entire workspace they are part of. The response provides a time axis based on the specified aggregation interval (default: day), with usage values for each interval along that axis. Usage is broken down by the selected breakdown type. For example, breakdown type "voice" will return the usage of each voice for each interval along the time axis.
 </dd>
 </dl>
 </dd>
@@ -7589,972 +7599,6 @@ client.webhooks.redeliver(
 <dd>
 
 **delivery_id:** `str` — The ID of the delivery to send again.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-## Music
-<details><summary><code>client.music.<a href="src/elevenlabs/music/client.py">video_to_music</a>(...) -> typing.Iterator[bytes]</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Generate background music from one or more video files. Videos are combined in order. Optional description and style tags influence the generated music.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-client.music.video_to_music(...)
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**videos:** `typing.List[core.File]` 
-
-
-            One or more video files sent via FormData array (multipart/form-data). They will be combined into one codec in order.
-            A maximum of 10 videos is allowed, where the total size of the combined video is limited to 200MB.
-            In total, the video can be up to 600 seconds long. Note that combining multiple videos may increase the request duration significantly. If possible, combine the videos beforehand.
-            
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**output_format:** `typing.Optional[AllowedOutputFormats]` — Output format of the generated audio. Formatted as codec_sample_rate_bitrate. So an mp3 with 22.05kHz sample rate at 32kbs is represented as mp3_22050_32. MP3 with 192kbps bitrate requires you to be subscribed to Creator tier or above. PCM with 44.1kHz sample rate requires you to be subscribed to Pro tier or above. Note that the μ-law format (sometimes written mu-law, often approximated as u-law) is commonly used for Twilio audio inputs.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**enable_logging:** `typing.Optional[bool]` — When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**description:** `typing.Optional[str]` — Optional text description of the music you want. A maximum of 4100 characters is allowed.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**tags:** `typing.Optional[typing.List[str]]` — Optional list of style tags (e.g. ['upbeat', 'cinematic']). A maximum of 10 tags is allowed.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**model_id:** `typing.Optional[MusicModelId]` — The model to use for the generation.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**add_sfx:** `typing.Optional[bool]` — When true, incorporate SFX cues from the video.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**separate_tracks:** `typing.Optional[bool]` — When true, return a ZIP with separate music and SFX audio tracks instead of a single mixed file. Use this for more flexibility to layer the tracks.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**use_audio_as_reference:** `typing.Optional[bool]` — When true, analyze the video's audio track and use its genres, BPM, instrumentation, mood, and arc as reference characteristics for music generation.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**sign_with_c_2_pa:** `typing.Optional[bool]` — Whether to sign the generated song with C2PA. Applicable only for mp3 files.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.music.<a href="src/elevenlabs/music/client.py">compose</a>(...) -> typing.Iterator[bytes]</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Compose a song from a prompt or a composition plan.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from elevenlabs import ElevenLabs
-from elevenlabs.environment import ElevenLabsEnvironment
-
-client = ElevenLabs(
-    environment=ElevenLabsEnvironment.PRODUCTION,
-)
-
-client.music.compose()
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**output_format:** `typing.Optional[MusicComposeRequestOutputFormat]` — Output format of the generated audio. Formatted as codec_sample_rate_bitrate. Use "auto" (the default) to let the API pick the best format for the selected model: mp3_44100_128 for v1 models and mp3_48000_192 for v2 models. 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**enable_logging:** `typing.Optional[bool]` — When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**prompt:** `typing.Optional[str]` — A simple text prompt to generate a song from. Cannot be used in conjunction with `composition_plan`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**composition_plan:** `typing.Optional[BodyComposeMusicV1MusicPostCompositionPlan]` — A detailed composition plan to guide music generation. Cannot be used in conjunction with `prompt`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**music_length_ms:** `typing.Optional[int]` — The length of the song to generate in milliseconds. Used only in conjunction with `prompt`. Must be between 3000ms and 600000ms. Optional - if not provided, the model will choose a length based on the prompt.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**model_id:** `typing.Optional[MusicModelId]` — The model to use for the generation.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**seed:** `typing.Optional[int]` — Random seed to initialize the music generation process. Providing the same seed with the same parameters can help achieve more consistent results, but exact reproducibility is not guaranteed and outputs may change across system updates. Cannot be used in conjunction with prompt.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**force_instrumental:** `typing.Optional[bool]` — If true, guarantees that the generated song will be instrumental. If false, the song may or may not be instrumental depending on the `prompt`. Can only be used with `prompt`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**finetune_id:** `typing.Optional[str]` — The ID of the finetune to use for the generation
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**respect_sections_durations:** `typing.Optional[bool]` — Controls how strictly section durations in the `composition_plan` are enforced. Only used with `composition_plan` and only applies to `music_v1`; for `music_v2` and `music_v2_5` section durations are always enforced and this is ignored. When false for `music_v1`, the model may adjust individual section durations for better quality and latency, while preserving the total song duration from the plan.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**store_for_inpainting:** `typing.Optional[bool]` — Whether to store the generated song for inpainting.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**sign_with_c_2_pa:** `typing.Optional[bool]` — Whether to sign the generated song with C2PA. Applicable only for mp3 files.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.music.<a href="src/elevenlabs/music/client.py">compose_detailed</a>(...) -> typing.Iterator[bytes]</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Compose a song from a prompt or a composition plan.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from elevenlabs import ElevenLabs
-from elevenlabs.environment import ElevenLabsEnvironment
-
-client = ElevenLabs(
-    environment=ElevenLabsEnvironment.PRODUCTION,
-)
-
-client.music.compose_detailed()
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**output_format:** `typing.Optional[MusicComposeDetailedRequestOutputFormat]` — Output format of the generated audio. Formatted as codec_sample_rate_bitrate. Use "auto" (the default) to let the API pick the best format for the selected model: mp3_44100_128 for v1 models and mp3_48000_192 for v2 models. 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**enable_logging:** `typing.Optional[bool]` — When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**prompt:** `typing.Optional[str]` — A simple text prompt to generate a song from. Cannot be used in conjunction with `composition_plan`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**composition_plan:** `typing.Optional[BodyComposeMusicWithADetailedResponseV1MusicDetailedPostCompositionPlan]` — A detailed composition plan to guide music generation. Cannot be used in conjunction with `prompt`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**music_length_ms:** `typing.Optional[int]` — The length of the song to generate in milliseconds. Used only in conjunction with `prompt`. Must be between 3000ms and 600000ms. Optional - if not provided, the model will choose a length based on the prompt.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**model_id:** `typing.Optional[MusicModelId]` — The model to use for the generation.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**seed:** `typing.Optional[int]` — Random seed to initialize the music generation process. Providing the same seed with the same parameters can help achieve more consistent results, but exact reproducibility is not guaranteed and outputs may change across system updates. Cannot be used in conjunction with prompt.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**force_instrumental:** `typing.Optional[bool]` — If true, guarantees that the generated song will be instrumental. If false, the song may or may not be instrumental depending on the `prompt`. Can only be used with `prompt`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**finetune_id:** `typing.Optional[str]` — The ID of the finetune to use for the generation
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**respect_sections_durations:** `typing.Optional[bool]` — Controls how strictly section durations in the `composition_plan` are enforced. Only used with `composition_plan` and only applies to `music_v1`; for `music_v2` and `music_v2_5` section durations are always enforced and this is ignored. When false for `music_v1`, the model may adjust individual section durations for better quality and latency, while preserving the total song duration from the plan.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**store_for_inpainting:** `typing.Optional[bool]` — Whether to store the generated song for inpainting.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**with_timestamps:** `typing.Optional[bool]` — Whether to return the timestamps of the words in the generated song.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**with_waveform_visual:** `typing.Optional[bool]` — Whether to return the visual waveform of the generated song.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**sign_with_c_2_pa:** `typing.Optional[bool]` — Whether to sign the generated song with C2PA. Applicable only for mp3 files.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.music.<a href="src/elevenlabs/music/client.py">compose_detailed_stream</a>(...) -> typing.Iterator[bytes]</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Stream a song and its detailed metadata using Server-Sent Events (SSE).
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from elevenlabs import ElevenLabs
-from elevenlabs.environment import ElevenLabsEnvironment
-
-client = ElevenLabs(
-    environment=ElevenLabsEnvironment.PRODUCTION,
-)
-
-client.music.compose_detailed_stream(
-    output_format="auto",
-    enable_logging=True,
-)
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**output_format:** `typing.Optional[MusicComposeDetailedStreamRequestOutputFormat]` — Output format of the generated audio. Formatted as codec_sample_rate_bitrate. Use "auto" (the default) to let the API pick the best format for the selected model: mp3_44100_128 for v1 models and mp3_48000_192 for v2 models. 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**enable_logging:** `typing.Optional[bool]` — When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**prompt:** `typing.Optional[str]` — A simple text prompt to generate a song from. Cannot be used in conjunction with `composition_plan`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**composition_plan:** `typing.Optional[BodyStreamComposedMusicWithADetailedResponseV1MusicDetailedStreamPostCompositionPlan]` — A detailed composition plan to guide music generation. Cannot be used in conjunction with `prompt`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**music_length_ms:** `typing.Optional[int]` — The length of the song to generate in milliseconds. Used only in conjunction with `prompt`. Must be between 3000ms and 600000ms. Optional - if not provided, the model will choose a length based on the prompt.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**model_id:** `typing.Optional[MusicModelId]` — The model to use for the generation.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**seed:** `typing.Optional[int]` — Random seed to initialize the music generation process. Providing the same seed with the same parameters can help achieve more consistent results, but exact reproducibility is not guaranteed and outputs may change across system updates. Cannot be used in conjunction with prompt.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**force_instrumental:** `typing.Optional[bool]` — If true, guarantees that the generated song will be instrumental. If false, the song may or may not be instrumental depending on the `prompt`. Can only be used with `prompt`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**finetune_id:** `typing.Optional[str]` — The ID of the finetune to use for the generation
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**store_for_inpainting:** `typing.Optional[bool]` — Whether to store the generated song for inpainting.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**with_timestamps:** `typing.Optional[bool]` — Whether to return the timestamps of the words in the generated song.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**with_waveform_visual:** `typing.Optional[bool]` — Whether to return the visual waveform of the generated song.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.music.<a href="src/elevenlabs/music/client.py">stream</a>(...) -> typing.Iterator[bytes]</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Stream a composed song from a prompt or a composition plan.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from elevenlabs import ElevenLabs
-from elevenlabs.environment import ElevenLabsEnvironment
-
-client = ElevenLabs(
-    environment=ElevenLabsEnvironment.PRODUCTION,
-)
-
-client.music.stream()
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**output_format:** `typing.Optional[MusicStreamRequestOutputFormat]` — Output format of the generated audio. Formatted as codec_sample_rate_bitrate. Use "auto" (the default) to let the API pick the best format for the selected model: mp3_44100_128 for v1 models and mp3_48000_192 for v2 models. 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**enable_logging:** `typing.Optional[bool]` — When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**prompt:** `typing.Optional[str]` — A simple text prompt to generate a song from. Cannot be used in conjunction with `composition_plan`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**composition_plan:** `typing.Optional[BodyStreamComposedMusicV1MusicStreamPostCompositionPlan]` — A detailed composition plan to guide music generation. Cannot be used in conjunction with `prompt`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**music_length_ms:** `typing.Optional[int]` — The length of the song to generate in milliseconds. Used only in conjunction with `prompt`. Must be between 3000ms and 600000ms. Optional - if not provided, the model will choose a length based on the prompt.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**model_id:** `typing.Optional[MusicModelId]` — The model to use for the generation.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**seed:** `typing.Optional[int]` — Random seed to initialize the music generation process. Providing the same seed with the same parameters can help achieve more consistent results, but exact reproducibility is not guaranteed and outputs may change across system updates. Cannot be used in conjunction with prompt.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**force_instrumental:** `typing.Optional[bool]` — If true, guarantees that the generated song will be instrumental. If false, the song may or may not be instrumental depending on the `prompt`. Can only be used with `prompt`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**finetune_id:** `typing.Optional[str]` — The ID of the finetune to use for the generation
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**store_for_inpainting:** `typing.Optional[bool]` — Whether to store the generated song for inpainting.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.music.<a href="src/elevenlabs/music/client.py">upload</a>(...) -> MusicUploadResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Upload a music file to be later used for inpainting. Price for uploading is the same as the one for song generation. All uploaded content gets inspected for copyright infringement. If copyrighted content is detected, half of the request cost is still charged.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from elevenlabs import ElevenLabs
-from elevenlabs.environment import ElevenLabsEnvironment
-
-client = ElevenLabs(
-    environment=ElevenLabsEnvironment.PRODUCTION,
-)
-
-client.music.upload(
-    file="example_file",
-)
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**file:** `core.File` — The audio file to upload.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**extract_composition_plan:** `typing.Optional[MusicUploadRequestExtractCompositionPlan]` — Whether to generate and return the composition plan for the uploaded song. Pass a model id (`music_v1`, `music_v2` or `music_v2_5`) to control which composition plan format is returned. Passing `true`/`false` is deprecated; `true` defaults to the `music_v1` plan format. Enabling this will increase the latency.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**with_timestamps:** `typing.Optional[bool]` — Whether to transcribe the uploaded song and return word-level timestamps. If True, the response will include words_timestamps but will increase the latency.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**with_waveform_visual:** `typing.Optional[bool]` — Whether to return the visual waveform of the uploaded song.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.music.<a href="src/elevenlabs/music/client.py">separate_stems</a>(...) -> typing.Iterator[bytes]</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Separate an audio file into individual stems. This endpoint might have high latency, depending on the length of the audio file.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-client.music.separate_stems(...)
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**file:** `core.File` — The audio file to separate into stems.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**output_format:** `typing.Optional[AllowedOutputFormats]` — Output format of the generated audio. Formatted as codec_sample_rate_bitrate. So an mp3 with 22.05kHz sample rate at 32kbs is represented as mp3_22050_32. MP3 with 192kbps bitrate requires you to be subscribed to Creator tier or above. PCM with 44.1kHz sample rate requires you to be subscribed to Pro tier or above. Note that the μ-law format (sometimes written mu-law, often approximated as u-law) is commonly used for Twilio audio inputs.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**enable_logging:** `typing.Optional[bool]` — When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**stem_variation_id:** `typing.Optional[MusicSeparateStemsRequestStemVariationId]` — The id of the stem variation to use.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**sign_with_c_2_pa:** `typing.Optional[bool]` — Whether to sign the generated song with C2PA. Applicable only for mp3 files.
     
 </dd>
 </dl>
@@ -10589,6 +9633,972 @@ client.environments.delete(
 <dd>
 
 **environment:** `str` — Name of the environment to delete, e.g. 'staging'.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Music
+<details><summary><code>client.music.<a href="src/elevenlabs/music/client.py">video_to_music</a>(...) -> typing.Iterator[bytes]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Generate background music from one or more video files. Videos are combined in order. Optional description and style tags influence the generated music.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.music.video_to_music(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**videos:** `typing.List[core.File]` 
+
+
+            One or more video files sent via FormData array (multipart/form-data). They will be combined into one codec in order.
+            A maximum of 10 videos is allowed, where the total size of the combined video is limited to 200MB.
+            In total, the video can be up to 600 seconds long. Note that combining multiple videos may increase the request duration significantly. If possible, combine the videos beforehand.
+            
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**output_format:** `typing.Optional[AllowedOutputFormats]` — Output format of the generated audio. Formatted as codec_sample_rate_bitrate. So an mp3 with 22.05kHz sample rate at 32kbs is represented as mp3_22050_32. MP3 with 192kbps bitrate requires you to be subscribed to Creator tier or above. PCM with 44.1kHz sample rate requires you to be subscribed to Pro tier or above. Note that the μ-law format (sometimes written mu-law, often approximated as u-law) is commonly used for Twilio audio inputs.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**enable_logging:** `typing.Optional[bool]` — When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**description:** `typing.Optional[str]` — Optional text description of the music you want. A maximum of 4100 characters is allowed.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**tags:** `typing.Optional[typing.List[str]]` — Optional list of style tags (e.g. ['upbeat', 'cinematic']). A maximum of 10 tags is allowed.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**model_id:** `typing.Optional[MusicModelId]` — The model to use for the generation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**add_sfx:** `typing.Optional[bool]` — When true, incorporate SFX cues from the video.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**separate_tracks:** `typing.Optional[bool]` — When true, return a ZIP with separate music and SFX audio tracks instead of a single mixed file. Use this for more flexibility to layer the tracks.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**use_audio_as_reference:** `typing.Optional[bool]` — When true, analyze the video's audio track and use its genres, BPM, instrumentation, mood, and arc as reference characteristics for music generation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sign_with_c_2_pa:** `typing.Optional[bool]` — Whether to sign the generated song with C2PA. Applicable only for mp3 files.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.music.<a href="src/elevenlabs/music/client.py">compose</a>(...) -> typing.Iterator[bytes]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Compose a song from a prompt or a composition plan.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.music.compose()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**output_format:** `typing.Optional[MusicComposeRequestOutputFormat]` — Output format of the generated audio. Formatted as codec_sample_rate_bitrate. Use "auto" (the default) to let the API pick the best format for the selected model: mp3_44100_128 for v1 models and mp3_48000_192 for v2 models. 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**enable_logging:** `typing.Optional[bool]` — When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**prompt:** `typing.Optional[str]` — A simple text prompt to generate a song from. Cannot be used in conjunction with `composition_plan`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**composition_plan:** `typing.Optional[BodyComposeMusicV1MusicPostCompositionPlan]` — A detailed composition plan to guide music generation. Cannot be used in conjunction with `prompt`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**music_length_ms:** `typing.Optional[int]` — The length of the song to generate in milliseconds. Used only in conjunction with `prompt`. Must be between 3000ms and 600000ms. Optional - if not provided, the model will choose a length based on the prompt.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**model_id:** `typing.Optional[MusicModelId]` — The model to use for the generation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**seed:** `typing.Optional[int]` — Random seed to initialize the music generation process. Providing the same seed with the same parameters can help achieve more consistent results, but exact reproducibility is not guaranteed and outputs may change across system updates. Cannot be used in conjunction with prompt.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**force_instrumental:** `typing.Optional[bool]` — If true, guarantees that the generated song will be instrumental. If false, the song may or may not be instrumental depending on the `prompt`. Can only be used with `prompt`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**finetune_id:** `typing.Optional[str]` — The ID of the finetune to use for the generation
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**respect_sections_durations:** `typing.Optional[bool]` — Controls how strictly section durations in the `composition_plan` are enforced. Only used with `composition_plan` and only applies to `music_v1`; for `music_v2` and `music_v2_5` section durations are always enforced and this is ignored. When false for `music_v1`, the model may adjust individual section durations for better quality and latency, while preserving the total song duration from the plan.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**store_for_inpainting:** `typing.Optional[bool]` — Whether to store the generated song for inpainting.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sign_with_c_2_pa:** `typing.Optional[bool]` — Whether to sign the generated song with C2PA. Applicable only for mp3 files.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.music.<a href="src/elevenlabs/music/client.py">compose_detailed</a>(...) -> typing.Iterator[bytes]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Compose a song from a prompt or a composition plan.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.music.compose_detailed()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**output_format:** `typing.Optional[MusicComposeDetailedRequestOutputFormat]` — Output format of the generated audio. Formatted as codec_sample_rate_bitrate. Use "auto" (the default) to let the API pick the best format for the selected model: mp3_44100_128 for v1 models and mp3_48000_192 for v2 models. 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**enable_logging:** `typing.Optional[bool]` — When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**prompt:** `typing.Optional[str]` — A simple text prompt to generate a song from. Cannot be used in conjunction with `composition_plan`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**composition_plan:** `typing.Optional[BodyComposeMusicWithADetailedResponseV1MusicDetailedPostCompositionPlan]` — A detailed composition plan to guide music generation. Cannot be used in conjunction with `prompt`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**music_length_ms:** `typing.Optional[int]` — The length of the song to generate in milliseconds. Used only in conjunction with `prompt`. Must be between 3000ms and 600000ms. Optional - if not provided, the model will choose a length based on the prompt.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**model_id:** `typing.Optional[MusicModelId]` — The model to use for the generation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**seed:** `typing.Optional[int]` — Random seed to initialize the music generation process. Providing the same seed with the same parameters can help achieve more consistent results, but exact reproducibility is not guaranteed and outputs may change across system updates. Cannot be used in conjunction with prompt.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**force_instrumental:** `typing.Optional[bool]` — If true, guarantees that the generated song will be instrumental. If false, the song may or may not be instrumental depending on the `prompt`. Can only be used with `prompt`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**finetune_id:** `typing.Optional[str]` — The ID of the finetune to use for the generation
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**respect_sections_durations:** `typing.Optional[bool]` — Controls how strictly section durations in the `composition_plan` are enforced. Only used with `composition_plan` and only applies to `music_v1`; for `music_v2` and `music_v2_5` section durations are always enforced and this is ignored. When false for `music_v1`, the model may adjust individual section durations for better quality and latency, while preserving the total song duration from the plan.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**store_for_inpainting:** `typing.Optional[bool]` — Whether to store the generated song for inpainting.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**with_timestamps:** `typing.Optional[bool]` — Whether to return the timestamps of the words in the generated song.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**with_waveform_visual:** `typing.Optional[bool]` — Whether to return the visual waveform of the generated song.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sign_with_c_2_pa:** `typing.Optional[bool]` — Whether to sign the generated song with C2PA. Applicable only for mp3 files.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.music.<a href="src/elevenlabs/music/client.py">compose_detailed_stream</a>(...) -> typing.Iterator[bytes]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Stream a song and its detailed metadata using Server-Sent Events (SSE).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.music.compose_detailed_stream(
+    output_format="auto",
+    enable_logging=True,
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**output_format:** `typing.Optional[MusicComposeDetailedStreamRequestOutputFormat]` — Output format of the generated audio. Formatted as codec_sample_rate_bitrate. Use "auto" (the default) to let the API pick the best format for the selected model: mp3_44100_128 for v1 models and mp3_48000_192 for v2 models. 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**enable_logging:** `typing.Optional[bool]` — When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**prompt:** `typing.Optional[str]` — A simple text prompt to generate a song from. Cannot be used in conjunction with `composition_plan`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**composition_plan:** `typing.Optional[BodyStreamComposedMusicWithADetailedResponseV1MusicDetailedStreamPostCompositionPlan]` — A detailed composition plan to guide music generation. Cannot be used in conjunction with `prompt`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**music_length_ms:** `typing.Optional[int]` — The length of the song to generate in milliseconds. Used only in conjunction with `prompt`. Must be between 3000ms and 600000ms. Optional - if not provided, the model will choose a length based on the prompt.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**model_id:** `typing.Optional[MusicModelId]` — The model to use for the generation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**seed:** `typing.Optional[int]` — Random seed to initialize the music generation process. Providing the same seed with the same parameters can help achieve more consistent results, but exact reproducibility is not guaranteed and outputs may change across system updates. Cannot be used in conjunction with prompt.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**force_instrumental:** `typing.Optional[bool]` — If true, guarantees that the generated song will be instrumental. If false, the song may or may not be instrumental depending on the `prompt`. Can only be used with `prompt`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**finetune_id:** `typing.Optional[str]` — The ID of the finetune to use for the generation
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**store_for_inpainting:** `typing.Optional[bool]` — Whether to store the generated song for inpainting.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**with_timestamps:** `typing.Optional[bool]` — Whether to return the timestamps of the words in the generated song.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**with_waveform_visual:** `typing.Optional[bool]` — Whether to return the visual waveform of the generated song.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.music.<a href="src/elevenlabs/music/client.py">stream</a>(...) -> typing.Iterator[bytes]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Stream a composed song from a prompt or a composition plan.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.music.stream()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**output_format:** `typing.Optional[MusicStreamRequestOutputFormat]` — Output format of the generated audio. Formatted as codec_sample_rate_bitrate. Use "auto" (the default) to let the API pick the best format for the selected model: mp3_44100_128 for v1 models and mp3_48000_192 for v2 models. 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**enable_logging:** `typing.Optional[bool]` — When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**prompt:** `typing.Optional[str]` — A simple text prompt to generate a song from. Cannot be used in conjunction with `composition_plan`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**composition_plan:** `typing.Optional[BodyStreamComposedMusicV1MusicStreamPostCompositionPlan]` — A detailed composition plan to guide music generation. Cannot be used in conjunction with `prompt`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**music_length_ms:** `typing.Optional[int]` — The length of the song to generate in milliseconds. Used only in conjunction with `prompt`. Must be between 3000ms and 600000ms. Optional - if not provided, the model will choose a length based on the prompt.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**model_id:** `typing.Optional[MusicModelId]` — The model to use for the generation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**seed:** `typing.Optional[int]` — Random seed to initialize the music generation process. Providing the same seed with the same parameters can help achieve more consistent results, but exact reproducibility is not guaranteed and outputs may change across system updates. Cannot be used in conjunction with prompt.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**force_instrumental:** `typing.Optional[bool]` — If true, guarantees that the generated song will be instrumental. If false, the song may or may not be instrumental depending on the `prompt`. Can only be used with `prompt`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**finetune_id:** `typing.Optional[str]` — The ID of the finetune to use for the generation
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**store_for_inpainting:** `typing.Optional[bool]` — Whether to store the generated song for inpainting.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.music.<a href="src/elevenlabs/music/client.py">upload</a>(...) -> MusicUploadResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Upload a music file to be later used for inpainting. Price for uploading is the same as the one for song generation. All uploaded content gets inspected for copyright infringement. If copyrighted content is detected, half of the request cost is still charged.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.music.upload(
+    file="example_file",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**file:** `core.File` — The audio file to upload.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**extract_composition_plan:** `typing.Optional[MusicUploadRequestExtractCompositionPlan]` — Whether to generate and return the composition plan for the uploaded song. Pass a model id (`music_v1`, `music_v2` or `music_v2_5`) to control which composition plan format is returned. Passing `true`/`false` is deprecated; `true` defaults to the `music_v1` plan format. Enabling this will increase the latency.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**with_timestamps:** `typing.Optional[bool]` — Whether to transcribe the uploaded song and return word-level timestamps. If True, the response will include words_timestamps but will increase the latency.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**with_waveform_visual:** `typing.Optional[bool]` — Whether to return the visual waveform of the uploaded song.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.music.<a href="src/elevenlabs/music/client.py">separate_stems</a>(...) -> typing.Iterator[bytes]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Separate an audio file into individual stems. This endpoint might have high latency, depending on the length of the audio file.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.music.separate_stems(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**file:** `core.File` — The audio file to separate into stems.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**output_format:** `typing.Optional[AllowedOutputFormats]` — Output format of the generated audio. Formatted as codec_sample_rate_bitrate. So an mp3 with 22.05kHz sample rate at 32kbs is represented as mp3_22050_32. MP3 with 192kbps bitrate requires you to be subscribed to Creator tier or above. PCM with 44.1kHz sample rate requires you to be subscribed to Pro tier or above. Note that the μ-law format (sometimes written mu-law, often approximated as u-law) is commonly used for Twilio audio inputs.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**enable_logging:** `typing.Optional[bool]` — When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**stem_variation_id:** `typing.Optional[MusicSeparateStemsRequestStemVariationId]` — The id of the stem variation to use.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sign_with_c_2_pa:** `typing.Optional[bool]` — Whether to sign the generated song with C2PA. Applicable only for mp3 files.
     
 </dd>
 </dl>
@@ -14968,8 +14978,8 @@ client.conversational_ai.users.list(
 </dl>
 </details>
 
-## ConversationalAi TriageTickets
-<details><summary><code>client.conversational_ai.triage_tickets.<a href="src/elevenlabs/conversational_ai/triage_tickets/client.py">list</a>(...) -> GetAgentConversationTicketsPageResponseModel</code></summary>
+## ConversationalAi Issues
+<details><summary><code>client.conversational_ai.issues.<a href="src/elevenlabs/conversational_ai/issues/client.py">list</a>(...) -> GetAgentIssuesPageResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -14981,7 +14991,7 @@ client.conversational_ai.users.list(
 <dl>
 <dd>
 
-List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not tickets an agent opens for end users.
+List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not issues an agent opens for end users.
 </dd>
 </dl>
 </dd>
@@ -15003,7 +15013,7 @@ client = ElevenLabs(
     environment=ElevenLabsEnvironment.PRODUCTION,
 )
 
-client.conversational_ai.triage_tickets.list(
+client.conversational_ai.issues.list(
     agent_id="agent_id",
     page_size=1,
     conversation_id="conversation_id",
@@ -15018,6 +15028,7 @@ client.conversational_ai.triage_tickets.list(
     owner_user_id="owner_user_id",
     assignee_user_id="assignee_user_id",
     label="label",
+    merged_into_issue_id="merged_into_issue_id",
     merged_into_ticket_id="merged_into_ticket_id",
     search="search",
     cursor="cursor",
@@ -15061,7 +15072,7 @@ client.conversational_ai.triage_tickets.list(
 <dl>
 <dd>
 
-**status:** `typing.Optional[AgentConversationTicketStatus]` — Filter agent issues by status.
+**status:** `typing.Optional[AgentIssueStatus]` — Filter agent issues by status.
     
 </dd>
 </dl>
@@ -15069,7 +15080,7 @@ client.conversational_ai.triage_tickets.list(
 <dl>
 <dd>
 
-**sources:** `typing.Optional[typing.Union[AgentConversationTicketSource, typing.Sequence[AgentConversationTicketSource]]]` — Filter agent issues by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.
+**sources:** `typing.Optional[typing.Union[AgentIssueSource, typing.Sequence[AgentIssueSource]]]` — Filter agent issues by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.
     
 </dd>
 </dl>
@@ -15077,7 +15088,7 @@ client.conversational_ai.triage_tickets.list(
 <dl>
 <dd>
 
-**priorities:** `typing.Optional[typing.Union[AgentConversationTicketPriority, typing.Sequence[AgentConversationTicketPriority]]]` — Filter agent issues by priority. Repeat the parameter to filter by multiple priorities.
+**priorities:** `typing.Optional[typing.Union[AgentIssuePriority, typing.Sequence[AgentIssuePriority]]]` — Filter agent issues by priority. Repeat the parameter to filter by multiple priorities.
     
 </dd>
 </dl>
@@ -15085,7 +15096,7 @@ client.conversational_ai.triage_tickets.list(
 <dl>
 <dd>
 
-**sort_by:** `typing.Optional[AgentConversationTicketSortBy]` — Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).
+**sort_by:** `typing.Optional[AgentIssueSortBy]` — Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).
     
 </dd>
 </dl>
@@ -15117,7 +15128,15 @@ client.conversational_ai.triage_tickets.list(
 <dl>
 <dd>
 
-**merged_into_ticket_id:** `typing.Optional[str]` — Filter agent issues merged into this issue.
+**merged_into_issue_id:** `typing.Optional[str]` — Filter agent issues merged into this issue.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**merged_into_ticket_id:** `typing.Optional[str]` — Deprecated: use `merged_into_issue_id`.
     
 </dd>
 </dl>
@@ -15153,7 +15172,7 @@ client.conversational_ai.triage_tickets.list(
 </dl>
 </details>
 
-<details><summary><code>client.conversational_ai.triage_tickets.<a href="src/elevenlabs/conversational_ai/triage_tickets/client.py">create_manual</a>(...) -> AgentConversationTicketResponseModel</code></summary>
+<details><summary><code>client.conversational_ai.issues.<a href="src/elevenlabs/conversational_ai/issues/client.py">create_manual</a>(...) -> AgentIssueResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -15180,16 +15199,18 @@ Manually raise a follow-up issue against an agent, not tied to any conversation 
 <dd>
 
 ```python
-from elevenlabs import ElevenLabs
+from elevenlabs import ElevenLabs, CreateManualIssueRequestModel
 from elevenlabs.environment import ElevenLabsEnvironment
 
 client = ElevenLabs(
     environment=ElevenLabsEnvironment.PRODUCTION,
 )
 
-client.conversational_ai.triage_tickets.create_manual(
+client.conversational_ai.issues.create_manual(
     agent_id="agent_id",
-    qa_comment="qa_comment",
+    request=CreateManualIssueRequestModel(
+        qa_comment="qa_comment",
+    ),
 )
 
 ```
@@ -15214,23 +15235,7 @@ client.conversational_ai.triage_tickets.create_manual(
 <dl>
 <dd>
 
-**qa_comment:** `str` — What the agent issue is about, e.g. a follow-up task for the agent.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**title:** `typing.Optional[str]` — One-line headline shown in the issues list. Defaults to one derived from qa_comment.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**priority:** `typing.Optional[AgentConversationTicketPriority]` — How urgently the agent issue needs attention.
+**request:** `CreateManualIssueRequestModel` — Manual agent issue to create.
     
 </dd>
 </dl>
@@ -15250,7 +15255,1100 @@ client.conversational_ai.triage_tickets.create_manual(
 </dl>
 </details>
 
-<details><summary><code>client.conversational_ai.triage_tickets.<a href="src/elevenlabs/conversational_ai/triage_tickets/client.py">list_for_workspace</a>(...) -> GetAgentConversationTicketsPageResponseModel</code></summary>
+<details><summary><code>client.conversational_ai.issues.<a href="src/elevenlabs/conversational_ai/issues/client.py">list_for_workspace</a>(...) -> GetAgentIssuesPageResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List agent issues across every agent in the workspace, ordered by most recently created first. Use this to build a workspace-wide view (for example, issues assigned to the caller). Supports the same filters, sorting and search as the per-agent endpoint. Issues for agents the caller cannot access are omitted.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.issues.list_for_workspace(
+    page_size=1,
+    agent_id="agent_id",
+    conversation_id="conversation_id",
+    status="open",
+    sources=[
+        "qa"
+    ],
+    priorities=[
+        "low"
+    ],
+    sort_by="created_at",
+    owner_user_id="owner_user_id",
+    assignee_user_id="assignee_user_id",
+    label="label",
+    merged_into_issue_id="merged_into_issue_id",
+    merged_into_ticket_id="merged_into_ticket_id",
+    search="search",
+    cursor="cursor",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**page_size:** `typing.Optional[int]` — How many agent issues to return. Can not exceed 100.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**agent_id:** `typing.Optional[str]` — Only issues for this agent.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**conversation_id:** `typing.Optional[str]` — Filter agent issues by conversation id.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**status:** `typing.Optional[AgentIssueStatus]` — Filter agent issues by status.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sources:** `typing.Optional[typing.Union[AgentIssueSource, typing.Sequence[AgentIssueSource]]]` — Filter agent issues by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**priorities:** `typing.Optional[typing.Union[AgentIssuePriority, typing.Sequence[AgentIssuePriority]]]` — Filter agent issues by priority. Repeat the parameter to filter by multiple priorities.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sort_by:** `typing.Optional[AgentIssueSortBy]` — Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**owner_user_id:** `typing.Optional[str]` — Filter agent issues by creator. Use 'agent' for agent-raised issues.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**assignee_user_id:** `typing.Optional[str]` — Filter agent issues by assignee. Use 'unassigned' for issues with no assignee.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**label:** `typing.Optional[str]` — Filter agent issues by an exact label.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**merged_into_issue_id:** `typing.Optional[str]` — Filter agent issues merged into this issue.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**merged_into_ticket_id:** `typing.Optional[str]` — Deprecated: use `merged_into_issue_id`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**search:** `typing.Optional[str]` — Case-insensitive free-text search across the agent issue's title, description, comments, and turn comments.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `typing.Optional[str]` — Used for fetching next page. Cursor is returned in the response.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.issues.<a href="src/elevenlabs/conversational_ai/issues/client.py">create</a>(...) -> AgentIssueResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Raise an issue about an agent's performance on a conversation, to work on with Architect. Provide an overall comment and/or turn-level comments describing what went wrong.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs, CreateAgentIssueRequestModel
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.issues.create(
+    request=CreateAgentIssueRequestModel(
+        conversation_id="conversation_id",
+    ),
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `CreateAgentIssueRequestModel` — Agent issue to create.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.issues.<a href="src/elevenlabs/conversational_ai/issues/client.py">list_assignable_users</a>(...) -> typing.List[AssignableUserResponseModel]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+All non-service-account workspace members, each flagged with whether they currently have at least viewer access to the agent. Members without access are included (not filtered out) so the UI can offer them as an assignee and prompt to grant access first.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.issues.list_assignable_users(
+    agent_id="agent_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**agent_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.issues.<a href="src/elevenlabs/conversational_ai/issues/client.py">get</a>(...) -> AgentIssueResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get an agent issue by ID.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.issues.get(
+    issue_id="issue_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**issue_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.issues.<a href="src/elevenlabs/conversational_ai/issues/client.py">delete</a>(...)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete an agent issue. Restricted to the issue creator or a workspace admin.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.issues.delete(
+    issue_id="issue_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**issue_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.issues.<a href="src/elevenlabs/conversational_ai/issues/client.py">update</a>(...) -> AgentIssueResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs, PatchAgentIssueRequestModel
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.issues.update(
+    issue_id="issue_id",
+    request=PatchAgentIssueRequestModel(),
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**issue_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `PatchAgentIssueRequestModel` — Fields to update. Omit a field to leave it unchanged.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.issues.<a href="src/elevenlabs/conversational_ai/issues/client.py">add_comment</a>(...) -> AgentIssueResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Append a comment discussing how to resolve the agent issue. Requires viewer access to the issue's agent.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs, AddIssueCommentRequestModel
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.issues.add_comment(
+    issue_id="issue_id",
+    request=AddIssueCommentRequestModel(
+        comment="comment",
+    ),
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**issue_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `AddIssueCommentRequestModel` — Comment to append.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.issues.<a href="src/elevenlabs/conversational_ai/issues/client.py">merge</a>(...) -> AgentIssueResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Merge other open issues of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this issue, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the issue's agent.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs, MergeAgentIssuesRequestModel
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.issues.merge(
+    issue_id="issue_id",
+    request=MergeAgentIssuesRequestModel(
+        source_issue_ids=[
+            "source_issue_ids"
+        ],
+    ),
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**issue_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `MergeAgentIssuesRequestModel` — Agent issues to merge into this one.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.issues.<a href="src/elevenlabs/conversational_ai/issues/client.py">add_turn_comment</a>(...) -> AgentIssueResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Append a turn-level comment to an agent issue. Requires viewer access to the issue's agent.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs, AddTurnCommentRequestModel
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.issues.add_turn_comment(
+    issue_id="issue_id",
+    request=AddTurnCommentRequestModel(
+        turn_index=1,
+        comment="comment",
+    ),
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**issue_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `AddTurnCommentRequestModel` — Turn-level comment to append.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## ConversationalAi TriageTickets
+<details><summary><code>client.conversational_ai.triage_tickets.<a href="src/elevenlabs/conversational_ai/triage_tickets/client.py">list</a>(...) -> GetAgentIssuesPageResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not issues an agent opens for end users.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.triage_tickets.list(
+    agent_id="agent_id",
+    page_size=1,
+    conversation_id="conversation_id",
+    status="open",
+    sources=[
+        "qa"
+    ],
+    priorities=[
+        "low"
+    ],
+    sort_by="created_at",
+    owner_user_id="owner_user_id",
+    assignee_user_id="assignee_user_id",
+    label="label",
+    merged_into_issue_id="merged_into_issue_id",
+    merged_into_ticket_id="merged_into_ticket_id",
+    search="search",
+    cursor="cursor",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**agent_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**page_size:** `typing.Optional[int]` — How many agent issues to return. Can not exceed 100.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**conversation_id:** `typing.Optional[str]` — Filter agent issues by conversation id.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**status:** `typing.Optional[AgentIssueStatus]` — Filter agent issues by status.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sources:** `typing.Optional[typing.Union[AgentIssueSource, typing.Sequence[AgentIssueSource]]]` — Filter agent issues by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**priorities:** `typing.Optional[typing.Union[AgentIssuePriority, typing.Sequence[AgentIssuePriority]]]` — Filter agent issues by priority. Repeat the parameter to filter by multiple priorities.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sort_by:** `typing.Optional[AgentIssueSortBy]` — Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**owner_user_id:** `typing.Optional[str]` — Filter agent issues by creator. Use 'agent' for agent-raised issues.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**assignee_user_id:** `typing.Optional[str]` — Filter agent issues by assignee. Use 'unassigned' for issues with no assignee.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**label:** `typing.Optional[str]` — Filter agent issues by an exact label.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**merged_into_issue_id:** `typing.Optional[str]` — Filter agent issues merged into this issue.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**merged_into_ticket_id:** `typing.Optional[str]` — Deprecated: use `merged_into_issue_id`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**search:** `typing.Optional[str]` — Case-insensitive free-text search across the agent issue's title, description, comments, and turn comments.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `typing.Optional[str]` — Used for fetching next page. Cursor is returned in the response.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.triage_tickets.<a href="src/elevenlabs/conversational_ai/triage_tickets/client.py">create_manual</a>(...) -> AgentIssueResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Manually raise a follow-up issue against an agent, not tied to any conversation (for example a task like 'add the KB about X'). Without a title, one is derived from the comment. Requires viewer access to the agent.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs, CreateManualIssueRequestModel
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.triage_tickets.create_manual(
+    agent_id="agent_id",
+    request=CreateManualIssueRequestModel(
+        qa_comment="qa_comment",
+    ),
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**agent_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `CreateManualIssueRequestModel` — Manual agent issue to create.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.triage_tickets.<a href="src/elevenlabs/conversational_ai/triage_tickets/client.py">list_for_workspace</a>(...) -> GetAgentIssuesPageResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -15287,6 +16385,7 @@ client = ElevenLabs(
 client.conversational_ai.triage_tickets.list_for_workspace(
     page_size=1,
     agent_id="agent_id",
+    conversation_id="conversation_id",
     status="open",
     sources=[
         "qa"
@@ -15298,6 +16397,7 @@ client.conversational_ai.triage_tickets.list_for_workspace(
     owner_user_id="owner_user_id",
     assignee_user_id="assignee_user_id",
     label="label",
+    merged_into_issue_id="merged_into_issue_id",
     merged_into_ticket_id="merged_into_ticket_id",
     search="search",
     cursor="cursor",
@@ -15333,7 +16433,7 @@ client.conversational_ai.triage_tickets.list_for_workspace(
 <dl>
 <dd>
 
-**status:** `typing.Optional[AgentConversationTicketStatus]` — Filter agent issues by status.
+**conversation_id:** `typing.Optional[str]` — Filter agent issues by conversation id.
     
 </dd>
 </dl>
@@ -15341,7 +16441,7 @@ client.conversational_ai.triage_tickets.list_for_workspace(
 <dl>
 <dd>
 
-**sources:** `typing.Optional[typing.Union[AgentConversationTicketSource, typing.Sequence[AgentConversationTicketSource]]]` — Filter agent issues by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.
+**status:** `typing.Optional[AgentIssueStatus]` — Filter agent issues by status.
     
 </dd>
 </dl>
@@ -15349,7 +16449,7 @@ client.conversational_ai.triage_tickets.list_for_workspace(
 <dl>
 <dd>
 
-**priorities:** `typing.Optional[typing.Union[AgentConversationTicketPriority, typing.Sequence[AgentConversationTicketPriority]]]` — Filter agent issues by priority. Repeat the parameter to filter by multiple priorities.
+**sources:** `typing.Optional[typing.Union[AgentIssueSource, typing.Sequence[AgentIssueSource]]]` — Filter agent issues by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.
     
 </dd>
 </dl>
@@ -15357,7 +16457,15 @@ client.conversational_ai.triage_tickets.list_for_workspace(
 <dl>
 <dd>
 
-**sort_by:** `typing.Optional[AgentConversationTicketSortBy]` — Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).
+**priorities:** `typing.Optional[typing.Union[AgentIssuePriority, typing.Sequence[AgentIssuePriority]]]` — Filter agent issues by priority. Repeat the parameter to filter by multiple priorities.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sort_by:** `typing.Optional[AgentIssueSortBy]` — Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).
     
 </dd>
 </dl>
@@ -15389,7 +16497,15 @@ client.conversational_ai.triage_tickets.list_for_workspace(
 <dl>
 <dd>
 
-**merged_into_ticket_id:** `typing.Optional[str]` — Filter agent issues merged into this issue.
+**merged_into_issue_id:** `typing.Optional[str]` — Filter agent issues merged into this issue.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**merged_into_ticket_id:** `typing.Optional[str]` — Deprecated: use `merged_into_issue_id`.
     
 </dd>
 </dl>
@@ -15425,7 +16541,7 @@ client.conversational_ai.triage_tickets.list_for_workspace(
 </dl>
 </details>
 
-<details><summary><code>client.conversational_ai.triage_tickets.<a href="src/elevenlabs/conversational_ai/triage_tickets/client.py">create</a>(...) -> AgentConversationTicketResponseModel</code></summary>
+<details><summary><code>client.conversational_ai.triage_tickets.<a href="src/elevenlabs/conversational_ai/triage_tickets/client.py">create</a>(...) -> AgentIssueResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -15452,7 +16568,7 @@ Raise an issue about an agent's performance on a conversation, to work on with A
 <dd>
 
 ```python
-from elevenlabs import ElevenLabs
+from elevenlabs import ElevenLabs, CreateAgentIssueRequestModel
 from elevenlabs.environment import ElevenLabsEnvironment
 
 client = ElevenLabs(
@@ -15460,7 +16576,9 @@ client = ElevenLabs(
 )
 
 client.conversational_ai.triage_tickets.create(
-    conversation_id="conversation_id",
+    request=CreateAgentIssueRequestModel(
+        conversation_id="conversation_id",
+    ),
 )
 
 ```
@@ -15477,39 +16595,7 @@ client.conversational_ai.triage_tickets.create(
 <dl>
 <dd>
 
-**conversation_id:** `str` — Conversation this agent issue is about.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**title:** `typing.Optional[str]` — One-line headline shown in the issues list. Defaults to one derived from the comments, falling back to the conversation's summary title. Ignored when the comment is added to the conversation's open issue.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**qa_comment:** `typing.Optional[str]` — The problem this agent issue is about, covering the whole conversation rather than a single turn.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**turn_comments:** `typing.Optional[typing.List[TurnCommentRequestModel]]` — Optional turn-level comments on what went wrong.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**priority:** `typing.Optional[AgentConversationTicketPriority]` — How urgently the agent issue needs attention. If the conversation already has an open issue, it is raised to this priority when lower.
+**request:** `CreateAgentIssueRequestModel` — Agent issue to create.
     
 </dd>
 </dl>
@@ -15601,7 +16687,7 @@ client.conversational_ai.triage_tickets.list_assignable_users(
 </dl>
 </details>
 
-<details><summary><code>client.conversational_ai.triage_tickets.<a href="src/elevenlabs/conversational_ai/triage_tickets/client.py">get</a>(...) -> AgentConversationTicketResponseModel</code></summary>
+<details><summary><code>client.conversational_ai.triage_tickets.<a href="src/elevenlabs/conversational_ai/triage_tickets/client.py">get</a>(...) -> AgentIssueResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -15745,7 +16831,7 @@ client.conversational_ai.triage_tickets.delete(
 </dl>
 </details>
 
-<details><summary><code>client.conversational_ai.triage_tickets.<a href="src/elevenlabs/conversational_ai/triage_tickets/client.py">update</a>(...) -> AgentConversationTicketResponseModel</code></summary>
+<details><summary><code>client.conversational_ai.triage_tickets.<a href="src/elevenlabs/conversational_ai/triage_tickets/client.py">update</a>(...) -> AgentIssueResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -15772,7 +16858,7 @@ Update an agent issue's title, comment, status, priority, and/or assignee. Requi
 <dd>
 
 ```python
-from elevenlabs import ElevenLabs
+from elevenlabs import ElevenLabs, PatchAgentIssueRequestModel
 from elevenlabs.environment import ElevenLabsEnvironment
 
 client = ElevenLabs(
@@ -15781,6 +16867,7 @@ client = ElevenLabs(
 
 client.conversational_ai.triage_tickets.update(
     agentqa_ticket_id="agentqa_ticket_id",
+    request=PatchAgentIssueRequestModel(),
 )
 
 ```
@@ -15805,39 +16892,7 @@ client.conversational_ai.triage_tickets.update(
 <dl>
 <dd>
 
-**title:** `typing.Optional[str]` — If provided, updates the agent issue's title. Omit to leave unchanged.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**qa_comment:** `typing.Optional[str]` — If provided, updates the agent issue's description. Omit to leave unchanged.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**status:** `typing.Optional[AgentConversationTicketStatus]` — If provided, updates the agent issue's status. Omit to leave unchanged.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**assignee_user_id:** `typing.Optional[str]` — If provided, updates who is responsible for resolving this agent issue. Must be a workspace member with at least viewer access to the agent. Pass null to unassign. Omit to leave unchanged.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**priority:** `typing.Optional[AgentConversationTicketPriority]` — If provided, updates how urgently the agent issue needs attention. Pass null to clear it. Omit to leave unchanged.
+**request:** `PatchAgentIssueRequestModel` — Fields to update. Omit a field to leave it unchanged.
     
 </dd>
 </dl>
@@ -15857,7 +16912,7 @@ client.conversational_ai.triage_tickets.update(
 </dl>
 </details>
 
-<details><summary><code>client.conversational_ai.triage_tickets.<a href="src/elevenlabs/conversational_ai/triage_tickets/client.py">add_comment</a>(...) -> AgentConversationTicketResponseModel</code></summary>
+<details><summary><code>client.conversational_ai.triage_tickets.<a href="src/elevenlabs/conversational_ai/triage_tickets/client.py">add_comment</a>(...) -> AgentIssueResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -15884,7 +16939,7 @@ Append a comment discussing how to resolve the agent issue. Requires viewer acce
 <dd>
 
 ```python
-from elevenlabs import ElevenLabs
+from elevenlabs import ElevenLabs, AddIssueCommentRequestModel
 from elevenlabs.environment import ElevenLabsEnvironment
 
 client = ElevenLabs(
@@ -15893,7 +16948,9 @@ client = ElevenLabs(
 
 client.conversational_ai.triage_tickets.add_comment(
     agentqa_ticket_id="agentqa_ticket_id",
-    comment="comment",
+    request=AddIssueCommentRequestModel(
+        comment="comment",
+    ),
 )
 
 ```
@@ -15918,7 +16975,7 @@ client.conversational_ai.triage_tickets.add_comment(
 <dl>
 <dd>
 
-**comment:** `str` — A comment discussing how to resolve the agent issue.
+**request:** `AddIssueCommentRequestModel` — Comment to append.
     
 </dd>
 </dl>
@@ -15938,7 +16995,7 @@ client.conversational_ai.triage_tickets.add_comment(
 </dl>
 </details>
 
-<details><summary><code>client.conversational_ai.triage_tickets.<a href="src/elevenlabs/conversational_ai/triage_tickets/client.py">merge</a>(...) -> AgentConversationTicketResponseModel</code></summary>
+<details><summary><code>client.conversational_ai.triage_tickets.<a href="src/elevenlabs/conversational_ai/triage_tickets/client.py">merge</a>(...) -> AgentIssueResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -15965,7 +17022,7 @@ Merge other open issues of the same agent into this pending, in-progress, or res
 <dd>
 
 ```python
-from elevenlabs import ElevenLabs
+from elevenlabs import ElevenLabs, MergeAgentIssuesRequestModel
 from elevenlabs.environment import ElevenLabsEnvironment
 
 client = ElevenLabs(
@@ -15974,9 +17031,11 @@ client = ElevenLabs(
 
 client.conversational_ai.triage_tickets.merge(
     agentqa_ticket_id="agentqa_ticket_id",
-    source_ticket_ids=[
-        "source_ticket_ids"
-    ],
+    request=MergeAgentIssuesRequestModel(
+        source_issue_ids=[
+            "source_issue_ids"
+        ],
+    ),
 )
 
 ```
@@ -16001,7 +17060,7 @@ client.conversational_ai.triage_tickets.merge(
 <dl>
 <dd>
 
-**source_ticket_ids:** `typing.List[str]` — Open issues of the same agent to fold into this one. They are kept with status 'merged', pointing at this issue.
+**request:** `MergeAgentIssuesRequestModel` — Agent issues to merge into this one.
     
 </dd>
 </dl>
@@ -16021,7 +17080,7 @@ client.conversational_ai.triage_tickets.merge(
 </dl>
 </details>
 
-<details><summary><code>client.conversational_ai.triage_tickets.<a href="src/elevenlabs/conversational_ai/triage_tickets/client.py">add_turn_comment</a>(...) -> AgentConversationTicketResponseModel</code></summary>
+<details><summary><code>client.conversational_ai.triage_tickets.<a href="src/elevenlabs/conversational_ai/triage_tickets/client.py">add_turn_comment</a>(...) -> AgentIssueResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -16048,7 +17107,7 @@ Append a turn-level comment to an agent issue. Requires viewer access to the iss
 <dd>
 
 ```python
-from elevenlabs import ElevenLabs
+from elevenlabs import ElevenLabs, AddTurnCommentRequestModel
 from elevenlabs.environment import ElevenLabsEnvironment
 
 client = ElevenLabs(
@@ -16057,8 +17116,10 @@ client = ElevenLabs(
 
 client.conversational_ai.triage_tickets.add_turn_comment(
     agentqa_ticket_id="agentqa_ticket_id",
-    turn_index=1,
-    comment="comment",
+    request=AddTurnCommentRequestModel(
+        turn_index=1,
+        comment="comment",
+    ),
 )
 
 ```
@@ -16083,15 +17144,7 @@ client.conversational_ai.triage_tickets.add_turn_comment(
 <dl>
 <dd>
 
-**turn_index:** `int` — Zero-based index of the transcript turn this comment refers to.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**comment:** `str` — What went wrong at this turn.
+**request:** `AddTurnCommentRequestModel` — Turn-level comment to append.
     
 </dd>
 </dl>
@@ -20009,6 +21062,14 @@ client.conversational_ai.sip_trunk.outbound_call(
 <dd>
 
 **telephony_call_config:** `typing.Optional[TelephonyCallConfigInput]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**async:** `typing.Optional[bool]` — Return as soon as the call is dispatched, without waiting for it to be answered. The response then carries the `conversation_id` and `sip_call_id`; busy, no-answer and errors are reported on the conversation and through the `call_initiation_failure` webhook.
     
 </dd>
 </dl>
@@ -24929,7 +25990,15 @@ client.conversational_ai.agents.merge_proposals.create(
 <dl>
 <dd>
 
-**triage_ticket_id:** `typing.Optional[str]` — Issue of this agent that the merge_proposal resolves. Merging it resolves the issue if still open.
+**issue_id:** `typing.Optional[str]` — Issue of this agent that the merge_proposal resolves. Merging it resolves the issue if still open.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**triage_ticket_id:** `typing.Optional[str]` — Deprecated: use `issue_id`.
     
 </dd>
 </dl>
@@ -46832,6 +47901,22 @@ client.reception.workspaces.create(
 <dl>
 <dd>
 
+**business_country:** `typing.Optional[CountryCode]` — The country the business starts in, as a two-letter ISO 3166-1 code (`GB` for the United Kingdom, not `UK`). For a country Reception has a language for, the receptionist starts in its most common one unless `language` is given, and the business's own prices use the country's currency. A `phone_number` has to be from this country. The owner can change it in sign-up.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**language:** `typing.Optional[SupportedLang]` — The language the receptionist starts in, as one of Reception's language codes, such as `fr`, or `pt-br` for Brazilian Portuguese; not a locale like `fr-CA` or a name like `French`. Needs `business_country`. A language set by your default template takes precedence.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **charge_customer:** `typing.Optional[bool]` — Bill the workspace's own customer instead of the reseller: it checks out and sees its billing itself, and the reseller earns a commission. Only for a reseller on standard billing.
     
 </dd>
@@ -47526,6 +48611,436 @@ client.reception.tiers.list()
 </dl>
 </details>
 
+## Reception EmailBranding
+<details><summary><code>client.reception.email_branding.<a href="src/elevenlabs/reception/email_branding/client.py">get</a>() -> ResellerEmailBranding</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The language and colors of the emails sent for you
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.email_branding.get()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.email_branding.<a href="src/elevenlabs/reception/email_branding/client.py">update</a>(...) -> ResellerEmailBranding</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update the language and colors of the emails sent for you. Fields left out keep their stored values; send null to clear a color. The support email has its own route (PUT /reseller/support-email). Refused while branding is off, when every email is Reception's, in English.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.email_branding.update()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**brand_color:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**button_text_color:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**language:** `typing.Optional[ResellerEmailBrandingUpdateLanguage]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reception WelcomeEmail
+<details><summary><code>client.reception.welcome_email.<a href="src/elevenlabs/reception/welcome_email/client.py">get</a>(...) -> ResellerWelcomeEmailResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The welcome email sent to businesses you create for `language` (the current email language when left out), and whether it is the default
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.welcome_email.get(
+    language="en",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**language:** `typing.Optional[WelcomeEmailGetRequestLanguage]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.welcome_email.<a href="src/elevenlabs/reception/welcome_email/client.py">update</a>(...) -> ResellerWelcomeEmailResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Replace the welcome email sent to businesses you create, for `language` (the current email language when left out). Each language keeps its own text.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.welcome_email.update(
+    language="en",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**language:** `typing.Optional[WelcomeEmailUpdateRequestLanguage]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**details_table:** `typing.Optional[typing.List[BookingDetailRow]]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**subject:** `typing.Optional[typing.List[ResellerWelcomeCopyRequestSubjectItem]]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**heading:** `typing.Optional[typing.List[ResellerWelcomeCopyRequestHeadingItem]]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**greeting:** `typing.Optional[typing.List[ResellerWelcomeCopyRequestGreetingItem]]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**intro:** `typing.Optional[typing.List[ResellerWelcomeCopyRequestIntroItem]]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**body:** `typing.Optional[typing.List[ResellerWelcomeCopyRequestBodyItem]]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cta_label:** `typing.Optional[typing.List[ResellerWelcomeCopyRequestCtaLabelItem]]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**closing:** `typing.Optional[typing.List[ResellerWelcomeCopyRequestClosingItem]]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.welcome_email.<a href="src/elevenlabs/reception/welcome_email/client.py">reset</a>(...) -> ResellerWelcomeEmailResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Go back to the default welcome email for `language` (the current email language when left out)
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.welcome_email.reset(
+    language="en",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**language:** `typing.Optional[WelcomeEmailResetRequestLanguage]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Reception Billing
 <details><summary><code>client.reception.billing.<a href="src/elevenlabs/reception/billing/client.py">list_invoices</a>(...) -> ResellerInvoicesResponse</code></summary>
 <dl>
@@ -47726,6 +49241,254 @@ client.reception.billing.list_upcoming_payments()
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reception BulkOperations
+<details><summary><code>client.reception.bulk_operations.<a href="src/elevenlabs/reception/bulk_operations/client.py">list</a>(...) -> BulkOperationsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The reseller's bulk operations, newest first, without their rows.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.bulk_operations.list(
+    cursor="cursor",
+    page_size=1,
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**cursor:** `typing.Optional[str]` — Pagination cursor from previous response
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**page_size:** `typing.Optional[int]` — Number of bulk operations per page
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.bulk_operations.<a href="src/elevenlabs/reception/bulk_operations/client.py">create</a>(...) -> BulkOperationResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Run one operation over up to 250 rows. Every row is checked first; then the batch runs in the background. Poll it for each row's outcome. `provision_workspace` rows take the body of `POST /v1/reception/reseller/workspaces`, without `idempotency_key`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.bulk_operations.create(
+    operation="operation",
+    idempotency_key="idempotency_key",
+    rows=[
+        {
+            "key": "value"
+        }
+    ],
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**operation:** `str` — Which bulk operation each row runs.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**idempotency_key:** `str` — Client-generated key for this batch. Submitting the same key and rows again returns the batch already started; the same key with other rows gets 400 `idempotency_key_reused`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**rows:** `typing.List[typing.Dict[str, typing.Any]]` — Every row is checked before any runs: one invalid row refuses the batch with a 400 listing each row's problem.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.bulk_operations.<a href="src/elevenlabs/reception/bulk_operations/client.py">get</a>(...) -> BulkOperationResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+A bulk operation's status and every row's outcome.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.bulk_operations.get(
+    batch_id="batch_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**batch_id:** `str` — ID of the bulk operation.
+    
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -49335,7 +51098,7 @@ Email an invite to join the workspace. A pending invite takes a seat, so this is
 <dd>
 
 ```python
-from elevenlabs import ElevenLabs
+from elevenlabs import ElevenLabs, CreateTeamInviteRequest
 from elevenlabs.environment import ElevenLabsEnvironment
 
 client = ElevenLabs(
@@ -49344,7 +51107,9 @@ client = ElevenLabs(
 
 client.reception.team.invites.create(
     xi_workspace_id="xi-workspace-id",
-    email="sam@example.com",
+    request=CreateTeamInviteRequest(
+        email="sam@example.com",
+    ),
 )
 
 ```
@@ -49369,15 +51134,7 @@ client.reception.team.invites.create(
 <dl>
 <dd>
 
-**email:** `str` — The email address to invite.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**role:** `typing.Optional[CreateTeamInviteRequestRole]` — The role the invitee joins with: 'workspace_admin' or 'workspace_member'.
+**request:** `CreateTeamInviteRequest` 
     
 </dd>
 </dl>
@@ -49459,6 +51216,405 @@ client.reception.team.invites.cancel(
 <dd>
 
 **email:** `str` — Email address the pending invite was sent to.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reception Workspaces Team
+<details><summary><code>client.reception.workspaces.team.<a href="src/elevenlabs/reception/workspaces/team/client.py">get</a>(...) -> ReceptionResellerWorkspaceTeamResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The workspace's members, pending invites and team cap.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.workspaces.team.get(
+    workspace_id="3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**workspace_id:** `str` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.workspaces.team.<a href="src/elevenlabs/reception/workspaces/team/client.py">invite</a>(...) -> ReceptionResellerWorkspaceTeamResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Email an invite to join the workspace, within the plan's team limit. Returns the updated team.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs, CreateTeamInviteRequest
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.workspaces.team.invite(
+    workspace_id="3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93",
+    request=CreateTeamInviteRequest(
+        email="sam@example.com",
+    ),
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**workspace_id:** `str` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `CreateTeamInviteRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.workspaces.team.<a href="src/elevenlabs/reception/workspaces/team/client.py">resend_invite</a>(...) -> ReceptionResellerWorkspaceTeamResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Email a pending invite again. Returns the updated team.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.workspaces.team.resend_invite(
+    workspace_id="3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93",
+    email="email",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**workspace_id:** `str` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**email:** `str` — Email address the invite was sent to.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.workspaces.team.<a href="src/elevenlabs/reception/workspaces/team/client.py">revoke_invite</a>(...) -> ReceptionResellerWorkspaceTeamResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Cancel a pending invite, freeing its seat. Returns the updated team.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.workspaces.team.revoke_invite(
+    workspace_id="3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93",
+    email="email",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**workspace_id:** `str` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**email:** `str` — Email address the invite was sent to.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.workspaces.team.<a href="src/elevenlabs/reception/workspaces/team/client.py">remove_member</a>(...) -> ReceptionResellerWorkspaceTeamResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Remove a member from the workspace. Their seat goes to a suspended member, if any. Returns the updated team.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.workspaces.team.remove_member(
+    workspace_id="3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93",
+    user_id="user_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**workspace_id:** `str` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**user_id:** `str` — User ID of the member to remove
     
 </dd>
 </dl>
@@ -55392,6 +57548,87 @@ client.workspace.groups.search(
 </dl>
 </details>
 
+<details><summary><code>client.workspace.groups.<a href="src/elevenlabs/workspace/groups/client.py">update_usage_limit</a>(...) -> UpdateWorkspaceGroupUsageLimitResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Sets the monthly credit usage limit of a billing group, or removes it with `unlimited`. Requires admin access.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.workspace.groups.update_usage_limit(
+    group_id="group_id",
+    usage_limit="unlimited",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**group_id:** `str` — The ID of the target group.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**usage_limit:** `UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit` — Monthly credit usage limit shared by the billing group. Use `unlimited` to remove the limit.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Workspace Invites
 <details><summary><code>client.workspace.invites.<a href="src/elevenlabs/workspace/invites/client.py">create</a>(...) -> AddWorkspaceInviteResponseModel</code></summary>
 <dl>
@@ -55834,6 +58071,78 @@ client.workspace.members.update(
 </dl>
 </details>
 
+<details><summary><code>client.workspace.members.<a href="src/elevenlabs/workspace/members/client.py">get_usage_limit</a>(...) -> GetMemberUsageLimitResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the `usage_limits_manage` workspace permission.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.workspace.members.get_usage_limit(
+    user_id="user_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**user_id:** `str` — User ID of the target user.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.workspace.members.<a href="src/elevenlabs/workspace/members/client.py">update_usage_limit</a>(...) -> UpdateMemberUsageLimitResponseModel</code></summary>
 <dl>
 <dd>
@@ -55846,7 +58155,7 @@ client.workspace.members.update(
 <dl>
 <dd>
 
-Sets or clears the monthly credit usage limit of a workspace member or service account. This endpoint may only be called by workspace administrators.
+Sets or clears the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the `usage_limits_manage` workspace permission.
 </dd>
 </dl>
 </dd>

@@ -15,6 +15,11 @@ class DiarizedTranscript(UncheckedBaseModel):
     """
 
     message_type: typing.Optional[typing.Literal["diarized_transcript"]] = None
+    channel_index: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Zero-based audio channel index, present on multichannel sessions.
+    """
+
     segment_index: int = pydantic.Field()
     """
     The segment_index of the committed_transcript the words are of.

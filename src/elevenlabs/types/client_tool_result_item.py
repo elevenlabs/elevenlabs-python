@@ -6,6 +6,7 @@ import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.unchecked_base_model import UncheckedBaseModel
 from .client_tool_result_item_error_type import ClientToolResultItemErrorType
+from .file_content_part import FileContentPart
 
 
 class ClientToolResultItem(UncheckedBaseModel):
@@ -23,6 +24,11 @@ class ClientToolResultItem(UncheckedBaseModel):
     error_type: typing.Optional[ClientToolResultItemErrorType] = pydantic.Field(default=None)
     """
     Optional category for the failure reason. When set, `is_error` is treated as true. `user_rejected` is special-cased to mark the tool as not having been called.
+    """
+
+    files: typing.Optional[typing.List[FileContentPart]] = pydantic.Field(default=None)
+    """
+    Files that the tool returned, such as images, up to 5. The agent sees them with the tool result. They do not count toward the input size limit.
     """
 
     if IS_PYDANTIC_V2:

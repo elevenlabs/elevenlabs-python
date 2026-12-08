@@ -6,13 +6,14 @@ import typing
 
 import pydantic
 import typing_extensions
-from ..core.pydantic_utilities import IS_PYDANTIC_V2
+from ..core.pydantic_utilities import IS_PYDANTIC_V2, update_forward_refs
 from ..core.unchecked_base_model import UncheckedBaseModel, UnionMetadata
 from .agent_transfer_input import AgentTransferInput
 from .end_procedure_tool_config_procedures_value import EndProcedureToolConfigProceduresValue
 from .phone_number_transfer import PhoneNumberTransfer
 from .search_strategy import SearchStrategy
 from .start_procedure_tool_config_procedures_value import StartProcedureToolConfigProceduresValue
+from .state_update_input import StateUpdateInput
 from .transfer_rule_input import TransferRuleInput
 
 
@@ -157,6 +158,20 @@ class SystemToolConfigInputParams_TransferToNumber(UncheckedBaseModel):
             extra = pydantic.Extra.allow
 
 
+class SystemToolConfigInputParams_UpdateState(UncheckedBaseModel):
+    system_tool_type: typing.Literal["update_state"] = "update_state"
+    updates: typing.List[StateUpdateInput]
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
 class SystemToolConfigInputParams_VoicemailDetection(UncheckedBaseModel):
     system_tool_type: typing.Literal["voicemail_detection"] = "voicemail_detection"
     voicemail_message: typing.Optional[str] = None
@@ -183,7 +198,9 @@ SystemToolConfigInputParams = typing_extensions.Annotated[
         SystemToolConfigInputParams_StartProcedure,
         SystemToolConfigInputParams_TransferToAgent,
         SystemToolConfigInputParams_TransferToNumber,
+        SystemToolConfigInputParams_UpdateState,
         SystemToolConfigInputParams_VoicemailDetection,
     ],
     UnionMetadata(discriminant="system_tool_type"),
 ]
+update_forward_refs(SystemToolConfigInputParams_UpdateState)

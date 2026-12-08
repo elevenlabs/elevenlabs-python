@@ -39,6 +39,11 @@ class ReceptionProcedureResponse(UncheckedBaseModel):
     When the procedure was created, as a Unix timestamp in seconds.
     """
 
+    updated_at_unix: typing.Optional[UnixTimestamp] = pydantic.Field(default=None)
+    """
+    When the procedure was last edited, as a Unix timestamp in seconds; unset until its first edit.
+    """
+
     source_key: typing.Optional[str] = pydantic.Field(default=None)
     """
     Set when the procedure was copied from an integration's template; null for procedures you create.

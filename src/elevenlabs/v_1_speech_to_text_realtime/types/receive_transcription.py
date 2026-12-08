@@ -7,6 +7,8 @@ from ...types.committed_transcript_payload import CommittedTranscriptPayload
 from ...types.committed_transcript_with_timestamps_payload import CommittedTranscriptWithTimestampsPayload
 from ...types.diarized_transcript import DiarizedTranscript
 from ...types.edited_transcript import EditedTranscript
+from ...types.keyterms_update_rejected import KeytermsUpdateRejected
+from ...types.keyterms_updated import KeytermsUpdated
 from ...types.partial_transcript_payload import PartialTranscriptPayload
 from ...types.redacted_transcript import RedactedTranscript
 from ...types.scribe_auth_error_payload import ScribeAuthErrorPayload
@@ -40,6 +42,8 @@ ReceiveTranscription = typing.Union[
     RedactedTranscript,
     EditedTranscript,
     ScribeWarning,
+    KeytermsUpdated,
+    KeytermsUpdateRejected,
     ScribeErrorPayload,
     ScribeAuthErrorPayload,
     ScribeQuotaExceededErrorPayload,

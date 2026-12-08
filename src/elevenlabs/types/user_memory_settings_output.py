@@ -26,7 +26,7 @@ class UserMemorySettingsOutput(UncheckedBaseModel):
 
     identity_policy: typing.Optional[IdentityPolicyOutput] = pydantic.Field(default=None)
     """
-    Which end users memories recognize. By default only ids your backend sends; `provider_asserted` (platform-provided ids, matched only within the workspace) can be added. `unverified` and `challenge_verified` are not accepted. Whoever is recognized as a user hears what the agent remembers about them, so check identity as strongly as those memories require.
+    Which end users memories recognize. By default both ids your backend sends (`workspace_asserted`) and platform-provided ids (`provider_asserted`, such as a caller's phone number, matched only within the workspace). `challenge_verified` (users who pass an identity challenge) can be added. `unverified` is not accepted. Whoever is recognized as a user hears what the agent remembers about them, so check identity as strongly as those memories require. Platform accounts and phone numbers can be reassigned, so a new holder of one is recognized as the user who had it before. Remove `provider_asserted` to recognize only ids your backend sends.
     """
 
     if IS_PYDANTIC_V2:

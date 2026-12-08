@@ -26,6 +26,11 @@ class ProvisionResellerWorkspaceResponse(UncheckedBaseModel):
     The workspace pays for its own subscription, so its tier can't be assigned or changed here.
     """
 
+    can_delete: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether this workspace can be soft-deleted. Standard billing requires it to have no paid plan or ongoing Stripe subscription.
+    """
+
     has_payment_issue: typing.Optional[bool] = pydantic.Field(default=None)
     """
     A charge for this workspace is unpaid. Assigning or changing a tier is refused until it clears, so surface it rather than letting it fail.

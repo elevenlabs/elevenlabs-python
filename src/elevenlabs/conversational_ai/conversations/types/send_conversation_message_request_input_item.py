@@ -10,6 +10,7 @@ from ....core.pydantic_utilities import IS_PYDANTIC_V2
 from ....core.unchecked_base_model import UncheckedBaseModel, UnionMetadata
 from ....types.client_tool_result_item_error_type import ClientToolResultItemErrorType
 from ....types.contextual_update_placement import ContextualUpdatePlacement
+from ....types.file_content_part import FileContentPart
 from ....types.user_message_input_item_content_item import UserMessageInputItemContentItem
 
 
@@ -19,6 +20,7 @@ class SendConversationMessageRequestInputItem_ClientToolResult(UncheckedBaseMode
     result: str
     is_error: bool
     error_type: typing.Optional[ClientToolResultItemErrorType] = None
+    files: typing.Optional[typing.List[FileContentPart]] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

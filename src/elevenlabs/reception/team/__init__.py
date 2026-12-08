@@ -7,11 +7,9 @@ from importlib import import_module
 
 if typing.TYPE_CHECKING:
     from . import invites, members
-    from .invites import CreateTeamInviteRequestRole
     from .members import BodySmbUpdateTeamMemberRoleRole
 _dynamic_imports: typing.Dict[str, str] = {
     "BodySmbUpdateTeamMemberRoleRole": ".members",
-    "CreateTeamInviteRequestRole": ".invites",
     "invites": ".invites",
     "members": ".members",
 }
@@ -38,4 +36,4 @@ def __dir__():
     return sorted(lazy_attrs)
 
 
-__all__ = ["BodySmbUpdateTeamMemberRoleRole", "CreateTeamInviteRequestRole", "invites", "members"]
+__all__ = ["BodySmbUpdateTeamMemberRoleRole", "invites", "members"]

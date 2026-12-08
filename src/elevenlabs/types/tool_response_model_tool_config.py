@@ -189,4 +189,5 @@ update_forward_refs(
     ObjectJsonSchemaPropertyOutputAdditionalProperties=ObjectJsonSchemaPropertyOutputAdditionalProperties,
     ObjectJsonSchemaPropertyOutputPropertiesValue=ObjectJsonSchemaPropertyOutputPropertiesValue,
 )
+update_forward_refs(ToolResponseModelToolConfig_System)
 update_forward_refs(ToolResponseModelToolConfig_Webhook)

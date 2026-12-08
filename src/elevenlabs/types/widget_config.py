@@ -15,6 +15,7 @@ from .widget_feedback_mode import WidgetFeedbackMode
 from .widget_language_preset import WidgetLanguagePreset
 from .widget_layout import WidgetLayout
 from .widget_placement import WidgetPlacement
+from .widget_start_collapsed import WidgetStartCollapsed
 from .widget_styles import WidgetStyles
 from .widget_text_contents import WidgetTextContents
 
@@ -208,6 +209,11 @@ class WidgetConfig(UncheckedBaseModel):
     dismissible: typing.Optional[bool] = pydantic.Field(default=None)
     """
     Whether the widget can be dismissed by the user
+    """
+
+    start_collapsed: typing.Optional[WidgetStartCollapsed] = pydantic.Field(default=None)
+    """
+    Whether the launcher starts as just the agent's logo: never, on screens under 768px wide, or always
     """
 
     show_agent_status: typing.Optional[bool] = pydantic.Field(default=None)

@@ -10,6 +10,10 @@ from ..core.unchecked_base_model import UncheckedBaseModel
 class ScribeInvalidRequestError(UncheckedBaseModel):
     message_type: typing.Literal["invalid_request"] = "invalid_request"
     error: str
+    channel_index: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Zero-based audio channel index, present on multichannel sessions.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

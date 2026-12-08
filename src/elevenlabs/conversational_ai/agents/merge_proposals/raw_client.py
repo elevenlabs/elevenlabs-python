@@ -124,6 +124,7 @@ class RawMergeProposalsClient:
         title: str,
         description: typing.Optional[str] = OMIT,
         requested_reviewer_user_ids: typing.Optional[typing.Sequence[str]] = OMIT,
+        issue_id: typing.Optional[str] = OMIT,
         triage_ticket_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[CreateAgentMergeProposalResponseModel]:
@@ -150,8 +151,11 @@ class RawMergeProposalsClient:
         requested_reviewer_user_ids : typing.Optional[typing.Sequence[str]]
             User IDs to request a review from.
 
-        triage_ticket_id : typing.Optional[str]
+        issue_id : typing.Optional[str]
             Issue of this agent that the merge_proposal resolves. Merging it resolves the issue if still open.
+
+        triage_ticket_id : typing.Optional[str]
+            Deprecated: use `issue_id`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -170,6 +174,7 @@ class RawMergeProposalsClient:
                 "title": title,
                 "description": description,
                 "requested_reviewer_user_ids": requested_reviewer_user_ids,
+                "issue_id": issue_id,
                 "triage_ticket_id": triage_ticket_id,
             },
             headers={
@@ -681,6 +686,7 @@ class AsyncRawMergeProposalsClient:
         title: str,
         description: typing.Optional[str] = OMIT,
         requested_reviewer_user_ids: typing.Optional[typing.Sequence[str]] = OMIT,
+        issue_id: typing.Optional[str] = OMIT,
         triage_ticket_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[CreateAgentMergeProposalResponseModel]:
@@ -707,8 +713,11 @@ class AsyncRawMergeProposalsClient:
         requested_reviewer_user_ids : typing.Optional[typing.Sequence[str]]
             User IDs to request a review from.
 
-        triage_ticket_id : typing.Optional[str]
+        issue_id : typing.Optional[str]
             Issue of this agent that the merge_proposal resolves. Merging it resolves the issue if still open.
+
+        triage_ticket_id : typing.Optional[str]
+            Deprecated: use `issue_id`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -727,6 +736,7 @@ class AsyncRawMergeProposalsClient:
                 "title": title,
                 "description": description,
                 "requested_reviewer_user_ids": requested_reviewer_user_ids,
+                "issue_id": issue_id,
                 "triage_ticket_id": triage_ticket_id,
             },
             headers={

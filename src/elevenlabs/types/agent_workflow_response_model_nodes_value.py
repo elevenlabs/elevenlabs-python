@@ -32,6 +32,7 @@ from .workflow_tool_locator import WorkflowToolLocator
 
 class AgentWorkflowResponseModelNodesValue_End(UncheckedBaseModel):
     type: typing.Literal["end"] = "end"
+    label: typing.Optional[str] = None
     position: PositionOutput
     edge_order: typing.List[str]
     outcome: WorkflowEndNodeOutcome
@@ -48,13 +49,13 @@ class AgentWorkflowResponseModelNodesValue_End(UncheckedBaseModel):
 
 class AgentWorkflowResponseModelNodesValue_OverrideAgent(UncheckedBaseModel):
     type: typing.Literal["override_agent"] = "override_agent"
+    label: typing.Optional[str] = None
     position: PositionOutput
     edge_order: typing.List[str]
     conversation_config: ConversationalConfigApiModelWorkflowOverrideOutput
     additional_prompt: str
     additional_knowledge_base: typing.List[KnowledgeBaseLocator]
     additional_tool_ids: typing.List[str]
-    label: str
     entry_behavior: EntryBehavior
     allow_interruptions_on_entry: bool
 
@@ -76,6 +77,7 @@ class AgentWorkflowResponseModelNodesValue_PhoneNumber(UncheckedBaseModel):
     sip_refer_play_dialtone: bool
     uui: typing.Optional[UuiTransferConfig] = None
     post_dial_digits: typing.Optional[WorkflowPhoneNumberNodeModelOutputPostDialDigits] = None
+    label: typing.Optional[str] = None
     position: PositionOutput
     edge_order: typing.List[str]
     provider_configs: typing.List[WorkflowPhoneNumberNodeModelOutputProviderConfigsItem]
@@ -92,13 +94,13 @@ class AgentWorkflowResponseModelNodesValue_PhoneNumber(UncheckedBaseModel):
 
 class AgentWorkflowResponseModelNodesValue_Say(UncheckedBaseModel):
     type: typing.Literal["say"] = "say"
+    label: str
     position: PositionOutput
     edge_order: typing.List[str]
     conversation_config: ConversationalConfigApiModelWorkflowOverrideOutput
     additional_prompt: str
     additional_knowledge_base: typing.List[KnowledgeBaseLocator]
     additional_tool_ids: typing.List[str]
-    label: str
     message: WorkflowSayNodeModelOutputMessage
     wait_for_speech_completion: bool
     wait_for_user_response: bool
@@ -115,6 +117,7 @@ class AgentWorkflowResponseModelNodesValue_Say(UncheckedBaseModel):
 
 class AgentWorkflowResponseModelNodesValue_StandaloneAgent(UncheckedBaseModel):
     type: typing.Literal["standalone_agent"] = "standalone_agent"
+    label: typing.Optional[str] = None
     position: PositionOutput
     edge_order: typing.List[str]
     agent_id: typing.Optional[str] = None
@@ -138,6 +141,7 @@ class AgentWorkflowResponseModelNodesValue_StandaloneAgent(UncheckedBaseModel):
 
 class AgentWorkflowResponseModelNodesValue_Start(UncheckedBaseModel):
     type: typing.Literal["start"] = "start"
+    label: typing.Optional[str] = None
     position: PositionOutput
     edge_order: typing.List[str]
 
@@ -153,6 +157,7 @@ class AgentWorkflowResponseModelNodesValue_Start(UncheckedBaseModel):
 
 class AgentWorkflowResponseModelNodesValue_StartProcedure(UncheckedBaseModel):
     type: typing.Literal["start_procedure"] = "start_procedure"
+    label: typing.Optional[str] = None
     position: PositionOutput
     edge_order: typing.List[str]
     procedure_id: str
@@ -169,6 +174,7 @@ class AgentWorkflowResponseModelNodesValue_StartProcedure(UncheckedBaseModel):
 
 class AgentWorkflowResponseModelNodesValue_Tool(UncheckedBaseModel):
     type: typing.Literal["tool"] = "tool"
+    label: typing.Optional[str] = None
     position: PositionOutput
     edge_order: typing.List[str]
     tools: typing.List[WorkflowToolLocator]
@@ -185,9 +191,9 @@ class AgentWorkflowResponseModelNodesValue_Tool(UncheckedBaseModel):
 
 class AgentWorkflowResponseModelNodesValue_UpdateState(UncheckedBaseModel):
     type: typing.Literal["update_state"] = "update_state"
+    label: str
     position: PositionOutput
     edge_order: typing.List[str]
-    label: str
     updates: typing.List[WorkflowStateUpdateOutput]
 
     if IS_PYDANTIC_V2:

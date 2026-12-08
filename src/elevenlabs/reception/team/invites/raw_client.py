@@ -8,10 +8,11 @@ from ....core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ....core.http_response import AsyncHttpResponse, HttpResponse
 from ....core.parse_error import ParsingError
 from ....core.request_options import RequestOptions
+from ....core.serialization import convert_and_respect_annotation_metadata
 from ....core.unchecked_base_model import construct_type
 from ....errors.unprocessable_entity_error import UnprocessableEntityError
+from ....types.create_team_invite_request import CreateTeamInviteRequest
 from ....types.reception_team_invite_response import ReceptionTeamInviteResponse
-from .types.create_team_invite_request_role import CreateTeamInviteRequestRole
 from pydantic import ValidationError
 
 # this is used as the default value for optional parameters
@@ -83,8 +84,7 @@ class RawInvitesClient:
         self,
         *,
         xi_workspace_id: str,
-        email: str,
-        role: typing.Optional[CreateTeamInviteRequestRole] = OMIT,
+        request: CreateTeamInviteRequest,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[typing.Dict[str, str]]:
         """
@@ -95,11 +95,7 @@ class RawInvitesClient:
         xi_workspace_id : str
             The customer workspace a reseller's API key acts on.
 
-        email : str
-            The email address to invite.
-
-        role : typing.Optional[CreateTeamInviteRequestRole]
-            The role the invitee joins with: 'workspace_admin' or 'workspace_member'.
+        request : CreateTeamInviteRequest
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -112,10 +108,9 @@ class RawInvitesClient:
         _response = self._client_wrapper.httpx_client.request(
             "v1/reception/team/invites",
             method="POST",
-            json={
-                "email": email,
-                "role": role,
-            },
+            json=convert_and_respect_annotation_metadata(
+                object_=request, annotation=CreateTeamInviteRequest, direction="write"
+            ),
             headers={
                 "content-type": "application/json",
                 "xi-workspace-id": str(xi_workspace_id) if xi_workspace_id is not None else None,
@@ -284,8 +279,7 @@ class AsyncRawInvitesClient:
         self,
         *,
         xi_workspace_id: str,
-        email: str,
-        role: typing.Optional[CreateTeamInviteRequestRole] = OMIT,
+        request: CreateTeamInviteRequest,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[typing.Dict[str, str]]:
         """
@@ -296,11 +290,7 @@ class AsyncRawInvitesClient:
         xi_workspace_id : str
             The customer workspace a reseller's API key acts on.
 
-        email : str
-            The email address to invite.
-
-        role : typing.Optional[CreateTeamInviteRequestRole]
-            The role the invitee joins with: 'workspace_admin' or 'workspace_member'.
+        request : CreateTeamInviteRequest
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -313,10 +303,9 @@ class AsyncRawInvitesClient:
         _response = await self._client_wrapper.httpx_client.request(
             "v1/reception/team/invites",
             method="POST",
-            json={
-                "email": email,
-                "role": role,
-            },
+            json=convert_and_respect_annotation_metadata(
+                object_=request, annotation=CreateTeamInviteRequest, direction="write"
+            ),
             headers={
                 "content-type": "application/json",
                 "xi-workspace-id": str(xi_workspace_id) if xi_workspace_id is not None else None,

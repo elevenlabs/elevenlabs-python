@@ -28,6 +28,7 @@ class SpeechToTextChunkResponseModelEditedTranscript_Error(UncheckedBaseModel):
 class SpeechToTextChunkResponseModelEditedTranscript_Transcript(UncheckedBaseModel):
     kind: typing.Literal["transcript"] = "transcript"
     message_type: typing.Optional[str] = None
+    channel_index: typing.Optional[int] = None
     text: str
     edited_text: str
 

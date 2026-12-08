@@ -9,6 +9,7 @@ if typing.TYPE_CHECKING:
     from .account_change_activity_id import AccountChangeActivityId
     from .actor_model import ActorModel
     from .add_chapter_response_model import AddChapterResponseModel
+    from .add_issue_comment_request_model import AddIssueCommentRequestModel
     from .add_knowledge_base_response_model import AddKnowledgeBaseResponseModel
     from .add_leads_response import AddLeadsResponse
     from .add_project_request import AddProjectRequest
@@ -18,6 +19,7 @@ if typing.TYPE_CHECKING:
         AddPronunciationDictionaryResponseModelPermissionOnResource,
     )
     from .add_sharing_voice_request import AddSharingVoiceRequest
+    from .add_turn_comment_request_model import AddTurnCommentRequestModel
     from .add_voice_ivc_response_model import AddVoiceIvcResponseModel
     from .add_voice_response_model import AddVoiceResponseModel
     from .add_voice_to_user_voice_collection_response_model import AddVoiceToUserVoiceCollectionResponseModel
@@ -62,11 +64,6 @@ if typing.TYPE_CHECKING:
     from .agent_config_override_config import AgentConfigOverrideConfig
     from .agent_config_override_input import AgentConfigOverrideInput
     from .agent_config_override_output import AgentConfigOverrideOutput
-    from .agent_conversation_ticket_priority import AgentConversationTicketPriority
-    from .agent_conversation_ticket_response_model import AgentConversationTicketResponseModel
-    from .agent_conversation_ticket_sort_by import AgentConversationTicketSortBy
-    from .agent_conversation_ticket_source import AgentConversationTicketSource
-    from .agent_conversation_ticket_status import AgentConversationTicketStatus
     from .agent_definition_source import AgentDefinitionSource
     from .agent_deployment_history_item import AgentDeploymentHistoryItem
     from .agent_deployment_percentage_strategy import AgentDeploymentPercentageStrategy
@@ -76,6 +73,11 @@ if typing.TYPE_CHECKING:
     from .agent_deployment_source import AgentDeploymentSource
     from .agent_failure_response_example import AgentFailureResponseExample
     from .agent_hold_audio_config import AgentHoldAudioConfig
+    from .agent_issue_priority import AgentIssuePriority
+    from .agent_issue_response_model import AgentIssueResponseModel
+    from .agent_issue_sort_by import AgentIssueSortBy
+    from .agent_issue_source import AgentIssueSource
+    from .agent_issue_status import AgentIssueStatus
     from .agent_knowledge_base_rag_chunk_response_model import AgentKnowledgeBaseRagChunkResponseModel
     from .agent_knowledge_base_rag_document_response_model import AgentKnowledgeBaseRagDocumentResponseModel
     from .agent_knowledge_base_rag_listing_entry_response_model import AgentKnowledgeBaseRagListingEntryResponseModel
@@ -106,6 +108,8 @@ if typing.TYPE_CHECKING:
     from .agent_response_attachment import AgentResponseAttachment
     from .agent_response_client_event import AgentResponseClientEvent
     from .agent_response_client_event_data import AgentResponseClientEventData
+    from .agent_response_metadata_client_event_data import AgentResponseMetadataClientEventData
+    from .agent_response_metadata_streamed_event import AgentResponseMetadataStreamedEvent
     from .agent_response_payload import AgentResponsePayload
     from .agent_response_type import AgentResponseType
     from .agent_rule import AgentRule
@@ -121,6 +125,8 @@ if typing.TYPE_CHECKING:
     from .agent_tool_request_client_event_data import AgentToolRequestClientEventData
     from .agent_tool_request_streamed_event import AgentToolRequestStreamedEvent
     from .agent_tool_response_client_event_data import AgentToolResponseClientEventData
+    from .agent_tool_response_full_payload_client_event_data import AgentToolResponseFullPayloadClientEventData
+    from .agent_tool_response_full_payload_streamed_event import AgentToolResponseFullPayloadStreamedEvent
     from .agent_tool_response_status import AgentToolResponseStatus
     from .agent_tool_response_streamed_event import AgentToolResponseStreamedEvent
     from .agent_topic_response_model import AgentTopicResponseModel
@@ -214,6 +220,7 @@ if typing.TYPE_CHECKING:
     from .analysis_running_total import AnalysisRunningTotal
     from .analysis_scope import AnalysisScope
     from .analysis_type import AnalysisType
+    from .answer_knowledge_gap_params import AnswerKnowledgeGapParams
     from .any_of_json_schema_property_input import AnyOfJsonSchemaPropertyInput
     from .any_of_json_schema_property_output import AnyOfJsonSchemaPropertyOutput
     from .api_integration_o_auth_2_auth_code_response import ApiIntegrationOAuth2AuthCodeResponse
@@ -438,6 +445,17 @@ if typing.TYPE_CHECKING:
     from .behavior_override import BehaviorOverride
     from .billing_period import BillingPeriod
     from .binary_scoring import BinaryScoring
+    from .booking_detail_row import BookingDetailRow
+    from .booking_detail_row_label_item import (
+        BookingDetailRowLabelItem,
+        BookingDetailRowLabelItem_Placeholder,
+        BookingDetailRowLabelItem_Text,
+    )
+    from .booking_detail_row_value_item import (
+        BookingDetailRowValueItem,
+        BookingDetailRowValueItem_Placeholder,
+        BookingDetailRowValueItem_Text,
+    )
     from .boolean_schema import BooleanSchema
     from .branch_protection_status import BranchProtectionStatus
     from .branch_sync_status import BranchSyncStatus
@@ -447,6 +465,14 @@ if typing.TYPE_CHECKING:
     from .built_in_tools_output import BuiltInToolsOutput
     from .built_in_tools_workflow_override_input import BuiltInToolsWorkflowOverrideInput
     from .built_in_tools_workflow_override_output import BuiltInToolsWorkflowOverrideOutput
+    from .bulk_operation_counts import BulkOperationCounts
+    from .bulk_operation_error import BulkOperationError
+    from .bulk_operation_response import BulkOperationResponse
+    from .bulk_operation_row_response import BulkOperationRowResponse
+    from .bulk_operation_status import BulkOperationStatus
+    from .bulk_operation_summary import BulkOperationSummary
+    from .bulk_operations_response import BulkOperationsResponse
+    from .bulk_row_status import BulkRowStatus
     from .bytedance_seedance_25_request import BytedanceSeedance25Request
     from .bytedance_seedance_25_request_aspect_ratio import BytedanceSeedance25RequestAspectRatio
     from .bytedance_seedance_25_request_resolution import BytedanceSeedance25RequestResolution
@@ -610,6 +636,8 @@ if typing.TYPE_CHECKING:
     )
     from .content_threshold_guardrail import ContentThresholdGuardrail
     from .content_threshold_guardrail_threshold import ContentThresholdGuardrailThreshold
+    from .context_usage_client_event import ContextUsageClientEvent
+    from .context_usage_client_event_data import ContextUsageClientEventData
     from .contextual_update_info import ContextualUpdateInfo
     from .contextual_update_input_item import ContextualUpdateInputItem
     from .contextual_update_placement import ContextualUpdatePlacement
@@ -732,6 +760,8 @@ if typing.TYPE_CHECKING:
         ConversationHistoryTranscriptSystemToolResultCommonModelInputResult_TransferToNumberExotelSuccess,
         ConversationHistoryTranscriptSystemToolResultCommonModelInputResult_TransferToNumberSipSuccess,
         ConversationHistoryTranscriptSystemToolResultCommonModelInputResult_TransferToNumberTwilioSuccess,
+        ConversationHistoryTranscriptSystemToolResultCommonModelInputResult_UpdateStateError,
+        ConversationHistoryTranscriptSystemToolResultCommonModelInputResult_UpdateStateSuccess,
         ConversationHistoryTranscriptSystemToolResultCommonModelInputResult_VoicemailDetectionSuccess,
     )
     from .conversation_history_transcript_system_tool_result_common_model_output import (
@@ -759,6 +789,8 @@ if typing.TYPE_CHECKING:
         ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult_TransferToNumberExotelSuccess,
         ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult_TransferToNumberSipSuccess,
         ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult_TransferToNumberTwilioSuccess,
+        ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult_UpdateStateError,
+        ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult_UpdateStateSuccess,
         ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult_VoicemailDetectionSuccess,
     )
     from .conversation_history_transcript_tool_call_api_integration_webhook_details_input import (
@@ -849,6 +881,7 @@ if typing.TYPE_CHECKING:
     from .crawl_type import CrawlType
     from .create_agent_branch_response_model import CreateAgentBranchResponseModel
     from .create_agent_conversation_response import CreateAgentConversationResponse
+    from .create_agent_issue_request_model import CreateAgentIssueRequestModel
     from .create_agent_merge_proposal_response_model import CreateAgentMergeProposalResponseModel
     from .create_agent_procedure_params import CreateAgentProcedureParams
     from .create_agent_response_model import CreateAgentResponseModel
@@ -869,6 +902,7 @@ if typing.TYPE_CHECKING:
     from .create_exotel_phone_number_request import CreateExotelPhoneNumberRequest
     from .create_holiday_params import CreateHolidayParams
     from .create_location_params import CreateLocationParams
+    from .create_manual_issue_request_model import CreateManualIssueRequestModel
     from .create_mtls_auth_request import CreateMtlsAuthRequest
     from .create_o_auth_2_client_creds_request import CreateOAuth2ClientCredsRequest
     from .create_o_auth_2_jwt_request import CreateOAuth2JwtRequest
@@ -895,6 +929,8 @@ if typing.TYPE_CHECKING:
     from .create_sip_trunk_phone_number_request import CreateSipTrunkPhoneNumberRequest
     from .create_staff_params import CreateStaffParams
     from .create_string_environment_variable_request import CreateStringEnvironmentVariableRequest
+    from .create_team_invite_request import CreateTeamInviteRequest
+    from .create_team_invite_request_role import CreateTeamInviteRequestRole
     from .create_ticket_message_response import CreateTicketMessageResponse
     from .create_tool_call_unit_test_request import CreateToolCallUnitTestRequest
     from .create_transcript_request import CreateTranscriptRequest
@@ -1229,8 +1265,8 @@ if typing.TYPE_CHECKING:
     from .generation_reference import GenerationReference
     from .generation_source_context import GenerationSourceContext
     from .get_agent_config_params import GetAgentConfigParams
-    from .get_agent_conversation_tickets_page_response_model import GetAgentConversationTicketsPageResponseModel
     from .get_agent_embed_response_model import GetAgentEmbedResponseModel
+    from .get_agent_issues_page_response_model import GetAgentIssuesPageResponseModel
     from .get_agent_knowledgebase_size_response_model import GetAgentKnowledgebaseSizeResponseModel
     from .get_agent_link_response_model import GetAgentLinkResponseModel
     from .get_agent_response_model import GetAgentResponseModel
@@ -1276,6 +1312,7 @@ if typing.TYPE_CHECKING:
         GetConvAiDashboardSettingsResponseModelChartsItem_DataCollection,
     )
     from .get_conv_ai_settings_response_model import GetConvAiSettingsResponseModel
+    from .get_conversation_details_params import GetConversationDetailsParams
     from .get_conversation_response_model import GetConversationResponseModel
     from .get_conversation_response_model_status import GetConversationResponseModelStatus
     from .get_conversation_summary_response_model import GetConversationSummaryResponseModel
@@ -1329,6 +1366,7 @@ if typing.TYPE_CHECKING:
     from .get_knowledge_base_url_response_model import GetKnowledgeBaseUrlResponseModel
     from .get_library_voices_response import GetLibraryVoicesResponse
     from .get_live_count_response import GetLiveCountResponse
+    from .get_member_usage_limit_response_model import GetMemberUsageLimitResponseModel
     from .get_or_create_rag_index_request_model import GetOrCreateRagIndexRequestModel
     from .get_order_by_confirmation_number_params import GetOrderByConfirmationNumberParams
     from .get_phone_number_exotel_response_model import GetPhoneNumberExotelResponseModel
@@ -1448,6 +1486,16 @@ if typing.TYPE_CHECKING:
     from .gpt_image_25_sunburst_request_background import GptImage25SunburstRequestBackground
     from .gpt_image_25_sunburst_request_quality import GptImage25SunburstRequestQuality
     from .gpt_image_25_sunburst_request_resolution import GptImage25SunburstRequestResolution
+    from .gpt_image_26_flare_request import GptImage26FlareRequest
+    from .gpt_image_26_flare_request_aspect_ratio import GptImage26FlareRequestAspectRatio
+    from .gpt_image_26_flare_request_background import GptImage26FlareRequestBackground
+    from .gpt_image_26_flare_request_quality import GptImage26FlareRequestQuality
+    from .gpt_image_26_flare_request_resolution import GptImage26FlareRequestResolution
+    from .gpt_image_26_sunburst_request import GptImage26SunburstRequest
+    from .gpt_image_26_sunburst_request_aspect_ratio import GptImage26SunburstRequestAspectRatio
+    from .gpt_image_26_sunburst_request_background import GptImage26SunburstRequestBackground
+    from .gpt_image_26_sunburst_request_quality import GptImage26SunburstRequestQuality
+    from .gpt_image_26_sunburst_request_resolution import GptImage26SunburstRequestResolution
     from .gpt_image_2_request import GptImage2Request
     from .gpt_image_2_request_aspect_ratio import GptImage2RequestAspectRatio
     from .gpt_image_2_request_quality import GptImage2RequestQuality
@@ -1493,6 +1541,8 @@ if typing.TYPE_CHECKING:
         ImageGenerationRequest_GptImage2,
         ImageGenerationRequest_GptImage25Flare,
         ImageGenerationRequest_GptImage25Sunburst,
+        ImageGenerationRequest_GptImage26Flare,
+        ImageGenerationRequest_GptImage26Sunburst,
     )
     from .image_reference import (
         ImageReference,
@@ -1526,9 +1576,17 @@ if typing.TYPE_CHECKING:
     from .invoice_response import InvoiceResponse
     from .invoice_response_payment_intent_status import InvoiceResponsePaymentIntentStatus
     from .invoice_response_payment_intent_statusses_item import InvoiceResponsePaymentIntentStatussesItem
+    from .issue_comment_response_model import IssueCommentResponseModel
+    from .issue_priority_change_response_model import IssuePriorityChangeResponseModel
+    from .issue_search_match_field import IssueSearchMatchField
+    from .issue_search_match_response_model import IssueSearchMatchResponseModel
+    from .issue_status_change_response_model import IssueStatusChangeResponseModel
     from .item_id import ItemId
     from .kb_external_sync_job import KbExternalSyncJob
     from .keep_context_alive import KeepContextAlive
+    from .keyterms_update_rejected import KeytermsUpdateRejected
+    from .keyterms_update_rejected_reason import KeytermsUpdateRejectedReason
+    from .keyterms_updated import KeytermsUpdated
     from .knowledge_base_bulk_delete_successful_response_model import KnowledgeBaseBulkDeleteSuccessfulResponseModel
     from .knowledge_base_content_search_response_model import KnowledgeBaseContentSearchResponseModel
     from .knowledge_base_content_search_result import KnowledgeBaseContentSearchResult
@@ -1617,8 +1675,10 @@ if typing.TYPE_CHECKING:
     from .list_customer_facing_agents_params import ListCustomerFacingAgentsParams
     from .list_group_sessions_params import ListGroupSessionsParams
     from .list_holidays_params import ListHolidaysParams
+    from .list_knowledge_gaps_params import ListKnowledgeGapsParams
     from .list_locations_params import ListLocationsParams
     from .list_mcp_tools_response_model import ListMcpToolsResponseModel
+    from .list_new_activity_params import ListNewActivityParams
     from .list_orders_response import ListOrdersResponse
     from .list_procedures_response_model import ListProceduresResponseModel
     from .list_products_params import ListProductsParams
@@ -1655,6 +1715,7 @@ if typing.TYPE_CHECKING:
     from .lock_reason import LockReason
     from .manual_verification_file_response import ManualVerificationFileResponse
     from .manual_verification_response import ManualVerificationResponse
+    from .mark_activity_read_params import MarkActivityReadParams
     from .match_anything_parameter_evaluation_strategy import MatchAnythingParameterEvaluationStrategy
     from .mcp_approval_policy import McpApprovalPolicy
     from .mcp_approved_tool_definition import McpApprovedToolDefinition
@@ -1683,6 +1744,18 @@ if typing.TYPE_CHECKING:
     from .mcp_tool_approval_policy import McpToolApprovalPolicy
     from .mcp_tool_approval_state import McpToolApprovalState
     from .mcp_tool_approval_status import McpToolApprovalStatus
+    from .mcp_tool_call_client_event import McpToolCallClientEvent
+    from .mcp_tool_call_client_event_awaiting_approval_data import McpToolCallClientEventAwaitingApprovalData
+    from .mcp_tool_call_client_event_failure_data import McpToolCallClientEventFailureData
+    from .mcp_tool_call_client_event_loading_data import McpToolCallClientEventLoadingData
+    from .mcp_tool_call_client_event_mcp_tool_call import (
+        McpToolCallClientEventMcpToolCall,
+        McpToolCallClientEventMcpToolCall_AwaitingApproval,
+        McpToolCallClientEventMcpToolCall_Failure,
+        McpToolCallClientEventMcpToolCall_Loading,
+        McpToolCallClientEventMcpToolCall_Success,
+    )
+    from .mcp_tool_call_client_event_success_data import McpToolCallClientEventSuccessData
     from .mcp_tool_config_output import McpToolConfigOutput
     from .mcp_tool_config_output_input_overrides_value import (
         McpToolConfigOutputInputOverridesValue,
@@ -1724,6 +1797,7 @@ if typing.TYPE_CHECKING:
         MediaGenerationResponse_Pending,
     )
     from .media_id import MediaId
+    from .merge_agent_issues_request_model import MergeAgentIssuesRequestModel
     from .merge_preview_response_model import MergePreviewResponseModel
     from .merge_preview_response_model_phone_numbers_item import (
         MergePreviewResponseModelPhoneNumbersItem,
@@ -1889,6 +1963,7 @@ if typing.TYPE_CHECKING:
     from .paginated_result_ticket_tag_response import PaginatedResultTicketTagResponse
     from .paired_languages_response import PairedLanguagesResponse
     from .partial_transcript_payload import PartialTranscriptPayload
+    from .patch_agent_issue_request_model import PatchAgentIssueRequestModel
     from .patch_workspace_webhook_response_model import PatchWorkspaceWebhookResponseModel
     from .pause_all_campaigns_response import PauseAllCampaignsResponse
     from .pdf_export_options import PdfExportOptions
@@ -1933,6 +2008,7 @@ if typing.TYPE_CHECKING:
     from .phone_voice_config_input import PhoneVoiceConfigInput
     from .phone_voice_config_output import PhoneVoiceConfigOutput
     from .ping_payload import PingPayload
+    from .placeholder_block import PlaceholderBlock
     from .plain_platform_metadata import PlainPlatformMetadata
     from .platform_category import PlatformCategory
     from .platform_category_usage import PlatformCategoryUsage
@@ -2154,6 +2230,7 @@ if typing.TYPE_CHECKING:
     from .reception_product import ReceptionProduct
     from .reception_pronunciation_rule import ReceptionPronunciationRule
     from .reception_pronunciation_rules_response import ReceptionPronunciationRulesResponse
+    from .reception_reseller_workspace_team_response import ReceptionResellerWorkspaceTeamResponse
     from .reception_service import ReceptionService
     from .reception_service_kind import ReceptionServiceKind
     from .reception_service_promotion import ReceptionServicePromotion
@@ -2193,6 +2270,8 @@ if typing.TYPE_CHECKING:
     from .request_pvc_manual_verification_response_model import RequestPvcManualVerificationResponseModel
     from .required_constraint import RequiredConstraint
     from .required_constraints import RequiredConstraints
+    from .reseller_email_branding import ResellerEmailBranding
+    from .reseller_email_branding_language import ResellerEmailBrandingLanguage
     from .reseller_invoice_detail import ResellerInvoiceDetail
     from .reseller_invoice_line import ResellerInvoiceLine
     from .reseller_invoice_line_kind import ResellerInvoiceLineKind
@@ -2204,6 +2283,44 @@ if typing.TYPE_CHECKING:
     from .reseller_tier_response_currency import ResellerTierResponseCurrency
     from .reseller_upcoming_payment import ResellerUpcomingPayment
     from .reseller_upcoming_payments_response import ResellerUpcomingPaymentsResponse
+    from .reseller_welcome_copy import ResellerWelcomeCopy
+    from .reseller_welcome_copy_body_item import (
+        ResellerWelcomeCopyBodyItem,
+        ResellerWelcomeCopyBodyItem_Placeholder,
+        ResellerWelcomeCopyBodyItem_Text,
+    )
+    from .reseller_welcome_copy_closing_item import (
+        ResellerWelcomeCopyClosingItem,
+        ResellerWelcomeCopyClosingItem_Placeholder,
+        ResellerWelcomeCopyClosingItem_Text,
+    )
+    from .reseller_welcome_copy_cta_label_item import (
+        ResellerWelcomeCopyCtaLabelItem,
+        ResellerWelcomeCopyCtaLabelItem_Placeholder,
+        ResellerWelcomeCopyCtaLabelItem_Text,
+    )
+    from .reseller_welcome_copy_greeting_item import (
+        ResellerWelcomeCopyGreetingItem,
+        ResellerWelcomeCopyGreetingItem_Placeholder,
+        ResellerWelcomeCopyGreetingItem_Text,
+    )
+    from .reseller_welcome_copy_heading_item import (
+        ResellerWelcomeCopyHeadingItem,
+        ResellerWelcomeCopyHeadingItem_Placeholder,
+        ResellerWelcomeCopyHeadingItem_Text,
+    )
+    from .reseller_welcome_copy_intro_item import (
+        ResellerWelcomeCopyIntroItem,
+        ResellerWelcomeCopyIntroItem_Placeholder,
+        ResellerWelcomeCopyIntroItem_Text,
+    )
+    from .reseller_welcome_copy_subject_item import (
+        ResellerWelcomeCopySubjectItem,
+        ResellerWelcomeCopySubjectItem_Placeholder,
+        ResellerWelcomeCopySubjectItem_Text,
+    )
+    from .reseller_welcome_email_response import ResellerWelcomeEmailResponse
+    from .reseller_welcome_email_response_language import ResellerWelcomeEmailResponseLanguage
     from .reseller_workspace_onboarding_response import ResellerWorkspaceOnboardingResponse
     from .reseller_workspace_sort import ResellerWorkspaceSort
     from .reseller_workspace_subscription import ResellerWorkspaceSubscription
@@ -2444,9 +2561,13 @@ if typing.TYPE_CHECKING:
         StreamEnvelopeEvent_AgentChatResponsePart,
         StreamEnvelopeEvent_AgentReasoningResponsePart,
         StreamEnvelopeEvent_AgentResponse,
+        StreamEnvelopeEvent_AgentResponseMetadata,
         StreamEnvelopeEvent_AgentToolRequest,
         StreamEnvelopeEvent_AgentToolResponse,
+        StreamEnvelopeEvent_AgentToolResponseFullPayload,
         StreamEnvelopeEvent_ClientToolCall,
+        StreamEnvelopeEvent_ContextUsage,
+        StreamEnvelopeEvent_McpToolCall,
         StreamEnvelopeEvent_StreamEnded,
     )
     from .streaming_audio_chunk_with_timestamps_and_voice_segments_response_model import (
@@ -2526,6 +2647,7 @@ if typing.TYPE_CHECKING:
         SystemToolConfigInputParams_StartProcedure,
         SystemToolConfigInputParams_TransferToAgent,
         SystemToolConfigInputParams_TransferToNumber,
+        SystemToolConfigInputParams_UpdateState,
         SystemToolConfigInputParams_VoicemailDetection,
     )
     from .system_tool_config_output import SystemToolConfigOutput
@@ -2541,6 +2663,7 @@ if typing.TYPE_CHECKING:
         SystemToolConfigOutputParams_StartProcedure,
         SystemToolConfigOutputParams_TransferToAgent,
         SystemToolConfigOutputParams_TransferToNumber,
+        SystemToolConfigOutputParams_UpdateState,
         SystemToolConfigOutputParams_VoicemailDetection,
     )
     from .team_invite_outcome import TeamInviteOutcome
@@ -2611,6 +2734,7 @@ if typing.TYPE_CHECKING:
     from .test_tool_result_model import TestToolResultModel
     from .test_type import TestType
     from .tests_feature_usage_common_model import TestsFeatureUsageCommonModel
+    from .text_block import TextBlock
     from .text_content_part import TextContentPart
     from .text_normalisation_type import TextNormalisationType
     from .text_output_item import TextOutputItem
@@ -2661,7 +2785,6 @@ if typing.TYPE_CHECKING:
         TicketAssigneeChangedEventResponseBefore_AiAgent,
         TicketAssigneeChangedEventResponseBefore_HumanAgent,
     )
-    from .ticket_comment_response_model import TicketCommentResponseModel
     from .ticket_created_event_response import TicketCreatedEventResponse
     from .ticket_created_event_response_author import (
         TicketCreatedEventResponseAuthor,
@@ -2710,7 +2833,6 @@ if typing.TYPE_CHECKING:
         TicketMessageEventResponseAuthor_Requester,
     )
     from .ticket_priority import TicketPriority
-    from .ticket_priority_change_response_model import TicketPriorityChangeResponseModel
     from .ticket_priority_changed_event_response import TicketPriorityChangedEventResponse
     from .ticket_priority_changed_event_response_author import (
         TicketPriorityChangedEventResponseAuthor,
@@ -2723,8 +2845,6 @@ if typing.TYPE_CHECKING:
     from .ticket_requester_by_slack_request import TicketRequesterBySlackRequest
     from .ticket_requester_by_user_id_request import TicketRequesterByUserIdRequest
     from .ticket_requester_response import TicketRequesterResponse
-    from .ticket_search_match_field import TicketSearchMatchField
-    from .ticket_search_match_response_model import TicketSearchMatchResponseModel
     from .ticket_secondary_assignee_changed_event_response import TicketSecondaryAssigneeChangedEventResponse
     from .ticket_secondary_assignee_changed_event_response_after import (
         TicketSecondaryAssigneeChangedEventResponseAfter,
@@ -2749,7 +2869,6 @@ if typing.TYPE_CHECKING:
     from .ticket_sla_summary_response import TicketSlaSummaryResponse
     from .ticket_sort_by import TicketSortBy
     from .ticket_status import TicketStatus
-    from .ticket_status_change_response_model import TicketStatusChangeResponseModel
     from .ticket_status_changed_event_response import TicketStatusChangedEventResponse
     from .ticket_status_changed_event_response_author import (
         TicketStatusChangedEventResponseAuthor,
@@ -3040,6 +3159,7 @@ if typing.TYPE_CHECKING:
     from .update_document_chunking_override_response_model import UpdateDocumentChunkingOverrideResponseModel
     from .update_group_session_seats_params import UpdateGroupSessionSeatsParams
     from .update_holiday_params import UpdateHolidayParams
+    from .update_keyterms import UpdateKeyterms
     from .update_location_params import UpdateLocationParams
     from .update_member_usage_limit_response_model import UpdateMemberUsageLimitResponseModel
     from .update_o_auth_2_client_creds_request import UpdateOAuth2ClientCredsRequest
@@ -3057,8 +3177,15 @@ if typing.TYPE_CHECKING:
     from .update_service_params import UpdateServiceParams
     from .update_simulation_test_request import UpdateSimulationTestRequest
     from .update_staff_params import UpdateStaffParams
+    from .update_state_tool_config_input import UpdateStateToolConfigInput
+    from .update_state_tool_config_output import UpdateStateToolConfigOutput
+    from .update_state_tool_error_model_input import UpdateStateToolErrorModelInput
+    from .update_state_tool_error_model_output import UpdateStateToolErrorModelOutput
+    from .update_state_tool_success_model_input import UpdateStateToolSuccessModelInput
+    from .update_state_tool_success_model_output import UpdateStateToolSuccessModelOutput
     from .update_tool_call_unit_test_request import UpdateToolCallUnitTestRequest
     from .update_transfer_rule_params import UpdateTransferRuleParams
+    from .update_workspace_group_usage_limit_response_model import UpdateWorkspaceGroupUsageLimitResponseModel
     from .update_workspace_member_response_model import UpdateWorkspaceMemberResponseModel
     from .upsert_order_item_request import UpsertOrderItemRequest
     from .upsert_order_item_response import UpsertOrderItemResponse
@@ -3198,6 +3325,7 @@ if typing.TYPE_CHECKING:
     from .webhook_usage_type import WebhookUsageType
     from .websocket_tts_client_message_multi import WebsocketTtsClientMessageMulti
     from .websocket_tts_server_message_multi import WebsocketTtsServerMessageMulti
+    from .welcome_email_preview import WelcomeEmailPreview
     from .whats_app_account_type import WhatsAppAccountType
     from .whats_app_auth_response import WhatsAppAuthResponse
     from .whats_app_call_permission_request import WhatsAppCallPermissionRequest
@@ -3261,6 +3389,7 @@ if typing.TYPE_CHECKING:
     from .widget_language_preset_response import WidgetLanguagePresetResponse
     from .widget_layout import WidgetLayout
     from .widget_placement import WidgetPlacement
+    from .widget_start_collapsed import WidgetStartCollapsed
     from .widget_styles import WidgetStyles
     from .widget_terms_translation import WidgetTermsTranslation
     from .widget_text_contents import WidgetTextContents
@@ -3459,6 +3588,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AccountChangeActivityId": ".account_change_activity_id",
     "ActorModel": ".actor_model",
     "AddChapterResponseModel": ".add_chapter_response_model",
+    "AddIssueCommentRequestModel": ".add_issue_comment_request_model",
     "AddKnowledgeBaseResponseModel": ".add_knowledge_base_response_model",
     "AddLeadsResponse": ".add_leads_response",
     "AddProjectRequest": ".add_project_request",
@@ -3466,6 +3596,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AddPronunciationDictionaryResponseModel": ".add_pronunciation_dictionary_response_model",
     "AddPronunciationDictionaryResponseModelPermissionOnResource": ".add_pronunciation_dictionary_response_model_permission_on_resource",
     "AddSharingVoiceRequest": ".add_sharing_voice_request",
+    "AddTurnCommentRequestModel": ".add_turn_comment_request_model",
     "AddVoiceIvcResponseModel": ".add_voice_ivc_response_model",
     "AddVoiceResponseModel": ".add_voice_response_model",
     "AddVoiceToUserVoiceCollectionResponseModel": ".add_voice_to_user_voice_collection_response_model",
@@ -3502,11 +3633,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AgentConfigOverrideConfig": ".agent_config_override_config",
     "AgentConfigOverrideInput": ".agent_config_override_input",
     "AgentConfigOverrideOutput": ".agent_config_override_output",
-    "AgentConversationTicketPriority": ".agent_conversation_ticket_priority",
-    "AgentConversationTicketResponseModel": ".agent_conversation_ticket_response_model",
-    "AgentConversationTicketSortBy": ".agent_conversation_ticket_sort_by",
-    "AgentConversationTicketSource": ".agent_conversation_ticket_source",
-    "AgentConversationTicketStatus": ".agent_conversation_ticket_status",
     "AgentDefinitionSource": ".agent_definition_source",
     "AgentDeploymentHistoryItem": ".agent_deployment_history_item",
     "AgentDeploymentPercentageStrategy": ".agent_deployment_percentage_strategy",
@@ -3516,6 +3642,11 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AgentDeploymentSource": ".agent_deployment_source",
     "AgentFailureResponseExample": ".agent_failure_response_example",
     "AgentHoldAudioConfig": ".agent_hold_audio_config",
+    "AgentIssuePriority": ".agent_issue_priority",
+    "AgentIssueResponseModel": ".agent_issue_response_model",
+    "AgentIssueSortBy": ".agent_issue_sort_by",
+    "AgentIssueSource": ".agent_issue_source",
+    "AgentIssueStatus": ".agent_issue_status",
     "AgentKnowledgeBaseRagChunkResponseModel": ".agent_knowledge_base_rag_chunk_response_model",
     "AgentKnowledgeBaseRagDocumentResponseModel": ".agent_knowledge_base_rag_document_response_model",
     "AgentKnowledgeBaseRagListingEntryResponseModel": ".agent_knowledge_base_rag_listing_entry_response_model",
@@ -3544,6 +3675,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AgentResponseAttachment": ".agent_response_attachment",
     "AgentResponseClientEvent": ".agent_response_client_event",
     "AgentResponseClientEventData": ".agent_response_client_event_data",
+    "AgentResponseMetadataClientEventData": ".agent_response_metadata_client_event_data",
+    "AgentResponseMetadataStreamedEvent": ".agent_response_metadata_streamed_event",
     "AgentResponsePayload": ".agent_response_payload",
     "AgentResponseType": ".agent_response_type",
     "AgentRule": ".agent_rule",
@@ -3559,6 +3692,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AgentToolRequestClientEventData": ".agent_tool_request_client_event_data",
     "AgentToolRequestStreamedEvent": ".agent_tool_request_streamed_event",
     "AgentToolResponseClientEventData": ".agent_tool_response_client_event_data",
+    "AgentToolResponseFullPayloadClientEventData": ".agent_tool_response_full_payload_client_event_data",
+    "AgentToolResponseFullPayloadStreamedEvent": ".agent_tool_response_full_payload_streamed_event",
     "AgentToolResponseStatus": ".agent_tool_response_status",
     "AgentToolResponseStreamedEvent": ".agent_tool_response_streamed_event",
     "AgentTopicResponseModel": ".agent_topic_response_model",
@@ -3638,6 +3773,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AnalysisRunningTotal": ".analysis_running_total",
     "AnalysisScope": ".analysis_scope",
     "AnalysisType": ".analysis_type",
+    "AnswerKnowledgeGapParams": ".answer_knowledge_gap_params",
     "AnyOfJsonSchemaPropertyInput": ".any_of_json_schema_property_input",
     "AnyOfJsonSchemaPropertyOutput": ".any_of_json_schema_property_output",
     "ApiIntegrationOAuth2AuthCodeResponse": ".api_integration_o_auth_2_auth_code_response",
@@ -3838,6 +3974,13 @@ _dynamic_imports: typing.Dict[str, str] = {
     "BehaviorOverride": ".behavior_override",
     "BillingPeriod": ".billing_period",
     "BinaryScoring": ".binary_scoring",
+    "BookingDetailRow": ".booking_detail_row",
+    "BookingDetailRowLabelItem": ".booking_detail_row_label_item",
+    "BookingDetailRowLabelItem_Placeholder": ".booking_detail_row_label_item",
+    "BookingDetailRowLabelItem_Text": ".booking_detail_row_label_item",
+    "BookingDetailRowValueItem": ".booking_detail_row_value_item",
+    "BookingDetailRowValueItem_Placeholder": ".booking_detail_row_value_item",
+    "BookingDetailRowValueItem_Text": ".booking_detail_row_value_item",
     "BooleanSchema": ".boolean_schema",
     "BranchProtectionStatus": ".branch_protection_status",
     "BranchSyncStatus": ".branch_sync_status",
@@ -3847,6 +3990,14 @@ _dynamic_imports: typing.Dict[str, str] = {
     "BuiltInToolsOutput": ".built_in_tools_output",
     "BuiltInToolsWorkflowOverrideInput": ".built_in_tools_workflow_override_input",
     "BuiltInToolsWorkflowOverrideOutput": ".built_in_tools_workflow_override_output",
+    "BulkOperationCounts": ".bulk_operation_counts",
+    "BulkOperationError": ".bulk_operation_error",
+    "BulkOperationResponse": ".bulk_operation_response",
+    "BulkOperationRowResponse": ".bulk_operation_row_response",
+    "BulkOperationStatus": ".bulk_operation_status",
+    "BulkOperationSummary": ".bulk_operation_summary",
+    "BulkOperationsResponse": ".bulk_operations_response",
+    "BulkRowStatus": ".bulk_row_status",
     "BytedanceSeedance25Request": ".bytedance_seedance_25_request",
     "BytedanceSeedance25RequestAspectRatio": ".bytedance_seedance_25_request_aspect_ratio",
     "BytedanceSeedance25RequestResolution": ".bytedance_seedance_25_request_resolution",
@@ -4000,6 +4151,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ContentSchema_Voice": ".content_schema",
     "ContentThresholdGuardrail": ".content_threshold_guardrail",
     "ContentThresholdGuardrailThreshold": ".content_threshold_guardrail_threshold",
+    "ContextUsageClientEvent": ".context_usage_client_event",
+    "ContextUsageClientEventData": ".context_usage_client_event_data",
     "ContextualUpdateInfo": ".contextual_update_info",
     "ContextualUpdateInputItem": ".contextual_update_input_item",
     "ContextualUpdatePlacement": ".contextual_update_placement",
@@ -4089,6 +4242,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ConversationHistoryTranscriptSystemToolResultCommonModelInputResult_TransferToNumberExotelSuccess": ".conversation_history_transcript_system_tool_result_common_model_input_result",
     "ConversationHistoryTranscriptSystemToolResultCommonModelInputResult_TransferToNumberSipSuccess": ".conversation_history_transcript_system_tool_result_common_model_input_result",
     "ConversationHistoryTranscriptSystemToolResultCommonModelInputResult_TransferToNumberTwilioSuccess": ".conversation_history_transcript_system_tool_result_common_model_input_result",
+    "ConversationHistoryTranscriptSystemToolResultCommonModelInputResult_UpdateStateError": ".conversation_history_transcript_system_tool_result_common_model_input_result",
+    "ConversationHistoryTranscriptSystemToolResultCommonModelInputResult_UpdateStateSuccess": ".conversation_history_transcript_system_tool_result_common_model_input_result",
     "ConversationHistoryTranscriptSystemToolResultCommonModelInputResult_VoicemailDetectionSuccess": ".conversation_history_transcript_system_tool_result_common_model_input_result",
     "ConversationHistoryTranscriptSystemToolResultCommonModelOutput": ".conversation_history_transcript_system_tool_result_common_model_output",
     "ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult": ".conversation_history_transcript_system_tool_result_common_model_output_result",
@@ -4112,6 +4267,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult_TransferToNumberExotelSuccess": ".conversation_history_transcript_system_tool_result_common_model_output_result",
     "ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult_TransferToNumberSipSuccess": ".conversation_history_transcript_system_tool_result_common_model_output_result",
     "ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult_TransferToNumberTwilioSuccess": ".conversation_history_transcript_system_tool_result_common_model_output_result",
+    "ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult_UpdateStateError": ".conversation_history_transcript_system_tool_result_common_model_output_result",
+    "ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult_UpdateStateSuccess": ".conversation_history_transcript_system_tool_result_common_model_output_result",
     "ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult_VoicemailDetectionSuccess": ".conversation_history_transcript_system_tool_result_common_model_output_result",
     "ConversationHistoryTranscriptToolCallApiIntegrationWebhookDetailsInput": ".conversation_history_transcript_tool_call_api_integration_webhook_details_input",
     "ConversationHistoryTranscriptToolCallApiIntegrationWebhookDetailsOutput": ".conversation_history_transcript_tool_call_api_integration_webhook_details_output",
@@ -4173,6 +4330,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CrawlType": ".crawl_type",
     "CreateAgentBranchResponseModel": ".create_agent_branch_response_model",
     "CreateAgentConversationResponse": ".create_agent_conversation_response",
+    "CreateAgentIssueRequestModel": ".create_agent_issue_request_model",
     "CreateAgentMergeProposalResponseModel": ".create_agent_merge_proposal_response_model",
     "CreateAgentProcedureParams": ".create_agent_procedure_params",
     "CreateAgentResponseModel": ".create_agent_response_model",
@@ -4193,6 +4351,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateExotelPhoneNumberRequest": ".create_exotel_phone_number_request",
     "CreateHolidayParams": ".create_holiday_params",
     "CreateLocationParams": ".create_location_params",
+    "CreateManualIssueRequestModel": ".create_manual_issue_request_model",
     "CreateMtlsAuthRequest": ".create_mtls_auth_request",
     "CreateOAuth2ClientCredsRequest": ".create_o_auth_2_client_creds_request",
     "CreateOAuth2JwtRequest": ".create_o_auth_2_jwt_request",
@@ -4219,6 +4378,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateSipTrunkPhoneNumberRequest": ".create_sip_trunk_phone_number_request",
     "CreateStaffParams": ".create_staff_params",
     "CreateStringEnvironmentVariableRequest": ".create_string_environment_variable_request",
+    "CreateTeamInviteRequest": ".create_team_invite_request",
+    "CreateTeamInviteRequestRole": ".create_team_invite_request_role",
     "CreateTicketMessageResponse": ".create_ticket_message_response",
     "CreateToolCallUnitTestRequest": ".create_tool_call_unit_test_request",
     "CreateTranscriptRequest": ".create_transcript_request",
@@ -4535,8 +4696,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "GenerationReference": ".generation_reference",
     "GenerationSourceContext": ".generation_source_context",
     "GetAgentConfigParams": ".get_agent_config_params",
-    "GetAgentConversationTicketsPageResponseModel": ".get_agent_conversation_tickets_page_response_model",
     "GetAgentEmbedResponseModel": ".get_agent_embed_response_model",
+    "GetAgentIssuesPageResponseModel": ".get_agent_issues_page_response_model",
     "GetAgentKnowledgebaseSizeResponseModel": ".get_agent_knowledgebase_size_response_model",
     "GetAgentLinkResponseModel": ".get_agent_link_response_model",
     "GetAgentResponseModel": ".get_agent_response_model",
@@ -4574,6 +4735,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "GetConvAiDashboardSettingsResponseModelChartsItem_Criteria": ".get_conv_ai_dashboard_settings_response_model_charts_item",
     "GetConvAiDashboardSettingsResponseModelChartsItem_DataCollection": ".get_conv_ai_dashboard_settings_response_model_charts_item",
     "GetConvAiSettingsResponseModel": ".get_conv_ai_settings_response_model",
+    "GetConversationDetailsParams": ".get_conversation_details_params",
     "GetConversationResponseModel": ".get_conversation_response_model",
     "GetConversationResponseModelStatus": ".get_conversation_response_model_status",
     "GetConversationSummaryResponseModel": ".get_conversation_summary_response_model",
@@ -4615,6 +4777,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "GetKnowledgeBaseUrlResponseModel": ".get_knowledge_base_url_response_model",
     "GetLibraryVoicesResponse": ".get_library_voices_response",
     "GetLiveCountResponse": ".get_live_count_response",
+    "GetMemberUsageLimitResponseModel": ".get_member_usage_limit_response_model",
     "GetOrCreateRagIndexRequestModel": ".get_or_create_rag_index_request_model",
     "GetOrderByConfirmationNumberParams": ".get_order_by_confirmation_number_params",
     "GetPhoneNumberExotelResponseModel": ".get_phone_number_exotel_response_model",
@@ -4708,6 +4871,16 @@ _dynamic_imports: typing.Dict[str, str] = {
     "GptImage25SunburstRequestBackground": ".gpt_image_25_sunburst_request_background",
     "GptImage25SunburstRequestQuality": ".gpt_image_25_sunburst_request_quality",
     "GptImage25SunburstRequestResolution": ".gpt_image_25_sunburst_request_resolution",
+    "GptImage26FlareRequest": ".gpt_image_26_flare_request",
+    "GptImage26FlareRequestAspectRatio": ".gpt_image_26_flare_request_aspect_ratio",
+    "GptImage26FlareRequestBackground": ".gpt_image_26_flare_request_background",
+    "GptImage26FlareRequestQuality": ".gpt_image_26_flare_request_quality",
+    "GptImage26FlareRequestResolution": ".gpt_image_26_flare_request_resolution",
+    "GptImage26SunburstRequest": ".gpt_image_26_sunburst_request",
+    "GptImage26SunburstRequestAspectRatio": ".gpt_image_26_sunburst_request_aspect_ratio",
+    "GptImage26SunburstRequestBackground": ".gpt_image_26_sunburst_request_background",
+    "GptImage26SunburstRequestQuality": ".gpt_image_26_sunburst_request_quality",
+    "GptImage26SunburstRequestResolution": ".gpt_image_26_sunburst_request_resolution",
     "GptImage2Request": ".gpt_image_2_request",
     "GptImage2RequestAspectRatio": ".gpt_image_2_request_aspect_ratio",
     "GptImage2RequestQuality": ".gpt_image_2_request_quality",
@@ -4752,6 +4925,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ImageGenerationRequest_GptImage2": ".image_generation_request",
     "ImageGenerationRequest_GptImage25Flare": ".image_generation_request",
     "ImageGenerationRequest_GptImage25Sunburst": ".image_generation_request",
+    "ImageGenerationRequest_GptImage26Flare": ".image_generation_request",
+    "ImageGenerationRequest_GptImage26Sunburst": ".image_generation_request",
     "ImageReference": ".image_reference",
     "ImageReference_Asset": ".image_reference",
     "ImageReference_Generation": ".image_reference",
@@ -4782,9 +4957,17 @@ _dynamic_imports: typing.Dict[str, str] = {
     "InvoiceResponse": ".invoice_response",
     "InvoiceResponsePaymentIntentStatus": ".invoice_response_payment_intent_status",
     "InvoiceResponsePaymentIntentStatussesItem": ".invoice_response_payment_intent_statusses_item",
+    "IssueCommentResponseModel": ".issue_comment_response_model",
+    "IssuePriorityChangeResponseModel": ".issue_priority_change_response_model",
+    "IssueSearchMatchField": ".issue_search_match_field",
+    "IssueSearchMatchResponseModel": ".issue_search_match_response_model",
+    "IssueStatusChangeResponseModel": ".issue_status_change_response_model",
     "ItemId": ".item_id",
     "KbExternalSyncJob": ".kb_external_sync_job",
     "KeepContextAlive": ".keep_context_alive",
+    "KeytermsUpdateRejected": ".keyterms_update_rejected",
+    "KeytermsUpdateRejectedReason": ".keyterms_update_rejected_reason",
+    "KeytermsUpdated": ".keyterms_updated",
     "KnowledgeBaseBulkDeleteSuccessfulResponseModel": ".knowledge_base_bulk_delete_successful_response_model",
     "KnowledgeBaseContentSearchResponseModel": ".knowledge_base_content_search_response_model",
     "KnowledgeBaseContentSearchResult": ".knowledge_base_content_search_result",
@@ -4867,8 +5050,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListCustomerFacingAgentsParams": ".list_customer_facing_agents_params",
     "ListGroupSessionsParams": ".list_group_sessions_params",
     "ListHolidaysParams": ".list_holidays_params",
+    "ListKnowledgeGapsParams": ".list_knowledge_gaps_params",
     "ListLocationsParams": ".list_locations_params",
     "ListMcpToolsResponseModel": ".list_mcp_tools_response_model",
+    "ListNewActivityParams": ".list_new_activity_params",
     "ListOrdersResponse": ".list_orders_response",
     "ListProceduresResponseModel": ".list_procedures_response_model",
     "ListProductsParams": ".list_products_params",
@@ -4905,6 +5090,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "LockReason": ".lock_reason",
     "ManualVerificationFileResponse": ".manual_verification_file_response",
     "ManualVerificationResponse": ".manual_verification_response",
+    "MarkActivityReadParams": ".mark_activity_read_params",
     "MatchAnythingParameterEvaluationStrategy": ".match_anything_parameter_evaluation_strategy",
     "McpApprovalPolicy": ".mcp_approval_policy",
     "McpApprovedToolDefinition": ".mcp_approved_tool_definition",
@@ -4931,6 +5117,16 @@ _dynamic_imports: typing.Dict[str, str] = {
     "McpToolApprovalPolicy": ".mcp_tool_approval_policy",
     "McpToolApprovalState": ".mcp_tool_approval_state",
     "McpToolApprovalStatus": ".mcp_tool_approval_status",
+    "McpToolCallClientEvent": ".mcp_tool_call_client_event",
+    "McpToolCallClientEventAwaitingApprovalData": ".mcp_tool_call_client_event_awaiting_approval_data",
+    "McpToolCallClientEventFailureData": ".mcp_tool_call_client_event_failure_data",
+    "McpToolCallClientEventLoadingData": ".mcp_tool_call_client_event_loading_data",
+    "McpToolCallClientEventMcpToolCall": ".mcp_tool_call_client_event_mcp_tool_call",
+    "McpToolCallClientEventMcpToolCall_AwaitingApproval": ".mcp_tool_call_client_event_mcp_tool_call",
+    "McpToolCallClientEventMcpToolCall_Failure": ".mcp_tool_call_client_event_mcp_tool_call",
+    "McpToolCallClientEventMcpToolCall_Loading": ".mcp_tool_call_client_event_mcp_tool_call",
+    "McpToolCallClientEventMcpToolCall_Success": ".mcp_tool_call_client_event_mcp_tool_call",
+    "McpToolCallClientEventSuccessData": ".mcp_tool_call_client_event_success_data",
     "McpToolConfigOutput": ".mcp_tool_config_output",
     "McpToolConfigOutputInputOverridesValue": ".mcp_tool_config_output_input_overrides_value",
     "McpToolConfigOutputInputOverridesValue_Constant": ".mcp_tool_config_output_input_overrides_value",
@@ -4964,6 +5160,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "MediaGenerationResponse_Generating": ".media_generation_response",
     "MediaGenerationResponse_Pending": ".media_generation_response",
     "MediaId": ".media_id",
+    "MergeAgentIssuesRequestModel": ".merge_agent_issues_request_model",
     "MergePreviewResponseModel": ".merge_preview_response_model",
     "MergePreviewResponseModelPhoneNumbersItem": ".merge_preview_response_model_phone_numbers_item",
     "MergePreviewResponseModelPhoneNumbersItem_Exotel": ".merge_preview_response_model_phone_numbers_item",
@@ -5113,6 +5310,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PaginatedResultTicketTagResponse": ".paginated_result_ticket_tag_response",
     "PairedLanguagesResponse": ".paired_languages_response",
     "PartialTranscriptPayload": ".partial_transcript_payload",
+    "PatchAgentIssueRequestModel": ".patch_agent_issue_request_model",
     "PatchWorkspaceWebhookResponseModel": ".patch_workspace_webhook_response_model",
     "PauseAllCampaignsResponse": ".pause_all_campaigns_response",
     "PdfExportOptions": ".pdf_export_options",
@@ -5151,6 +5349,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PhoneVoiceConfigInput": ".phone_voice_config_input",
     "PhoneVoiceConfigOutput": ".phone_voice_config_output",
     "PingPayload": ".ping_payload",
+    "PlaceholderBlock": ".placeholder_block",
     "PlainPlatformMetadata": ".plain_platform_metadata",
     "PlatformCategory": ".platform_category",
     "PlatformCategoryUsage": ".platform_category_usage",
@@ -5346,6 +5545,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ReceptionProduct": ".reception_product",
     "ReceptionPronunciationRule": ".reception_pronunciation_rule",
     "ReceptionPronunciationRulesResponse": ".reception_pronunciation_rules_response",
+    "ReceptionResellerWorkspaceTeamResponse": ".reception_reseller_workspace_team_response",
     "ReceptionService": ".reception_service",
     "ReceptionServiceKind": ".reception_service_kind",
     "ReceptionServicePromotion": ".reception_service_promotion",
@@ -5385,6 +5585,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "RequestPvcManualVerificationResponseModel": ".request_pvc_manual_verification_response_model",
     "RequiredConstraint": ".required_constraint",
     "RequiredConstraints": ".required_constraints",
+    "ResellerEmailBranding": ".reseller_email_branding",
+    "ResellerEmailBrandingLanguage": ".reseller_email_branding_language",
     "ResellerInvoiceDetail": ".reseller_invoice_detail",
     "ResellerInvoiceLine": ".reseller_invoice_line",
     "ResellerInvoiceLineKind": ".reseller_invoice_line_kind",
@@ -5396,6 +5598,30 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ResellerTierResponseCurrency": ".reseller_tier_response_currency",
     "ResellerUpcomingPayment": ".reseller_upcoming_payment",
     "ResellerUpcomingPaymentsResponse": ".reseller_upcoming_payments_response",
+    "ResellerWelcomeCopy": ".reseller_welcome_copy",
+    "ResellerWelcomeCopyBodyItem": ".reseller_welcome_copy_body_item",
+    "ResellerWelcomeCopyBodyItem_Placeholder": ".reseller_welcome_copy_body_item",
+    "ResellerWelcomeCopyBodyItem_Text": ".reseller_welcome_copy_body_item",
+    "ResellerWelcomeCopyClosingItem": ".reseller_welcome_copy_closing_item",
+    "ResellerWelcomeCopyClosingItem_Placeholder": ".reseller_welcome_copy_closing_item",
+    "ResellerWelcomeCopyClosingItem_Text": ".reseller_welcome_copy_closing_item",
+    "ResellerWelcomeCopyCtaLabelItem": ".reseller_welcome_copy_cta_label_item",
+    "ResellerWelcomeCopyCtaLabelItem_Placeholder": ".reseller_welcome_copy_cta_label_item",
+    "ResellerWelcomeCopyCtaLabelItem_Text": ".reseller_welcome_copy_cta_label_item",
+    "ResellerWelcomeCopyGreetingItem": ".reseller_welcome_copy_greeting_item",
+    "ResellerWelcomeCopyGreetingItem_Placeholder": ".reseller_welcome_copy_greeting_item",
+    "ResellerWelcomeCopyGreetingItem_Text": ".reseller_welcome_copy_greeting_item",
+    "ResellerWelcomeCopyHeadingItem": ".reseller_welcome_copy_heading_item",
+    "ResellerWelcomeCopyHeadingItem_Placeholder": ".reseller_welcome_copy_heading_item",
+    "ResellerWelcomeCopyHeadingItem_Text": ".reseller_welcome_copy_heading_item",
+    "ResellerWelcomeCopyIntroItem": ".reseller_welcome_copy_intro_item",
+    "ResellerWelcomeCopyIntroItem_Placeholder": ".reseller_welcome_copy_intro_item",
+    "ResellerWelcomeCopyIntroItem_Text": ".reseller_welcome_copy_intro_item",
+    "ResellerWelcomeCopySubjectItem": ".reseller_welcome_copy_subject_item",
+    "ResellerWelcomeCopySubjectItem_Placeholder": ".reseller_welcome_copy_subject_item",
+    "ResellerWelcomeCopySubjectItem_Text": ".reseller_welcome_copy_subject_item",
+    "ResellerWelcomeEmailResponse": ".reseller_welcome_email_response",
+    "ResellerWelcomeEmailResponseLanguage": ".reseller_welcome_email_response_language",
     "ResellerWorkspaceOnboardingResponse": ".reseller_workspace_onboarding_response",
     "ResellerWorkspaceSort": ".reseller_workspace_sort",
     "ResellerWorkspaceSubscription": ".reseller_workspace_subscription",
@@ -5609,9 +5835,13 @@ _dynamic_imports: typing.Dict[str, str] = {
     "StreamEnvelopeEvent_AgentChatResponsePart": ".stream_envelope_event",
     "StreamEnvelopeEvent_AgentReasoningResponsePart": ".stream_envelope_event",
     "StreamEnvelopeEvent_AgentResponse": ".stream_envelope_event",
+    "StreamEnvelopeEvent_AgentResponseMetadata": ".stream_envelope_event",
     "StreamEnvelopeEvent_AgentToolRequest": ".stream_envelope_event",
     "StreamEnvelopeEvent_AgentToolResponse": ".stream_envelope_event",
+    "StreamEnvelopeEvent_AgentToolResponseFullPayload": ".stream_envelope_event",
     "StreamEnvelopeEvent_ClientToolCall": ".stream_envelope_event",
+    "StreamEnvelopeEvent_ContextUsage": ".stream_envelope_event",
+    "StreamEnvelopeEvent_McpToolCall": ".stream_envelope_event",
     "StreamEnvelopeEvent_StreamEnded": ".stream_envelope_event",
     "StreamingAudioChunkWithTimestampsAndVoiceSegmentsResponseModel": ".streaming_audio_chunk_with_timestamps_and_voice_segments_response_model",
     "StreamingAudioChunkWithTimestampsResponse": ".streaming_audio_chunk_with_timestamps_response",
@@ -5685,6 +5915,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SystemToolConfigInputParams_StartProcedure": ".system_tool_config_input_params",
     "SystemToolConfigInputParams_TransferToAgent": ".system_tool_config_input_params",
     "SystemToolConfigInputParams_TransferToNumber": ".system_tool_config_input_params",
+    "SystemToolConfigInputParams_UpdateState": ".system_tool_config_input_params",
     "SystemToolConfigInputParams_VoicemailDetection": ".system_tool_config_input_params",
     "SystemToolConfigOutput": ".system_tool_config_output",
     "SystemToolConfigOutputParams": ".system_tool_config_output_params",
@@ -5698,6 +5929,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SystemToolConfigOutputParams_StartProcedure": ".system_tool_config_output_params",
     "SystemToolConfigOutputParams_TransferToAgent": ".system_tool_config_output_params",
     "SystemToolConfigOutputParams_TransferToNumber": ".system_tool_config_output_params",
+    "SystemToolConfigOutputParams_UpdateState": ".system_tool_config_output_params",
     "SystemToolConfigOutputParams_VoicemailDetection": ".system_tool_config_output_params",
     "TeamInviteOutcome": ".team_invite_outcome",
     "TeamInviteRequest": ".team_invite_request",
@@ -5763,6 +5995,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TestToolResultModel": ".test_tool_result_model",
     "TestType": ".test_type",
     "TestsFeatureUsageCommonModel": ".tests_feature_usage_common_model",
+    "TextBlock": ".text_block",
     "TextContentPart": ".text_content_part",
     "TextNormalisationType": ".text_normalisation_type",
     "TextOutputItem": ".text_output_item",
@@ -5803,7 +6036,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TicketAssigneeChangedEventResponseBefore": ".ticket_assignee_changed_event_response_before",
     "TicketAssigneeChangedEventResponseBefore_AiAgent": ".ticket_assignee_changed_event_response_before",
     "TicketAssigneeChangedEventResponseBefore_HumanAgent": ".ticket_assignee_changed_event_response_before",
-    "TicketCommentResponseModel": ".ticket_comment_response_model",
     "TicketCreatedEventResponse": ".ticket_created_event_response",
     "TicketCreatedEventResponseAuthor": ".ticket_created_event_response_author",
     "TicketCreatedEventResponseAuthor_AiAgent": ".ticket_created_event_response_author",
@@ -5840,7 +6072,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TicketMessageEventResponseAuthor_HumanAgent": ".ticket_message_event_response_author",
     "TicketMessageEventResponseAuthor_Requester": ".ticket_message_event_response_author",
     "TicketPriority": ".ticket_priority",
-    "TicketPriorityChangeResponseModel": ".ticket_priority_change_response_model",
     "TicketPriorityChangedEventResponse": ".ticket_priority_changed_event_response",
     "TicketPriorityChangedEventResponseAuthor": ".ticket_priority_changed_event_response_author",
     "TicketPriorityChangedEventResponseAuthor_AiAgent": ".ticket_priority_changed_event_response_author",
@@ -5851,8 +6082,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TicketRequesterBySlackRequest": ".ticket_requester_by_slack_request",
     "TicketRequesterByUserIdRequest": ".ticket_requester_by_user_id_request",
     "TicketRequesterResponse": ".ticket_requester_response",
-    "TicketSearchMatchField": ".ticket_search_match_field",
-    "TicketSearchMatchResponseModel": ".ticket_search_match_response_model",
     "TicketSecondaryAssigneeChangedEventResponse": ".ticket_secondary_assignee_changed_event_response",
     "TicketSecondaryAssigneeChangedEventResponseAfter": ".ticket_secondary_assignee_changed_event_response_after",
     "TicketSecondaryAssigneeChangedEventResponseAfter_AiAgent": ".ticket_secondary_assignee_changed_event_response_after",
@@ -5871,7 +6100,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TicketSlaSummaryResponse": ".ticket_sla_summary_response",
     "TicketSortBy": ".ticket_sort_by",
     "TicketStatus": ".ticket_status",
-    "TicketStatusChangeResponseModel": ".ticket_status_change_response_model",
     "TicketStatusChangedEventResponse": ".ticket_status_changed_event_response",
     "TicketStatusChangedEventResponseAuthor": ".ticket_status_changed_event_response_author",
     "TicketStatusChangedEventResponseAuthor_AiAgent": ".ticket_status_changed_event_response_author",
@@ -6112,6 +6340,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateDocumentChunkingOverrideResponseModel": ".update_document_chunking_override_response_model",
     "UpdateGroupSessionSeatsParams": ".update_group_session_seats_params",
     "UpdateHolidayParams": ".update_holiday_params",
+    "UpdateKeyterms": ".update_keyterms",
     "UpdateLocationParams": ".update_location_params",
     "UpdateMemberUsageLimitResponseModel": ".update_member_usage_limit_response_model",
     "UpdateOAuth2ClientCredsRequest": ".update_o_auth_2_client_creds_request",
@@ -6129,8 +6358,15 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateServiceParams": ".update_service_params",
     "UpdateSimulationTestRequest": ".update_simulation_test_request",
     "UpdateStaffParams": ".update_staff_params",
+    "UpdateStateToolConfigInput": ".update_state_tool_config_input",
+    "UpdateStateToolConfigOutput": ".update_state_tool_config_output",
+    "UpdateStateToolErrorModelInput": ".update_state_tool_error_model_input",
+    "UpdateStateToolErrorModelOutput": ".update_state_tool_error_model_output",
+    "UpdateStateToolSuccessModelInput": ".update_state_tool_success_model_input",
+    "UpdateStateToolSuccessModelOutput": ".update_state_tool_success_model_output",
     "UpdateToolCallUnitTestRequest": ".update_tool_call_unit_test_request",
     "UpdateTransferRuleParams": ".update_transfer_rule_params",
+    "UpdateWorkspaceGroupUsageLimitResponseModel": ".update_workspace_group_usage_limit_response_model",
     "UpdateWorkspaceMemberResponseModel": ".update_workspace_member_response_model",
     "UpsertOrderItemRequest": ".upsert_order_item_request",
     "UpsertOrderItemResponse": ".upsert_order_item_response",
@@ -6258,6 +6494,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "WebhookUsageType": ".webhook_usage_type",
     "WebsocketTtsClientMessageMulti": ".websocket_tts_client_message_multi",
     "WebsocketTtsServerMessageMulti": ".websocket_tts_server_message_multi",
+    "WelcomeEmailPreview": ".welcome_email_preview",
     "WhatsAppAccountType": ".whats_app_account_type",
     "WhatsAppAuthResponse": ".whats_app_auth_response",
     "WhatsAppCallPermissionRequest": ".whats_app_call_permission_request",
@@ -6313,6 +6550,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "WidgetLanguagePresetResponse": ".widget_language_preset_response",
     "WidgetLayout": ".widget_layout",
     "WidgetPlacement": ".widget_placement",
+    "WidgetStartCollapsed": ".widget_start_collapsed",
     "WidgetStyles": ".widget_styles",
     "WidgetTermsTranslation": ".widget_terms_translation",
     "WidgetTextContents": ".widget_text_contents",
@@ -6489,6 +6727,7 @@ __all__ = [
     "AccountChangeActivityId",
     "ActorModel",
     "AddChapterResponseModel",
+    "AddIssueCommentRequestModel",
     "AddKnowledgeBaseResponseModel",
     "AddLeadsResponse",
     "AddProjectRequest",
@@ -6496,6 +6735,7 @@ __all__ = [
     "AddPronunciationDictionaryResponseModel",
     "AddPronunciationDictionaryResponseModelPermissionOnResource",
     "AddSharingVoiceRequest",
+    "AddTurnCommentRequestModel",
     "AddVoiceIvcResponseModel",
     "AddVoiceResponseModel",
     "AddVoiceToUserVoiceCollectionResponseModel",
@@ -6532,11 +6772,6 @@ __all__ = [
     "AgentConfigOverrideConfig",
     "AgentConfigOverrideInput",
     "AgentConfigOverrideOutput",
-    "AgentConversationTicketPriority",
-    "AgentConversationTicketResponseModel",
-    "AgentConversationTicketSortBy",
-    "AgentConversationTicketSource",
-    "AgentConversationTicketStatus",
     "AgentDefinitionSource",
     "AgentDeploymentHistoryItem",
     "AgentDeploymentPercentageStrategy",
@@ -6546,6 +6781,11 @@ __all__ = [
     "AgentDeploymentSource",
     "AgentFailureResponseExample",
     "AgentHoldAudioConfig",
+    "AgentIssuePriority",
+    "AgentIssueResponseModel",
+    "AgentIssueSortBy",
+    "AgentIssueSource",
+    "AgentIssueStatus",
     "AgentKnowledgeBaseRagChunkResponseModel",
     "AgentKnowledgeBaseRagDocumentResponseModel",
     "AgentKnowledgeBaseRagListingEntryResponseModel",
@@ -6574,6 +6814,8 @@ __all__ = [
     "AgentResponseAttachment",
     "AgentResponseClientEvent",
     "AgentResponseClientEventData",
+    "AgentResponseMetadataClientEventData",
+    "AgentResponseMetadataStreamedEvent",
     "AgentResponsePayload",
     "AgentResponseType",
     "AgentRule",
@@ -6589,6 +6831,8 @@ __all__ = [
     "AgentToolRequestClientEventData",
     "AgentToolRequestStreamedEvent",
     "AgentToolResponseClientEventData",
+    "AgentToolResponseFullPayloadClientEventData",
+    "AgentToolResponseFullPayloadStreamedEvent",
     "AgentToolResponseStatus",
     "AgentToolResponseStreamedEvent",
     "AgentTopicResponseModel",
@@ -6668,6 +6912,7 @@ __all__ = [
     "AnalysisRunningTotal",
     "AnalysisScope",
     "AnalysisType",
+    "AnswerKnowledgeGapParams",
     "AnyOfJsonSchemaPropertyInput",
     "AnyOfJsonSchemaPropertyOutput",
     "ApiIntegrationOAuth2AuthCodeResponse",
@@ -6868,6 +7113,13 @@ __all__ = [
     "BehaviorOverride",
     "BillingPeriod",
     "BinaryScoring",
+    "BookingDetailRow",
+    "BookingDetailRowLabelItem",
+    "BookingDetailRowLabelItem_Placeholder",
+    "BookingDetailRowLabelItem_Text",
+    "BookingDetailRowValueItem",
+    "BookingDetailRowValueItem_Placeholder",
+    "BookingDetailRowValueItem_Text",
     "BooleanSchema",
     "BranchProtectionStatus",
     "BranchSyncStatus",
@@ -6877,6 +7129,14 @@ __all__ = [
     "BuiltInToolsOutput",
     "BuiltInToolsWorkflowOverrideInput",
     "BuiltInToolsWorkflowOverrideOutput",
+    "BulkOperationCounts",
+    "BulkOperationError",
+    "BulkOperationResponse",
+    "BulkOperationRowResponse",
+    "BulkOperationStatus",
+    "BulkOperationSummary",
+    "BulkOperationsResponse",
+    "BulkRowStatus",
     "BytedanceSeedance25Request",
     "BytedanceSeedance25RequestAspectRatio",
     "BytedanceSeedance25RequestResolution",
@@ -7030,6 +7290,8 @@ __all__ = [
     "ContentSchema_Voice",
     "ContentThresholdGuardrail",
     "ContentThresholdGuardrailThreshold",
+    "ContextUsageClientEvent",
+    "ContextUsageClientEventData",
     "ContextualUpdateInfo",
     "ContextualUpdateInputItem",
     "ContextualUpdatePlacement",
@@ -7119,6 +7381,8 @@ __all__ = [
     "ConversationHistoryTranscriptSystemToolResultCommonModelInputResult_TransferToNumberExotelSuccess",
     "ConversationHistoryTranscriptSystemToolResultCommonModelInputResult_TransferToNumberSipSuccess",
     "ConversationHistoryTranscriptSystemToolResultCommonModelInputResult_TransferToNumberTwilioSuccess",
+    "ConversationHistoryTranscriptSystemToolResultCommonModelInputResult_UpdateStateError",
+    "ConversationHistoryTranscriptSystemToolResultCommonModelInputResult_UpdateStateSuccess",
     "ConversationHistoryTranscriptSystemToolResultCommonModelInputResult_VoicemailDetectionSuccess",
     "ConversationHistoryTranscriptSystemToolResultCommonModelOutput",
     "ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult",
@@ -7142,6 +7406,8 @@ __all__ = [
     "ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult_TransferToNumberExotelSuccess",
     "ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult_TransferToNumberSipSuccess",
     "ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult_TransferToNumberTwilioSuccess",
+    "ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult_UpdateStateError",
+    "ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult_UpdateStateSuccess",
     "ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult_VoicemailDetectionSuccess",
     "ConversationHistoryTranscriptToolCallApiIntegrationWebhookDetailsInput",
     "ConversationHistoryTranscriptToolCallApiIntegrationWebhookDetailsOutput",
@@ -7203,6 +7469,7 @@ __all__ = [
     "CrawlType",
     "CreateAgentBranchResponseModel",
     "CreateAgentConversationResponse",
+    "CreateAgentIssueRequestModel",
     "CreateAgentMergeProposalResponseModel",
     "CreateAgentProcedureParams",
     "CreateAgentResponseModel",
@@ -7223,6 +7490,7 @@ __all__ = [
     "CreateExotelPhoneNumberRequest",
     "CreateHolidayParams",
     "CreateLocationParams",
+    "CreateManualIssueRequestModel",
     "CreateMtlsAuthRequest",
     "CreateOAuth2ClientCredsRequest",
     "CreateOAuth2JwtRequest",
@@ -7249,6 +7517,8 @@ __all__ = [
     "CreateSipTrunkPhoneNumberRequest",
     "CreateStaffParams",
     "CreateStringEnvironmentVariableRequest",
+    "CreateTeamInviteRequest",
+    "CreateTeamInviteRequestRole",
     "CreateTicketMessageResponse",
     "CreateToolCallUnitTestRequest",
     "CreateTranscriptRequest",
@@ -7565,8 +7835,8 @@ __all__ = [
     "GenerationReference",
     "GenerationSourceContext",
     "GetAgentConfigParams",
-    "GetAgentConversationTicketsPageResponseModel",
     "GetAgentEmbedResponseModel",
+    "GetAgentIssuesPageResponseModel",
     "GetAgentKnowledgebaseSizeResponseModel",
     "GetAgentLinkResponseModel",
     "GetAgentResponseModel",
@@ -7604,6 +7874,7 @@ __all__ = [
     "GetConvAiDashboardSettingsResponseModelChartsItem_Criteria",
     "GetConvAiDashboardSettingsResponseModelChartsItem_DataCollection",
     "GetConvAiSettingsResponseModel",
+    "GetConversationDetailsParams",
     "GetConversationResponseModel",
     "GetConversationResponseModelStatus",
     "GetConversationSummaryResponseModel",
@@ -7645,6 +7916,7 @@ __all__ = [
     "GetKnowledgeBaseUrlResponseModel",
     "GetLibraryVoicesResponse",
     "GetLiveCountResponse",
+    "GetMemberUsageLimitResponseModel",
     "GetOrCreateRagIndexRequestModel",
     "GetOrderByConfirmationNumberParams",
     "GetPhoneNumberExotelResponseModel",
@@ -7738,6 +8010,16 @@ __all__ = [
     "GptImage25SunburstRequestBackground",
     "GptImage25SunburstRequestQuality",
     "GptImage25SunburstRequestResolution",
+    "GptImage26FlareRequest",
+    "GptImage26FlareRequestAspectRatio",
+    "GptImage26FlareRequestBackground",
+    "GptImage26FlareRequestQuality",
+    "GptImage26FlareRequestResolution",
+    "GptImage26SunburstRequest",
+    "GptImage26SunburstRequestAspectRatio",
+    "GptImage26SunburstRequestBackground",
+    "GptImage26SunburstRequestQuality",
+    "GptImage26SunburstRequestResolution",
     "GptImage2Request",
     "GptImage2RequestAspectRatio",
     "GptImage2RequestQuality",
@@ -7782,6 +8064,8 @@ __all__ = [
     "ImageGenerationRequest_GptImage2",
     "ImageGenerationRequest_GptImage25Flare",
     "ImageGenerationRequest_GptImage25Sunburst",
+    "ImageGenerationRequest_GptImage26Flare",
+    "ImageGenerationRequest_GptImage26Sunburst",
     "ImageReference",
     "ImageReference_Asset",
     "ImageReference_Generation",
@@ -7812,9 +8096,17 @@ __all__ = [
     "InvoiceResponse",
     "InvoiceResponsePaymentIntentStatus",
     "InvoiceResponsePaymentIntentStatussesItem",
+    "IssueCommentResponseModel",
+    "IssuePriorityChangeResponseModel",
+    "IssueSearchMatchField",
+    "IssueSearchMatchResponseModel",
+    "IssueStatusChangeResponseModel",
     "ItemId",
     "KbExternalSyncJob",
     "KeepContextAlive",
+    "KeytermsUpdateRejected",
+    "KeytermsUpdateRejectedReason",
+    "KeytermsUpdated",
     "KnowledgeBaseBulkDeleteSuccessfulResponseModel",
     "KnowledgeBaseContentSearchResponseModel",
     "KnowledgeBaseContentSearchResult",
@@ -7897,8 +8189,10 @@ __all__ = [
     "ListCustomerFacingAgentsParams",
     "ListGroupSessionsParams",
     "ListHolidaysParams",
+    "ListKnowledgeGapsParams",
     "ListLocationsParams",
     "ListMcpToolsResponseModel",
+    "ListNewActivityParams",
     "ListOrdersResponse",
     "ListProceduresResponseModel",
     "ListProductsParams",
@@ -7935,6 +8229,7 @@ __all__ = [
     "LockReason",
     "ManualVerificationFileResponse",
     "ManualVerificationResponse",
+    "MarkActivityReadParams",
     "MatchAnythingParameterEvaluationStrategy",
     "McpApprovalPolicy",
     "McpApprovedToolDefinition",
@@ -7961,6 +8256,16 @@ __all__ = [
     "McpToolApprovalPolicy",
     "McpToolApprovalState",
     "McpToolApprovalStatus",
+    "McpToolCallClientEvent",
+    "McpToolCallClientEventAwaitingApprovalData",
+    "McpToolCallClientEventFailureData",
+    "McpToolCallClientEventLoadingData",
+    "McpToolCallClientEventMcpToolCall",
+    "McpToolCallClientEventMcpToolCall_AwaitingApproval",
+    "McpToolCallClientEventMcpToolCall_Failure",
+    "McpToolCallClientEventMcpToolCall_Loading",
+    "McpToolCallClientEventMcpToolCall_Success",
+    "McpToolCallClientEventSuccessData",
     "McpToolConfigOutput",
     "McpToolConfigOutputInputOverridesValue",
     "McpToolConfigOutputInputOverridesValue_Constant",
@@ -7994,6 +8299,7 @@ __all__ = [
     "MediaGenerationResponse_Generating",
     "MediaGenerationResponse_Pending",
     "MediaId",
+    "MergeAgentIssuesRequestModel",
     "MergePreviewResponseModel",
     "MergePreviewResponseModelPhoneNumbersItem",
     "MergePreviewResponseModelPhoneNumbersItem_Exotel",
@@ -8143,6 +8449,7 @@ __all__ = [
     "PaginatedResultTicketTagResponse",
     "PairedLanguagesResponse",
     "PartialTranscriptPayload",
+    "PatchAgentIssueRequestModel",
     "PatchWorkspaceWebhookResponseModel",
     "PauseAllCampaignsResponse",
     "PdfExportOptions",
@@ -8181,6 +8488,7 @@ __all__ = [
     "PhoneVoiceConfigInput",
     "PhoneVoiceConfigOutput",
     "PingPayload",
+    "PlaceholderBlock",
     "PlainPlatformMetadata",
     "PlatformCategory",
     "PlatformCategoryUsage",
@@ -8376,6 +8684,7 @@ __all__ = [
     "ReceptionProduct",
     "ReceptionPronunciationRule",
     "ReceptionPronunciationRulesResponse",
+    "ReceptionResellerWorkspaceTeamResponse",
     "ReceptionService",
     "ReceptionServiceKind",
     "ReceptionServicePromotion",
@@ -8415,6 +8724,8 @@ __all__ = [
     "RequestPvcManualVerificationResponseModel",
     "RequiredConstraint",
     "RequiredConstraints",
+    "ResellerEmailBranding",
+    "ResellerEmailBrandingLanguage",
     "ResellerInvoiceDetail",
     "ResellerInvoiceLine",
     "ResellerInvoiceLineKind",
@@ -8426,6 +8737,30 @@ __all__ = [
     "ResellerTierResponseCurrency",
     "ResellerUpcomingPayment",
     "ResellerUpcomingPaymentsResponse",
+    "ResellerWelcomeCopy",
+    "ResellerWelcomeCopyBodyItem",
+    "ResellerWelcomeCopyBodyItem_Placeholder",
+    "ResellerWelcomeCopyBodyItem_Text",
+    "ResellerWelcomeCopyClosingItem",
+    "ResellerWelcomeCopyClosingItem_Placeholder",
+    "ResellerWelcomeCopyClosingItem_Text",
+    "ResellerWelcomeCopyCtaLabelItem",
+    "ResellerWelcomeCopyCtaLabelItem_Placeholder",
+    "ResellerWelcomeCopyCtaLabelItem_Text",
+    "ResellerWelcomeCopyGreetingItem",
+    "ResellerWelcomeCopyGreetingItem_Placeholder",
+    "ResellerWelcomeCopyGreetingItem_Text",
+    "ResellerWelcomeCopyHeadingItem",
+    "ResellerWelcomeCopyHeadingItem_Placeholder",
+    "ResellerWelcomeCopyHeadingItem_Text",
+    "ResellerWelcomeCopyIntroItem",
+    "ResellerWelcomeCopyIntroItem_Placeholder",
+    "ResellerWelcomeCopyIntroItem_Text",
+    "ResellerWelcomeCopySubjectItem",
+    "ResellerWelcomeCopySubjectItem_Placeholder",
+    "ResellerWelcomeCopySubjectItem_Text",
+    "ResellerWelcomeEmailResponse",
+    "ResellerWelcomeEmailResponseLanguage",
     "ResellerWorkspaceOnboardingResponse",
     "ResellerWorkspaceSort",
     "ResellerWorkspaceSubscription",
@@ -8639,9 +8974,13 @@ __all__ = [
     "StreamEnvelopeEvent_AgentChatResponsePart",
     "StreamEnvelopeEvent_AgentReasoningResponsePart",
     "StreamEnvelopeEvent_AgentResponse",
+    "StreamEnvelopeEvent_AgentResponseMetadata",
     "StreamEnvelopeEvent_AgentToolRequest",
     "StreamEnvelopeEvent_AgentToolResponse",
+    "StreamEnvelopeEvent_AgentToolResponseFullPayload",
     "StreamEnvelopeEvent_ClientToolCall",
+    "StreamEnvelopeEvent_ContextUsage",
+    "StreamEnvelopeEvent_McpToolCall",
     "StreamEnvelopeEvent_StreamEnded",
     "StreamingAudioChunkWithTimestampsAndVoiceSegmentsResponseModel",
     "StreamingAudioChunkWithTimestampsResponse",
@@ -8715,6 +9054,7 @@ __all__ = [
     "SystemToolConfigInputParams_StartProcedure",
     "SystemToolConfigInputParams_TransferToAgent",
     "SystemToolConfigInputParams_TransferToNumber",
+    "SystemToolConfigInputParams_UpdateState",
     "SystemToolConfigInputParams_VoicemailDetection",
     "SystemToolConfigOutput",
     "SystemToolConfigOutputParams",
@@ -8728,6 +9068,7 @@ __all__ = [
     "SystemToolConfigOutputParams_StartProcedure",
     "SystemToolConfigOutputParams_TransferToAgent",
     "SystemToolConfigOutputParams_TransferToNumber",
+    "SystemToolConfigOutputParams_UpdateState",
     "SystemToolConfigOutputParams_VoicemailDetection",
     "TeamInviteOutcome",
     "TeamInviteRequest",
@@ -8793,6 +9134,7 @@ __all__ = [
     "TestToolResultModel",
     "TestType",
     "TestsFeatureUsageCommonModel",
+    "TextBlock",
     "TextContentPart",
     "TextNormalisationType",
     "TextOutputItem",
@@ -8833,7 +9175,6 @@ __all__ = [
     "TicketAssigneeChangedEventResponseBefore",
     "TicketAssigneeChangedEventResponseBefore_AiAgent",
     "TicketAssigneeChangedEventResponseBefore_HumanAgent",
-    "TicketCommentResponseModel",
     "TicketCreatedEventResponse",
     "TicketCreatedEventResponseAuthor",
     "TicketCreatedEventResponseAuthor_AiAgent",
@@ -8870,7 +9211,6 @@ __all__ = [
     "TicketMessageEventResponseAuthor_HumanAgent",
     "TicketMessageEventResponseAuthor_Requester",
     "TicketPriority",
-    "TicketPriorityChangeResponseModel",
     "TicketPriorityChangedEventResponse",
     "TicketPriorityChangedEventResponseAuthor",
     "TicketPriorityChangedEventResponseAuthor_AiAgent",
@@ -8881,8 +9221,6 @@ __all__ = [
     "TicketRequesterBySlackRequest",
     "TicketRequesterByUserIdRequest",
     "TicketRequesterResponse",
-    "TicketSearchMatchField",
-    "TicketSearchMatchResponseModel",
     "TicketSecondaryAssigneeChangedEventResponse",
     "TicketSecondaryAssigneeChangedEventResponseAfter",
     "TicketSecondaryAssigneeChangedEventResponseAfter_AiAgent",
@@ -8901,7 +9239,6 @@ __all__ = [
     "TicketSlaSummaryResponse",
     "TicketSortBy",
     "TicketStatus",
-    "TicketStatusChangeResponseModel",
     "TicketStatusChangedEventResponse",
     "TicketStatusChangedEventResponseAuthor",
     "TicketStatusChangedEventResponseAuthor_AiAgent",
@@ -9142,6 +9479,7 @@ __all__ = [
     "UpdateDocumentChunkingOverrideResponseModel",
     "UpdateGroupSessionSeatsParams",
     "UpdateHolidayParams",
+    "UpdateKeyterms",
     "UpdateLocationParams",
     "UpdateMemberUsageLimitResponseModel",
     "UpdateOAuth2ClientCredsRequest",
@@ -9159,8 +9497,15 @@ __all__ = [
     "UpdateServiceParams",
     "UpdateSimulationTestRequest",
     "UpdateStaffParams",
+    "UpdateStateToolConfigInput",
+    "UpdateStateToolConfigOutput",
+    "UpdateStateToolErrorModelInput",
+    "UpdateStateToolErrorModelOutput",
+    "UpdateStateToolSuccessModelInput",
+    "UpdateStateToolSuccessModelOutput",
     "UpdateToolCallUnitTestRequest",
     "UpdateTransferRuleParams",
+    "UpdateWorkspaceGroupUsageLimitResponseModel",
     "UpdateWorkspaceMemberResponseModel",
     "UpsertOrderItemRequest",
     "UpsertOrderItemResponse",
@@ -9288,6 +9633,7 @@ __all__ = [
     "WebhookUsageType",
     "WebsocketTtsClientMessageMulti",
     "WebsocketTtsServerMessageMulti",
+    "WelcomeEmailPreview",
     "WhatsAppAccountType",
     "WhatsAppAuthResponse",
     "WhatsAppCallPermissionRequest",
@@ -9343,6 +9689,7 @@ __all__ = [
     "WidgetLanguagePresetResponse",
     "WidgetLayout",
     "WidgetPlacement",
+    "WidgetStartCollapsed",
     "WidgetStyles",
     "WidgetTermsTranslation",
     "WidgetTextContents",

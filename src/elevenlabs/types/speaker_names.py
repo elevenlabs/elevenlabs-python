@@ -15,6 +15,11 @@ class SpeakerNames(UncheckedBaseModel):
     """
 
     message_type: typing.Optional[typing.Literal["speaker_names"]] = None
+    channel_index: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Zero-based audio channel index, present on multichannel sessions.
+    """
+
     speaker_names: typing.Dict[str, str]
 
     if IS_PYDANTIC_V2:

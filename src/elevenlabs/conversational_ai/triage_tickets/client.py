@@ -4,14 +4,19 @@ import typing
 
 from ...core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ...core.request_options import RequestOptions
-from ...types.agent_conversation_ticket_priority import AgentConversationTicketPriority
-from ...types.agent_conversation_ticket_response_model import AgentConversationTicketResponseModel
-from ...types.agent_conversation_ticket_sort_by import AgentConversationTicketSortBy
-from ...types.agent_conversation_ticket_source import AgentConversationTicketSource
-from ...types.agent_conversation_ticket_status import AgentConversationTicketStatus
+from ...types.add_issue_comment_request_model import AddIssueCommentRequestModel
+from ...types.add_turn_comment_request_model import AddTurnCommentRequestModel
+from ...types.agent_issue_priority import AgentIssuePriority
+from ...types.agent_issue_response_model import AgentIssueResponseModel
+from ...types.agent_issue_sort_by import AgentIssueSortBy
+from ...types.agent_issue_source import AgentIssueSource
+from ...types.agent_issue_status import AgentIssueStatus
 from ...types.assignable_user_response_model import AssignableUserResponseModel
-from ...types.get_agent_conversation_tickets_page_response_model import GetAgentConversationTicketsPageResponseModel
-from ...types.turn_comment_request_model import TurnCommentRequestModel
+from ...types.create_agent_issue_request_model import CreateAgentIssueRequestModel
+from ...types.create_manual_issue_request_model import CreateManualIssueRequestModel
+from ...types.get_agent_issues_page_response_model import GetAgentIssuesPageResponseModel
+from ...types.merge_agent_issues_request_model import MergeAgentIssuesRequestModel
+from ...types.patch_agent_issue_request_model import PatchAgentIssueRequestModel
 from .raw_client import AsyncRawTriageTicketsClient, RawTriageTicketsClient
 
 # this is used as the default value for optional parameters
@@ -39,24 +44,21 @@ class TriageTicketsClient:
         *,
         page_size: typing.Optional[int] = None,
         conversation_id: typing.Optional[str] = None,
-        status: typing.Optional[AgentConversationTicketStatus] = None,
-        sources: typing.Optional[
-            typing.Union[AgentConversationTicketSource, typing.Sequence[AgentConversationTicketSource]]
-        ] = None,
-        priorities: typing.Optional[
-            typing.Union[AgentConversationTicketPriority, typing.Sequence[AgentConversationTicketPriority]]
-        ] = None,
-        sort_by: typing.Optional[AgentConversationTicketSortBy] = None,
+        status: typing.Optional[AgentIssueStatus] = None,
+        sources: typing.Optional[typing.Union[AgentIssueSource, typing.Sequence[AgentIssueSource]]] = None,
+        priorities: typing.Optional[typing.Union[AgentIssuePriority, typing.Sequence[AgentIssuePriority]]] = None,
+        sort_by: typing.Optional[AgentIssueSortBy] = None,
         owner_user_id: typing.Optional[str] = None,
         assignee_user_id: typing.Optional[str] = None,
         label: typing.Optional[str] = None,
+        merged_into_issue_id: typing.Optional[str] = None,
         merged_into_ticket_id: typing.Optional[str] = None,
         search: typing.Optional[str] = None,
         cursor: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> GetAgentConversationTicketsPageResponseModel:
+    ) -> GetAgentIssuesPageResponseModel:
         """
-        List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not tickets an agent opens for end users.
+        List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not issues an agent opens for end users.
 
         Parameters
         ----------
@@ -68,16 +70,16 @@ class TriageTicketsClient:
         conversation_id : typing.Optional[str]
             Filter agent issues by conversation id.
 
-        status : typing.Optional[AgentConversationTicketStatus]
+        status : typing.Optional[AgentIssueStatus]
             Filter agent issues by status.
 
-        sources : typing.Optional[typing.Union[AgentConversationTicketSource, typing.Sequence[AgentConversationTicketSource]]]
+        sources : typing.Optional[typing.Union[AgentIssueSource, typing.Sequence[AgentIssueSource]]]
             Filter agent issues by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.
 
-        priorities : typing.Optional[typing.Union[AgentConversationTicketPriority, typing.Sequence[AgentConversationTicketPriority]]]
+        priorities : typing.Optional[typing.Union[AgentIssuePriority, typing.Sequence[AgentIssuePriority]]]
             Filter agent issues by priority. Repeat the parameter to filter by multiple priorities.
 
-        sort_by : typing.Optional[AgentConversationTicketSortBy]
+        sort_by : typing.Optional[AgentIssueSortBy]
             Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).
 
         owner_user_id : typing.Optional[str]
@@ -89,8 +91,11 @@ class TriageTicketsClient:
         label : typing.Optional[str]
             Filter agent issues by an exact label.
 
-        merged_into_ticket_id : typing.Optional[str]
+        merged_into_issue_id : typing.Optional[str]
             Filter agent issues merged into this issue.
+
+        merged_into_ticket_id : typing.Optional[str]
+            Deprecated: use `merged_into_issue_id`.
 
         search : typing.Optional[str]
             Case-insensitive free-text search across the agent issue's title, description, comments, and turn comments.
@@ -103,7 +108,7 @@ class TriageTicketsClient:
 
         Returns
         -------
-        GetAgentConversationTicketsPageResponseModel
+        GetAgentIssuesPageResponseModel
             Successful Response
 
         Examples
@@ -124,6 +129,7 @@ class TriageTicketsClient:
             owner_user_id="owner_user_id",
             assignee_user_id="assignee_user_id",
             label="label",
+            merged_into_issue_id="merged_into_issue_id",
             merged_into_ticket_id="merged_into_ticket_id",
             search="search",
             cursor="cursor",
@@ -140,6 +146,7 @@ class TriageTicketsClient:
             owner_user_id=owner_user_id,
             assignee_user_id=assignee_user_id,
             label=label,
+            merged_into_issue_id=merged_into_issue_id,
             merged_into_ticket_id=merged_into_ticket_id,
             search=search,
             cursor=cursor,
@@ -151,11 +158,9 @@ class TriageTicketsClient:
         self,
         agent_id: str,
         *,
-        qa_comment: str,
-        title: typing.Optional[str] = OMIT,
-        priority: typing.Optional[AgentConversationTicketPriority] = OMIT,
+        request: CreateManualIssueRequestModel,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AgentConversationTicketResponseModel:
+    ) -> AgentIssueResponseModel:
         """
         Manually raise a follow-up issue against an agent, not tied to any conversation (for example a task like 'add the KB about X'). Without a title, one is derived from the comment. Requires viewer access to the agent.
 
@@ -163,38 +168,31 @@ class TriageTicketsClient:
         ----------
         agent_id : str
 
-        qa_comment : str
-            What the agent issue is about, e.g. a follow-up task for the agent.
-
-        title : typing.Optional[str]
-            One-line headline shown in the issues list. Defaults to one derived from qa_comment.
-
-        priority : typing.Optional[AgentConversationTicketPriority]
-            How urgently the agent issue needs attention.
+        request : CreateManualIssueRequestModel
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        AgentConversationTicketResponseModel
+        AgentIssueResponseModel
             Successful Response
 
         Examples
         --------
-        from elevenlabs import ElevenLabs
+        from elevenlabs import CreateManualIssueRequestModel, ElevenLabs
 
         client = ElevenLabs(
             api_key="YOUR_API_KEY",
         )
         client.conversational_ai.triage_tickets.create_manual(
             agent_id="agent_id",
-            qa_comment="qa_comment",
+            request=CreateManualIssueRequestModel(
+                qa_comment="qa_comment",
+            ),
         )
         """
-        _response = self._raw_client.create_manual(
-            agent_id, qa_comment=qa_comment, title=title, priority=priority, request_options=request_options
-        )
+        _response = self._raw_client.create_manual(agent_id, request=request, request_options=request_options)
         return _response.data
 
     def list_for_workspace(
@@ -202,22 +200,20 @@ class TriageTicketsClient:
         *,
         page_size: typing.Optional[int] = None,
         agent_id: typing.Optional[str] = None,
-        status: typing.Optional[AgentConversationTicketStatus] = None,
-        sources: typing.Optional[
-            typing.Union[AgentConversationTicketSource, typing.Sequence[AgentConversationTicketSource]]
-        ] = None,
-        priorities: typing.Optional[
-            typing.Union[AgentConversationTicketPriority, typing.Sequence[AgentConversationTicketPriority]]
-        ] = None,
-        sort_by: typing.Optional[AgentConversationTicketSortBy] = None,
+        conversation_id: typing.Optional[str] = None,
+        status: typing.Optional[AgentIssueStatus] = None,
+        sources: typing.Optional[typing.Union[AgentIssueSource, typing.Sequence[AgentIssueSource]]] = None,
+        priorities: typing.Optional[typing.Union[AgentIssuePriority, typing.Sequence[AgentIssuePriority]]] = None,
+        sort_by: typing.Optional[AgentIssueSortBy] = None,
         owner_user_id: typing.Optional[str] = None,
         assignee_user_id: typing.Optional[str] = None,
         label: typing.Optional[str] = None,
+        merged_into_issue_id: typing.Optional[str] = None,
         merged_into_ticket_id: typing.Optional[str] = None,
         search: typing.Optional[str] = None,
         cursor: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> GetAgentConversationTicketsPageResponseModel:
+    ) -> GetAgentIssuesPageResponseModel:
         """
         List agent issues across every agent in the workspace, ordered by most recently created first. Use this to build a workspace-wide view (for example, issues assigned to the caller). Supports the same filters, sorting and search as the per-agent endpoint. Issues for agents the caller cannot access are omitted.
 
@@ -229,16 +225,19 @@ class TriageTicketsClient:
         agent_id : typing.Optional[str]
             Only issues for this agent.
 
-        status : typing.Optional[AgentConversationTicketStatus]
+        conversation_id : typing.Optional[str]
+            Filter agent issues by conversation id.
+
+        status : typing.Optional[AgentIssueStatus]
             Filter agent issues by status.
 
-        sources : typing.Optional[typing.Union[AgentConversationTicketSource, typing.Sequence[AgentConversationTicketSource]]]
+        sources : typing.Optional[typing.Union[AgentIssueSource, typing.Sequence[AgentIssueSource]]]
             Filter agent issues by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.
 
-        priorities : typing.Optional[typing.Union[AgentConversationTicketPriority, typing.Sequence[AgentConversationTicketPriority]]]
+        priorities : typing.Optional[typing.Union[AgentIssuePriority, typing.Sequence[AgentIssuePriority]]]
             Filter agent issues by priority. Repeat the parameter to filter by multiple priorities.
 
-        sort_by : typing.Optional[AgentConversationTicketSortBy]
+        sort_by : typing.Optional[AgentIssueSortBy]
             Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).
 
         owner_user_id : typing.Optional[str]
@@ -250,8 +249,11 @@ class TriageTicketsClient:
         label : typing.Optional[str]
             Filter agent issues by an exact label.
 
-        merged_into_ticket_id : typing.Optional[str]
+        merged_into_issue_id : typing.Optional[str]
             Filter agent issues merged into this issue.
+
+        merged_into_ticket_id : typing.Optional[str]
+            Deprecated: use `merged_into_issue_id`.
 
         search : typing.Optional[str]
             Case-insensitive free-text search across the agent issue's title, description, comments, and turn comments.
@@ -264,7 +266,7 @@ class TriageTicketsClient:
 
         Returns
         -------
-        GetAgentConversationTicketsPageResponseModel
+        GetAgentIssuesPageResponseModel
             Successful Response
 
         Examples
@@ -277,6 +279,7 @@ class TriageTicketsClient:
         client.conversational_ai.triage_tickets.list_for_workspace(
             page_size=1,
             agent_id="agent_id",
+            conversation_id="conversation_id",
             status="open",
             sources=["qa"],
             priorities=["low"],
@@ -284,6 +287,7 @@ class TriageTicketsClient:
             owner_user_id="owner_user_id",
             assignee_user_id="assignee_user_id",
             label="label",
+            merged_into_issue_id="merged_into_issue_id",
             merged_into_ticket_id="merged_into_ticket_id",
             search="search",
             cursor="cursor",
@@ -292,6 +296,7 @@ class TriageTicketsClient:
         _response = self._raw_client.list_for_workspace(
             page_size=page_size,
             agent_id=agent_id,
+            conversation_id=conversation_id,
             status=status,
             sources=sources,
             priorities=priorities,
@@ -299,6 +304,7 @@ class TriageTicketsClient:
             owner_user_id=owner_user_id,
             assignee_user_id=assignee_user_id,
             label=label,
+            merged_into_issue_id=merged_into_issue_id,
             merged_into_ticket_id=merged_into_ticket_id,
             search=search,
             cursor=cursor,
@@ -307,62 +313,37 @@ class TriageTicketsClient:
         return _response.data
 
     def create(
-        self,
-        *,
-        conversation_id: str,
-        title: typing.Optional[str] = OMIT,
-        qa_comment: typing.Optional[str] = OMIT,
-        turn_comments: typing.Optional[typing.Sequence[TurnCommentRequestModel]] = OMIT,
-        priority: typing.Optional[AgentConversationTicketPriority] = OMIT,
-        request_options: typing.Optional[RequestOptions] = None,
-    ) -> AgentConversationTicketResponseModel:
+        self, *, request: CreateAgentIssueRequestModel, request_options: typing.Optional[RequestOptions] = None
+    ) -> AgentIssueResponseModel:
         """
         Raise an issue about an agent's performance on a conversation, to work on with Architect. Provide an overall comment and/or turn-level comments describing what went wrong.
 
         Parameters
         ----------
-        conversation_id : str
-            Conversation this agent issue is about.
-
-        title : typing.Optional[str]
-            One-line headline shown in the issues list. Defaults to one derived from the comments, falling back to the conversation's summary title. Ignored when the comment is added to the conversation's open issue.
-
-        qa_comment : typing.Optional[str]
-            The problem this agent issue is about, covering the whole conversation rather than a single turn.
-
-        turn_comments : typing.Optional[typing.Sequence[TurnCommentRequestModel]]
-            Optional turn-level comments on what went wrong.
-
-        priority : typing.Optional[AgentConversationTicketPriority]
-            How urgently the agent issue needs attention. If the conversation already has an open issue, it is raised to this priority when lower.
+        request : CreateAgentIssueRequestModel
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        AgentConversationTicketResponseModel
+        AgentIssueResponseModel
             Successful Response
 
         Examples
         --------
-        from elevenlabs import ElevenLabs
+        from elevenlabs import CreateAgentIssueRequestModel, ElevenLabs
 
         client = ElevenLabs(
             api_key="YOUR_API_KEY",
         )
         client.conversational_ai.triage_tickets.create(
-            conversation_id="conversation_id",
+            request=CreateAgentIssueRequestModel(
+                conversation_id="conversation_id",
+            ),
         )
         """
-        _response = self._raw_client.create(
-            conversation_id=conversation_id,
-            title=title,
-            qa_comment=qa_comment,
-            turn_comments=turn_comments,
-            priority=priority,
-            request_options=request_options,
-        )
+        _response = self._raw_client.create(request=request, request_options=request_options)
         return _response.data
 
     def list_assignable_users(
@@ -399,7 +380,7 @@ class TriageTicketsClient:
 
     def get(
         self, agentqa_ticket_id: str, *, request_options: typing.Optional[RequestOptions] = None
-    ) -> AgentConversationTicketResponseModel:
+    ) -> AgentIssueResponseModel:
         """
         Get an agent issue by ID.
 
@@ -412,7 +393,7 @@ class TriageTicketsClient:
 
         Returns
         -------
-        AgentConversationTicketResponseModel
+        AgentIssueResponseModel
             Successful Response
 
         Examples
@@ -462,13 +443,9 @@ class TriageTicketsClient:
         self,
         agentqa_ticket_id: str,
         *,
-        title: typing.Optional[str] = OMIT,
-        qa_comment: typing.Optional[str] = OMIT,
-        status: typing.Optional[AgentConversationTicketStatus] = OMIT,
-        assignee_user_id: typing.Optional[str] = OMIT,
-        priority: typing.Optional[AgentConversationTicketPriority] = OMIT,
+        request: PatchAgentIssueRequestModel,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AgentConversationTicketResponseModel:
+    ) -> AgentIssueResponseModel:
         """
         Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
 
@@ -476,54 +453,38 @@ class TriageTicketsClient:
         ----------
         agentqa_ticket_id : str
 
-        title : typing.Optional[str]
-            If provided, updates the agent issue's title. Omit to leave unchanged.
-
-        qa_comment : typing.Optional[str]
-            If provided, updates the agent issue's description. Omit to leave unchanged.
-
-        status : typing.Optional[AgentConversationTicketStatus]
-            If provided, updates the agent issue's status. Omit to leave unchanged.
-
-        assignee_user_id : typing.Optional[str]
-            If provided, updates who is responsible for resolving this agent issue. Must be a workspace member with at least viewer access to the agent. Pass null to unassign. Omit to leave unchanged.
-
-        priority : typing.Optional[AgentConversationTicketPriority]
-            If provided, updates how urgently the agent issue needs attention. Pass null to clear it. Omit to leave unchanged.
+        request : PatchAgentIssueRequestModel
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        AgentConversationTicketResponseModel
+        AgentIssueResponseModel
             Successful Response
 
         Examples
         --------
-        from elevenlabs import ElevenLabs
+        from elevenlabs import ElevenLabs, PatchAgentIssueRequestModel
 
         client = ElevenLabs(
             api_key="YOUR_API_KEY",
         )
         client.conversational_ai.triage_tickets.update(
             agentqa_ticket_id="agentqa_ticket_id",
+            request=PatchAgentIssueRequestModel(),
         )
         """
-        _response = self._raw_client.update(
-            agentqa_ticket_id,
-            title=title,
-            qa_comment=qa_comment,
-            status=status,
-            assignee_user_id=assignee_user_id,
-            priority=priority,
-            request_options=request_options,
-        )
+        _response = self._raw_client.update(agentqa_ticket_id, request=request, request_options=request_options)
         return _response.data
 
     def add_comment(
-        self, agentqa_ticket_id: str, *, comment: str, request_options: typing.Optional[RequestOptions] = None
-    ) -> AgentConversationTicketResponseModel:
+        self,
+        agentqa_ticket_id: str,
+        *,
+        request: AddIssueCommentRequestModel,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AgentIssueResponseModel:
         """
         Append a comment discussing how to resolve the agent issue. Requires viewer access to the issue's agent.
 
@@ -531,39 +492,40 @@ class TriageTicketsClient:
         ----------
         agentqa_ticket_id : str
 
-        comment : str
-            A comment discussing how to resolve the agent issue.
+        request : AddIssueCommentRequestModel
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        AgentConversationTicketResponseModel
+        AgentIssueResponseModel
             Successful Response
 
         Examples
         --------
-        from elevenlabs import ElevenLabs
+        from elevenlabs import AddIssueCommentRequestModel, ElevenLabs
 
         client = ElevenLabs(
             api_key="YOUR_API_KEY",
         )
         client.conversational_ai.triage_tickets.add_comment(
             agentqa_ticket_id="agentqa_ticket_id",
-            comment="comment",
+            request=AddIssueCommentRequestModel(
+                comment="comment",
+            ),
         )
         """
-        _response = self._raw_client.add_comment(agentqa_ticket_id, comment=comment, request_options=request_options)
+        _response = self._raw_client.add_comment(agentqa_ticket_id, request=request, request_options=request_options)
         return _response.data
 
     def merge(
         self,
         agentqa_ticket_id: str,
         *,
-        source_ticket_ids: typing.Sequence[str],
+        request: MergeAgentIssuesRequestModel,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AgentConversationTicketResponseModel:
+    ) -> AgentIssueResponseModel:
         """
         Merge other open issues of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this issue, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the issue's agent.
 
@@ -571,42 +533,40 @@ class TriageTicketsClient:
         ----------
         agentqa_ticket_id : str
 
-        source_ticket_ids : typing.Sequence[str]
-            Open issues of the same agent to fold into this one. They are kept with status 'merged', pointing at this issue.
+        request : MergeAgentIssuesRequestModel
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        AgentConversationTicketResponseModel
+        AgentIssueResponseModel
             Successful Response
 
         Examples
         --------
-        from elevenlabs import ElevenLabs
+        from elevenlabs import ElevenLabs, MergeAgentIssuesRequestModel
 
         client = ElevenLabs(
             api_key="YOUR_API_KEY",
         )
         client.conversational_ai.triage_tickets.merge(
             agentqa_ticket_id="agentqa_ticket_id",
-            source_ticket_ids=["source_ticket_ids"],
+            request=MergeAgentIssuesRequestModel(
+                source_issue_ids=["source_issue_ids"],
+            ),
         )
         """
-        _response = self._raw_client.merge(
-            agentqa_ticket_id, source_ticket_ids=source_ticket_ids, request_options=request_options
-        )
+        _response = self._raw_client.merge(agentqa_ticket_id, request=request, request_options=request_options)
         return _response.data
 
     def add_turn_comment(
         self,
         agentqa_ticket_id: str,
         *,
-        turn_index: int,
-        comment: str,
+        request: AddTurnCommentRequestModel,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AgentConversationTicketResponseModel:
+    ) -> AgentIssueResponseModel:
         """
         Append a turn-level comment to an agent issue. Requires viewer access to the issue's agent.
 
@@ -614,35 +574,33 @@ class TriageTicketsClient:
         ----------
         agentqa_ticket_id : str
 
-        turn_index : int
-            Zero-based index of the transcript turn this comment refers to.
-
-        comment : str
-            What went wrong at this turn.
+        request : AddTurnCommentRequestModel
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        AgentConversationTicketResponseModel
+        AgentIssueResponseModel
             Successful Response
 
         Examples
         --------
-        from elevenlabs import ElevenLabs
+        from elevenlabs import AddTurnCommentRequestModel, ElevenLabs
 
         client = ElevenLabs(
             api_key="YOUR_API_KEY",
         )
         client.conversational_ai.triage_tickets.add_turn_comment(
             agentqa_ticket_id="agentqa_ticket_id",
-            turn_index=1,
-            comment="comment",
+            request=AddTurnCommentRequestModel(
+                turn_index=1,
+                comment="comment",
+            ),
         )
         """
         _response = self._raw_client.add_turn_comment(
-            agentqa_ticket_id, turn_index=turn_index, comment=comment, request_options=request_options
+            agentqa_ticket_id, request=request, request_options=request_options
         )
         return _response.data
 
@@ -668,24 +626,21 @@ class AsyncTriageTicketsClient:
         *,
         page_size: typing.Optional[int] = None,
         conversation_id: typing.Optional[str] = None,
-        status: typing.Optional[AgentConversationTicketStatus] = None,
-        sources: typing.Optional[
-            typing.Union[AgentConversationTicketSource, typing.Sequence[AgentConversationTicketSource]]
-        ] = None,
-        priorities: typing.Optional[
-            typing.Union[AgentConversationTicketPriority, typing.Sequence[AgentConversationTicketPriority]]
-        ] = None,
-        sort_by: typing.Optional[AgentConversationTicketSortBy] = None,
+        status: typing.Optional[AgentIssueStatus] = None,
+        sources: typing.Optional[typing.Union[AgentIssueSource, typing.Sequence[AgentIssueSource]]] = None,
+        priorities: typing.Optional[typing.Union[AgentIssuePriority, typing.Sequence[AgentIssuePriority]]] = None,
+        sort_by: typing.Optional[AgentIssueSortBy] = None,
         owner_user_id: typing.Optional[str] = None,
         assignee_user_id: typing.Optional[str] = None,
         label: typing.Optional[str] = None,
+        merged_into_issue_id: typing.Optional[str] = None,
         merged_into_ticket_id: typing.Optional[str] = None,
         search: typing.Optional[str] = None,
         cursor: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> GetAgentConversationTicketsPageResponseModel:
+    ) -> GetAgentIssuesPageResponseModel:
         """
-        List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not tickets an agent opens for end users.
+        List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not issues an agent opens for end users.
 
         Parameters
         ----------
@@ -697,16 +652,16 @@ class AsyncTriageTicketsClient:
         conversation_id : typing.Optional[str]
             Filter agent issues by conversation id.
 
-        status : typing.Optional[AgentConversationTicketStatus]
+        status : typing.Optional[AgentIssueStatus]
             Filter agent issues by status.
 
-        sources : typing.Optional[typing.Union[AgentConversationTicketSource, typing.Sequence[AgentConversationTicketSource]]]
+        sources : typing.Optional[typing.Union[AgentIssueSource, typing.Sequence[AgentIssueSource]]]
             Filter agent issues by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.
 
-        priorities : typing.Optional[typing.Union[AgentConversationTicketPriority, typing.Sequence[AgentConversationTicketPriority]]]
+        priorities : typing.Optional[typing.Union[AgentIssuePriority, typing.Sequence[AgentIssuePriority]]]
             Filter agent issues by priority. Repeat the parameter to filter by multiple priorities.
 
-        sort_by : typing.Optional[AgentConversationTicketSortBy]
+        sort_by : typing.Optional[AgentIssueSortBy]
             Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).
 
         owner_user_id : typing.Optional[str]
@@ -718,8 +673,11 @@ class AsyncTriageTicketsClient:
         label : typing.Optional[str]
             Filter agent issues by an exact label.
 
-        merged_into_ticket_id : typing.Optional[str]
+        merged_into_issue_id : typing.Optional[str]
             Filter agent issues merged into this issue.
+
+        merged_into_ticket_id : typing.Optional[str]
+            Deprecated: use `merged_into_issue_id`.
 
         search : typing.Optional[str]
             Case-insensitive free-text search across the agent issue's title, description, comments, and turn comments.
@@ -732,7 +690,7 @@ class AsyncTriageTicketsClient:
 
         Returns
         -------
-        GetAgentConversationTicketsPageResponseModel
+        GetAgentIssuesPageResponseModel
             Successful Response
 
         Examples
@@ -758,6 +716,7 @@ class AsyncTriageTicketsClient:
                 owner_user_id="owner_user_id",
                 assignee_user_id="assignee_user_id",
                 label="label",
+                merged_into_issue_id="merged_into_issue_id",
                 merged_into_ticket_id="merged_into_ticket_id",
                 search="search",
                 cursor="cursor",
@@ -777,6 +736,7 @@ class AsyncTriageTicketsClient:
             owner_user_id=owner_user_id,
             assignee_user_id=assignee_user_id,
             label=label,
+            merged_into_issue_id=merged_into_issue_id,
             merged_into_ticket_id=merged_into_ticket_id,
             search=search,
             cursor=cursor,
@@ -788,11 +748,9 @@ class AsyncTriageTicketsClient:
         self,
         agent_id: str,
         *,
-        qa_comment: str,
-        title: typing.Optional[str] = OMIT,
-        priority: typing.Optional[AgentConversationTicketPriority] = OMIT,
+        request: CreateManualIssueRequestModel,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AgentConversationTicketResponseModel:
+    ) -> AgentIssueResponseModel:
         """
         Manually raise a follow-up issue against an agent, not tied to any conversation (for example a task like 'add the KB about X'). Without a title, one is derived from the comment. Requires viewer access to the agent.
 
@@ -800,28 +758,21 @@ class AsyncTriageTicketsClient:
         ----------
         agent_id : str
 
-        qa_comment : str
-            What the agent issue is about, e.g. a follow-up task for the agent.
-
-        title : typing.Optional[str]
-            One-line headline shown in the issues list. Defaults to one derived from qa_comment.
-
-        priority : typing.Optional[AgentConversationTicketPriority]
-            How urgently the agent issue needs attention.
+        request : CreateManualIssueRequestModel
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        AgentConversationTicketResponseModel
+        AgentIssueResponseModel
             Successful Response
 
         Examples
         --------
         import asyncio
 
-        from elevenlabs import AsyncElevenLabs
+        from elevenlabs import AsyncElevenLabs, CreateManualIssueRequestModel
 
         client = AsyncElevenLabs(
             api_key="YOUR_API_KEY",
@@ -831,15 +782,15 @@ class AsyncTriageTicketsClient:
         async def main() -> None:
             await client.conversational_ai.triage_tickets.create_manual(
                 agent_id="agent_id",
-                qa_comment="qa_comment",
+                request=CreateManualIssueRequestModel(
+                    qa_comment="qa_comment",
+                ),
             )
 
 
         asyncio.run(main())
         """
-        _response = await self._raw_client.create_manual(
-            agent_id, qa_comment=qa_comment, title=title, priority=priority, request_options=request_options
-        )
+        _response = await self._raw_client.create_manual(agent_id, request=request, request_options=request_options)
         return _response.data
 
     async def list_for_workspace(
@@ -847,22 +798,20 @@ class AsyncTriageTicketsClient:
         *,
         page_size: typing.Optional[int] = None,
         agent_id: typing.Optional[str] = None,
-        status: typing.Optional[AgentConversationTicketStatus] = None,
-        sources: typing.Optional[
-            typing.Union[AgentConversationTicketSource, typing.Sequence[AgentConversationTicketSource]]
-        ] = None,
-        priorities: typing.Optional[
-            typing.Union[AgentConversationTicketPriority, typing.Sequence[AgentConversationTicketPriority]]
-        ] = None,
-        sort_by: typing.Optional[AgentConversationTicketSortBy] = None,
+        conversation_id: typing.Optional[str] = None,
+        status: typing.Optional[AgentIssueStatus] = None,
+        sources: typing.Optional[typing.Union[AgentIssueSource, typing.Sequence[AgentIssueSource]]] = None,
+        priorities: typing.Optional[typing.Union[AgentIssuePriority, typing.Sequence[AgentIssuePriority]]] = None,
+        sort_by: typing.Optional[AgentIssueSortBy] = None,
         owner_user_id: typing.Optional[str] = None,
         assignee_user_id: typing.Optional[str] = None,
         label: typing.Optional[str] = None,
+        merged_into_issue_id: typing.Optional[str] = None,
         merged_into_ticket_id: typing.Optional[str] = None,
         search: typing.Optional[str] = None,
         cursor: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> GetAgentConversationTicketsPageResponseModel:
+    ) -> GetAgentIssuesPageResponseModel:
         """
         List agent issues across every agent in the workspace, ordered by most recently created first. Use this to build a workspace-wide view (for example, issues assigned to the caller). Supports the same filters, sorting and search as the per-agent endpoint. Issues for agents the caller cannot access are omitted.
 
@@ -874,16 +823,19 @@ class AsyncTriageTicketsClient:
         agent_id : typing.Optional[str]
             Only issues for this agent.
 
-        status : typing.Optional[AgentConversationTicketStatus]
+        conversation_id : typing.Optional[str]
+            Filter agent issues by conversation id.
+
+        status : typing.Optional[AgentIssueStatus]
             Filter agent issues by status.
 
-        sources : typing.Optional[typing.Union[AgentConversationTicketSource, typing.Sequence[AgentConversationTicketSource]]]
+        sources : typing.Optional[typing.Union[AgentIssueSource, typing.Sequence[AgentIssueSource]]]
             Filter agent issues by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.
 
-        priorities : typing.Optional[typing.Union[AgentConversationTicketPriority, typing.Sequence[AgentConversationTicketPriority]]]
+        priorities : typing.Optional[typing.Union[AgentIssuePriority, typing.Sequence[AgentIssuePriority]]]
             Filter agent issues by priority. Repeat the parameter to filter by multiple priorities.
 
-        sort_by : typing.Optional[AgentConversationTicketSortBy]
+        sort_by : typing.Optional[AgentIssueSortBy]
             Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).
 
         owner_user_id : typing.Optional[str]
@@ -895,8 +847,11 @@ class AsyncTriageTicketsClient:
         label : typing.Optional[str]
             Filter agent issues by an exact label.
 
-        merged_into_ticket_id : typing.Optional[str]
+        merged_into_issue_id : typing.Optional[str]
             Filter agent issues merged into this issue.
+
+        merged_into_ticket_id : typing.Optional[str]
+            Deprecated: use `merged_into_issue_id`.
 
         search : typing.Optional[str]
             Case-insensitive free-text search across the agent issue's title, description, comments, and turn comments.
@@ -909,7 +864,7 @@ class AsyncTriageTicketsClient:
 
         Returns
         -------
-        GetAgentConversationTicketsPageResponseModel
+        GetAgentIssuesPageResponseModel
             Successful Response
 
         Examples
@@ -927,6 +882,7 @@ class AsyncTriageTicketsClient:
             await client.conversational_ai.triage_tickets.list_for_workspace(
                 page_size=1,
                 agent_id="agent_id",
+                conversation_id="conversation_id",
                 status="open",
                 sources=["qa"],
                 priorities=["low"],
@@ -934,6 +890,7 @@ class AsyncTriageTicketsClient:
                 owner_user_id="owner_user_id",
                 assignee_user_id="assignee_user_id",
                 label="label",
+                merged_into_issue_id="merged_into_issue_id",
                 merged_into_ticket_id="merged_into_ticket_id",
                 search="search",
                 cursor="cursor",
@@ -945,6 +902,7 @@ class AsyncTriageTicketsClient:
         _response = await self._raw_client.list_for_workspace(
             page_size=page_size,
             agent_id=agent_id,
+            conversation_id=conversation_id,
             status=status,
             sources=sources,
             priorities=priorities,
@@ -952,6 +910,7 @@ class AsyncTriageTicketsClient:
             owner_user_id=owner_user_id,
             assignee_user_id=assignee_user_id,
             label=label,
+            merged_into_issue_id=merged_into_issue_id,
             merged_into_ticket_id=merged_into_ticket_id,
             search=search,
             cursor=cursor,
@@ -960,48 +919,28 @@ class AsyncTriageTicketsClient:
         return _response.data
 
     async def create(
-        self,
-        *,
-        conversation_id: str,
-        title: typing.Optional[str] = OMIT,
-        qa_comment: typing.Optional[str] = OMIT,
-        turn_comments: typing.Optional[typing.Sequence[TurnCommentRequestModel]] = OMIT,
-        priority: typing.Optional[AgentConversationTicketPriority] = OMIT,
-        request_options: typing.Optional[RequestOptions] = None,
-    ) -> AgentConversationTicketResponseModel:
+        self, *, request: CreateAgentIssueRequestModel, request_options: typing.Optional[RequestOptions] = None
+    ) -> AgentIssueResponseModel:
         """
         Raise an issue about an agent's performance on a conversation, to work on with Architect. Provide an overall comment and/or turn-level comments describing what went wrong.
 
         Parameters
         ----------
-        conversation_id : str
-            Conversation this agent issue is about.
-
-        title : typing.Optional[str]
-            One-line headline shown in the issues list. Defaults to one derived from the comments, falling back to the conversation's summary title. Ignored when the comment is added to the conversation's open issue.
-
-        qa_comment : typing.Optional[str]
-            The problem this agent issue is about, covering the whole conversation rather than a single turn.
-
-        turn_comments : typing.Optional[typing.Sequence[TurnCommentRequestModel]]
-            Optional turn-level comments on what went wrong.
-
-        priority : typing.Optional[AgentConversationTicketPriority]
-            How urgently the agent issue needs attention. If the conversation already has an open issue, it is raised to this priority when lower.
+        request : CreateAgentIssueRequestModel
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        AgentConversationTicketResponseModel
+        AgentIssueResponseModel
             Successful Response
 
         Examples
         --------
         import asyncio
 
-        from elevenlabs import AsyncElevenLabs
+        from elevenlabs import AsyncElevenLabs, CreateAgentIssueRequestModel
 
         client = AsyncElevenLabs(
             api_key="YOUR_API_KEY",
@@ -1010,20 +949,15 @@ class AsyncTriageTicketsClient:
 
         async def main() -> None:
             await client.conversational_ai.triage_tickets.create(
-                conversation_id="conversation_id",
+                request=CreateAgentIssueRequestModel(
+                    conversation_id="conversation_id",
+                ),
             )
 
 
         asyncio.run(main())
         """
-        _response = await self._raw_client.create(
-            conversation_id=conversation_id,
-            title=title,
-            qa_comment=qa_comment,
-            turn_comments=turn_comments,
-            priority=priority,
-            request_options=request_options,
-        )
+        _response = await self._raw_client.create(request=request, request_options=request_options)
         return _response.data
 
     async def list_assignable_users(
@@ -1068,7 +1002,7 @@ class AsyncTriageTicketsClient:
 
     async def get(
         self, agentqa_ticket_id: str, *, request_options: typing.Optional[RequestOptions] = None
-    ) -> AgentConversationTicketResponseModel:
+    ) -> AgentIssueResponseModel:
         """
         Get an agent issue by ID.
 
@@ -1081,7 +1015,7 @@ class AsyncTriageTicketsClient:
 
         Returns
         -------
-        AgentConversationTicketResponseModel
+        AgentIssueResponseModel
             Successful Response
 
         Examples
@@ -1147,13 +1081,9 @@ class AsyncTriageTicketsClient:
         self,
         agentqa_ticket_id: str,
         *,
-        title: typing.Optional[str] = OMIT,
-        qa_comment: typing.Optional[str] = OMIT,
-        status: typing.Optional[AgentConversationTicketStatus] = OMIT,
-        assignee_user_id: typing.Optional[str] = OMIT,
-        priority: typing.Optional[AgentConversationTicketPriority] = OMIT,
+        request: PatchAgentIssueRequestModel,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AgentConversationTicketResponseModel:
+    ) -> AgentIssueResponseModel:
         """
         Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
 
@@ -1161,34 +1091,21 @@ class AsyncTriageTicketsClient:
         ----------
         agentqa_ticket_id : str
 
-        title : typing.Optional[str]
-            If provided, updates the agent issue's title. Omit to leave unchanged.
-
-        qa_comment : typing.Optional[str]
-            If provided, updates the agent issue's description. Omit to leave unchanged.
-
-        status : typing.Optional[AgentConversationTicketStatus]
-            If provided, updates the agent issue's status. Omit to leave unchanged.
-
-        assignee_user_id : typing.Optional[str]
-            If provided, updates who is responsible for resolving this agent issue. Must be a workspace member with at least viewer access to the agent. Pass null to unassign. Omit to leave unchanged.
-
-        priority : typing.Optional[AgentConversationTicketPriority]
-            If provided, updates how urgently the agent issue needs attention. Pass null to clear it. Omit to leave unchanged.
+        request : PatchAgentIssueRequestModel
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        AgentConversationTicketResponseModel
+        AgentIssueResponseModel
             Successful Response
 
         Examples
         --------
         import asyncio
 
-        from elevenlabs import AsyncElevenLabs
+        from elevenlabs import AsyncElevenLabs, PatchAgentIssueRequestModel
 
         client = AsyncElevenLabs(
             api_key="YOUR_API_KEY",
@@ -1198,25 +1115,22 @@ class AsyncTriageTicketsClient:
         async def main() -> None:
             await client.conversational_ai.triage_tickets.update(
                 agentqa_ticket_id="agentqa_ticket_id",
+                request=PatchAgentIssueRequestModel(),
             )
 
 
         asyncio.run(main())
         """
-        _response = await self._raw_client.update(
-            agentqa_ticket_id,
-            title=title,
-            qa_comment=qa_comment,
-            status=status,
-            assignee_user_id=assignee_user_id,
-            priority=priority,
-            request_options=request_options,
-        )
+        _response = await self._raw_client.update(agentqa_ticket_id, request=request, request_options=request_options)
         return _response.data
 
     async def add_comment(
-        self, agentqa_ticket_id: str, *, comment: str, request_options: typing.Optional[RequestOptions] = None
-    ) -> AgentConversationTicketResponseModel:
+        self,
+        agentqa_ticket_id: str,
+        *,
+        request: AddIssueCommentRequestModel,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AgentIssueResponseModel:
         """
         Append a comment discussing how to resolve the agent issue. Requires viewer access to the issue's agent.
 
@@ -1224,22 +1138,21 @@ class AsyncTriageTicketsClient:
         ----------
         agentqa_ticket_id : str
 
-        comment : str
-            A comment discussing how to resolve the agent issue.
+        request : AddIssueCommentRequestModel
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        AgentConversationTicketResponseModel
+        AgentIssueResponseModel
             Successful Response
 
         Examples
         --------
         import asyncio
 
-        from elevenlabs import AsyncElevenLabs
+        from elevenlabs import AddIssueCommentRequestModel, AsyncElevenLabs
 
         client = AsyncElevenLabs(
             api_key="YOUR_API_KEY",
@@ -1249,14 +1162,16 @@ class AsyncTriageTicketsClient:
         async def main() -> None:
             await client.conversational_ai.triage_tickets.add_comment(
                 agentqa_ticket_id="agentqa_ticket_id",
-                comment="comment",
+                request=AddIssueCommentRequestModel(
+                    comment="comment",
+                ),
             )
 
 
         asyncio.run(main())
         """
         _response = await self._raw_client.add_comment(
-            agentqa_ticket_id, comment=comment, request_options=request_options
+            agentqa_ticket_id, request=request, request_options=request_options
         )
         return _response.data
 
@@ -1264,9 +1179,9 @@ class AsyncTriageTicketsClient:
         self,
         agentqa_ticket_id: str,
         *,
-        source_ticket_ids: typing.Sequence[str],
+        request: MergeAgentIssuesRequestModel,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AgentConversationTicketResponseModel:
+    ) -> AgentIssueResponseModel:
         """
         Merge other open issues of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this issue, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the issue's agent.
 
@@ -1274,22 +1189,21 @@ class AsyncTriageTicketsClient:
         ----------
         agentqa_ticket_id : str
 
-        source_ticket_ids : typing.Sequence[str]
-            Open issues of the same agent to fold into this one. They are kept with status 'merged', pointing at this issue.
+        request : MergeAgentIssuesRequestModel
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        AgentConversationTicketResponseModel
+        AgentIssueResponseModel
             Successful Response
 
         Examples
         --------
         import asyncio
 
-        from elevenlabs import AsyncElevenLabs
+        from elevenlabs import AsyncElevenLabs, MergeAgentIssuesRequestModel
 
         client = AsyncElevenLabs(
             api_key="YOUR_API_KEY",
@@ -1299,25 +1213,24 @@ class AsyncTriageTicketsClient:
         async def main() -> None:
             await client.conversational_ai.triage_tickets.merge(
                 agentqa_ticket_id="agentqa_ticket_id",
-                source_ticket_ids=["source_ticket_ids"],
+                request=MergeAgentIssuesRequestModel(
+                    source_issue_ids=["source_issue_ids"],
+                ),
             )
 
 
         asyncio.run(main())
         """
-        _response = await self._raw_client.merge(
-            agentqa_ticket_id, source_ticket_ids=source_ticket_ids, request_options=request_options
-        )
+        _response = await self._raw_client.merge(agentqa_ticket_id, request=request, request_options=request_options)
         return _response.data
 
     async def add_turn_comment(
         self,
         agentqa_ticket_id: str,
         *,
-        turn_index: int,
-        comment: str,
+        request: AddTurnCommentRequestModel,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AgentConversationTicketResponseModel:
+    ) -> AgentIssueResponseModel:
         """
         Append a turn-level comment to an agent issue. Requires viewer access to the issue's agent.
 
@@ -1325,25 +1238,21 @@ class AsyncTriageTicketsClient:
         ----------
         agentqa_ticket_id : str
 
-        turn_index : int
-            Zero-based index of the transcript turn this comment refers to.
-
-        comment : str
-            What went wrong at this turn.
+        request : AddTurnCommentRequestModel
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        AgentConversationTicketResponseModel
+        AgentIssueResponseModel
             Successful Response
 
         Examples
         --------
         import asyncio
 
-        from elevenlabs import AsyncElevenLabs
+        from elevenlabs import AddTurnCommentRequestModel, AsyncElevenLabs
 
         client = AsyncElevenLabs(
             api_key="YOUR_API_KEY",
@@ -1353,14 +1262,16 @@ class AsyncTriageTicketsClient:
         async def main() -> None:
             await client.conversational_ai.triage_tickets.add_turn_comment(
                 agentqa_ticket_id="agentqa_ticket_id",
-                turn_index=1,
-                comment="comment",
+                request=AddTurnCommentRequestModel(
+                    turn_index=1,
+                    comment="comment",
+                ),
             )
 
 
         asyncio.run(main())
         """
         _response = await self._raw_client.add_turn_comment(
-            agentqa_ticket_id, turn_index=turn_index, comment=comment, request_options=request_options
+            agentqa_ticket_id, request=request, request_options=request_options
         )
         return _response.data

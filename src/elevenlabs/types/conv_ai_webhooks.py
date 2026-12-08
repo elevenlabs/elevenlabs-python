@@ -21,6 +21,11 @@ class ConvAiWebhooks(UncheckedBaseModel):
     Format for transcript webhooks.
     """
 
+    include_envelope: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    When the transcript format is OpenTelemetry, send the webhook envelope around the OTLP export. Set false to POST the export itself. Stored as true for every other transcript format.
+    """
+
     exclude_transcript: typing.Optional[bool] = pydantic.Field(default=None)
     """
     When true, JSON post-call transcription webhooks omit the turn-by-turn transcript. Analysis, metadata, and other conversation fields are still sent. Ignored for OpenTelemetry transcript format.

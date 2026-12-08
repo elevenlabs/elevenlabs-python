@@ -6,13 +6,22 @@ from json.decoder import JSONDecodeError
 from ...core.api_error import ApiError
 from ...core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ...core.http_response import AsyncHttpResponse, HttpResponse
+from ...core.jsonable_encoder import jsonable_encoder
 from ...core.parse_error import ParsingError
 from ...core.request_options import RequestOptions
+from ...core.serialization import convert_and_respect_annotation_metadata
 from ...core.unchecked_base_model import construct_type
 from ...errors.unprocessable_entity_error import UnprocessableEntityError
+from ...types.update_workspace_group_usage_limit_response_model import UpdateWorkspaceGroupUsageLimitResponseModel
 from ...types.workspace_group_by_name_response_model import WorkspaceGroupByNameResponseModel
 from ...types.workspace_group_response_model import WorkspaceGroupResponseModel
+from .types.update_workspace_group_usage_limit_request_model_usage_limit import (
+    UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit,
+)
 from pydantic import ValidationError
+
+# this is used as the default value for optional parameters
+OMIT = typing.cast(typing.Any, ...)
 
 
 class RawGroupsClient:
@@ -127,6 +136,78 @@ class RawGroupsClient:
             )
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
+    def update_usage_limit(
+        self,
+        group_id: str,
+        *,
+        usage_limit: UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[UpdateWorkspaceGroupUsageLimitResponseModel]:
+        """
+        Sets the monthly credit usage limit of a billing group, or removes it with `unlimited`. Requires admin access.
+
+        Parameters
+        ----------
+        group_id : str
+            The ID of the target group.
+
+        usage_limit : UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit
+            Monthly credit usage limit shared by the billing group. Use `unlimited` to remove the limit.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[UpdateWorkspaceGroupUsageLimitResponseModel]
+            Successful Response
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"v1/workspace/groups/{jsonable_encoder(group_id)}/usage-limit",
+            method="PUT",
+            json={
+                "usage_limit": convert_and_respect_annotation_metadata(
+                    object_=usage_limit,
+                    annotation=UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit,
+                    direction="write",
+                ),
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    UpdateWorkspaceGroupUsageLimitResponseModel,
+                    construct_type(
+                        type_=UpdateWorkspaceGroupUsageLimitResponseModel,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
 
 class AsyncRawGroupsClient:
     def __init__(self, *, client_wrapper: AsyncClientWrapper):
@@ -216,6 +297,78 @@ class AsyncRawGroupsClient:
                     typing.List[WorkspaceGroupByNameResponseModel],
                     construct_type(
                         type_=typing.List[WorkspaceGroupByNameResponseModel],  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def update_usage_limit(
+        self,
+        group_id: str,
+        *,
+        usage_limit: UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[UpdateWorkspaceGroupUsageLimitResponseModel]:
+        """
+        Sets the monthly credit usage limit of a billing group, or removes it with `unlimited`. Requires admin access.
+
+        Parameters
+        ----------
+        group_id : str
+            The ID of the target group.
+
+        usage_limit : UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit
+            Monthly credit usage limit shared by the billing group. Use `unlimited` to remove the limit.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[UpdateWorkspaceGroupUsageLimitResponseModel]
+            Successful Response
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"v1/workspace/groups/{jsonable_encoder(group_id)}/usage-limit",
+            method="PUT",
+            json={
+                "usage_limit": convert_and_respect_annotation_metadata(
+                    object_=usage_limit,
+                    annotation=UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit,
+                    direction="write",
+                ),
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    UpdateWorkspaceGroupUsageLimitResponseModel,
+                    construct_type(
+                        type_=UpdateWorkspaceGroupUsageLimitResponseModel,  # type: ignore
                         object_=_response.json(),
                     ),
                 )

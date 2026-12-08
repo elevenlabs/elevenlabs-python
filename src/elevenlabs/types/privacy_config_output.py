@@ -47,7 +47,7 @@ class PrivacyConfigOutput(UncheckedBaseModel):
 
     user_memory: typing.Optional[UserMemorySettingsOutput] = pydantic.Field(default=None)
     """
-    Whether this agent remembers returning end users, and how much. Only workspace admins can change these settings, though anyone can turn memories off. Not available in zero retention mode.
+    Whether this agent remembers returning end users, and how much. Changing these settings requires permission to edit the agent's memories. Not available in zero retention mode.
     """
 
     if IS_PYDANTIC_V2:
