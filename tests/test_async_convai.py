@@ -465,3 +465,52 @@ async def test_async_websocket_url_construction_edge_cases():
         # Ensure no double slashes in the path (except after the protocol)
         url_path = conv_url.split("://", 1)[1]  # Remove protocol
         assert "//" not in url_path, f"Async conversation URL should not contain double slashes in path: {conv_url}"
+
+
+@pytest.mark.asyncio
+async def test_async_client_tool_result_is_sent_on_the_conversation_loop():
+    """The tool result must go out on the loop that owns the websocket, not on the ClientTools thread."""
+    from elevenlabs.conversational_ai.conversation import ClientTools
+
+    conversation_loop = asyncio.get_running_loop()
+    send_loops = []
+    result_sent = asyncio.Event()
+
+    mock_ws = create_mock_async_websocket(
+        [
+            {
+                "type": "client_tool_call",
+                "client_tool_call": {"tool_name": "echo", "tool_call_id": "call_1", "parameters": {}},
+            }
+        ]
+    )
+
+    async def record_send(data):
+        send_loops.append(asyncio.get_running_loop())
+        if "client_tool_result" in data:
+            result_sent.set()
+
+    mock_ws.send = record_send
+
+    client_tools = ClientTools()
+    client_tools.register("echo", lambda params: "pong")
+
+    mock_client = MagicMock()
+    mock_client._client_wrapper.get_base_url.return_value = "https://api.elevenlabs.io"
+    conversation = AsyncConversation(
+        client=mock_client,
+        agent_id=TEST_AGENT_ID,
+        requires_auth=False,
+        audio_interface=MockAsyncAudioInterface(),
+        client_tools=client_tools,
+    )
+
+    with patch("elevenlabs.conversational_ai.conversation.websockets.connect") as mock_connect:
+        mock_connect.return_value.__aenter__.return_value = mock_ws
+        await conversation.start_session()
+        await asyncio.wait_for(result_sent.wait(), timeout=2)
+        await conversation.end_session()
+        await conversation.wait_for_session_end()
+
+    assert send_loops, "no message was sent"
+    assert all(loop is conversation_loop for loop in send_loops)
