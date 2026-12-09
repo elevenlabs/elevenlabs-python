@@ -1,5 +1,9 @@
+import errno
+import io
 import subprocess
 import sys
+from types import SimpleNamespace
+from unittest.mock import Mock
 
 import pytest
 
@@ -103,3 +107,35 @@ def test_stream_raises_without_error_output(monkeypatch):
 
     with pytest.raises(ValueError, match=r"mpv exited with status 2 and did not play the audio\.$"):
         play_module.stream(iter([b"audio"]))
+
+
+def _fake_mpv_pipe_error(monkeypatch, platform, operation, error_number):
+    stdin = Mock()
+    getattr(stdin, operation).side_effect = OSError(error_number, "mpv stdin")
+    proc = Mock(stdin=stdin, stderr=io.BytesIO(b"mpv: audio output init failed"), returncode=3)
+    monkeypatch.setattr(play_module, "sys", SimpleNamespace(platform=platform), raising=False)
+    monkeypatch.setattr(play_module, "is_installed", lambda name: True)
+    monkeypatch.setattr(play_module.subprocess, "Popen", lambda *args, **kwargs: proc)
+    return proc
+
+
+@pytest.mark.parametrize("operation", ["write", "flush", "close"])
+def test_stream_reports_mpv_failure_after_windows_closed_pipe(monkeypatch, operation):
+    proc = _fake_mpv_pipe_error(monkeypatch, "win32", operation, errno.EINVAL)
+
+    with pytest.raises(ValueError, match="mpv exited with status 3") as excinfo:
+        play_module.stream(iter([b"audio"]))
+
+    assert "audio output init failed" in str(excinfo.value)
+    proc.stdin.close.assert_called_once_with()
+    proc.wait.assert_called_once_with()
+
+
+@pytest.mark.parametrize("platform, error_number", [("linux", errno.EINVAL), ("win32", errno.EIO)])
+def test_stream_does_not_swallow_unexpected_pipe_errors(monkeypatch, platform, error_number):
+    _fake_mpv_pipe_error(monkeypatch, platform, "write", error_number)
+
+    with pytest.raises(OSError) as excinfo:
+        play_module.stream(iter([b"audio"]))
+
+    assert excinfo.value.errno == error_number
