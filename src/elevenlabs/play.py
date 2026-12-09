@@ -1,5 +1,7 @@
+import errno
 import shutil
 import subprocess
+import sys
 from typing import Iterable, Iterator, Union
 
 
@@ -74,6 +76,11 @@ def save(audio: Union[bytes, Iterable[bytes]], filename: str) -> None:
         f.write(audio)
 
 
+def _is_closed_pipe(exc: OSError) -> bool:
+    # On Windows a pipe whose reader has closed can surface as EINVAL.
+    return isinstance(exc, BrokenPipeError) or (sys.platform == "win32" and exc.errno == errno.EINVAL)
+
+
 def stream(audio_stream: Iterator[bytes]) -> bytes:
     if not is_installed("mpv"):
         message = (
@@ -88,18 +95,36 @@ def stream(audio_stream: Iterator[bytes]) -> bytes:
         mpv_command,
         stdin=subprocess.PIPE,
         stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
+        stderr=subprocess.PIPE,
     )
 
     audio = b""
 
-    for chunk in audio_stream:
-        if chunk is not None:
-            mpv_process.stdin.write(chunk)  # type: ignore
-            mpv_process.stdin.flush()  # type: ignore
-            audio += chunk
-    if mpv_process.stdin:
-        mpv_process.stdin.close()
+    try:
+        for chunk in audio_stream:
+            if chunk is not None:
+                try:
+                    mpv_process.stdin.write(chunk)  # type: ignore
+                    mpv_process.stdin.flush()  # type: ignore
+                except OSError as exc:
+                    if not _is_closed_pipe(exc):
+                        raise
+                    break
+                audio += chunk
+    finally:
+        if mpv_process.stdin:
+            try:
+                mpv_process.stdin.close()
+            except OSError as exc:
+                if not _is_closed_pipe(exc):
+                    raise
+    err = mpv_process.stderr.read() if mpv_process.stderr else b""
     mpv_process.wait()
+    if mpv_process.returncode != 0:
+        detail = err.decode(errors="replace").strip()
+        message = f"mpv exited with status {mpv_process.returncode} and did not play the audio."
+        if detail:
+            message += f" Its error output was:\n{detail[-2000:]}"
+        raise ValueError(message)
 
     return audio
