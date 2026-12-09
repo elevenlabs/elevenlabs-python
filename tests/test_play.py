@@ -78,3 +78,23 @@ def test_save_writes_bytes_unchanged(tmp_path):
     play_module.save(b"audio bytes", str(target))
 
     assert target.read_bytes() == b"audio bytes"
+
+
+@pytest.mark.parametrize("chunks", [[], [b"first", None, b"second"], [bytes([i % 256]) * 31 for i in range(4096)]])
+def test_stream_returns_the_bytes_sent_to_the_player(monkeypatch, tmp_path, chunks):
+    target = tmp_path / "stream.raw"
+    real_popen = subprocess.Popen
+
+    def player(args, **kwargs):
+        assert args[0] == "mpv"
+        script = "import pathlib, sys; pathlib.Path(sys.argv[1]).write_bytes(sys.stdin.buffer.read())"
+        return real_popen([sys.executable, "-c", script, str(target)], **kwargs)
+
+    monkeypatch.setattr(play_module, "is_installed", lambda name: True)
+    monkeypatch.setattr(play_module.subprocess, "Popen", player)
+
+    audio = play_module.stream(iter(chunks))
+
+    assert type(audio) is bytes
+    assert audio == b"".join(chunk for chunk in chunks if chunk is not None)
+    assert target.read_bytes() == audio
