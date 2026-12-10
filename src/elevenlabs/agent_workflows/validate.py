@@ -2,7 +2,7 @@ import collections
 import typing
 
 from .errors import WorkflowIssue
-from .graph import WorkflowGraph
+from .graph import WorkflowGraph, display_tool, node_tool_ids
 from .node_types import model_knows_node_type
 
 
@@ -106,6 +106,17 @@ def validate(graph: WorkflowGraph) -> typing.List[WorkflowIssue]:
                     ),
                     node_id=id,
                 )
+            )
+
+    used = {id: node_id for node_id, model in graph.nodes.items() for id in node_tool_ids(model)}
+    for node_id, key, id, first_id in graph.load_clashes:
+        node = graph.nodes.get(node_id)
+        if node is not None and id in node_tool_ids(node) and key in used:
+            error(
+                "duplicate_tool_name",
+                f'Node "{node_id}" uses tool "{id}", but tool "{first_id}" in node "{used[key]}" has the same name '
+                f'"{display_tool(key)}". Tool names must be unique',
+                node_id,
             )
 
     reachable = depths_from(graph)
