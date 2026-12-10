@@ -663,17 +663,42 @@ class TestToolObjects:
         assert "tool_other" in built
         assert 'tool_1"' not in built
 
-    def test_from_json_reports_different_tools_with_one_name(self) -> None:
+    @staticmethod
+    def _load_two_nodes(a_ids: typing.List[str], b_ids: typing.List[str], kind: str = "converse") -> Workflow:
         wf = Workflow()
-        a = wf.converse("a", "A", tool_ids=["tool_a"])
-        a.when("next").converse("b", "B", tool_ids=["tool_b"]).when("done").end()
-        loaded = Workflow.from_json(
-            wf.to_json(),
-            tools_by_id={"tool_a": Tool.client("lookup", "First"), "tool_b": Tool.client("lookup", "Second")},
-        )
+        if kind == "tool":
+            wf.tool("a", a_ids).on_success().tool("b", b_ids).on_success().end()
+        else:
+            wf.converse("a", "A", tool_ids=a_ids).when("next").converse("b", "B", tool_ids=b_ids).when("done").end()
+        first, second = Tool.client("lookup", "First"), Tool.client("lookup", "Second")
+        return Workflow.from_json(wf.to_json(), tools_by_id={"tool_a": first, "tool_b": second, "tool_c": first})
+
+    @pytest.mark.parametrize("kind", ["converse", "tool"])
+    def test_from_json_reports_different_tools_with_one_name(self, kind: str) -> None:
+        loaded = self._load_two_nodes(["tool_a"], ["tool_b"], kind)
         with pytest.raises(WorkflowValidationError) as info:
             loaded.to_json(tool_ids={"lookup": "tool_9"})
-        assert [issue.code for issue in info.value.issues] == ["duplicate_tool_name"]
+        assert [(issue.code, issue.node_id) for issue in info.value.issues] == [("duplicate_tool_name", "b")]
+        assert '"tool_b"' in info.value.issues[0].message and '"tool_a"' in info.value.issues[0].message
+
+    def test_from_json_reports_a_clash_inside_one_node_once(self) -> None:
+        loaded = self._load_two_nodes(["tool_a", "tool_b", "tool_a", "tool_b"], [])
+        with pytest.raises(WorkflowValidationError) as info:
+            loaded.to_json(tool_ids={"lookup": "tool_9"})
+        assert [(issue.code, issue.node_id) for issue in info.value.issues] == [("duplicate_tool_name", "a")]
+
+    def test_from_json_allows_one_tool_reused_across_nodes(self) -> None:
+        loaded = self._load_two_nodes(["tool_a"], ["tool_c"])
+        nodes = loaded.to_json(tool_ids={"lookup": "tool_9"})["nodes"]
+        assert nodes["a"]["additional_tool_ids"] == nodes["b"]["additional_tool_ids"] == ["tool_9"]
+
+    def test_from_json_clash_clears_once_either_tool_is_gone(self) -> None:
+        removed = self._load_two_nodes(["tool_a"], ["tool_b"])
+        removed.remove("a")
+        assert removed.to_json(tool_ids={"lookup": "tool_9"})["nodes"]["b"]["additional_tool_ids"] == ["tool_b"]
+        edited = self._load_two_nodes(["tool_a"], ["tool_b"])
+        edited.node("b").update(tool_ids=["tool_x"])
+        assert edited.to_json(tool_ids={"lookup": "tool_9"})["nodes"]["a"]["additional_tool_ids"] == ["tool_9"]
 
     def test_tool_nodes_take_tool_objects_with_overrides_keyed_by_name(self) -> None:
         get_order = Tool.client("get_order", "Look up an order")

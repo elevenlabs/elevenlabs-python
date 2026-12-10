@@ -128,6 +128,9 @@ class WorkflowGraph:
         self.prevent_subagent_loops: typing.Optional[bool] = None
         # `Tool` objects referenced by nodes, by placeholder.
         self.tool_refs: typing.Dict[str, Tool] = {}
+        # Loaded tool ids left in place because another tool already holds their name's placeholder:
+        # (node id, placeholder, id, the placeholder's own id). validate() reports them while both are still used.
+        self.load_clashes: typing.List[typing.Tuple[str, str, str, str]] = []
 
     def ref_tools(self, node_id: str, refs: typing.Sequence[ToolRef]) -> typing.List[str]:
         """Swaps `Tool` objects for placeholders, remembering each one."""
@@ -247,6 +250,7 @@ class WorkflowGraph:
         self.nodes.clear()
         self.edges = []
         self.issues.clear()
+        self.load_clashes.clear()
         self.loaded_order.clear()
         self.prevent_subagent_loops = workflow.get("prevent_subagent_loops")
 
