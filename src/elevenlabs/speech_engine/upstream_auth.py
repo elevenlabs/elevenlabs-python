@@ -187,13 +187,16 @@ def header_value(headers: typing.Any, name: str) -> typing.Optional[str]:
     """One header's value, case-insensitively; ValueError if it is repeated."""
     try:
         raw = headers.get(name)
+        if isinstance(headers, typing.Mapping):
+            # Compare key names only: reading every value would trip over unrelated repeated headers
+            # (websockets raises MultipleValuesError on read). A plain dict can hold several casings.
+            keys = [k for k in headers.keys() if isinstance(k, str) and k.lower() == name]
+            if len(keys) > 1:
+                raise ValueError(f"repeated {name} header")
+            if raw is None and keys:
+                raw = headers[keys[0]]
     except LookupError:  # websockets' MultipleValuesError
         raise ValueError(f"repeated {name} header") from None
-    if raw is None and isinstance(headers, typing.Mapping):
-        matches = [v for k, v in headers.items() if isinstance(k, str) and k.lower() == name]
-        if len(matches) > 1:
-            raise ValueError(f"repeated {name} header")
-        raw = matches[0] if matches else None
     if isinstance(raw, (list, tuple)):
         if len(raw) > 1:
             raise ValueError(f"repeated {name} header")

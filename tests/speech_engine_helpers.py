@@ -12,7 +12,7 @@ from websockets.exceptions import InvalidStatus
 from elevenlabs.speech_engine import SpeechEngineServer
 
 
-async def connect_and_init(server: SpeechEngineServer, headers: typing.Dict[str, str]) -> typing.Dict[str, typing.Any]:
+async def connect_and_init(server: SpeechEngineServer, headers: typing.Any) -> typing.Dict[str, typing.Any]:
     """Connect, send init, return the first message (init_ack); raises InvalidStatus on rejection."""
     async with ws_connect(f"ws://127.0.0.1:{_server_port(server)}", additional_headers=headers) as ws:
         await ws.send(json.dumps({"type": "init", "conversation_id": "conv_1"}))

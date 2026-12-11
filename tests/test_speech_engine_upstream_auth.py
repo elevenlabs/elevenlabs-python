@@ -288,6 +288,13 @@ class TestServerPinned:
             await _expect_401(server, {})
 
     @pytest.mark.asyncio
+    async def test_unrelated_repeated_header_does_not_break_verification(self) -> None:
+        server = SpeechEngineServer(port=0, upstream_auth=upstream_auth(KEY), ws_url=WS_URL)
+        async with Running(server):
+            await _connect(server, [(SIG, KEY.sign(claims())), ("X-Extra", "a"), ("X-Extra", "b")])
+            await _expect_401(server, [("X-Extra", "a"), ("X-Extra", "b")])
+
+    @pytest.mark.asyncio
     async def test_rejects_repeated_signature_header(self) -> None:
         server = SpeechEngineServer(port=0, upstream_auth=upstream_auth(KEY), ws_url=WS_URL)
         async with Running(server):
@@ -392,6 +399,23 @@ class TestResource:
         assert not engine.verify_request({SIG.lower(): KEY.sign(claims(sub="seng_x", speech_engine_id="seng_x"))})
         await engine.refresh_upstream_auth()  # refresh looks up by the alias, still checks the seng_ ID
         assert engine.verify_request({SIG.lower(): KEY.sign(claims())})
+
+    @pytest.mark.asyncio
+    async def test_verify_request_rejects_header_in_two_casings(self) -> None:
+        engine = await FakeApi(_engine_json(upstream_auth(KEY))).async_client().speech_engine.get(ENGINE)
+        good = KEY.sign(claims())
+        assert not engine.verify_request({SIG.lower(): good, SIG: good})
+        assert not engine.verify_request({SIG: good, SIG.upper(): good})
+
+    @pytest.mark.asyncio
+    async def test_verify_request_rejects_repeated_keys_in_multi_mappings(self) -> None:
+        from websockets.datastructures import Headers
+
+        engine = await FakeApi(_engine_json(upstream_auth(KEY))).async_client().speech_engine.get(ENGINE)
+        good = KEY.sign(claims())
+        assert not engine.verify_request(Headers([(SIG, good), (SIG.lower(), good)]))
+        assert engine.verify_request(Headers([(SIG, good), ("Accept", "a"), ("Accept", "b")]))
+        assert not engine.verify_request(Headers([("Accept", "a"), ("Accept", "b")]))
 
     @pytest.mark.asyncio
     async def test_verify_request_never_accepts_legacy_header(self) -> None:

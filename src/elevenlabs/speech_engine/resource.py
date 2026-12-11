@@ -204,7 +204,7 @@ class SpeechEngineResource:
         return AUTH_SCHEME_MLDSA
 
     def verify_request(
-        self, headers: typing.Dict[str, typing.Any]
+        self, headers: typing.Mapping[str, typing.Any]
     ) -> bool:
         """Verify that an incoming request is from the ElevenLabs API.
 
