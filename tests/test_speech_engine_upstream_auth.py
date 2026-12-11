@@ -352,12 +352,13 @@ def _engine_json(auth: typing.Dict[str, typing.Any], ws_url: str = WS_URL) -> ty
 class FakeApi:
     """Serves GET /v1/speech-engine/{id} from a queue of bodies; the last one repeats."""
 
-    def __init__(self, *bodies: typing.Any) -> None:
+    def __init__(self, *bodies: typing.Any, lookup_id: str = ENGINE) -> None:
         self.bodies = list(bodies)
         self.calls = 0
+        self.lookup_id = lookup_id
 
     def handler(self, request: httpx.Request) -> httpx.Response:
-        assert request.url.path == f"/v1/speech-engine/{ENGINE}"
+        assert request.url.path == f"/v1/speech-engine/{self.lookup_id}"
         self.calls += 1
         body = self.bodies.pop(0) if len(self.bodies) > 1 else self.bodies[0]
         if isinstance(body, int):
@@ -380,6 +381,17 @@ class TestResource:
         assert not engine.verify_request({SIG.lower(): KEY.sign(claims(aud="wss://other/ws"))})
         assert not engine.verify_request({SIG.lower(): KEY.sign(claims(sub="seng_x", speech_engine_id="seng_x"))})
         assert not engine.verify_request({SIG.lower(): [KEY.sign(claims()), KEY.sign(claims())]})
+
+    @pytest.mark.asyncio
+    async def test_agent_alias_lookup_checks_canonical_engine_id(self) -> None:
+        alias = "agent_" + ENGINE.split("_", 1)[1]
+        api = FakeApi(_engine_json(upstream_auth(KEY)), _engine_json(upstream_auth(KEY)), lookup_id=alias)
+        engine = await api.async_client().speech_engine.get(alias)
+        assert engine.engine_id == alias
+        assert engine.verify_request({SIG.lower(): KEY.sign(claims())})
+        assert not engine.verify_request({SIG.lower(): KEY.sign(claims(sub="seng_x", speech_engine_id="seng_x"))})
+        await engine.refresh_upstream_auth()  # refresh looks up by the alias, still checks the seng_ ID
+        assert engine.verify_request({SIG.lower(): KEY.sign(claims())})
 
     @pytest.mark.asyncio
     async def test_verify_request_never_accepts_legacy_header(self) -> None:

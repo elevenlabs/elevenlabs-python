@@ -168,6 +168,11 @@ class SpeechEngineResource:
     def _uses_signature(self) -> bool:
         return self._pinned is not None or self.config is not None or self._client_wrapper is not None
 
+    def _canonical_engine_id(self) -> str:
+        """The ``seng_`` ID tokens carry; ``engine_id`` may be the ``agent_`` alias it was looked up by."""
+        canonical = getattr(self.config, "speech_engine_id", None)
+        return canonical if isinstance(canonical, str) and canonical else self.engine_id
+
     def _ws_url(self) -> typing.Optional[str]:
         engine = getattr(self.config, "speech_engine", None)
         url = getattr(engine, "ws_url", None)
@@ -195,7 +200,7 @@ class SpeechEngineResource:
         ws_url = self._ws_url()
         if ws_url is None:
             raise ValueError(f"no ws_url to check the token's audience against; set {WS_URL_ENV}")
-        verify_speech_engine_signature(value, auth, ws_url=ws_url, speech_engine_id=self.engine_id)
+        verify_speech_engine_signature(value, auth, ws_url=ws_url, speech_engine_id=self._canonical_engine_id())
         return AUTH_SCHEME_MLDSA
 
     def verify_request(
