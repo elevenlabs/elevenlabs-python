@@ -23,6 +23,15 @@ def _make_log(
 Callback = typing.Callable[..., typing.Any]
 
 
+def _sdk_version() -> str:
+    try:
+        from ..version import __version__
+
+        return __version__[:64]
+    except Exception:
+        return "unknown"
+
+
 # ---------------------------------------------------------------------------
 # LLM stream text extraction
 # ---------------------------------------------------------------------------
@@ -179,7 +188,11 @@ class SpeechEngineSession:
         ws: typing.Any,
         *,
         debug: bool = False,
+        auth_scheme: typing.Optional[str] = None,
     ) -> None:
+        if auth_scheme not in (None, "ml-dsa-44", "hs256", "none"):
+            raise ValueError("auth_scheme must be 'ml-dsa-44', 'hs256' or 'none'")
+        self._auth_scheme = auth_scheme
         self._ws = wrap_websocket(ws)
         self._conversation_id = None  # type: typing.Optional[str]
         self._current_task = None  # type: typing.Optional[asyncio.Task]  # type: ignore[type-arg]
@@ -348,6 +361,15 @@ class SpeechEngineSession:
                 "session initialized, conversation_id=%s",
                 self._conversation_id,
             )
+            if self._auth_scheme is not None:
+                await self._send(
+                    {
+                        "type": "init_ack",
+                        "auth_scheme": self._auth_scheme,
+                        "sdk_name": "elevenlabs-python",
+                        "sdk_version": _sdk_version(),
+                    }
+                )
             await self._emit("init", self._conversation_id)
 
         elif msg_type == "user_transcript":

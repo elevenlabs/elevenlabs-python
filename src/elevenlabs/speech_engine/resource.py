@@ -1,10 +1,12 @@
 """SpeechEngineResource — client-facing handle for a speech engine instance."""
 
+import asyncio
 import base64
 import hashlib
 import hmac
 import json
 import logging
+import os
 import re
 import time
 import typing
@@ -12,6 +14,15 @@ import typing
 from .server import SpeechEngineServer
 from .session import SpeechEngineSession
 from .types import WebSocketLike
+from .upstream_auth import (
+    AUTH_SCHEME_MLDSA,
+    SIGNATURE_HEADER,
+    WS_URL_ENV,
+    UpstreamAuth,
+    header_value,
+    pinned_upstream_auth,
+    verify_speech_engine_signature,
+)
 from ..types.speech_engine_response import SpeechEngineResponse
 
 logger = logging.getLogger("elevenlabs.speech_engine")
@@ -20,6 +31,8 @@ _ISSUER = "https://api.elevenlabs.io/convai/speech-engine"
 _SUBJECT = "convai_speech_engine_upstream"
 _LEEWAY_SECONDS = 60
 _RESIDENCY_KEY_SUFFIX = re.compile(r"_residency_[a-z0-9]+$")
+_REFRESH_INTERVAL_SECONDS = 3600.0
+_STARTUP_RETRY_DELAYS = (1.0, 2.0, 4.0, 8.0, 15.0)
 
 
 def _normalize_api_key_for_signing(api_key: str) -> str:
@@ -109,6 +122,10 @@ class SpeechEngineResource:
     :meth:`create_session` to wrap an existing WebSocket for custom
     server integration (FastAPI, Starlette, etc.).
 
+    Incoming connections are verified with the ML-DSA-44 keys in the engine's
+    ``upstream_auth``, which :meth:`serve` refreshes hourly. To pin keys
+    instead, pass ``upstream_auth=`` or set ``ELEVENLABS_SPEECH_ENGINE_UPSTREAM_AUTH``.
+
     Example::
 
         engine = await elevenlabs.speech_engine.get("seng_123")
@@ -129,6 +146,8 @@ class SpeechEngineResource:
         engine_id: str,
         client_wrapper: typing.Any = None,
         response: typing.Optional[SpeechEngineResponse] = None,
+        *,
+        upstream_auth: typing.Any = None,
     ) -> None:
         self.engine_id = engine_id
         self._client_wrapper = client_wrapper
@@ -137,36 +156,119 @@ class SpeechEngineResource:
         # None when the resource is constructed directly without an API call.
         self.config: typing.Optional[SpeechEngineResponse] = response
 
+        self._pinned = pinned_upstream_auth(upstream_auth)
+        self._fetched = self._parse_response_auth(response)
+
     def _get_api_key(self) -> typing.Optional[str]:
         if self._client_wrapper is None:
             return None
         headers = self._client_wrapper.get_headers()
         return headers.get("xi-api-key")
 
+    def _uses_signature(self) -> bool:
+        return self._pinned is not None or self.config is not None or self._client_wrapper is not None
+
+    def _canonical_engine_id(self) -> str:
+        """The ``seng_`` ID tokens carry; ``engine_id`` may be the ``agent_`` alias it was looked up by."""
+        canonical = getattr(self.config, "speech_engine_id", None)
+        return canonical if isinstance(canonical, str) and canonical else self.engine_id
+
+    def _ws_url(self) -> typing.Optional[str]:
+        engine = getattr(self.config, "speech_engine", None)
+        url = getattr(engine, "ws_url", None)
+        if isinstance(url, str) and url:
+            return url
+        return os.environ.get(WS_URL_ENV) or None
+
+    def _parse_response_auth(self, response: typing.Any) -> typing.Optional[UpstreamAuth]:
+        if response is None:
+            return None
+        try:
+            return UpstreamAuth.parse(getattr(response, "upstream_auth", None) or {})
+        except ValueError as e:
+            logger.warning("speech engine %s: ignoring unusable upstream_auth: %s", self.engine_id, e)
+            return None
+
+    def _verify_headers(self, headers: typing.Any) -> str:
+        """Verify the upgrade request's headers; return the auth scheme or raise ValueError."""
+        auth = self._pinned or self._fetched
+        if auth is None:
+            raise ValueError("no upstream_auth keys loaded; call refresh_upstream_auth()")
+        value = header_value(headers, SIGNATURE_HEADER)
+        if not value:
+            raise ValueError("missing X-ElevenLabs-Speech-Engine-Signature header")
+        ws_url = self._ws_url()
+        if ws_url is None:
+            raise ValueError(f"no ws_url to check the token's audience against; set {WS_URL_ENV}")
+        verify_speech_engine_signature(value, auth, ws_url=ws_url, speech_engine_id=self._canonical_engine_id())
+        return AUTH_SCHEME_MLDSA
+
     def verify_request(
-        self, headers: typing.Dict[str, typing.Any]
+        self, headers: typing.Mapping[str, typing.Any]
     ) -> bool:
         """Verify that an incoming request is from the ElevenLabs API.
 
-        Checks the ``X-Elevenlabs-Speech-Engine-Authorization`` header
-        for a valid JWT signed with the SHA-256 hash of the API key.
+        Checks the ``X-ElevenLabs-Speech-Engine-Signature`` ML-DSA-44 JWT
+        against the engine's ``upstream_auth`` keys, issuer, engine ID and
+        ``ws_url``. The deprecated HS256 header is never accepted here.
 
-        Only needed when managing the WebSocket upgrade yourself.
+        Only needed when managing the WebSocket upgrade yourself; then also
+        call :meth:`refresh_upstream_auth` periodically to pick up rotated keys.
         When using :meth:`serve`, verification is handled automatically.
         """
-        api_key = self._get_api_key()
-        if not api_key:
-            return False
-        raw = headers.get("x-elevenlabs-speech-engine-authorization")
-        if isinstance(raw, list):
-            raw = raw[0] if raw else None
-        if not raw:
-            return False
         try:
-            verify_speech_engine_jwt(raw, api_key)
+            self._verify_headers(headers)
             return True
-        except ValueError:
+        except ValueError as e:
+            logger.debug("speech engine %s: rejected connection: %s", self.engine_id, e)
             return False
+
+    async def refresh_upstream_auth(self) -> None:
+        """Re-fetch the engine and its ``upstream_auth``; keeps the current keys if the new ones are unusable."""
+        if self._client_wrapper is None:
+            raise RuntimeError("this SpeechEngineResource has no client to fetch upstream_auth with")
+        from ..core.client_wrapper import AsyncClientWrapper
+        from .raw_client import AsyncRawSpeechEngineClient, RawSpeechEngineClient
+
+        if isinstance(self._client_wrapper, AsyncClientWrapper):
+            response = (await AsyncRawSpeechEngineClient(client_wrapper=self._client_wrapper).get(self.engine_id)).data
+        else:
+            raw = RawSpeechEngineClient(client_wrapper=self._client_wrapper)
+            loop = asyncio.get_running_loop()
+            response = (await loop.run_in_executor(None, raw.get, self.engine_id)).data
+        self.config = response
+        fetched = self._parse_response_auth(response)
+        if fetched is not None:
+            self._fetched = fetched
+        elif self._fetched is not None:
+            logger.warning("speech engine %s: refresh returned no upstream_auth keys; keeping the current ones", self.engine_id)
+
+    async def _load_keys_at_startup(self) -> None:
+        if self._pinned is not None or self._fetched is not None:
+            return
+        delays = _STARTUP_RETRY_DELAYS if self._client_wrapper is not None else ()
+        for delay in delays + (None,):
+            try:
+                await self.refresh_upstream_auth()
+            except Exception as e:
+                logger.warning("speech engine %s: fetching upstream_auth failed: %s", self.engine_id, e)
+            if self._fetched is not None or delay is None:
+                break
+            await asyncio.sleep(delay)
+        if self._fetched is None:
+            raise RuntimeError(
+                f"speech engine {self.engine_id} has no upstream_auth signing keys, so incoming connections "
+                "cannot be verified. Try again later. On-prem deployments, which send no signature, "
+                "must pass disable_auth=True and restrict access with an IP allowlist."
+            )
+
+    async def _refresh_periodically(self) -> None:
+        while True:
+            await asyncio.sleep(_REFRESH_INTERVAL_SECONDS)
+            try:
+                await self.refresh_upstream_auth()
+            except Exception as e:
+                logger.warning("speech engine %s: refreshing upstream_auth failed: %s", self.engine_id, e)
 
     async def serve(
         self,
@@ -179,34 +281,60 @@ class SpeechEngineResource:
     ) -> None:
         """Start a standalone WebSocket server.  Blocks until stopped.
 
-        :param disable_auth: If ``True``, skip verification of the
-            ``X-Elevenlabs-Speech-Engine-Authorization`` JWT on incoming
-            connections. **Insecure** — only enable this if the server is
+        :param disable_auth: If ``True``, skip verification of incoming
+            connections (on-prem deployments, which send no signature).
+            **Insecure** on the internet — only enable this if the server is
             protected by an IP allowlist scoped to ElevenLabs' egress
             ranges. Without one, anyone on the internet can open a session
             and consume your compute and downstream LLM quota.
         """
-        api_key = self._get_api_key()
+        if disable_auth or not self._uses_signature():
+            server = SpeechEngineServer(
+                port=port,
+                path=path,
+                debug=debug,
+                api_key=self._get_api_key(),
+                disable_auth=disable_auth,
+                **handlers,
+            )
+            await server.serve()
+            return
+
+        await self._load_keys_at_startup()
+        typing.cast(UpstreamAuth, self._pinned or self._fetched).require_keys()
+        if self._ws_url() is None:
+            raise RuntimeError(
+                f"speech engine {self.engine_id}: no ws_url to check the token's audience against; "
+                f"get the engine from the API or set {WS_URL_ENV}"
+            )
         server = SpeechEngineServer(
             port=port,
             path=path,
             debug=debug,
-            api_key=api_key,
-            disable_auth=disable_auth,
+            _verify=self._verify_headers,
             **handlers,
         )
-        await server.serve()
+        refresher = None  # type: typing.Optional[asyncio.Task]  # type: ignore[type-arg]
+        if self._pinned is None and self._client_wrapper is not None:
+            refresher = asyncio.ensure_future(self._refresh_periodically())
+        try:
+            await server.serve()
+        finally:
+            if refresher is not None:
+                refresher.cancel()
 
     def create_session(
         self,
         ws: WebSocketLike,
         *,
         debug: bool = False,
+        auth_scheme: typing.Optional[str] = None,
     ) -> SpeechEngineSession:
         """Wrap *ws* in a :class:`SpeechEngineSession`.
 
         Use this for custom server integration (e.g. FastAPI, Starlette).
         Wire handlers via :meth:`~SpeechEngineSession.on` then ``await
-        session.run()``.
+        session.run()``. Pass the ``auth_scheme`` you verified the upgrade
+        with (``"ml-dsa-44"`` after :meth:`verify_request`) to report it to ElevenLabs.
         """
-        return SpeechEngineSession(ws, debug=debug)
+        return SpeechEngineSession(ws, debug=debug, auth_scheme=auth_scheme)

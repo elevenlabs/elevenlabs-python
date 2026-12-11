@@ -8,6 +8,18 @@ import warnings
 
 from .session import SpeechEngineSession, _make_log, _wire_handlers
 from .types import WebSocketLike
+from .upstream_auth import (
+    AUTH_SCHEME_HS256,
+    AUTH_SCHEME_MLDSA,
+    AUTH_SCHEME_NONE,
+    LEGACY_HEADER,
+    SIGNATURE_HEADER,
+    UPSTREAM_AUTH_ENV,
+    WS_URL_ENV,
+    header_value,
+    pinned_upstream_auth,
+    verify_speech_engine_signature,
+)
 
 
 class SpeechEngineServer:
@@ -15,15 +27,20 @@ class SpeechEngineServer:
     instances for each incoming connection from the ElevenLabs Speech Engine
     API.
 
-    Every incoming connection is verified against the ElevenLabs API using
-    the configured API key before being accepted, unless ``disable_auth`` is
-    set to ``True``.
+    Every incoming connection must carry an ``X-ElevenLabs-Speech-Engine-Signature``
+    ML-DSA-44 JWT that verifies against ``upstream_auth`` (as returned by
+    ``client.speech_engine.get(...)``) or ``ELEVENLABS_SPEECH_ENGINE_UPSTREAM_AUTH``,
+    with the engine's ``ws_url`` as its audience.
+    Prefer ``SpeechEngineResource.serve``, which fetches and refreshes the keys.
+    With only an API key, the deprecated HS256 header is checked instead.
 
     Example::
 
         server = SpeechEngineServer(
             port=3001,
-            api_key="sk_...",
+            upstream_auth=engine.config.upstream_auth,
+            ws_url=engine.config.speech_engine.ws_url,
+            speech_engine_id=engine.engine_id,
             debug=True,
             on_transcript=handle_transcript,
         )
@@ -38,13 +55,22 @@ class SpeechEngineServer:
         api_key: typing.Optional[str] = None,
         debug: bool = False,
         disable_auth: bool = False,
+        upstream_auth: typing.Any = None,
+        speech_engine_id: typing.Optional[str] = None,
+        ws_url: typing.Optional[str] = None,
+        _verify: typing.Optional[typing.Callable[[typing.Any], typing.Any]] = None,
         **handlers: typing.Any,
     ) -> None:
         """Initialize a Speech Engine server.
 
-        :param disable_auth: If ``True``, skip verification of the
-            ``X-Elevenlabs-Speech-Engine-Authorization`` JWT on incoming
-            connections. **Insecure** — only enable this if the server is
+        :param upstream_auth: The engine's ``upstream_auth`` (issuer and keys) to pin.
+        :param speech_engine_id: If set, accept only tokens for this engine.
+        :param ws_url: The engine's ``speech_engine.ws_url``; tokens must carry it as their audience.
+            Required with pinned keys (or set ``ELEVENLABS_SPEECH_ENGINE_WS_URL``).
+        :param api_key: Deprecated: verifies the HS256 header when no keys are configured.
+        :param disable_auth: If ``True``, skip verification of incoming
+            connections (on-prem deployments, which send no signature).
+            **Insecure** on the internet — only enable this if the server is
             protected by an IP allowlist scoped to ElevenLabs' egress
             ranges. Without one, anyone on the internet can open a session
             and consume your compute and downstream LLM quota.
@@ -54,6 +80,11 @@ class SpeechEngineServer:
         self._api_key = api_key
         self._debug = debug
         self._disable_auth = disable_auth
+        self._upstream_auth = pinned_upstream_auth(upstream_auth) if upstream_auth is not None else None
+        self._speech_engine_id = speech_engine_id
+        self._ws_url = ws_url
+        self._verify = _verify
+        self._auth_scheme = None  # type: typing.Optional[str]
         self._handlers = handlers
         self._stop_event = None  # type: typing.Optional[asyncio.Event]
         self._server = None  # type: typing.Any
@@ -68,39 +99,19 @@ class SpeechEngineServer:
         still be awaited by the caller.
         """
         self._log("creating new session")
-        session = SpeechEngineSession(ws, debug=self._debug)
+        session = SpeechEngineSession(ws, debug=self._debug, auth_scheme=self._auth_scheme)
         _wire_handlers(session, self._handlers)
         return session
 
     async def serve(self) -> None:
         """Start the WebSocket server.  Blocks until :meth:`stop` is called."""
-        from .resource import verify_speech_engine_jwt  # noqa: E402
-
         # Use the new asyncio API explicitly: `websockets.serve` was still
         # the legacy server on websockets 13.x and only became the asyncio
         # one in 14.0. The process_request callback below relies on the
         # asyncio signature (connection, request) and connection.respond().
         from websockets.asyncio.server import serve as _ws_serve  # noqa: E402
 
-        api_key = self._api_key or os.environ.get("ELEVENLABS_API_KEY")
-        if not api_key and not self._disable_auth:
-            raise RuntimeError(
-                "SpeechEngineServer requires an API key to verify incoming "
-                "connections. Pass api_key= or set the ELEVENLABS_API_KEY "
-                "environment variable. To run without authentication, pass "
-                "disable_auth=True — but only behind an IP allowlist."
-            )
-
-        if self._disable_auth:
-            warnings.warn(
-                "SpeechEngineServer: authentication is disabled — incoming "
-                "connections will NOT be verified. Make sure the server is "
-                "protected by either IP allowlist restricting traffic to "
-                "ElevenLabs or custom header values.",
-                UserWarning,
-                stacklevel=2,
-            )
-
+        verify = self._resolve_auth()
         self._stop_event = asyncio.Event()
 
         def _process_request(
@@ -116,32 +127,16 @@ class SpeechEngineServer:
                 return connection.respond(
                     http.HTTPStatus.NOT_FOUND, "not found\n"
                 )
-
-            if self._disable_auth:
+            if verify is None:
                 return None
-
-            header_value = request.headers.get(
-                "x-elevenlabs-speech-engine-authorization"
-            )
-            if not header_value:
-                self._log(
-                    "rejected connection — missing "
-                    "X-Elevenlabs-Speech-Engine-Authorization header"
-                )
-                return connection.respond(
-                    http.HTTPStatus.UNAUTHORIZED,
-                    "missing authorization header\n",
-                )
-
             try:
-                verify_speech_engine_jwt(header_value, typing.cast(str, api_key))
+                verify(request.headers)
             except ValueError as e:
                 self._log("rejected connection — %s", e)
                 return connection.respond(
                     http.HTTPStatus.UNAUTHORIZED,
                     "authorization failed\n",
                 )
-
             return None
 
         async def _handler(websocket: typing.Any) -> None:
@@ -161,6 +156,70 @@ class SpeechEngineServer:
         finally:
             self._server.close()
             await self._server.wait_closed()
+
+    def _resolve_auth(self) -> typing.Optional[typing.Callable[[typing.Any], typing.Any]]:
+        """Pick the verifier: disabled, then a resource's, pinned keys (argument, env), then the legacy API key."""
+        if self._disable_auth:
+            self._auth_scheme = AUTH_SCHEME_NONE
+            warnings.warn(
+                "SpeechEngineServer: authentication is disabled — incoming "
+                "connections will NOT be verified. Make sure the server is "
+                "protected by either IP allowlist restricting traffic to "
+                "ElevenLabs or custom header values.",
+                UserWarning,
+                stacklevel=3,
+            )
+            return None
+        # _verify is a private hook, SpeechEngineResource.serve() can plug in its own refreshing check.
+        if self._verify is not None:
+            self._auth_scheme = AUTH_SCHEME_MLDSA
+            return self._verify
+        auth = self._upstream_auth or pinned_upstream_auth(None)
+        if auth is not None:
+            auth.require_keys()
+            ws_url = self._ws_url or os.environ.get(WS_URL_ENV)
+            if not ws_url:
+                raise RuntimeError(
+                    f"SpeechEngineServer with pinned upstream_auth keys needs the engine's WebSocket URL: pass "
+                    f"ws_url= or set {WS_URL_ENV} to its speech_engine.ws_url, exactly as configured."
+                )
+            self._auth_scheme = AUTH_SCHEME_MLDSA
+            engine_id = self._speech_engine_id
+
+            def _verify_signature(headers: typing.Any) -> None:
+                value = header_value(headers, SIGNATURE_HEADER)
+                if not value:
+                    raise ValueError("missing X-ElevenLabs-Speech-Engine-Signature header")
+                verify_speech_engine_signature(value, auth, speech_engine_id=engine_id, ws_url=ws_url)
+
+            return _verify_signature
+
+        from .resource import verify_speech_engine_jwt  # noqa: E402
+
+        api_key = self._api_key or os.environ.get("ELEVENLABS_API_KEY")
+        if not api_key:
+            raise RuntimeError(
+                "SpeechEngineServer needs the engine's upstream_auth keys to verify incoming "
+                "connections. Use `engine.serve()` on the engine from client.speech_engine.get(...), "
+                f"or pass upstream_auth= / set {UPSTREAM_AUTH_ENV}. To run without "
+                "authentication (on-prem), pass disable_auth=True — but only behind an IP allowlist."
+            )
+        warnings.warn(
+            "SpeechEngineServer is verifying the deprecated HS256 header signed with your API key. "
+            "Use `engine.serve()` on the engine from client.speech_engine.get(...), or pass "
+            f"upstream_auth= and ws_url= or set {UPSTREAM_AUTH_ENV} and {WS_URL_ENV}.",
+            FutureWarning,
+            stacklevel=3,
+        )
+        self._auth_scheme = AUTH_SCHEME_HS256
+
+        def _verify_legacy(headers: typing.Any) -> None:
+            value = header_value(headers, LEGACY_HEADER)
+            if not value:
+                raise ValueError("missing X-Elevenlabs-Speech-Engine-Authorization header")
+            verify_speech_engine_jwt(value, api_key)
+
+        return _verify_legacy
 
     async def stop(self) -> None:
         """Signal the server to shut down gracefully."""

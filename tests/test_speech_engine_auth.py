@@ -166,12 +166,13 @@ class _FakeClientWrapper:
 
 
 class TestVerifyRequest:
-    def test_valid_header(self) -> None:
+    def test_rejects_valid_legacy_header(self) -> None:
+        # An engine resource verifies only the ML-DSA-44 signature header.
         resource = SpeechEngineResource(
             "seng_test", client_wrapper=_FakeClientWrapper(TEST_API_KEY)
         )
         token = _create_test_jwt(_valid_payload())
-        assert resource.verify_request(
+        assert not resource.verify_request(
             {"x-elevenlabs-speech-engine-authorization": token}
         )
 
@@ -209,7 +210,7 @@ class TestServerApiKeyRequirement:
         from elevenlabs.speech_engine import SpeechEngineServer
 
         server = SpeechEngineServer(port=0)
-        with pytest.raises(RuntimeError, match="API key"):
+        with pytest.raises(RuntimeError, match="upstream_auth"):
             await server.serve()
 
 

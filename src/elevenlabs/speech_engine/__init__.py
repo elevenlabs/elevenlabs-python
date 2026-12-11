@@ -16,14 +16,19 @@ from .types import (
     ConversationMessage,
     WebSocketLike,
 )
+from .upstream_auth import UPSTREAM_AUTH_ENV, WS_URL_ENV, UpstreamAuth, verify_speech_engine_signature
 
 __all__ = [
     "ConversationMessage",
     "SpeechEngineResource",
     "SpeechEngineServer",
     "SpeechEngineSession",
+    "UPSTREAM_AUTH_ENV",
+    "UpstreamAuth",
+    "WS_URL_ENV",
     "WebSocketLike",
     "verify_speech_engine_jwt",
+    "verify_speech_engine_signature",
     "CLOSE",
     "DISCONNECTED",
     "ERROR",
