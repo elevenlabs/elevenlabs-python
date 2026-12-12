@@ -820,6 +820,26 @@ async def test_off_removes_handler(
 
 
 @pytest.mark.asyncio
+async def test_off_cancels_pending_once_handler(
+    ws: MockWebSocket, session: SpeechEngineSession
+) -> None:
+    calls = []  # type: typing.List[str]
+
+    def cancelled(conversation_id: str) -> None:
+        calls.append("cancelled")
+
+    session.once(INIT, cancelled)
+    session.once(INIT, calls.append)
+    session.off(INIT, cancelled)
+
+    ws.receive_message({"type": "init", "conversation_id": "conv_1"})
+    ws.receive_message({"type": "init", "conversation_id": "conv_2"})
+    await _run_until_idle(session, ws)
+
+    assert calls == ["conv_1"]
+
+
+@pytest.mark.asyncio
 async def test_once_fires_only_once(
     ws: MockWebSocket, session: SpeechEngineSession
 ) -> None:
