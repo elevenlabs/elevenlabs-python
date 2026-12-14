@@ -5,6 +5,7 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.unchecked_base_model import UncheckedBaseModel
+from .channel_pool import ChannelPool
 
 
 class ResellerTierEconomics(UncheckedBaseModel):
@@ -24,12 +25,17 @@ class ResellerTierEconomics(UncheckedBaseModel):
 
     included_minutes_per_month: float = pydantic.Field()
     """
-    Phone minutes included each month. A web minute draws half a minute, a chat message a tenth.
+    Phone minutes included each month. A web minute draws half a minute, a chat message a tenth. 0 when channel_pools is set.
+    """
+
+    channel_pools: typing.Optional[typing.List[ChannelPool]] = pydantic.Field(default=None)
+    """
+    Monthly allowances per channel, in place of the included minutes, counted in minutes or messages, each with its overage price or none for a hard cap. Empty when the tier has included minutes.
     """
 
     overage_price_per_minute_usd: typing.Optional[float] = pydantic.Field(default=None)
     """
-    Charged per minute past the included ones. Null for the trial.
+    Charged per minute past the included ones. Null for the trial and when channel_pools is set.
     """
 
     max_phone_numbers: int = pydantic.Field()

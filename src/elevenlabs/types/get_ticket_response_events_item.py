@@ -8,6 +8,7 @@ import pydantic
 import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.unchecked_base_model import UncheckedBaseModel, UnionMetadata
+from .ticket_archived_event_response_author import TicketArchivedEventResponseAuthor
 from .ticket_assignee_changed_event_response_after import TicketAssigneeChangedEventResponseAfter
 from .ticket_assignee_changed_event_response_author import TicketAssigneeChangedEventResponseAuthor
 from .ticket_assignee_changed_event_response_before import TicketAssigneeChangedEventResponseBefore
@@ -199,6 +200,23 @@ class GetTicketResponseEventsItem_TagIdsChanged(UncheckedBaseModel):
             extra = pydantic.Extra.allow
 
 
+class GetTicketResponseEventsItem_TicketArchived(UncheckedBaseModel):
+    type: typing.Literal["ticket_archived"] = "ticket_archived"
+    id: str
+    visibility: TicketEventVisibility
+    author: TicketArchivedEventResponseAuthor
+    created_at_unix_secs: int
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
 class GetTicketResponseEventsItem_TicketCreated(UncheckedBaseModel):
     type: typing.Literal["ticket_created"] = "ticket_created"
     id: str
@@ -245,6 +263,7 @@ GetTicketResponseEventsItem = typing_extensions.Annotated[
         GetTicketResponseEventsItem_SubjectChanged,
         GetTicketResponseEventsItem_SubscribersChanged,
         GetTicketResponseEventsItem_TagIdsChanged,
+        GetTicketResponseEventsItem_TicketArchived,
         GetTicketResponseEventsItem_TicketCreated,
         GetTicketResponseEventsItem_TicketDeleted,
     ],

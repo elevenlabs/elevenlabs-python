@@ -1,5 +1,5 @@
 {
-  "cliVersion": "5.216.0",
+  "cliVersion": "5.246.0",
   "generatorName": "fernapi/fern-python-sdk",
   "generatorVersion": "4.64.1",
   "generatorConfig": {
@@ -17,6 +17,10 @@
       "exported_filename": "client.py"
     },
     "extra_dependencies": {
+      "cryptography": {
+        "version": ">=48.0.0",
+        "python": ">=3.9.2"
+      },
       "requests": ">=2.20",
       "websockets": ">=13.0",
       "pyaudio": {
@@ -54,6 +58,6 @@
       }
     ]
   },
-  "originGitCommit": "9c64935c0f7eaf9102d544288eed70cf14f996eb",
-  "sdkVersion": "2.82.0"
+  "originGitCommit": "a85c248bcbb25bc2cc54b576a589583a30ec14a7",
+  "sdkVersion": "2.83.0"
 }

@@ -112,6 +112,7 @@ class RawProjectClient:
         keyterms: typing.Optional[typing.List[str]] = OMIT,
         webhook_ids: typing.Optional[typing.List[str]] = OMIT,
         target_language: typing.Optional[str] = OMIT,
+        priority: typing.Optional[int] = OMIT,
         transcript: typing.Optional[core.File] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[DubbingProjectResponse]:
@@ -150,6 +151,9 @@ class RawProjectClient:
         target_language : typing.Optional[str]
             Optional shortcut: also create a language target in this BCP-47 language, queued to start once the project is ready — equivalent to creating the project and then creating one language target. Must be one of the [languages the dubbing model supports](https://elevenlabs.io/docs/help-center/product/dubbing/which-languages-are-supported-in-dubbing), and a region-qualified tag must be one of the supported dialects. This is the first language target, so it consumes the project's minimum charge rather than adding to it. Its ID is returned in `language_ids`.
 
+        priority : typing.Optional[int]
+            Queue priority of this project, from 0 (lowest, the default) to 9 (highest). When your workspace has more dubbing work waiting than its concurrency limit allows, waiting work from higher-priority projects on the same model starts first; work of equal priority starts in the order it was submitted. It only reorders your own waiting work (shared by all workspaces under one consolidated billing account), and does not affect work already running, cost, or your place relative to other accounts.
+
         transcript : typing.Optional[core.File]
             See core.File for more documentation
 
@@ -172,6 +176,7 @@ class RawProjectClient:
                 "keyterms": keyterms,
                 "webhook_ids": webhook_ids,
                 "target_language": target_language,
+                "priority": priority,
             },
             files={
                 **({"file": file} if file is not None else {}),
@@ -400,6 +405,7 @@ class AsyncRawProjectClient:
         keyterms: typing.Optional[typing.List[str]] = OMIT,
         webhook_ids: typing.Optional[typing.List[str]] = OMIT,
         target_language: typing.Optional[str] = OMIT,
+        priority: typing.Optional[int] = OMIT,
         transcript: typing.Optional[core.File] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[DubbingProjectResponse]:
@@ -438,6 +444,9 @@ class AsyncRawProjectClient:
         target_language : typing.Optional[str]
             Optional shortcut: also create a language target in this BCP-47 language, queued to start once the project is ready — equivalent to creating the project and then creating one language target. Must be one of the [languages the dubbing model supports](https://elevenlabs.io/docs/help-center/product/dubbing/which-languages-are-supported-in-dubbing), and a region-qualified tag must be one of the supported dialects. This is the first language target, so it consumes the project's minimum charge rather than adding to it. Its ID is returned in `language_ids`.
 
+        priority : typing.Optional[int]
+            Queue priority of this project, from 0 (lowest, the default) to 9 (highest). When your workspace has more dubbing work waiting than its concurrency limit allows, waiting work from higher-priority projects on the same model starts first; work of equal priority starts in the order it was submitted. It only reorders your own waiting work (shared by all workspaces under one consolidated billing account), and does not affect work already running, cost, or your place relative to other accounts.
+
         transcript : typing.Optional[core.File]
             See core.File for more documentation
 
@@ -460,6 +469,7 @@ class AsyncRawProjectClient:
                 "keyterms": keyterms,
                 "webhook_ids": webhook_ids,
                 "target_language": target_language,
+                "priority": priority,
             },
             files={
                 **({"file": file} if file is not None else {}),

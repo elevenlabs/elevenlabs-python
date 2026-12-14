@@ -8,7 +8,7 @@ from ..core.unchecked_base_model import UncheckedBaseModel
 
 
 class UpdateKeyterms(UncheckedBaseModel):
-    message_type: typing.Optional[str] = None
+    message_type: typing.Literal["update_keyterms"] = "update_keyterms"
     keyterms: typing.List[str]
 
     if IS_PYDANTIC_V2:

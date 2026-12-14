@@ -10,6 +10,10 @@ from ..core.unchecked_base_model import UncheckedBaseModel
 class SubtitlingPartialTranscript(UncheckedBaseModel):
     message_type: typing.Literal["partial_transcript"] = "partial_transcript"
     text: str
+    language_code: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The language of the speech so far in the current segment. Null until the text is long enough to tell and the same language has been seen on consecutive partials. The final transcript's language_code is authoritative.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

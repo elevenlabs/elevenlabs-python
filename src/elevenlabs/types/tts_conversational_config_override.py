@@ -46,6 +46,11 @@ class TtsConversationalConfigOverride(UncheckedBaseModel):
     The clone strength for generated speech
     """
 
+    gain_db: typing.Optional[float] = pydantic.Field(default=None)
+    """
+    The gain in dB for generated speech
+    """
+
     pronunciation_dictionary_locators: typing.Optional[typing.List[PydanticPronunciationDictionaryVersionLocator]] = (
         pydantic.Field(default=None)
     )

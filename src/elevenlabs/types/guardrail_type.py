@@ -20,6 +20,8 @@ GuardrailType = typing.Union[
         "profanity",
         "religion_or_politics",
         "medical_and_legal",
+        "synthetic_voice",
+        "human_voice",
         "guardrail",
     ],
     typing.Any,

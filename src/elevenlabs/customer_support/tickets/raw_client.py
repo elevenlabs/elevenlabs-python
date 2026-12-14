@@ -395,53 +395,11 @@ class RawTicketsClient:
             )
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
-    def delete(self, ticket_id: str, *, request_options: typing.Optional[RequestOptions] = None) -> HttpResponse[None]:
-        """
-        Delete ticket
-
-        Parameters
-        ----------
-        ticket_id : str
-
-        request_options : typing.Optional[RequestOptions]
-            Request-specific configuration.
-
-        Returns
-        -------
-        HttpResponse[None]
-        """
-        _response = self._client_wrapper.httpx_client.request(
-            f"v1/support/tickets/{jsonable_encoder(ticket_id)}",
-            method="DELETE",
-            request_options=request_options,
-        )
-        try:
-            if 200 <= _response.status_code < 300:
-                return HttpResponse(response=_response, data=None)
-            if _response.status_code == 422:
-                raise UnprocessableEntityError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        typing.Any,
-                        construct_type(
-                            type_=typing.Any,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            _response_json = _response.json()
-        except JSONDecodeError:
-            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
-        except ValidationError as e:
-            raise ParsingError(
-                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
-            )
-        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
-
     def update(
         self,
         ticket_id: str,
         *,
+        archived: typing.Optional[typing.Literal[True]] = OMIT,
         subject: typing.Optional[str] = OMIT,
         status: typing.Optional[TicketStatus] = OMIT,
         priority: typing.Optional[TicketPriority] = OMIT,
@@ -458,6 +416,8 @@ class RawTicketsClient:
         Parameters
         ----------
         ticket_id : str
+
+        archived : typing.Optional[typing.Literal[True]]
 
         subject : typing.Optional[str]
 
@@ -487,6 +447,7 @@ class RawTicketsClient:
             f"v1/support/tickets/{jsonable_encoder(ticket_id)}",
             method="PATCH",
             json={
+                "archived": archived,
                 "subject": subject,
                 "status": status,
                 "priority": priority,
@@ -898,55 +859,11 @@ class AsyncRawTicketsClient:
             )
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
-    async def delete(
-        self, ticket_id: str, *, request_options: typing.Optional[RequestOptions] = None
-    ) -> AsyncHttpResponse[None]:
-        """
-        Delete ticket
-
-        Parameters
-        ----------
-        ticket_id : str
-
-        request_options : typing.Optional[RequestOptions]
-            Request-specific configuration.
-
-        Returns
-        -------
-        AsyncHttpResponse[None]
-        """
-        _response = await self._client_wrapper.httpx_client.request(
-            f"v1/support/tickets/{jsonable_encoder(ticket_id)}",
-            method="DELETE",
-            request_options=request_options,
-        )
-        try:
-            if 200 <= _response.status_code < 300:
-                return AsyncHttpResponse(response=_response, data=None)
-            if _response.status_code == 422:
-                raise UnprocessableEntityError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        typing.Any,
-                        construct_type(
-                            type_=typing.Any,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            _response_json = _response.json()
-        except JSONDecodeError:
-            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
-        except ValidationError as e:
-            raise ParsingError(
-                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
-            )
-        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
-
     async def update(
         self,
         ticket_id: str,
         *,
+        archived: typing.Optional[typing.Literal[True]] = OMIT,
         subject: typing.Optional[str] = OMIT,
         status: typing.Optional[TicketStatus] = OMIT,
         priority: typing.Optional[TicketPriority] = OMIT,
@@ -963,6 +880,8 @@ class AsyncRawTicketsClient:
         Parameters
         ----------
         ticket_id : str
+
+        archived : typing.Optional[typing.Literal[True]]
 
         subject : typing.Optional[str]
 
@@ -992,6 +911,7 @@ class AsyncRawTicketsClient:
             f"v1/support/tickets/{jsonable_encoder(ticket_id)}",
             method="PATCH",
             json={
+                "archived": archived,
                 "subject": subject,
                 "status": status,
                 "priority": priority,
