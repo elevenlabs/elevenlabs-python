@@ -280,12 +280,23 @@ class SpeechEngineResource:
     async def _load_keys_at_startup(self) -> None:
         if self._pinned is not None or self._fetched is not None:
             return
+        from ..core.api_error import ApiError
+
         delays = _STARTUP_RETRY_DELAYS if self._client_wrapper is not None else ()
+        last_error = None  # type: typing.Optional[Exception]
         for delay in delays + (None,):
             try:
                 await self.refresh_upstream_auth()
-            except Exception as e:
+            except ApiError as e:
+                if e.status_code is not None and 400 <= e.status_code < 500 and e.status_code not in (408, 409, 429):
+                    raise  # bad API key, unknown engine: retrying won't help
+                last_error = e
                 logger.warning("speech engine %s: fetching upstream_auth failed: %s", self.engine_id, e)
+            except Exception as e:
+                last_error = e
+                logger.warning("speech engine %s: fetching upstream_auth failed: %s", self.engine_id, e)
+            else:
+                last_error = None
             if self._fetched is not None or delay is None:
                 break
             await asyncio.sleep(delay)
@@ -294,7 +305,7 @@ class SpeechEngineResource:
                 f"speech engine {self.engine_id} has no upstream_auth signing keys, so incoming connections "
                 "cannot be verified. Try again later. On-prem deployments, which send no signature, "
                 "must pass disable_auth=True and restrict access with an IP allowlist."
-            )
+            ) from last_error
 
     async def _refresh_periodically(self) -> None:
         while True:

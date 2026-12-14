@@ -16,6 +16,7 @@ from .speech_engine_helpers import expect_401 as _expect_401
 from .test_speech_engine_auth import TEST_API_KEY, _create_test_jwt, _valid_payload
 
 from elevenlabs import AsyncElevenLabs, ElevenLabs
+from elevenlabs.core.api_error import ApiError
 from elevenlabs.speech_engine import (
     SpeechEngineResource,
     SpeechEngineServer,
@@ -130,6 +131,9 @@ class TestVerifySignature:
             (lambda: claims(exp=None), "exp"),
             (lambda: claims(iat=None), "iat"),
             (lambda: claims(exp=True), "exp"),
+            (lambda: claims(exp=float("nan")), "exp"),
+            (lambda: claims(exp=float("inf")), "exp"),
+            (lambda: claims(nbf=float("nan")), "not yet valid"),
         ],
     )
     def test_rejects_claims(self, make_claims: typing.Callable[[], typing.Dict[str, typing.Any]], message: str) -> None:
@@ -563,6 +567,29 @@ class TestResource:
         with pytest.raises(RuntimeError, match="disable_auth=True"):
             await engine.serve(port=0)
         assert api.calls == 1 + 3
+
+    @pytest.mark.asyncio
+    async def test_serve_does_not_retry_client_errors(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        monkeypatch.setattr(resource_module, "_STARTUP_RETRY_DELAYS", (0.01, 0.01))
+        api = FakeApi(_engine_json({"issuer": None, "keys": []}), 401)
+        engine = await api.async_client().speech_engine.get(ENGINE)
+        with pytest.raises(ApiError) as exc:
+            await engine.serve(port=0)
+        assert exc.value.status_code == 401
+        assert api.calls == 1 + 1
+
+    @pytest.mark.asyncio
+    async def test_serve_chains_last_transient_error(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        from elevenlabs.core import http_client
+
+        monkeypatch.setattr(resource_module, "_STARTUP_RETRY_DELAYS", (0.01, 0.01))
+        monkeypatch.setattr(http_client, "_retry_timeout", lambda *_, **__: 0)
+        api = FakeApi(_engine_json({"issuer": None, "keys": []}), 503)
+        engine = await api.async_client().speech_engine.get(ENGINE)
+        with pytest.raises(RuntimeError, match="disable_auth=True") as exc:
+            await engine.serve(port=0)
+        assert isinstance(exc.value.__cause__, ApiError) and exc.value.__cause__.status_code == 503
+        assert api.calls == 1 + 3 * 3  # the HTTP client also retries a 5xx twice per attempt
 
     @pytest.mark.asyncio
     async def test_serve_disable_auth_skips_keys(self) -> None:

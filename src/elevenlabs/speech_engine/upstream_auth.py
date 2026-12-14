@@ -4,6 +4,7 @@ import base64
 import binascii
 import functools
 import json
+import math
 import os
 import re
 import time
@@ -252,7 +253,8 @@ def _to_plain(value: typing.Any) -> typing.Any:
 
 
 def _is_number(value: typing.Any) -> bool:
-    return isinstance(value, (int, float)) and not isinstance(value, bool)
+    # json.loads accepts NaN and Infinity; a NaN exp would never expire.
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
 
 
 def _decode_json(segment: str, what: str) -> typing.Dict[str, typing.Any]:

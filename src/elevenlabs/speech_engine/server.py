@@ -41,7 +41,7 @@ class SpeechEngineServer:
             port=3001,
             upstream_auth=engine.config.upstream_auth,
             ws_url=engine.config.speech_engine.ws_url,
-            speech_engine_id=engine.engine_id,
+            speech_engine_id=engine.config.speech_engine_id,
             debug=True,
             on_transcript=handle_transcript,
         )
