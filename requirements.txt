@@ -1,4 +1,4 @@
-cryptography>=48.0.0
+cryptography>=48.0.0; python_version >= "3.9.2"
 httpx>=0.21.2
 pyaudio>=0.2.14
 pydantic>= 1.9.2
