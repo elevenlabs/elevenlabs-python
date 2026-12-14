@@ -283,7 +283,7 @@ class RawOutboundCampaignsClient:
             Policy to snapshot onto the campaign. When set, it wins over the workspace default and any per-agent override; when omitted, the workspace configuration must exist and supplies the policy.
 
         variant : typing.Optional[CampaignVariant]
-            `simple` runs one attempt per recipient with always-on calling windows and nothing collected, and cannot be combined with `policy`. `advanced` uses `policy` or the workspace configuration, and is the default for phone campaigns.
+            `simple` runs one attempt per recipient with always-on calling windows and nothing collected, and cannot be combined with `policy`. `advanced` uses `policy` or the workspace configuration, and is the default for voice campaigns.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -922,7 +922,7 @@ class AsyncRawOutboundCampaignsClient:
             Policy to snapshot onto the campaign. When set, it wins over the workspace default and any per-agent override; when omitted, the workspace configuration must exist and supplies the policy.
 
         variant : typing.Optional[CampaignVariant]
-            `simple` runs one attempt per recipient with always-on calling windows and nothing collected, and cannot be combined with `policy`. `advanced` uses `policy` or the workspace configuration, and is the default for phone campaigns.
+            `simple` runs one attempt per recipient with always-on calling windows and nothing collected, and cannot be combined with `policy`. `advanced` uses `policy` or the workspace configuration, and is the default for voice campaigns.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.

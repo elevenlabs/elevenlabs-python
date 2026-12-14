@@ -49,7 +49,7 @@ class BaseTurnConfig(UncheckedBaseModel):
     turn_model: typing.Optional[TurnModel] = None
     interruption_ignore_terms: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
     """
-    List of terms that should not trigger an interruption when spoken by the user (e.g. 'gotcha', 'understood'). Uses case-insensitive exact matching.
+    Words or phrases a listener can say while the agent keeps speaking. A short utterance matches when it consists entirely of listed terms, including repetitions or combinations. Matching is case-insensitive. For example, listing "okay" and "got it" matches "Okay, got it."
     """
 
     interruption_ignore_term_languages: typing.Optional[typing.List[str]] = pydantic.Field(default=None)

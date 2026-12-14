@@ -8,7 +8,9 @@ import typing
 import httpx
 from .core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from .core.logging import LogConfig, Logger
+from .core.request_options import RequestOptions
 from .environment import ElevenLabsEnvironment
+from .raw_base_client import AsyncRawBaseElevenLabs, RawBaseElevenLabs
 
 if typing.TYPE_CHECKING:
     from .assets.client import AssetsClient, AsyncAssetsClient
@@ -118,6 +120,7 @@ class BaseElevenLabs:
             timeout=_defaulted_timeout,
             logging=logging,
         )
+        self._raw_client = RawBaseElevenLabs(client_wrapper=self._client_wrapper)
         self._history: typing.Optional[HistoryClient] = None
         self._text_to_sound_effects: typing.Optional[TextToSoundEffectsClient] = None
         self._audio_isolation: typing.Optional[AudioIsolationClient] = None
@@ -153,6 +156,46 @@ class BaseElevenLabs:
         self._reception: typing.Optional[ReceptionClient] = None
         self._tokens: typing.Optional[TokensClient] = None
         self._workspaces: typing.Optional[WorkspacesClient] = None
+
+    @property
+    def with_raw_response(self) -> RawBaseElevenLabs:
+        """
+        Retrieves a raw implementation of this client that returns raw responses.
+
+        Returns
+        -------
+        RawBaseElevenLabs
+        """
+        return self._raw_client
+
+    def delete_v_1_support_tickets_ticket_id(
+        self, ticket_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> None:
+        """
+        Parameters
+        ----------
+        ticket_id : str
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        from elevenlabs import ElevenLabs
+
+        client = ElevenLabs(
+            api_key="YOUR_API_KEY",
+        )
+        client.delete_v_1_support_tickets_ticket_id(
+            ticket_id="ticket_id",
+        )
+        """
+        _response = self._raw_client.delete_v_1_support_tickets_ticket_id(ticket_id, request_options=request_options)
+        return _response.data
 
     @property
     def history(self):
@@ -505,6 +548,7 @@ class AsyncBaseElevenLabs:
             timeout=_defaulted_timeout,
             logging=logging,
         )
+        self._raw_client = AsyncRawBaseElevenLabs(client_wrapper=self._client_wrapper)
         self._history: typing.Optional[AsyncHistoryClient] = None
         self._text_to_sound_effects: typing.Optional[AsyncTextToSoundEffectsClient] = None
         self._audio_isolation: typing.Optional[AsyncAudioIsolationClient] = None
@@ -540,6 +584,56 @@ class AsyncBaseElevenLabs:
         self._reception: typing.Optional[AsyncReceptionClient] = None
         self._tokens: typing.Optional[AsyncTokensClient] = None
         self._workspaces: typing.Optional[AsyncWorkspacesClient] = None
+
+    @property
+    def with_raw_response(self) -> AsyncRawBaseElevenLabs:
+        """
+        Retrieves a raw implementation of this client that returns raw responses.
+
+        Returns
+        -------
+        AsyncRawBaseElevenLabs
+        """
+        return self._raw_client
+
+    async def delete_v_1_support_tickets_ticket_id(
+        self, ticket_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> None:
+        """
+        Parameters
+        ----------
+        ticket_id : str
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        import asyncio
+
+        from elevenlabs import AsyncElevenLabs
+
+        client = AsyncElevenLabs(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.delete_v_1_support_tickets_ticket_id(
+                ticket_id="ticket_id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.delete_v_1_support_tickets_ticket_id(
+            ticket_id, request_options=request_options
+        )
+        return _response.data
 
     @property
     def history(self):

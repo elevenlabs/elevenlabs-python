@@ -8,13 +8,21 @@ from importlib import import_module
 if typing.TYPE_CHECKING:
     from .speech_to_speech_convert_request_output_format import SpeechToSpeechConvertRequestOutputFormat
     from .speech_to_speech_request_file_format import SpeechToSpeechRequestFileFormat
+    from .speech_to_speech_request_target_accent import SpeechToSpeechRequestTargetAccent
+    from .speech_to_speech_request_voice_changer_mode import SpeechToSpeechRequestVoiceChangerMode
     from .speech_to_speech_stream_request_file_format import SpeechToSpeechStreamRequestFileFormat
     from .speech_to_speech_stream_request_output_format import SpeechToSpeechStreamRequestOutputFormat
+    from .speech_to_speech_stream_request_target_accent import SpeechToSpeechStreamRequestTargetAccent
+    from .speech_to_speech_stream_request_voice_changer_mode import SpeechToSpeechStreamRequestVoiceChangerMode
 _dynamic_imports: typing.Dict[str, str] = {
     "SpeechToSpeechConvertRequestOutputFormat": ".speech_to_speech_convert_request_output_format",
     "SpeechToSpeechRequestFileFormat": ".speech_to_speech_request_file_format",
+    "SpeechToSpeechRequestTargetAccent": ".speech_to_speech_request_target_accent",
+    "SpeechToSpeechRequestVoiceChangerMode": ".speech_to_speech_request_voice_changer_mode",
     "SpeechToSpeechStreamRequestFileFormat": ".speech_to_speech_stream_request_file_format",
     "SpeechToSpeechStreamRequestOutputFormat": ".speech_to_speech_stream_request_output_format",
+    "SpeechToSpeechStreamRequestTargetAccent": ".speech_to_speech_stream_request_target_accent",
+    "SpeechToSpeechStreamRequestVoiceChangerMode": ".speech_to_speech_stream_request_voice_changer_mode",
 }
 
 
@@ -42,6 +50,10 @@ def __dir__():
 __all__ = [
     "SpeechToSpeechConvertRequestOutputFormat",
     "SpeechToSpeechRequestFileFormat",
+    "SpeechToSpeechRequestTargetAccent",
+    "SpeechToSpeechRequestVoiceChangerMode",
     "SpeechToSpeechStreamRequestFileFormat",
     "SpeechToSpeechStreamRequestOutputFormat",
+    "SpeechToSpeechStreamRequestTargetAccent",
+    "SpeechToSpeechStreamRequestVoiceChangerMode",
 ]

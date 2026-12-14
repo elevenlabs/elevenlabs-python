@@ -27,7 +27,7 @@ class CaptchaClient:
         """
         return self._raw_client
 
-    def get(self, voice_id: str, *, request_options: typing.Optional[RequestOptions] = None) -> None:
+    def get(self, voice_id: str, *, request_options: typing.Optional[RequestOptions] = None) -> typing.Iterator[bytes]:
         """
         Get captcha for PVC voice verification.
 
@@ -37,11 +37,12 @@ class CaptchaClient:
             Voice ID to be used, you can use https://api.elevenlabs.io/v1/voices to list all the available voices.
 
         request_options : typing.Optional[RequestOptions]
-            Request-specific configuration.
+            Request-specific configuration. You can pass in configuration such as `chunk_size`, and more to customize the request and response.
 
         Returns
         -------
-        None
+        typing.Iterator[bytes]
+            The captcha image for PVC voice verification.
 
         Examples
         --------
@@ -51,11 +52,11 @@ class CaptchaClient:
             api_key="YOUR_API_KEY",
         )
         client.voices.pvc.verification.captcha.get(
-            voice_id="21m00Tcm4TlvDq8ikWAM",
+            voice_id="voice_id",
         )
         """
-        _response = self._raw_client.get(voice_id, request_options=request_options)
-        return _response.data
+        with self._raw_client.get(voice_id, request_options=request_options) as r:
+            yield from r.data
 
     def verify(
         self, voice_id: str, *, recording: core.File, request_options: typing.Optional[RequestOptions] = None
@@ -109,7 +110,9 @@ class AsyncCaptchaClient:
         """
         return self._raw_client
 
-    async def get(self, voice_id: str, *, request_options: typing.Optional[RequestOptions] = None) -> None:
+    async def get(
+        self, voice_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> typing.AsyncIterator[bytes]:
         """
         Get captcha for PVC voice verification.
 
@@ -119,11 +122,12 @@ class AsyncCaptchaClient:
             Voice ID to be used, you can use https://api.elevenlabs.io/v1/voices to list all the available voices.
 
         request_options : typing.Optional[RequestOptions]
-            Request-specific configuration.
+            Request-specific configuration. You can pass in configuration such as `chunk_size`, and more to customize the request and response.
 
         Returns
         -------
-        None
+        typing.AsyncIterator[bytes]
+            The captcha image for PVC voice verification.
 
         Examples
         --------
@@ -138,14 +142,15 @@ class AsyncCaptchaClient:
 
         async def main() -> None:
             await client.voices.pvc.verification.captcha.get(
-                voice_id="21m00Tcm4TlvDq8ikWAM",
+                voice_id="voice_id",
             )
 
 
         asyncio.run(main())
         """
-        _response = await self._raw_client.get(voice_id, request_options=request_options)
-        return _response.data
+        async with self._raw_client.get(voice_id, request_options=request_options) as r:
+            async for _chunk in r.data:
+                yield _chunk
 
     async def verify(
         self, voice_id: str, *, recording: core.File, request_options: typing.Optional[RequestOptions] = None

@@ -1,4 +1,62 @@
 # Reference
+<details><summary><code>client.<a href="src/elevenlabs/client.py">delete_v_1_support_tickets_ticket_id</a>(...)</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.delete_v_1_support_tickets_ticket_id(
+    ticket_id="ticket_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**ticket_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## History
 <details><summary><code>client.history.<a href="src/elevenlabs/history/client.py">list</a>(...) -> GetSpeechHistoryResponse</code></summary>
 <dl>
@@ -2835,6 +2893,54 @@ Defaults to None.
 <dl>
 <dd>
 
+**voice_changer_mode:** `typing.Optional[SpeechToSpeechRequestVoiceChangerMode]` — Only usable with Voice Changer v2 models. "speech" matches the source register to the voice; "singing" keeps the sung key (octave lock) and renders with the singing model.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**pitch_shift_semitones:** `typing.Optional[float]` — Only usable with Voice Changer v2 models. Transposes the converted performance by this many semitones, on top of voice_changer_mode.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**accent_strength:** `typing.Optional[float]` — Only usable with Voice Changer v2 models. How far the output takes on an accent, from 0 (the speaker's accent, unchanged) to 1 (full): the target voice's own, or target_accent when set.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**melody_strength:** `typing.Optional[float]` — Only usable with Voice Changer v2 models, in speech. Where the melody comes from, from 0 (the speaker's contour, in the voice's register) to 1 (a melody in the voice's own intonation). Unset uses the model's default, the speaker's contour.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cadence_strength:** `typing.Optional[float]` — Only usable with Voice Changer v2 models. How far the timing takes on the voice's own, from 0 (the speaker's timing) to 1 (the voice's speaking rate and pause length). Changes the output's duration. Speech only; singing keeps the song's timing.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**target_accent:** `typing.Optional[SpeechToSpeechRequestTargetAccent]` — Only usable with Voice Changer v2 models. An accent to apply instead of the target voice's own, at accent_strength: one of american, british, australian, canadian, indian, nigerian, scottish, south_african.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
     
 </dd>
@@ -2984,6 +3090,54 @@ Defaults to None.
 <dd>
 
 **file_format:** `typing.Optional[SpeechToSpeechStreamRequestFileFormat]` — The format of input audio. Options are 'pcm_s16le_16' or 'other' For `pcm_s16le_16`, the input audio must be 16-bit PCM at a 16kHz sample rate, single channel (mono), and little-endian byte order. Latency will be lower than with passing an encoded waveform.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**voice_changer_mode:** `typing.Optional[SpeechToSpeechStreamRequestVoiceChangerMode]` — Only usable with Voice Changer v2 models. "speech" matches the source register to the voice; "singing" keeps the sung key (octave lock) and renders with the singing model.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**pitch_shift_semitones:** `typing.Optional[float]` — Only usable with Voice Changer v2 models. Transposes the converted performance by this many semitones, on top of voice_changer_mode.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**accent_strength:** `typing.Optional[float]` — Only usable with Voice Changer v2 models. How far the output takes on an accent, from 0 (the speaker's accent, unchanged) to 1 (full): the target voice's own, or target_accent when set.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**melody_strength:** `typing.Optional[float]` — Only usable with Voice Changer v2 models, in speech. Where the melody comes from, from 0 (the speaker's contour, in the voice's register) to 1 (a melody in the voice's own intonation). Unset uses the model's default, the speaker's contour.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cadence_strength:** `typing.Optional[float]` — Only usable with Voice Changer v2 models. How far the timing takes on the voice's own, from 0 (the speaker's timing) to 1 (the voice's speaking rate and pause length). Changes the output's duration. Speech only; singing keeps the song's timing.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**target_accent:** `typing.Optional[SpeechToSpeechStreamRequestTargetAccent]` — Only usable with Voice Changer v2 models. An accent to apply instead of the target voice's own, at accent_strength: one of american, british, australian, canadian, indian, nigerian, scottish, south_african.
     
 </dd>
 </dl>
@@ -9915,6 +10069,14 @@ client.music.compose()
 <dl>
 <dd>
 
+**finetune_strength:** `typing.Optional[float]` — How strongly the finetune influences the generation. Defaults to 1.0 (full strength). Lower values soften the influence of the finetune, leaving more room for prompt-level steering. Only meaningful when `finetune_id` is also provided.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **respect_sections_durations:** `typing.Optional[bool]` — Controls how strictly section durations in the `composition_plan` are enforced. Only used with `composition_plan` and only applies to `music_v1`; for `music_v2` and `music_v2_5` section durations are always enforced and this is ignored. When false for `music_v1`, the model may adjust individual section durations for better quality and latency, while preserving the total song duration from the plan.
     
 </dd>
@@ -10066,6 +10228,14 @@ client.music.compose_detailed()
 <dd>
 
 **finetune_id:** `typing.Optional[str]` — The ID of the finetune to use for the generation
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**finetune_strength:** `typing.Optional[float]` — How strongly the finetune influences the generation. Defaults to 1.0 (full strength). Lower values soften the influence of the finetune, leaving more room for prompt-level steering. Only meaningful when `finetune_id` is also provided.
     
 </dd>
 </dl>
@@ -10250,6 +10420,14 @@ client.music.compose_detailed_stream(
 <dl>
 <dd>
 
+**finetune_strength:** `typing.Optional[float]` — How strongly the finetune influences the generation. Defaults to 1.0 (full strength). Lower values soften the influence of the finetune, leaving more room for prompt-level steering. Only meaningful when `finetune_id` is also provided.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **store_for_inpainting:** `typing.Optional[bool]` — Whether to store the generated song for inpainting.
     
 </dd>
@@ -10401,6 +10579,14 @@ client.music.stream()
 <dd>
 
 **finetune_id:** `typing.Optional[str]` — The ID of the finetune to use for the generation
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**finetune_strength:** `typing.Optional[float]` — How strongly the finetune influences the generation. Defaults to 1.0 (full strength). Lower values soften the influence of the finetune, leaving more room for prompt-level steering. Only meaningful when `finetune_id` is also provided.
     
 </dd>
 </dl>
@@ -22277,7 +22463,7 @@ client.conversational_ai.outbound_campaigns.create(
 <dl>
 <dd>
 
-**variant:** `typing.Optional[CampaignVariant]` — `simple` runs one attempt per recipient with always-on calling windows and nothing collected, and cannot be combined with `policy`. `advanced` uses `policy` or the workspace configuration, and is the default for phone campaigns.
+**variant:** `typing.Optional[CampaignVariant]` — `simple` runs one attempt per recipient with always-on calling windows and nothing collected, and cannot be combined with `policy`. `advanced` uses `policy` or the workspace configuration, and is the default for voice campaigns.
     
 </dd>
 </dl>
@@ -26879,7 +27065,7 @@ client.conversational_ai.agents.procedures.get(
 <dl>
 <dd>
 
-Remove a procedure from the agent's draft working set. Removing a folder cascades to its entire subtree, rejected if any procedure outside the subtree hands off into it.
+Remove a procedure from the agent's draft working set. Removing a folder cascades to its entire subtree. Rejected if a procedure that stays on the branch still references a removed one.
 </dd>
 </dl>
 </dd>
@@ -36147,78 +36333,6 @@ client.customer_support.tickets.get(
 </dl>
 </details>
 
-<details><summary><code>client.customer_support.tickets.<a href="src/elevenlabs/customer_support/tickets/client.py">delete</a>(...)</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Delete ticket
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from elevenlabs import ElevenLabs
-from elevenlabs.environment import ElevenLabsEnvironment
-
-client = ElevenLabs(
-    environment=ElevenLabsEnvironment.PRODUCTION,
-)
-
-client.customer_support.tickets.delete(
-    ticket_id="ticket_id",
-)
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**ticket_id:** `str` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
 <details><summary><code>client.customer_support.tickets.<a href="src/elevenlabs/customer_support/tickets/client.py">update</a>(...) -> GetTicketResponse</code></summary>
 <dl>
 <dd>
@@ -36272,6 +36386,14 @@ client.customer_support.tickets.update(
 <dd>
 
 **ticket_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**archived:** `typing.Optional[typing.Literal]` 
     
 </dd>
 </dl>
@@ -36571,6 +36693,14 @@ client.dubbing.project.create(
 <dd>
 
 **target_language:** `typing.Optional[str]` — Optional shortcut: also create a language target in this BCP-47 language, queued to start once the project is ready — equivalent to creating the project and then creating one language target. Must be one of the [languages the dubbing model supports](https://elevenlabs.io/docs/help-center/product/dubbing/which-languages-are-supported-in-dubbing), and a region-qualified tag must be one of the supported dialects. This is the first language target, so it consumes the project's minimum charge rather than adding to it. Its ID is returned in `language_ids`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**priority:** `typing.Optional[int]` — Queue priority of this project, from 0 (lowest, the default) to 9 (highest). When your workspace has more dubbing work waiting than its concurrency limit allows, waiting work from higher-priority projects on the same model starts first; work of equal priority starts in the order it was submitted. It only reorders your own waiting work (shared by all workspaces under one consolidated billing account), and does not affect work already running, cost, or your place relative to other accounts.
     
 </dd>
 </dl>
@@ -47917,6 +48047,14 @@ client.reception.workspaces.create(
 <dl>
 <dd>
 
+**template_id:** `typing.Optional[str]` — The template the receptionist starts from, used with `complete_onboarding`. It must be one businesses can choose, for the business's vertical or `other`. Without it, the receptionist starts from your default for the vertical.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **charge_customer:** `typing.Optional[bool]` — Bill the workspace's own customer instead of the reseller: it checks out and sees its billing itself, and the reseller earns a commission. Only for a reseller on standard billing.
     
 </dd>
@@ -47966,6 +48104,78 @@ client.reception.workspaces.create(
 <dd>
 
 **idempotency_key:** `typing.Optional[str]` — Client-generated key that makes a retry safe. The same key and body within 24 hours returns the first result without running again. While that first request is still running, a retry gets 409 `idempotency_key_in_progress`; a different body with the same key gets 400 `idempotency_key_reused`. A request that fails is not saved, so it can be retried with the same key.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.workspaces.<a href="src/elevenlabs/reception/workspaces/client.py">delete</a>(...) -> ResellerWorkspaceSoftDeleteResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete the workspace's Reception data, unassign its phone numbers, remove it from the reseller's workspace list, and block its members from Reception. Keeps its workspace identity records. Standard billing requires the workspace's subscription to end first.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.workspaces.delete(
+    workspace_id="3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**workspace_id:** `str` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
     
 </dd>
 </dl>
@@ -51216,6 +51426,386 @@ client.reception.team.invites.cancel(
 <dd>
 
 **email:** `str` — Email address the pending invite was sent to.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reception Workspaces Usage
+<details><summary><code>client.reception.workspaces.usage.<a href="src/elevenlabs/reception/workspaces/usage/client.py">list</a>(...) -> ResellerWorkspacesUsageResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Usage per channel over the window for each workspace attributed to the caller's reseller, with cursor-based pagination; a workspace with no usage has empty totals. On an enterprise contract usage counts by when it was recorded, the same windows ElevenLabs bills from; otherwise by when the conversation started
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.workspaces.usage.list(
+    start_unix=1,
+    end_unix=1,
+    cursor="cursor",
+    page_size=1,
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**start_unix:** `int` — Start of the usage window, inclusive
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end_unix:** `int` — End of the usage window, exclusive
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `typing.Optional[str]` — Pagination cursor from previous response
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**page_size:** `typing.Optional[int]` — Number of workspaces per page
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.workspaces.usage.<a href="src/elevenlabs/reception/workspaces/usage/client.py">get</a>(...) -> ResellerWorkspaceUsage</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Usage per channel for one workspace over the window
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.workspaces.usage.get(
+    workspace_id="3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93",
+    start_unix=1,
+    end_unix=1,
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**workspace_id:** `str` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start_unix:** `int` — Start of the usage window, inclusive
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end_unix:** `int` — End of the usage window, exclusive
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reception Workspaces BillingPeriods
+<details><summary><code>client.reception.workspaces.billing_periods.<a href="src/elevenlabs/reception/workspaces/billing_periods/client.py">list</a>(...) -> ReceptionResellerWorkspacesBillingPeriodsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Closed billing periods for each workspace attributed to the caller's reseller: the tier's allowance and what was used against it, as of the close. With cursor-based pagination over workspaces
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.workspaces.billing_periods.list(
+    periods=1,
+    ended_after_unix=1,
+    cursor="cursor",
+    page_size=1,
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**periods:** `typing.Optional[int]` — The latest N closed periods per workspace. Give this or `ended_after_unix`
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**ended_after_unix:** `typing.Optional[int]` — Closed periods that ended at or after this time, at most 366 days ago. Give this or `periods`
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `typing.Optional[str]` — Pagination cursor from previous response
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**page_size:** `typing.Optional[int]` — Number of workspaces per page
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.workspaces.billing_periods.<a href="src/elevenlabs/reception/workspaces/billing_periods/client.py">get</a>(...) -> ReceptionResellerWorkspaceBillingPeriods</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Closed billing periods for one workspace
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.workspaces.billing_periods.get(
+    workspace_id="3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93",
+    periods=1,
+    ended_after_unix=1,
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**workspace_id:** `str` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**periods:** `typing.Optional[int]` — The latest N closed periods per workspace. Give this or `ended_after_unix`
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**ended_after_unix:** `typing.Optional[int]` — Closed periods that ended at or after this time, at most 366 days ago. Give this or `periods`
     
 </dd>
 </dl>
@@ -56754,7 +57344,7 @@ client.voices.pvc.samples.speakers.audio.get(
 </details>
 
 ## Voices Pvc Verification Captcha
-<details><summary><code>client.voices.pvc.verification.captcha.<a href="src/elevenlabs/voices/pvc/verification/captcha/client.py">get</a>(...)</code></summary>
+<details><summary><code>client.voices.pvc.verification.captcha.<a href="src/elevenlabs/voices/pvc/verification/captcha/client.py">get</a>(...) -> typing.Iterator[bytes]</code></summary>
 <dl>
 <dd>
 
@@ -56789,7 +57379,7 @@ client = ElevenLabs(
 )
 
 client.voices.pvc.verification.captcha.get(
-    voice_id="21m00Tcm4TlvDq8ikWAM",
+    voice_id="voice_id",
 )
 
 ```

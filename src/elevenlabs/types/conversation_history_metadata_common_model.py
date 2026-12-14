@@ -19,6 +19,7 @@ from .conversation_history_rag_usage_common_model import ConversationHistoryRagU
 from .conversation_initiation_source import ConversationInitiationSource
 from .conversation_voice_reward_model import ConversationVoiceRewardModel
 from .features_usage_common_model import FeaturesUsageCommonModel
+from .post_call_webhook_delivery import PostCallWebhookDelivery
 from .sms_conversation_info import SmsConversationInfo
 from .whats_app_conversation_info import WhatsAppConversationInfo
 
@@ -57,6 +58,13 @@ class ConversationHistoryMetadataCommonModel(UncheckedBaseModel):
     agent_created_from: typing.Optional[AgentDefinitionSource] = None
     agent_last_updated_from: typing.Optional[AgentDefinitionSource] = None
     voice_rewards: typing.Optional[typing.List[ConversationVoiceRewardModel]] = None
+    post_call_webhooks: typing.Optional[typing.Dict[str, typing.Optional[PostCallWebhookDelivery]]] = pydantic.Field(
+        default=None
+    )
+    """
+    Delivery status of each post-call webhook event the conversation's webhook settings send. Unset until the conversation's post-call webhooks run, and for conversations from before this field was added.
+    """
+
     cost_fiat: typing.Optional[float] = pydantic.Field(default=None)
     """
     Total fiat cost of the conversation in USD, i.e. the sum of the LLM price and the non-LLM platform price (the fiat analogue of ``cost``). ``None`` when neither is set (e.g. conversations that predate fiat cost tracking).

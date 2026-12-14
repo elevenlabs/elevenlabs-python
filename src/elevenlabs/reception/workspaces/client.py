@@ -11,6 +11,7 @@ from ...types.provision_reseller_workspace_response import ProvisionResellerWork
 from ...types.provision_reseller_workspace_subscription import ProvisionResellerWorkspaceSubscription
 from ...types.reception_vertical import ReceptionVertical
 from ...types.reseller_workspace_onboarding_response import ResellerWorkspaceOnboardingResponse
+from ...types.reseller_workspace_soft_delete_response import ResellerWorkspaceSoftDeleteResponse
 from ...types.reseller_workspace_sort import ResellerWorkspaceSort
 from ...types.reseller_workspace_summary import ResellerWorkspaceSummary
 from ...types.reseller_workspaces_response import ResellerWorkspacesResponse
@@ -19,7 +20,9 @@ from ...types.team_invite_request import TeamInviteRequest
 from .raw_client import AsyncRawWorkspacesClient, RawWorkspacesClient
 
 if typing.TYPE_CHECKING:
+    from .billing_periods.client import AsyncBillingPeriodsClient, BillingPeriodsClient
     from .team.client import AsyncTeamClient, TeamClient
+    from .usage.client import AsyncUsageClient, UsageClient
 # this is used as the default value for optional parameters
 OMIT = typing.cast(typing.Any, ...)
 
@@ -28,6 +31,8 @@ class WorkspacesClient:
     def __init__(self, *, client_wrapper: SyncClientWrapper):
         self._raw_client = RawWorkspacesClient(client_wrapper=client_wrapper)
         self._client_wrapper = client_wrapper
+        self._usage: typing.Optional[UsageClient] = None
+        self._billing_periods: typing.Optional[BillingPeriodsClient] = None
         self._team: typing.Optional[TeamClient] = None
 
     @property
@@ -101,6 +106,7 @@ class WorkspacesClient:
         vertical: typing.Optional[ReceptionVertical] = OMIT,
         business_country: typing.Optional[CountryCode] = OMIT,
         language: typing.Optional[SupportedLang] = OMIT,
+        template_id: typing.Optional[str] = OMIT,
         charge_customer: typing.Optional[bool] = OMIT,
         subscription: typing.Optional[ProvisionResellerWorkspaceSubscription] = OMIT,
         phone_number: typing.Optional[str] = OMIT,
@@ -125,6 +131,9 @@ class WorkspacesClient:
 
         language : typing.Optional[SupportedLang]
             The language the receptionist starts in, as one of Reception's language codes, such as `fr`, or `pt-br` for Brazilian Portuguese; not a locale like `fr-CA` or a name like `French`. Needs `business_country`. A language set by your default template takes precedence.
+
+        template_id : typing.Optional[str]
+            The template the receptionist starts from, used with `complete_onboarding`. It must be one businesses can choose, for the business's vertical or `other`. Without it, the receptionist starts from your default for the vertical.
 
         charge_customer : typing.Optional[bool]
             Bill the workspace's own customer instead of the reseller: it checks out and sees its billing itself, and the reseller earns a commission. Only for a reseller on standard billing.
@@ -171,6 +180,7 @@ class WorkspacesClient:
             vertical=vertical,
             business_country=business_country,
             language=language,
+            template_id=template_id,
             charge_customer=charge_customer,
             subscription=subscription,
             phone_number=phone_number,
@@ -180,6 +190,39 @@ class WorkspacesClient:
             idempotency_key=idempotency_key,
             request_options=request_options,
         )
+        return _response.data
+
+    def delete(
+        self, workspace_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> ResellerWorkspaceSoftDeleteResponse:
+        """
+        Delete the workspace's Reception data, unassign its phone numbers, remove it from the reseller's workspace list, and block its members from Reception. Keeps its workspace identity records. Standard billing requires the workspace's subscription to end first.
+
+        Parameters
+        ----------
+        workspace_id : str
+            ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ResellerWorkspaceSoftDeleteResponse
+            Successful Response
+
+        Examples
+        --------
+        from elevenlabs import ElevenLabs
+
+        client = ElevenLabs(
+            api_key="YOUR_API_KEY",
+        )
+        client.reception.workspaces.delete(
+            workspace_id="3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93",
+        )
+        """
+        _response = self._raw_client.delete(workspace_id, request_options=request_options)
         return _response.data
 
     def update(
@@ -256,6 +299,22 @@ class WorkspacesClient:
         return _response.data
 
     @property
+    def usage(self):
+        if self._usage is None:
+            from .usage.client import UsageClient  # noqa: E402
+
+            self._usage = UsageClient(client_wrapper=self._client_wrapper)
+        return self._usage
+
+    @property
+    def billing_periods(self):
+        if self._billing_periods is None:
+            from .billing_periods.client import BillingPeriodsClient  # noqa: E402
+
+            self._billing_periods = BillingPeriodsClient(client_wrapper=self._client_wrapper)
+        return self._billing_periods
+
+    @property
     def team(self):
         if self._team is None:
             from .team.client import TeamClient  # noqa: E402
@@ -268,6 +327,8 @@ class AsyncWorkspacesClient:
     def __init__(self, *, client_wrapper: AsyncClientWrapper):
         self._raw_client = AsyncRawWorkspacesClient(client_wrapper=client_wrapper)
         self._client_wrapper = client_wrapper
+        self._usage: typing.Optional[AsyncUsageClient] = None
+        self._billing_periods: typing.Optional[AsyncBillingPeriodsClient] = None
         self._team: typing.Optional[AsyncTeamClient] = None
 
     @property
@@ -349,6 +410,7 @@ class AsyncWorkspacesClient:
         vertical: typing.Optional[ReceptionVertical] = OMIT,
         business_country: typing.Optional[CountryCode] = OMIT,
         language: typing.Optional[SupportedLang] = OMIT,
+        template_id: typing.Optional[str] = OMIT,
         charge_customer: typing.Optional[bool] = OMIT,
         subscription: typing.Optional[ProvisionResellerWorkspaceSubscription] = OMIT,
         phone_number: typing.Optional[str] = OMIT,
@@ -373,6 +435,9 @@ class AsyncWorkspacesClient:
 
         language : typing.Optional[SupportedLang]
             The language the receptionist starts in, as one of Reception's language codes, such as `fr`, or `pt-br` for Brazilian Portuguese; not a locale like `fr-CA` or a name like `French`. Needs `business_country`. A language set by your default template takes precedence.
+
+        template_id : typing.Optional[str]
+            The template the receptionist starts from, used with `complete_onboarding`. It must be one businesses can choose, for the business's vertical or `other`. Without it, the receptionist starts from your default for the vertical.
 
         charge_customer : typing.Optional[bool]
             Bill the workspace's own customer instead of the reseller: it checks out and sees its billing itself, and the reseller earns a commission. Only for a reseller on standard billing.
@@ -427,6 +492,7 @@ class AsyncWorkspacesClient:
             vertical=vertical,
             business_country=business_country,
             language=language,
+            template_id=template_id,
             charge_customer=charge_customer,
             subscription=subscription,
             phone_number=phone_number,
@@ -436,6 +502,47 @@ class AsyncWorkspacesClient:
             idempotency_key=idempotency_key,
             request_options=request_options,
         )
+        return _response.data
+
+    async def delete(
+        self, workspace_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> ResellerWorkspaceSoftDeleteResponse:
+        """
+        Delete the workspace's Reception data, unassign its phone numbers, remove it from the reseller's workspace list, and block its members from Reception. Keeps its workspace identity records. Standard billing requires the workspace's subscription to end first.
+
+        Parameters
+        ----------
+        workspace_id : str
+            ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ResellerWorkspaceSoftDeleteResponse
+            Successful Response
+
+        Examples
+        --------
+        import asyncio
+
+        from elevenlabs import AsyncElevenLabs
+
+        client = AsyncElevenLabs(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.reception.workspaces.delete(
+                workspace_id="3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.delete(workspace_id, request_options=request_options)
         return _response.data
 
     async def update(
@@ -526,6 +633,22 @@ class AsyncWorkspacesClient:
         """
         _response = await self._raw_client.complete_onboarding(workspace_id, request_options=request_options)
         return _response.data
+
+    @property
+    def usage(self):
+        if self._usage is None:
+            from .usage.client import AsyncUsageClient  # noqa: E402
+
+            self._usage = AsyncUsageClient(client_wrapper=self._client_wrapper)
+        return self._usage
+
+    @property
+    def billing_periods(self):
+        if self._billing_periods is None:
+            from .billing_periods.client import AsyncBillingPeriodsClient  # noqa: E402
+
+            self._billing_periods = AsyncBillingPeriodsClient(client_wrapper=self._client_wrapper)
+        return self._billing_periods
 
     @property
     def team(self):

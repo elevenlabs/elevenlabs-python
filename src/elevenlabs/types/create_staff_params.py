@@ -15,7 +15,7 @@ class CreateStaffParams(UncheckedBaseModel):
     smb_tool_type: typing.Optional[typing.Literal["create_staff"]] = None
     per_resource_timezones: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    Whether to offer a working_hours timezone, set from the workspace's enable_per_resource_timezones. While that is off every staff member uses the workspace timezone, so the key is not offered.
+    Whether to offer an operating_hours timezone, set from the workspace's enable_per_resource_timezones. While that is off every staff member uses the workspace timezone, so the key is not offered.
     """
 
     if IS_PYDANTIC_V2:

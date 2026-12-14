@@ -5,6 +5,7 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.unchecked_base_model import UncheckedBaseModel
+from .knowledge_base_tool_result_model_entries_item import KnowledgeBaseToolResultModelEntriesItem
 from .knowledge_base_tool_status import KnowledgeBaseToolStatus
 
 
@@ -12,6 +13,10 @@ class KnowledgeBaseToolResultModel(UncheckedBaseModel):
     status: typing.Optional[KnowledgeBaseToolStatus] = None
     chunk_count: typing.Optional[int] = None
     message: typing.Optional[str] = None
+    entries: typing.Optional[typing.List[KnowledgeBaseToolResultModelEntriesItem]] = pydantic.Field(default=None)
+    """
+    Document content returned by the cat and keyword strategies.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

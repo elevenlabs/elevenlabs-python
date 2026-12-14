@@ -313,39 +313,11 @@ class TicketsClient:
         _response = self._raw_client.get(ticket_id, request_options=request_options)
         return _response.data
 
-    def delete(self, ticket_id: str, *, request_options: typing.Optional[RequestOptions] = None) -> None:
-        """
-        Delete ticket
-
-        Parameters
-        ----------
-        ticket_id : str
-
-        request_options : typing.Optional[RequestOptions]
-            Request-specific configuration.
-
-        Returns
-        -------
-        None
-
-        Examples
-        --------
-        from elevenlabs import ElevenLabs
-
-        client = ElevenLabs(
-            api_key="YOUR_API_KEY",
-        )
-        client.customer_support.tickets.delete(
-            ticket_id="ticket_id",
-        )
-        """
-        _response = self._raw_client.delete(ticket_id, request_options=request_options)
-        return _response.data
-
     def update(
         self,
         ticket_id: str,
         *,
+        archived: typing.Optional[typing.Literal[True]] = OMIT,
         subject: typing.Optional[str] = OMIT,
         status: typing.Optional[TicketStatus] = OMIT,
         priority: typing.Optional[TicketPriority] = OMIT,
@@ -362,6 +334,8 @@ class TicketsClient:
         Parameters
         ----------
         ticket_id : str
+
+        archived : typing.Optional[typing.Literal[True]]
 
         subject : typing.Optional[str]
 
@@ -400,6 +374,7 @@ class TicketsClient:
         """
         _response = self._raw_client.update(
             ticket_id,
+            archived=archived,
             subject=subject,
             status=status,
             priority=priority,
@@ -732,47 +707,11 @@ class AsyncTicketsClient:
         _response = await self._raw_client.get(ticket_id, request_options=request_options)
         return _response.data
 
-    async def delete(self, ticket_id: str, *, request_options: typing.Optional[RequestOptions] = None) -> None:
-        """
-        Delete ticket
-
-        Parameters
-        ----------
-        ticket_id : str
-
-        request_options : typing.Optional[RequestOptions]
-            Request-specific configuration.
-
-        Returns
-        -------
-        None
-
-        Examples
-        --------
-        import asyncio
-
-        from elevenlabs import AsyncElevenLabs
-
-        client = AsyncElevenLabs(
-            api_key="YOUR_API_KEY",
-        )
-
-
-        async def main() -> None:
-            await client.customer_support.tickets.delete(
-                ticket_id="ticket_id",
-            )
-
-
-        asyncio.run(main())
-        """
-        _response = await self._raw_client.delete(ticket_id, request_options=request_options)
-        return _response.data
-
     async def update(
         self,
         ticket_id: str,
         *,
+        archived: typing.Optional[typing.Literal[True]] = OMIT,
         subject: typing.Optional[str] = OMIT,
         status: typing.Optional[TicketStatus] = OMIT,
         priority: typing.Optional[TicketPriority] = OMIT,
@@ -789,6 +728,8 @@ class AsyncTicketsClient:
         Parameters
         ----------
         ticket_id : str
+
+        archived : typing.Optional[typing.Literal[True]]
 
         subject : typing.Optional[str]
 
@@ -835,6 +776,7 @@ class AsyncTicketsClient:
         """
         _response = await self._raw_client.update(
             ticket_id,
+            archived=archived,
             subject=subject,
             status=status,
             priority=priority,

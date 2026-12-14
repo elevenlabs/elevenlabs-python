@@ -10,7 +10,12 @@ from ..core.unchecked_base_model import UncheckedBaseModel
 class AllowedValues(UncheckedBaseModel):
     dynamic_variable: str = pydantic.Field()
     """
-    Name of a dynamic variable that must resolve to a JSON array of permitted values, e.g. ["ws_alpha", "ws_beta"]. System variables work only if they resolve to a list.
+    Name of a dynamic variable that must resolve to a single permitted value, e.g. "ws_alpha", or a JSON array of permitted values, e.g. ["ws_alpha", "ws_beta"]. System variables work only if they resolve to a value or a list.
+    """
+
+    skip_if_missing: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    If true, the guard applies only when the dynamic variable is set; when it is missing, the LLM-provided value is accepted. If false, a missing variable rejects the call.
     """
 
     if IS_PYDANTIC_V2:

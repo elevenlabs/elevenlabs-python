@@ -541,6 +541,7 @@ if typing.TYPE_CHECKING:
     from .caption_style_word_animation_model import CaptionStyleWordAnimationModel
     from .caption_style_word_animation_model_enter_type import CaptionStyleWordAnimationModelEnterType
     from .caption_style_word_animation_model_exit_type import CaptionStyleWordAnimationModelExitType
+    from .channel_pool import ChannelPool
     from .chapter_content_block_extendable_node_response_model import ChapterContentBlockExtendableNodeResponseModel
     from .chapter_content_block_input_model import ChapterContentBlockInputModel
     from .chapter_content_block_input_model_sub_type import ChapterContentBlockInputModelSubType
@@ -1445,6 +1446,7 @@ if typing.TYPE_CHECKING:
         GetTicketResponseEventsItem_SubjectChanged,
         GetTicketResponseEventsItem_SubscribersChanged,
         GetTicketResponseEventsItem_TagIdsChanged,
+        GetTicketResponseEventsItem_TicketArchived,
         GetTicketResponseEventsItem_TicketCreated,
         GetTicketResponseEventsItem_TicketDeleted,
     )
@@ -1518,6 +1520,7 @@ if typing.TYPE_CHECKING:
     from .html_export_options import HtmlExportOptions
     from .http_request_model import HttpRequestModel
     from .http_validation_error import HttpValidationError
+    from .human_voice_guardrail import HumanVoiceGuardrail
     from .icon import Icon
     from .icon_theme import IconTheme
     from .identity_policy_input import IdentityPolicyInput
@@ -1554,6 +1557,8 @@ if typing.TYPE_CHECKING:
     from .image_subject import ImageSubject
     from .inbound_sip_trunk_config_request_model import InboundSipTrunkConfigRequestModel
     from .ingest_failure import IngestFailure
+    from .init_ack import InitAck
+    from .init_ack_auth_scheme import InitAckAuthScheme
     from .init_payload import InitPayload
     from .initialise_context import InitialiseContext
     from .initialize_connection import InitializeConnection
@@ -1588,6 +1593,7 @@ if typing.TYPE_CHECKING:
     from .keyterms_update_rejected_reason import KeytermsUpdateRejectedReason
     from .keyterms_updated import KeytermsUpdated
     from .knowledge_base_bulk_delete_successful_response_model import KnowledgeBaseBulkDeleteSuccessfulResponseModel
+    from .knowledge_base_chunk_entry import KnowledgeBaseChunkEntry
     from .knowledge_base_content_search_response_model import KnowledgeBaseContentSearchResponseModel
     from .knowledge_base_content_search_result import KnowledgeBaseContentSearchResult
     from .knowledge_base_content_search_result_document import (
@@ -1601,6 +1607,7 @@ if typing.TYPE_CHECKING:
     from .knowledge_base_dependent_type import KnowledgeBaseDependentType
     from .knowledge_base_document_chunk_response_model import KnowledgeBaseDocumentChunkResponseModel
     from .knowledge_base_document_chunks_response_model import KnowledgeBaseDocumentChunksResponseModel
+    from .knowledge_base_document_entry import KnowledgeBaseDocumentEntry
     from .knowledge_base_document_metadata_response_model import KnowledgeBaseDocumentMetadataResponseModel
     from .knowledge_base_document_type import KnowledgeBaseDocumentType
     from .knowledge_base_folder_path_segment_response_model import KnowledgeBaseFolderPathSegmentResponseModel
@@ -1625,6 +1632,11 @@ if typing.TYPE_CHECKING:
     from .knowledge_base_tool_config import KnowledgeBaseToolConfig
     from .knowledge_base_tool_info import KnowledgeBaseToolInfo
     from .knowledge_base_tool_result_model import KnowledgeBaseToolResultModel
+    from .knowledge_base_tool_result_model_entries_item import (
+        KnowledgeBaseToolResultModelEntriesItem,
+        KnowledgeBaseToolResultModelEntriesItem_Chunk,
+        KnowledgeBaseToolResultModelEntriesItem_Document,
+    )
     from .knowledge_base_tool_status import KnowledgeBaseToolStatus
     from .knowledge_source_status import KnowledgeSourceStatus
     from .knowledge_source_type import KnowledgeSourceType
@@ -1696,6 +1708,7 @@ if typing.TYPE_CHECKING:
     from .livekit_stack_type import LivekitStackType
     from .llm import Llm
     from .llm_category_usage import LlmCategoryUsage
+    from .llm_charge_type import LlmChargeType
     from .llm_deprecation_config_model import LlmDeprecationConfigModel
     from .llm_deprecation_info_model import LlmDeprecationInfoModel
     from .llm_info_model import LlmInfoModel
@@ -2031,6 +2044,10 @@ if typing.TYPE_CHECKING:
     from .position_output import PositionOutput
     from .post_agent_avatar_response_model import PostAgentAvatarResponseModel
     from .post_agent_hold_audio_response_model import PostAgentHoldAudioResponseModel
+    from .post_call_webhook_delivery import PostCallWebhookDelivery
+    from .post_call_webhook_delivery_reason import PostCallWebhookDeliveryReason
+    from .post_call_webhook_delivery_status import PostCallWebhookDeliveryStatus
+    from .post_call_webhook_type import PostCallWebhookType
     from .post_dial_digits_dynamic_variable import PostDialDigitsDynamicVariable
     from .post_dial_digits_static import PostDialDigitsStatic
     from .post_workspace_secret_response_model import PostWorkspaceSecretResponseModel
@@ -2216,6 +2233,7 @@ if typing.TYPE_CHECKING:
     from .reception_customer_facing_agent_response import ReceptionCustomerFacingAgentResponse
     from .reception_customer_facing_config_output import ReceptionCustomerFacingConfigOutput
     from .reception_customer_facing_config_patch import ReceptionCustomerFacingConfigPatch
+    from .reception_grant_reason import ReceptionGrantReason
     from .reception_group_membership import ReceptionGroupMembership
     from .reception_intake_question import ReceptionIntakeQuestion
     from .reception_knowledge_source import ReceptionKnowledgeSource
@@ -2230,7 +2248,12 @@ if typing.TYPE_CHECKING:
     from .reception_product import ReceptionProduct
     from .reception_pronunciation_rule import ReceptionPronunciationRule
     from .reception_pronunciation_rules_response import ReceptionPronunciationRulesResponse
+    from .reception_reseller_billing_period import ReceptionResellerBillingPeriod
+    from .reception_reseller_workspace_billing_periods import ReceptionResellerWorkspaceBillingPeriods
     from .reception_reseller_workspace_team_response import ReceptionResellerWorkspaceTeamResponse
+    from .reception_reseller_workspaces_billing_periods_response import (
+        ReceptionResellerWorkspacesBillingPeriodsResponse,
+    )
     from .reception_service import ReceptionService
     from .reception_service_kind import ReceptionServiceKind
     from .reception_service_promotion import ReceptionServicePromotion
@@ -2270,6 +2293,9 @@ if typing.TYPE_CHECKING:
     from .request_pvc_manual_verification_response_model import RequestPvcManualVerificationResponseModel
     from .required_constraint import RequiredConstraint
     from .required_constraints import RequiredConstraints
+    from .reseller_channel_pool_allowance import ResellerChannelPoolAllowance
+    from .reseller_channel_pool_counter import ResellerChannelPoolCounter
+    from .reseller_channel_usage import ResellerChannelUsage
     from .reseller_email_branding import ResellerEmailBranding
     from .reseller_email_branding_language import ResellerEmailBrandingLanguage
     from .reseller_invoice_detail import ResellerInvoiceDetail
@@ -2278,6 +2304,10 @@ if typing.TYPE_CHECKING:
     from .reseller_invoice_status import ResellerInvoiceStatus
     from .reseller_invoice_summary import ResellerInvoiceSummary
     from .reseller_invoices_response import ResellerInvoicesResponse
+    from .reseller_llm_token_usage import ResellerLlmTokenUsage
+    from .reseller_period_counters import ResellerPeriodCounters
+    from .reseller_period_tier import ResellerPeriodTier
+    from .reseller_receptionist_usage import ResellerReceptionistUsage
     from .reseller_tier_economics import ResellerTierEconomics
     from .reseller_tier_response import ResellerTierResponse
     from .reseller_tier_response_currency import ResellerTierResponseCurrency
@@ -2322,11 +2352,14 @@ if typing.TYPE_CHECKING:
     from .reseller_welcome_email_response import ResellerWelcomeEmailResponse
     from .reseller_welcome_email_response_language import ResellerWelcomeEmailResponseLanguage
     from .reseller_workspace_onboarding_response import ResellerWorkspaceOnboardingResponse
+    from .reseller_workspace_soft_delete_response import ResellerWorkspaceSoftDeleteResponse
     from .reseller_workspace_sort import ResellerWorkspaceSort
     from .reseller_workspace_subscription import ResellerWorkspaceSubscription
     from .reseller_workspace_subscription_billing_period import ResellerWorkspaceSubscriptionBillingPeriod
     from .reseller_workspace_summary import ResellerWorkspaceSummary
+    from .reseller_workspace_usage import ResellerWorkspaceUsage
     from .reseller_workspaces_response import ResellerWorkspacesResponse
+    from .reseller_workspaces_usage_response import ResellerWorkspacesUsageResponse
     from .resource_access_info import ResourceAccessInfo
     from .resource_access_info_access_source import ResourceAccessInfoAccessSource
     from .resource_access_info_anonymous_access_level_override import ResourceAccessInfoAnonymousAccessLevelOverride
@@ -2522,8 +2555,10 @@ if typing.TYPE_CHECKING:
     from .speech_engine_conversation_initiation_client_data_config import (
         SpeechEngineConversationInitiationClientDataConfig,
     )
+    from .speech_engine_public_jwk import SpeechEnginePublicJwk
     from .speech_engine_response import SpeechEngineResponse
     from .speech_engine_summary_response import SpeechEngineSummaryResponse
+    from .speech_engine_upstream_auth_config import SpeechEngineUpstreamAuthConfig
     from .speech_history_item_response import SpeechHistoryItemResponse
     from .speech_history_item_response_source import SpeechHistoryItemResponseSource
     from .speech_history_item_response_voice_category import SpeechHistoryItemResponseVoiceCategory
@@ -2587,7 +2622,9 @@ if typing.TYPE_CHECKING:
     from .sub_agent_output import SubAgentOutput
     from .sub_agent_output_execution_mode import SubAgentOutputExecutionMode
     from .subagent_config_input import SubagentConfigInput
+    from .subagent_config_input_pre_tool_speech import SubagentConfigInputPreToolSpeech
     from .subagent_config_output import SubagentConfigOutput
+    from .subagent_config_output_pre_tool_speech import SubagentConfigOutputPreToolSpeech
     from .submit_business_info_params import SubmitBusinessInfoParams
     from .submit_campaign_recipient import SubmitCampaignRecipient
     from .submit_campaign_response import SubmitCampaignResponse
@@ -2632,6 +2669,7 @@ if typing.TYPE_CHECKING:
     from .supported_voice import SupportedVoice
     from .suppress_lead_response import SuppressLeadResponse
     from .sync_slack_requesters_response import SyncSlackRequestersResponse
+    from .synthetic_voice_guardrail import SyntheticVoiceGuardrail
     from .system_data_collection_id import SystemDataCollectionId
     from .system_evaluation_id import SystemEvaluationId
     from .system_tool_config_input import SystemToolConfigInput
@@ -2768,6 +2806,13 @@ if typing.TYPE_CHECKING:
     from .threshold_guardrail import ThresholdGuardrail
     from .ticket_ai_agent_assignee_request import TicketAiAgentAssigneeRequest
     from .ticket_ai_agent_assignee_response import TicketAiAgentAssigneeResponse
+    from .ticket_archived_event_response import TicketArchivedEventResponse
+    from .ticket_archived_event_response_author import (
+        TicketArchivedEventResponseAuthor,
+        TicketArchivedEventResponseAuthor_AiAgent,
+        TicketArchivedEventResponseAuthor_HumanAgent,
+        TicketArchivedEventResponseAuthor_Requester,
+    )
     from .ticket_assignee_changed_event_response import TicketAssigneeChangedEventResponse
     from .ticket_assignee_changed_event_response_after import (
         TicketAssigneeChangedEventResponseAfter,
@@ -3193,6 +3238,7 @@ if typing.TYPE_CHECKING:
     from .url_model import UrlModel
     from .url_secret_auth_response import UrlSecretAuthResponse
     from .usage_aggregation_interval import UsageAggregationInterval
+    from .usage_channel import UsageChannel
     from .usage_characters_response_model import UsageCharactersResponseModel
     from .user import User
     from .user_access_management_activity_id import UserAccessManagementActivityId
@@ -4064,6 +4110,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CaptionStyleWordAnimationModel": ".caption_style_word_animation_model",
     "CaptionStyleWordAnimationModelEnterType": ".caption_style_word_animation_model_enter_type",
     "CaptionStyleWordAnimationModelExitType": ".caption_style_word_animation_model_exit_type",
+    "ChannelPool": ".channel_pool",
     "ChapterContentBlockExtendableNodeResponseModel": ".chapter_content_block_extendable_node_response_model",
     "ChapterContentBlockInputModel": ".chapter_content_block_input_model",
     "ChapterContentBlockInputModelSubType": ".chapter_content_block_input_model_sub_type",
@@ -4835,6 +4882,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "GetTicketResponseEventsItem_SubjectChanged": ".get_ticket_response_events_item",
     "GetTicketResponseEventsItem_SubscribersChanged": ".get_ticket_response_events_item",
     "GetTicketResponseEventsItem_TagIdsChanged": ".get_ticket_response_events_item",
+    "GetTicketResponseEventsItem_TicketArchived": ".get_ticket_response_events_item",
     "GetTicketResponseEventsItem_TicketCreated": ".get_ticket_response_events_item",
     "GetTicketResponseEventsItem_TicketDeleted": ".get_ticket_response_events_item",
     "GetTicketResponseSecondaryAssignee": ".get_ticket_response_secondary_assignee",
@@ -4903,6 +4951,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "HtmlExportOptions": ".html_export_options",
     "HttpRequestModel": ".http_request_model",
     "HttpValidationError": ".http_validation_error",
+    "HumanVoiceGuardrail": ".human_voice_guardrail",
     "Icon": ".icon",
     "IconTheme": ".icon_theme",
     "IdentityPolicyInput": ".identity_policy_input",
@@ -4935,6 +4984,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ImageSubject": ".image_subject",
     "InboundSipTrunkConfigRequestModel": ".inbound_sip_trunk_config_request_model",
     "IngestFailure": ".ingest_failure",
+    "InitAck": ".init_ack",
+    "InitAckAuthScheme": ".init_ack_auth_scheme",
     "InitPayload": ".init_payload",
     "InitialiseContext": ".initialise_context",
     "InitializeConnection": ".initialize_connection",
@@ -4969,6 +5020,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "KeytermsUpdateRejectedReason": ".keyterms_update_rejected_reason",
     "KeytermsUpdated": ".keyterms_updated",
     "KnowledgeBaseBulkDeleteSuccessfulResponseModel": ".knowledge_base_bulk_delete_successful_response_model",
+    "KnowledgeBaseChunkEntry": ".knowledge_base_chunk_entry",
     "KnowledgeBaseContentSearchResponseModel": ".knowledge_base_content_search_response_model",
     "KnowledgeBaseContentSearchResult": ".knowledge_base_content_search_result",
     "KnowledgeBaseContentSearchResultDocument": ".knowledge_base_content_search_result_document",
@@ -4980,6 +5032,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "KnowledgeBaseDependentType": ".knowledge_base_dependent_type",
     "KnowledgeBaseDocumentChunkResponseModel": ".knowledge_base_document_chunk_response_model",
     "KnowledgeBaseDocumentChunksResponseModel": ".knowledge_base_document_chunks_response_model",
+    "KnowledgeBaseDocumentEntry": ".knowledge_base_document_entry",
     "KnowledgeBaseDocumentMetadataResponseModel": ".knowledge_base_document_metadata_response_model",
     "KnowledgeBaseDocumentType": ".knowledge_base_document_type",
     "KnowledgeBaseFolderPathSegmentResponseModel": ".knowledge_base_folder_path_segment_response_model",
@@ -5000,6 +5053,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "KnowledgeBaseToolConfig": ".knowledge_base_tool_config",
     "KnowledgeBaseToolInfo": ".knowledge_base_tool_info",
     "KnowledgeBaseToolResultModel": ".knowledge_base_tool_result_model",
+    "KnowledgeBaseToolResultModelEntriesItem": ".knowledge_base_tool_result_model_entries_item",
+    "KnowledgeBaseToolResultModelEntriesItem_Chunk": ".knowledge_base_tool_result_model_entries_item",
+    "KnowledgeBaseToolResultModelEntriesItem_Document": ".knowledge_base_tool_result_model_entries_item",
     "KnowledgeBaseToolStatus": ".knowledge_base_tool_status",
     "KnowledgeSourceStatus": ".knowledge_source_status",
     "KnowledgeSourceType": ".knowledge_source_type",
@@ -5071,6 +5127,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "LivekitStackType": ".livekit_stack_type",
     "Llm": ".llm",
     "LlmCategoryUsage": ".llm_category_usage",
+    "LlmChargeType": ".llm_charge_type",
     "LlmDeprecationConfigModel": ".llm_deprecation_config_model",
     "LlmDeprecationInfoModel": ".llm_deprecation_info_model",
     "LlmInfoModel": ".llm_info_model",
@@ -5372,6 +5429,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PositionOutput": ".position_output",
     "PostAgentAvatarResponseModel": ".post_agent_avatar_response_model",
     "PostAgentHoldAudioResponseModel": ".post_agent_hold_audio_response_model",
+    "PostCallWebhookDelivery": ".post_call_webhook_delivery",
+    "PostCallWebhookDeliveryReason": ".post_call_webhook_delivery_reason",
+    "PostCallWebhookDeliveryStatus": ".post_call_webhook_delivery_status",
+    "PostCallWebhookType": ".post_call_webhook_type",
     "PostDialDigitsDynamicVariable": ".post_dial_digits_dynamic_variable",
     "PostDialDigitsStatic": ".post_dial_digits_static",
     "PostWorkspaceSecretResponseModel": ".post_workspace_secret_response_model",
@@ -5531,6 +5592,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ReceptionCustomerFacingAgentResponse": ".reception_customer_facing_agent_response",
     "ReceptionCustomerFacingConfigOutput": ".reception_customer_facing_config_output",
     "ReceptionCustomerFacingConfigPatch": ".reception_customer_facing_config_patch",
+    "ReceptionGrantReason": ".reception_grant_reason",
     "ReceptionGroupMembership": ".reception_group_membership",
     "ReceptionIntakeQuestion": ".reception_intake_question",
     "ReceptionKnowledgeSource": ".reception_knowledge_source",
@@ -5545,7 +5607,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ReceptionProduct": ".reception_product",
     "ReceptionPronunciationRule": ".reception_pronunciation_rule",
     "ReceptionPronunciationRulesResponse": ".reception_pronunciation_rules_response",
+    "ReceptionResellerBillingPeriod": ".reception_reseller_billing_period",
+    "ReceptionResellerWorkspaceBillingPeriods": ".reception_reseller_workspace_billing_periods",
     "ReceptionResellerWorkspaceTeamResponse": ".reception_reseller_workspace_team_response",
+    "ReceptionResellerWorkspacesBillingPeriodsResponse": ".reception_reseller_workspaces_billing_periods_response",
     "ReceptionService": ".reception_service",
     "ReceptionServiceKind": ".reception_service_kind",
     "ReceptionServicePromotion": ".reception_service_promotion",
@@ -5585,6 +5650,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "RequestPvcManualVerificationResponseModel": ".request_pvc_manual_verification_response_model",
     "RequiredConstraint": ".required_constraint",
     "RequiredConstraints": ".required_constraints",
+    "ResellerChannelPoolAllowance": ".reseller_channel_pool_allowance",
+    "ResellerChannelPoolCounter": ".reseller_channel_pool_counter",
+    "ResellerChannelUsage": ".reseller_channel_usage",
     "ResellerEmailBranding": ".reseller_email_branding",
     "ResellerEmailBrandingLanguage": ".reseller_email_branding_language",
     "ResellerInvoiceDetail": ".reseller_invoice_detail",
@@ -5593,6 +5661,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ResellerInvoiceStatus": ".reseller_invoice_status",
     "ResellerInvoiceSummary": ".reseller_invoice_summary",
     "ResellerInvoicesResponse": ".reseller_invoices_response",
+    "ResellerLlmTokenUsage": ".reseller_llm_token_usage",
+    "ResellerPeriodCounters": ".reseller_period_counters",
+    "ResellerPeriodTier": ".reseller_period_tier",
+    "ResellerReceptionistUsage": ".reseller_receptionist_usage",
     "ResellerTierEconomics": ".reseller_tier_economics",
     "ResellerTierResponse": ".reseller_tier_response",
     "ResellerTierResponseCurrency": ".reseller_tier_response_currency",
@@ -5623,11 +5695,14 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ResellerWelcomeEmailResponse": ".reseller_welcome_email_response",
     "ResellerWelcomeEmailResponseLanguage": ".reseller_welcome_email_response_language",
     "ResellerWorkspaceOnboardingResponse": ".reseller_workspace_onboarding_response",
+    "ResellerWorkspaceSoftDeleteResponse": ".reseller_workspace_soft_delete_response",
     "ResellerWorkspaceSort": ".reseller_workspace_sort",
     "ResellerWorkspaceSubscription": ".reseller_workspace_subscription",
     "ResellerWorkspaceSubscriptionBillingPeriod": ".reseller_workspace_subscription_billing_period",
     "ResellerWorkspaceSummary": ".reseller_workspace_summary",
+    "ResellerWorkspaceUsage": ".reseller_workspace_usage",
     "ResellerWorkspacesResponse": ".reseller_workspaces_response",
+    "ResellerWorkspacesUsageResponse": ".reseller_workspaces_usage_response",
     "ResourceAccessInfo": ".resource_access_info",
     "ResourceAccessInfoAccessSource": ".resource_access_info_access_source",
     "ResourceAccessInfoAnonymousAccessLevelOverride": ".resource_access_info_anonymous_access_level_override",
@@ -5799,8 +5874,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SpeechEngineConfig": ".speech_engine_config",
     "SpeechEngineConfigRequestHeadersValue": ".speech_engine_config_request_headers_value",
     "SpeechEngineConversationInitiationClientDataConfig": ".speech_engine_conversation_initiation_client_data_config",
+    "SpeechEnginePublicJwk": ".speech_engine_public_jwk",
     "SpeechEngineResponse": ".speech_engine_response",
     "SpeechEngineSummaryResponse": ".speech_engine_summary_response",
+    "SpeechEngineUpstreamAuthConfig": ".speech_engine_upstream_auth_config",
     "SpeechHistoryItemResponse": ".speech_history_item_response",
     "SpeechHistoryItemResponseSource": ".speech_history_item_response_source",
     "SpeechHistoryItemResponseVoiceCategory": ".speech_history_item_response_voice_category",
@@ -5858,7 +5935,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SubAgentOutput": ".sub_agent_output",
     "SubAgentOutputExecutionMode": ".sub_agent_output_execution_mode",
     "SubagentConfigInput": ".subagent_config_input",
+    "SubagentConfigInputPreToolSpeech": ".subagent_config_input_pre_tool_speech",
     "SubagentConfigOutput": ".subagent_config_output",
+    "SubagentConfigOutputPreToolSpeech": ".subagent_config_output_pre_tool_speech",
     "SubmitBusinessInfoParams": ".submit_business_info_params",
     "SubmitCampaignRecipient": ".submit_campaign_recipient",
     "SubmitCampaignResponse": ".submit_campaign_response",
@@ -5901,6 +5980,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SupportedVoice": ".supported_voice",
     "SuppressLeadResponse": ".suppress_lead_response",
     "SyncSlackRequestersResponse": ".sync_slack_requesters_response",
+    "SyntheticVoiceGuardrail": ".synthetic_voice_guardrail",
     "SystemDataCollectionId": ".system_data_collection_id",
     "SystemEvaluationId": ".system_evaluation_id",
     "SystemToolConfigInput": ".system_tool_config_input",
@@ -6025,6 +6105,11 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ThresholdGuardrail": ".threshold_guardrail",
     "TicketAiAgentAssigneeRequest": ".ticket_ai_agent_assignee_request",
     "TicketAiAgentAssigneeResponse": ".ticket_ai_agent_assignee_response",
+    "TicketArchivedEventResponse": ".ticket_archived_event_response",
+    "TicketArchivedEventResponseAuthor": ".ticket_archived_event_response_author",
+    "TicketArchivedEventResponseAuthor_AiAgent": ".ticket_archived_event_response_author",
+    "TicketArchivedEventResponseAuthor_HumanAgent": ".ticket_archived_event_response_author",
+    "TicketArchivedEventResponseAuthor_Requester": ".ticket_archived_event_response_author",
     "TicketAssigneeChangedEventResponse": ".ticket_assignee_changed_event_response",
     "TicketAssigneeChangedEventResponseAfter": ".ticket_assignee_changed_event_response_after",
     "TicketAssigneeChangedEventResponseAfter_AiAgent": ".ticket_assignee_changed_event_response_after",
@@ -6374,6 +6459,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UrlModel": ".url_model",
     "UrlSecretAuthResponse": ".url_secret_auth_response",
     "UsageAggregationInterval": ".usage_aggregation_interval",
+    "UsageChannel": ".usage_channel",
     "UsageCharactersResponseModel": ".usage_characters_response_model",
     "User": ".user",
     "UserAccessManagementActivityId": ".user_access_management_activity_id",
@@ -7203,6 +7289,7 @@ __all__ = [
     "CaptionStyleWordAnimationModel",
     "CaptionStyleWordAnimationModelEnterType",
     "CaptionStyleWordAnimationModelExitType",
+    "ChannelPool",
     "ChapterContentBlockExtendableNodeResponseModel",
     "ChapterContentBlockInputModel",
     "ChapterContentBlockInputModelSubType",
@@ -7974,6 +8061,7 @@ __all__ = [
     "GetTicketResponseEventsItem_SubjectChanged",
     "GetTicketResponseEventsItem_SubscribersChanged",
     "GetTicketResponseEventsItem_TagIdsChanged",
+    "GetTicketResponseEventsItem_TicketArchived",
     "GetTicketResponseEventsItem_TicketCreated",
     "GetTicketResponseEventsItem_TicketDeleted",
     "GetTicketResponseSecondaryAssignee",
@@ -8042,6 +8130,7 @@ __all__ = [
     "HtmlExportOptions",
     "HttpRequestModel",
     "HttpValidationError",
+    "HumanVoiceGuardrail",
     "Icon",
     "IconTheme",
     "IdentityPolicyInput",
@@ -8074,6 +8163,8 @@ __all__ = [
     "ImageSubject",
     "InboundSipTrunkConfigRequestModel",
     "IngestFailure",
+    "InitAck",
+    "InitAckAuthScheme",
     "InitPayload",
     "InitialiseContext",
     "InitializeConnection",
@@ -8108,6 +8199,7 @@ __all__ = [
     "KeytermsUpdateRejectedReason",
     "KeytermsUpdated",
     "KnowledgeBaseBulkDeleteSuccessfulResponseModel",
+    "KnowledgeBaseChunkEntry",
     "KnowledgeBaseContentSearchResponseModel",
     "KnowledgeBaseContentSearchResult",
     "KnowledgeBaseContentSearchResultDocument",
@@ -8119,6 +8211,7 @@ __all__ = [
     "KnowledgeBaseDependentType",
     "KnowledgeBaseDocumentChunkResponseModel",
     "KnowledgeBaseDocumentChunksResponseModel",
+    "KnowledgeBaseDocumentEntry",
     "KnowledgeBaseDocumentMetadataResponseModel",
     "KnowledgeBaseDocumentType",
     "KnowledgeBaseFolderPathSegmentResponseModel",
@@ -8139,6 +8232,9 @@ __all__ = [
     "KnowledgeBaseToolConfig",
     "KnowledgeBaseToolInfo",
     "KnowledgeBaseToolResultModel",
+    "KnowledgeBaseToolResultModelEntriesItem",
+    "KnowledgeBaseToolResultModelEntriesItem_Chunk",
+    "KnowledgeBaseToolResultModelEntriesItem_Document",
     "KnowledgeBaseToolStatus",
     "KnowledgeSourceStatus",
     "KnowledgeSourceType",
@@ -8210,6 +8306,7 @@ __all__ = [
     "LivekitStackType",
     "Llm",
     "LlmCategoryUsage",
+    "LlmChargeType",
     "LlmDeprecationConfigModel",
     "LlmDeprecationInfoModel",
     "LlmInfoModel",
@@ -8511,6 +8608,10 @@ __all__ = [
     "PositionOutput",
     "PostAgentAvatarResponseModel",
     "PostAgentHoldAudioResponseModel",
+    "PostCallWebhookDelivery",
+    "PostCallWebhookDeliveryReason",
+    "PostCallWebhookDeliveryStatus",
+    "PostCallWebhookType",
     "PostDialDigitsDynamicVariable",
     "PostDialDigitsStatic",
     "PostWorkspaceSecretResponseModel",
@@ -8670,6 +8771,7 @@ __all__ = [
     "ReceptionCustomerFacingAgentResponse",
     "ReceptionCustomerFacingConfigOutput",
     "ReceptionCustomerFacingConfigPatch",
+    "ReceptionGrantReason",
     "ReceptionGroupMembership",
     "ReceptionIntakeQuestion",
     "ReceptionKnowledgeSource",
@@ -8684,7 +8786,10 @@ __all__ = [
     "ReceptionProduct",
     "ReceptionPronunciationRule",
     "ReceptionPronunciationRulesResponse",
+    "ReceptionResellerBillingPeriod",
+    "ReceptionResellerWorkspaceBillingPeriods",
     "ReceptionResellerWorkspaceTeamResponse",
+    "ReceptionResellerWorkspacesBillingPeriodsResponse",
     "ReceptionService",
     "ReceptionServiceKind",
     "ReceptionServicePromotion",
@@ -8724,6 +8829,9 @@ __all__ = [
     "RequestPvcManualVerificationResponseModel",
     "RequiredConstraint",
     "RequiredConstraints",
+    "ResellerChannelPoolAllowance",
+    "ResellerChannelPoolCounter",
+    "ResellerChannelUsage",
     "ResellerEmailBranding",
     "ResellerEmailBrandingLanguage",
     "ResellerInvoiceDetail",
@@ -8732,6 +8840,10 @@ __all__ = [
     "ResellerInvoiceStatus",
     "ResellerInvoiceSummary",
     "ResellerInvoicesResponse",
+    "ResellerLlmTokenUsage",
+    "ResellerPeriodCounters",
+    "ResellerPeriodTier",
+    "ResellerReceptionistUsage",
     "ResellerTierEconomics",
     "ResellerTierResponse",
     "ResellerTierResponseCurrency",
@@ -8762,11 +8874,14 @@ __all__ = [
     "ResellerWelcomeEmailResponse",
     "ResellerWelcomeEmailResponseLanguage",
     "ResellerWorkspaceOnboardingResponse",
+    "ResellerWorkspaceSoftDeleteResponse",
     "ResellerWorkspaceSort",
     "ResellerWorkspaceSubscription",
     "ResellerWorkspaceSubscriptionBillingPeriod",
     "ResellerWorkspaceSummary",
+    "ResellerWorkspaceUsage",
     "ResellerWorkspacesResponse",
+    "ResellerWorkspacesUsageResponse",
     "ResourceAccessInfo",
     "ResourceAccessInfoAccessSource",
     "ResourceAccessInfoAnonymousAccessLevelOverride",
@@ -8938,8 +9053,10 @@ __all__ = [
     "SpeechEngineConfig",
     "SpeechEngineConfigRequestHeadersValue",
     "SpeechEngineConversationInitiationClientDataConfig",
+    "SpeechEnginePublicJwk",
     "SpeechEngineResponse",
     "SpeechEngineSummaryResponse",
+    "SpeechEngineUpstreamAuthConfig",
     "SpeechHistoryItemResponse",
     "SpeechHistoryItemResponseSource",
     "SpeechHistoryItemResponseVoiceCategory",
@@ -8997,7 +9114,9 @@ __all__ = [
     "SubAgentOutput",
     "SubAgentOutputExecutionMode",
     "SubagentConfigInput",
+    "SubagentConfigInputPreToolSpeech",
     "SubagentConfigOutput",
+    "SubagentConfigOutputPreToolSpeech",
     "SubmitBusinessInfoParams",
     "SubmitCampaignRecipient",
     "SubmitCampaignResponse",
@@ -9040,6 +9159,7 @@ __all__ = [
     "SupportedVoice",
     "SuppressLeadResponse",
     "SyncSlackRequestersResponse",
+    "SyntheticVoiceGuardrail",
     "SystemDataCollectionId",
     "SystemEvaluationId",
     "SystemToolConfigInput",
@@ -9164,6 +9284,11 @@ __all__ = [
     "ThresholdGuardrail",
     "TicketAiAgentAssigneeRequest",
     "TicketAiAgentAssigneeResponse",
+    "TicketArchivedEventResponse",
+    "TicketArchivedEventResponseAuthor",
+    "TicketArchivedEventResponseAuthor_AiAgent",
+    "TicketArchivedEventResponseAuthor_HumanAgent",
+    "TicketArchivedEventResponseAuthor_Requester",
     "TicketAssigneeChangedEventResponse",
     "TicketAssigneeChangedEventResponseAfter",
     "TicketAssigneeChangedEventResponseAfter_AiAgent",
@@ -9513,6 +9638,7 @@ __all__ = [
     "UrlModel",
     "UrlSecretAuthResponse",
     "UsageAggregationInterval",
+    "UsageChannel",
     "UsageCharactersResponseModel",
     "User",
     "UserAccessManagementActivityId",
