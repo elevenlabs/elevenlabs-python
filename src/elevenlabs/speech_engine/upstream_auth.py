@@ -62,7 +62,8 @@ class UpstreamAuth:
             if not isinstance(jwk, dict):
                 raise ValueError("upstream_auth.keys must contain objects")
             # Other algorithms may be added later; this version verifies ML-DSA-44 only.
-            if jwk.get("alg") != _ALG or jwk.get("kty") != "AKP" or jwk.get("use", "sig") != "sig":
+            # use is optional; a typed model dumps an unset one as None.
+            if jwk.get("alg") != _ALG or jwk.get("kty") != "AKP" or (jwk.get("use") or "sig") != "sig":
                 continue
             kid, pub = jwk.get("kid"), jwk.get("pub")
             if not isinstance(kid, str) or not kid or not isinstance(pub, str):

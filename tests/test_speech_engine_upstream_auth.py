@@ -218,6 +218,13 @@ class TestParse:
         auth = UpstreamAuth.parse({"issuer": ISSUER, "keys": [other, KEY.jwk()]})
         assert auth is not None and list(auth.keys) == [KID]
 
+    def test_use_unset_or_null_means_sig(self) -> None:
+        unset = {k: v for k, v in KEY.jwk().items() if k != "use"}
+        null = dict(KEY.jwk(), kid="k2", use=None)
+        enc = dict(KEY.jwk(), kid="k3", use="enc")
+        auth = UpstreamAuth.parse({"issuer": ISSUER, "keys": [unset, null, enc]})
+        assert auth is not None and sorted(auth.keys) == sorted([KID, "k2"])
+
     @pytest.mark.parametrize(
         "value",
         [
