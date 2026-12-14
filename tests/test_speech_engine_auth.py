@@ -14,11 +14,11 @@ from websockets.asyncio.client import connect as ws_connect
 from websockets.exceptions import InvalidStatus
 
 from elevenlabs.speech_engine import SpeechEngineServer
-from elevenlabs.speech_engine.upstream_auth import mldsa_available
 from elevenlabs.speech_engine.resource import (
     SpeechEngineResource,
     verify_speech_engine_jwt,
 )
+from elevenlabs.speech_engine.upstream_auth import mldsa_available
 
 TEST_API_KEY = "test-key"
 JWT_ISSUER = "https://api.elevenlabs.io/convai/speech-engine"
