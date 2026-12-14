@@ -11,7 +11,7 @@ class UpdateAssetParams(UncheckedBaseModel):
     smb_tool_type: typing.Optional[typing.Literal["update_asset"]] = None
     per_resource_timezones: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    Whether to offer an available_hours timezone, set from the workspace's enable_per_resource_timezones.
+    Whether to offer an operating_hours timezone, set from the workspace's enable_per_resource_timezones.
     """
 
     if IS_PYDANTIC_V2:

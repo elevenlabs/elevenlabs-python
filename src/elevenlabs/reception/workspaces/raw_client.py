@@ -17,6 +17,7 @@ from ...types.provision_reseller_workspace_response import ProvisionResellerWork
 from ...types.provision_reseller_workspace_subscription import ProvisionResellerWorkspaceSubscription
 from ...types.reception_vertical import ReceptionVertical
 from ...types.reseller_workspace_onboarding_response import ResellerWorkspaceOnboardingResponse
+from ...types.reseller_workspace_soft_delete_response import ResellerWorkspaceSoftDeleteResponse
 from ...types.reseller_workspace_sort import ResellerWorkspaceSort
 from ...types.reseller_workspace_summary import ResellerWorkspaceSummary
 from ...types.reseller_workspaces_response import ResellerWorkspacesResponse
@@ -114,6 +115,7 @@ class RawWorkspacesClient:
         vertical: typing.Optional[ReceptionVertical] = OMIT,
         business_country: typing.Optional[CountryCode] = OMIT,
         language: typing.Optional[SupportedLang] = OMIT,
+        template_id: typing.Optional[str] = OMIT,
         charge_customer: typing.Optional[bool] = OMIT,
         subscription: typing.Optional[ProvisionResellerWorkspaceSubscription] = OMIT,
         phone_number: typing.Optional[str] = OMIT,
@@ -138,6 +140,9 @@ class RawWorkspacesClient:
 
         language : typing.Optional[SupportedLang]
             The language the receptionist starts in, as one of Reception's language codes, such as `fr`, or `pt-br` for Brazilian Portuguese; not a locale like `fr-CA` or a name like `French`. Needs `business_country`. A language set by your default template takes precedence.
+
+        template_id : typing.Optional[str]
+            The template the receptionist starts from, used with `complete_onboarding`. It must be one businesses can choose, for the business's vertical or `other`. Without it, the receptionist starts from your default for the vertical.
 
         charge_customer : typing.Optional[bool]
             Bill the workspace's own customer instead of the reseller: it checks out and sees its billing itself, and the reseller earns a commission. Only for a reseller on standard billing.
@@ -176,6 +181,7 @@ class RawWorkspacesClient:
                 "vertical": vertical,
                 "business_country": business_country,
                 "language": language,
+                "template_id": template_id,
                 "charge_customer": charge_customer,
                 "subscription": convert_and_respect_annotation_metadata(
                     object_=subscription, annotation=ProvisionResellerWorkspaceSubscription, direction="write"
@@ -200,6 +206,60 @@ class RawWorkspacesClient:
                     ProvisionResellerWorkspaceResponse,
                     construct_type(
                         type_=ProvisionResellerWorkspaceResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def delete(
+        self, workspace_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> HttpResponse[ResellerWorkspaceSoftDeleteResponse]:
+        """
+        Delete the workspace's Reception data, unassign its phone numbers, remove it from the reseller's workspace list, and block its members from Reception. Keeps its workspace identity records. Standard billing requires the workspace's subscription to end first.
+
+        Parameters
+        ----------
+        workspace_id : str
+            ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[ResellerWorkspaceSoftDeleteResponse]
+            Successful Response
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"v1/reception/reseller/workspaces/{jsonable_encoder(workspace_id)}",
+            method="DELETE",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    ResellerWorkspaceSoftDeleteResponse,
+                    construct_type(
+                        type_=ResellerWorkspaceSoftDeleteResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -433,6 +493,7 @@ class AsyncRawWorkspacesClient:
         vertical: typing.Optional[ReceptionVertical] = OMIT,
         business_country: typing.Optional[CountryCode] = OMIT,
         language: typing.Optional[SupportedLang] = OMIT,
+        template_id: typing.Optional[str] = OMIT,
         charge_customer: typing.Optional[bool] = OMIT,
         subscription: typing.Optional[ProvisionResellerWorkspaceSubscription] = OMIT,
         phone_number: typing.Optional[str] = OMIT,
@@ -457,6 +518,9 @@ class AsyncRawWorkspacesClient:
 
         language : typing.Optional[SupportedLang]
             The language the receptionist starts in, as one of Reception's language codes, such as `fr`, or `pt-br` for Brazilian Portuguese; not a locale like `fr-CA` or a name like `French`. Needs `business_country`. A language set by your default template takes precedence.
+
+        template_id : typing.Optional[str]
+            The template the receptionist starts from, used with `complete_onboarding`. It must be one businesses can choose, for the business's vertical or `other`. Without it, the receptionist starts from your default for the vertical.
 
         charge_customer : typing.Optional[bool]
             Bill the workspace's own customer instead of the reseller: it checks out and sees its billing itself, and the reseller earns a commission. Only for a reseller on standard billing.
@@ -495,6 +559,7 @@ class AsyncRawWorkspacesClient:
                 "vertical": vertical,
                 "business_country": business_country,
                 "language": language,
+                "template_id": template_id,
                 "charge_customer": charge_customer,
                 "subscription": convert_and_respect_annotation_metadata(
                     object_=subscription, annotation=ProvisionResellerWorkspaceSubscription, direction="write"
@@ -519,6 +584,60 @@ class AsyncRawWorkspacesClient:
                     ProvisionResellerWorkspaceResponse,
                     construct_type(
                         type_=ProvisionResellerWorkspaceResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def delete(
+        self, workspace_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> AsyncHttpResponse[ResellerWorkspaceSoftDeleteResponse]:
+        """
+        Delete the workspace's Reception data, unassign its phone numbers, remove it from the reseller's workspace list, and block its members from Reception. Keeps its workspace identity records. Standard billing requires the workspace's subscription to end first.
+
+        Parameters
+        ----------
+        workspace_id : str
+            ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[ResellerWorkspaceSoftDeleteResponse]
+            Successful Response
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"v1/reception/reseller/workspaces/{jsonable_encoder(workspace_id)}",
+            method="DELETE",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    ResellerWorkspaceSoftDeleteResponse,
+                    construct_type(
+                        type_=ResellerWorkspaceSoftDeleteResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )

@@ -10,6 +10,10 @@ from ..core.unchecked_base_model import UncheckedBaseModel
 class SubtitlingFinalTranscript(UncheckedBaseModel):
     message_type: typing.Literal["final_transcript"] = "final_transcript"
     text: str
+    language_code: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The detected language of the segment's speech, as an ISO 639 code (for example `en`, `zh` or `yue`), detected the same way as the realtime speech-to-text `language_code`. Null when the language could not be determined.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

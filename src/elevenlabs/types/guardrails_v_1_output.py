@@ -8,13 +8,17 @@ from ..core.unchecked_base_model import UncheckedBaseModel
 from .content_guardrail_output import ContentGuardrailOutput
 from .custom_guardrail_output import CustomGuardrailOutput
 from .focus_guardrail import FocusGuardrail
+from .human_voice_guardrail import HumanVoiceGuardrail
 from .prompt_injection_guardrail import PromptInjectionGuardrail
+from .synthetic_voice_guardrail import SyntheticVoiceGuardrail
 
 
 class GuardrailsV1Output(UncheckedBaseModel):
     version: typing.Optional[typing.Literal["1"]] = None
     focus: typing.Optional[FocusGuardrail] = None
     prompt_injection: typing.Optional[PromptInjectionGuardrail] = None
+    synthetic_voice: typing.Optional[SyntheticVoiceGuardrail] = None
+    human_voice: typing.Optional[HumanVoiceGuardrail] = None
     content: typing.Optional[ContentGuardrailOutput] = None
     custom: typing.Optional[CustomGuardrailOutput] = None
 

@@ -3,6 +3,7 @@
 import typing
 
 from ...types.agent_response_payload import AgentResponsePayload
+from ...types.init_ack import InitAck
 from ...types.pong_payload import PongPayload
 
-SendUpstreamMessage = typing.Union[AgentResponsePayload, PongPayload]
+SendUpstreamMessage = typing.Union[InitAck, AgentResponsePayload, PongPayload]

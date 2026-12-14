@@ -15,6 +15,7 @@ from .resource_access_info import ResourceAccessInfo
 from .speech_engine_auth_config import SpeechEngineAuthConfig
 from .speech_engine_config import SpeechEngineConfig
 from .speech_engine_conversation_initiation_client_data_config import SpeechEngineConversationInitiationClientDataConfig
+from .speech_engine_upstream_auth_config import SpeechEngineUpstreamAuthConfig
 from .tts_conversational_config_output import TtsConversationalConfigOutput
 from .vad_config import VadConfig
 
@@ -73,6 +74,11 @@ class SpeechEngineResponse(UncheckedBaseModel):
     auth: SpeechEngineAuthConfig = pydantic.Field()
     """
     Who may start a conversation with this speech engine
+    """
+
+    upstream_auth: typing.Optional[SpeechEngineUpstreamAuthConfig] = pydantic.Field(default=None)
+    """
+    Public ML-DSA-44 verification keys (RFC 9964 AKP JWKs) for authenticating inbound Speech Engine WebSocket connections from ElevenLabs via the `X-ElevenLabs-Speech-Engine-Signature` ML-DSA-44 JWT header.
     """
 
     language: str = pydantic.Field()

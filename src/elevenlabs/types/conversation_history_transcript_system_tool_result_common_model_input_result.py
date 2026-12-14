@@ -11,6 +11,7 @@ from ..core.unchecked_base_model import UncheckedBaseModel, UnionMetadata
 from .end_procedure_tool_error_status import EndProcedureToolErrorStatus
 from .knowledge_base_rag_chunk_model import KnowledgeBaseRagChunkModel
 from .knowledge_base_rag_tool_status import KnowledgeBaseRagToolStatus
+from .knowledge_base_tool_result_model_entries_item import KnowledgeBaseToolResultModelEntriesItem
 from .knowledge_base_tool_status import KnowledgeBaseToolStatus
 from .start_procedure_tool_error_status import StartProcedureToolErrorStatus
 from .transfer_to_agent_tool_result_success_model_input_branch_info import (
@@ -102,6 +103,7 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelInputResult_Knowle
     status: typing.Optional[KnowledgeBaseToolStatus] = None
     chunk_count: typing.Optional[int] = None
     message: typing.Optional[str] = None
+    entries: typing.Optional[typing.List[KnowledgeBaseToolResultModelEntriesItem]] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

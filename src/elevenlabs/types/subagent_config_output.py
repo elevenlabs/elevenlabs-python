@@ -9,6 +9,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, update_forward_refs
 from ..core.unchecked_base_model import UncheckedBaseModel
 from .self_subagent import SelfSubagent
 from .sub_agent_output import SubAgentOutput
+from .subagent_config_output_pre_tool_speech import SubagentConfigOutputPreToolSpeech
 
 
 class SubagentConfigOutput(UncheckedBaseModel):
@@ -20,6 +21,11 @@ class SubagentConfigOutput(UncheckedBaseModel):
     self_subagent: typing.Optional[SelfSubagent] = pydantic.Field(default=None)
     """
     Lets this agent hand a single turn to a fresh copy of itself.
+    """
+
+    pre_tool_speech: typing.Optional[SubagentConfigOutputPreToolSpeech] = pydantic.Field(default=None)
+    """
+    Whether the agent says a short line before it runs a sub-agent. 'force' always asks it to, 'off' never does.
     """
 
     if IS_PYDANTIC_V2:

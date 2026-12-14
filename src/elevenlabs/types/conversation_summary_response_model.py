@@ -56,6 +56,16 @@ class ConversationSummaryResponseModel(UncheckedBaseModel):
     conversation_initiation_source: typing.Optional[ConversationInitiationSource] = None
     tool_names: typing.Optional[typing.List[str]] = None
     direction: typing.Optional[TelephonyDirection] = None
+    user_phone_number: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The user's phone number for a call, SMS, or WhatsApp conversation, when available. For calls, this is the inbound caller or outbound destination.
+    """
+
+    agent_phone_number: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The agent's phone number for a call, SMS, or WhatsApp conversation, when available.
+    """
+
     rating: typing.Optional[float] = None
     sentiment_analysis: typing.Optional[ConversationSentimentAnalysis] = None
     data_collection_results: typing.Optional[typing.Dict[str, typing.Any]] = None
