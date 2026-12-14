@@ -113,27 +113,28 @@ class TestVerifySignature:
         second = Key("sekey_two")
         verify(second.sign(claims()), upstream_auth(KEY, second))
 
+    # Factories, not dicts: claims() reads the clock, so build them when the test runs, not at collection.
     @pytest.mark.parametrize(
-        "token_claims,message",
+        "make_claims,message",
         [
-            (claims(iss="https://api.elevenlabs.io/v1/oidc/workspaces/ws_other"), "issuer"),
-            (claims(iss="https://api.elevenlabs.io/convai/speech-engine"), "issuer"),
-            (claims(workspace_id=OTHER_WORKSPACE), "workspace"),
-            (claims(sub="seng_other", speech_engine_id="seng_other"), "speech engine"),
-            (claims(sub="seng_other"), "sub and speech_engine_id"),
-            (claims(aud="wss://attacker.example.com/ws"), "audience"),
-            (claims(aud=None), "audience"),
-            (claims(exp=int(time.time()) - 120), "expired"),
-            (claims(iat=int(time.time()) + 120), "future"),
-            (claims(nbf=int(time.time()) + 120), "not yet valid"),
-            (claims(exp=None), "exp"),
-            (claims(iat=None), "iat"),
-            (claims(exp=True), "exp"),
+            (lambda: claims(iss="https://api.elevenlabs.io/v1/oidc/workspaces/ws_other"), "issuer"),
+            (lambda: claims(iss="https://api.elevenlabs.io/convai/speech-engine"), "issuer"),
+            (lambda: claims(workspace_id=OTHER_WORKSPACE), "workspace"),
+            (lambda: claims(sub="seng_other", speech_engine_id="seng_other"), "speech engine"),
+            (lambda: claims(sub="seng_other"), "sub and speech_engine_id"),
+            (lambda: claims(aud="wss://attacker.example.com/ws"), "audience"),
+            (lambda: claims(aud=None), "audience"),
+            (lambda: claims(exp=int(time.time()) - 120), "expired"),
+            (lambda: claims(iat=int(time.time()) + 120), "future"),
+            (lambda: claims(nbf=int(time.time()) + 120), "not yet valid"),
+            (lambda: claims(exp=None), "exp"),
+            (lambda: claims(iat=None), "iat"),
+            (lambda: claims(exp=True), "exp"),
         ],
     )
-    def test_rejects_claims(self, token_claims: typing.Dict[str, typing.Any], message: str) -> None:
+    def test_rejects_claims(self, make_claims: typing.Callable[[], typing.Dict[str, typing.Any]], message: str) -> None:
         with pytest.raises(ValueError, match=message):
-            verify(KEY.sign(token_claims))
+            verify(KEY.sign(make_claims()))
 
     def test_accepts_clock_skew_within_leeway(self) -> None:
         now = int(time.time())
