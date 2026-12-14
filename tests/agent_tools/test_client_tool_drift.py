@@ -100,7 +100,7 @@ def test_reports_each_difference_and_warns() -> None:
         "store_id": "'store_id' is required on the server but optional in the function",
         "qty": "'qty' is on the server but not in the function, so the function never receives it",
     }
-    assert len(caught) == len(drift)
+    assert len([w for w in caught if issubclass(w.category, ToolSchemaDriftWarning)]) == len(drift)
 
 
 def test_missing_tool_and_pagination() -> None:
