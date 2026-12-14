@@ -40,6 +40,7 @@ Repository = 'https://github.com/elevenlabs/elevenlabs-python'
 
 [tool.poetry.dependencies]
 python = "^3.8"
+cryptography = { version = ">=48.0.0", python = ">=3.9.2" }
 httpx = ">=0.21.2"
 pyaudio = { version = ">=0.2.14", optional = true}
 pydantic = ">= 1.9.2"
