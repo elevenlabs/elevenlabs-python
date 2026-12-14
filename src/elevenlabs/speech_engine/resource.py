@@ -226,6 +226,8 @@ class SpeechEngineResource:
         Only needed when managing the WebSocket upgrade yourself; then also
         call :meth:`refresh_upstream_auth` periodically to pick up rotated keys.
         When using :meth:`serve`, verification is handled automatically.
+
+        :raises RuntimeError: keys are pinned but ML-DSA-44 is unavailable here; a setup error, not a bad request.
         """
         try:
             if self._uses_signature():
