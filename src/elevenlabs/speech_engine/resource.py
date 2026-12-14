@@ -34,6 +34,8 @@ _ISSUER = "https://api.elevenlabs.io/convai/speech-engine"
 _SUBJECT = "convai_speech_engine_upstream"
 _LEEWAY_SECONDS = 60
 _RESIDENCY_KEY_SUFFIX = re.compile(r"_residency_[a-z0-9]+$")
+# Timer only, no refresh on an unknown kid: the API announces a new key in upstream_auth while still signing
+# with the old one, and the user rotates when they choose. A refresh on unknown kid would let anyone trigger API calls.
 _REFRESH_INTERVAL_SECONDS = 3600.0
 _STARTUP_RETRY_DELAYS = (1.0, 2.0, 4.0, 8.0, 15.0)
 
