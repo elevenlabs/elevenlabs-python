@@ -322,6 +322,8 @@ class SpeechEngineResource:
         finally:
             if refresher is not None:
                 refresher.cancel()
+                # Let an in-flight refresh unwind; a cancellation of serve() itself still propagates.
+                await asyncio.gather(refresher, return_exceptions=True)
 
     def create_session(
         self,

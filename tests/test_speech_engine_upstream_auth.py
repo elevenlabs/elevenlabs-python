@@ -512,6 +512,42 @@ class TestResource:
             await task
 
     @pytest.mark.asyncio
+    @pytest.mark.parametrize("cancel_serve", [False, True])
+    async def test_serve_waits_for_refresher_cleanup(self, monkeypatch: pytest.MonkeyPatch, cancel_serve: bool) -> None:
+        cleaned = []  # type: typing.List[bool]
+
+        async def refresh_forever(self: SpeechEngineResource) -> None:
+            try:
+                await asyncio.sleep(3600)
+            finally:
+                await asyncio.sleep(0.05)
+                cleaned.append(True)
+
+        monkeypatch.setattr(SpeechEngineResource, "_refresh_periodically", refresh_forever)
+        engine = await FakeApi(_engine_json(upstream_auth(KEY))).async_client().speech_engine.get(ENGINE)
+        server_box = {}  # type: typing.Dict[str, typing.Any]
+        original = SpeechEngineServer.__init__
+
+        def capture(self: SpeechEngineServer, **kwargs: typing.Any) -> None:
+            original(self, **kwargs)
+            server_box["server"] = self
+
+        monkeypatch.setattr(SpeechEngineServer, "__init__", capture)
+        task = asyncio.ensure_future(engine.serve(port=0))
+        for _ in range(100):
+            await asyncio.sleep(0.02)
+            if "server" in server_box and server_box["server"]._server is not None:
+                break
+        if cancel_serve:
+            task.cancel()
+            with pytest.raises(asyncio.CancelledError):
+                await asyncio.wait_for(task, 5)
+        else:
+            await server_box["server"].stop()
+            await asyncio.wait_for(task, 5)
+        assert cleaned == [True]
+
+    @pytest.mark.asyncio
     async def test_serve_fails_when_keys_never_arrive(self, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setattr(resource_module, "_STARTUP_RETRY_DELAYS", (0.01, 0.01))
         api = FakeApi(_engine_json({"issuer": None, "keys": []}))
