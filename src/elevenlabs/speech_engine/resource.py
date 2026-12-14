@@ -10,16 +10,19 @@ import os
 import re
 import time
 import typing
+import warnings
 
 from .server import SpeechEngineServer
 from .session import SpeechEngineSession
 from .types import WebSocketLike
 from .upstream_auth import (
     AUTH_SCHEME_MLDSA,
+    LEGACY_HEADER,
     SIGNATURE_HEADER,
     WS_URL_ENV,
     UpstreamAuth,
     header_value,
+    mldsa_available,
     pinned_upstream_auth,
     verify_speech_engine_signature,
 )
@@ -158,6 +161,8 @@ class SpeechEngineResource:
 
         self._pinned = pinned_upstream_auth(upstream_auth)
         self._fetched = self._parse_response_auth(response)
+        # Decided once: explicitly pinned keys never fall back; elsewhere Python 3.8 keeps the pre-ML-DSA HS256 check.
+        self._hs256_fallback = self._pinned is None and not mldsa_available()
 
     def _get_api_key(self) -> typing.Optional[str]:
         if self._client_wrapper is None:
@@ -166,7 +171,11 @@ class SpeechEngineResource:
         return headers.get("xi-api-key")
 
     def _uses_signature(self) -> bool:
-        return self._pinned is not None or self.config is not None or self._client_wrapper is not None
+        if self._pinned is not None:
+            return True
+        if self._hs256_fallback:
+            return False
+        return self.config is not None or self._client_wrapper is not None
 
     def _canonical_engine_id(self) -> str:
         """The ``seng_`` ID tokens carry; ``engine_id`` may be the ``agent_`` alias it was looked up by."""
@@ -194,6 +203,7 @@ class SpeechEngineResource:
         auth = self._pinned or self._fetched
         if auth is None:
             raise ValueError("no upstream_auth keys loaded; call refresh_upstream_auth()")
+        auth.require_keys()  # RuntimeError, whatever the request, where ML-DSA-44 is unavailable
         value = header_value(headers, SIGNATURE_HEADER)
         if not value:
             raise ValueError("missing X-ElevenLabs-Speech-Engine-Signature header")
@@ -210,18 +220,38 @@ class SpeechEngineResource:
 
         Checks the ``X-ElevenLabs-Speech-Engine-Signature`` ML-DSA-44 JWT
         against the engine's ``upstream_auth`` keys, issuer, engine ID and
-        ``ws_url``. The deprecated HS256 header is never accepted here.
+        ``ws_url``. Where ML-DSA-44 is unavailable (Python 3.8) and no keys are
+        pinned, checks the deprecated HS256 header with the client's API key instead.
 
         Only needed when managing the WebSocket upgrade yourself; then also
         call :meth:`refresh_upstream_auth` periodically to pick up rotated keys.
         When using :meth:`serve`, verification is handled automatically.
         """
         try:
-            self._verify_headers(headers)
+            if self._uses_signature():
+                self._verify_headers(headers)
+            else:
+                self._verify_legacy_headers(headers)
             return True
         except ValueError as e:
-            logger.debug("speech engine %s: rejected connection: %s", self.engine_id, e)
+            logger.warning("speech engine %s: rejected connection: %s", self.engine_id, e)
             return False
+
+    def _verify_legacy_headers(self, headers: typing.Any) -> None:
+        if self._hs256_fallback:
+            warnings.warn(
+                "SpeechEngineResource.verify_request is checking the deprecated HS256 header signed with your API key. "
+                "Upgrade to Python 3.9.2+ with cryptography>=48 to verify the ML-DSA-44 signature instead.",
+                FutureWarning,
+                stacklevel=4,
+            )
+        api_key = self._get_api_key()
+        if not api_key:
+            raise ValueError("no API key to verify the HS256 header with")
+        value = header_value(headers, LEGACY_HEADER)
+        if not value:
+            raise ValueError("missing X-ElevenLabs-Speech-Engine-Authorization header")
+        verify_speech_engine_jwt(value, api_key)
 
     async def refresh_upstream_auth(self) -> None:
         """Re-fetch the engine and its ``upstream_auth``; keeps the current keys if the new ones are unusable."""

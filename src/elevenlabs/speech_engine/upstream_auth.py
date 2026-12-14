@@ -2,6 +2,7 @@
 
 import base64
 import binascii
+import functools
 import json
 import os
 import re
@@ -204,6 +205,16 @@ def header_value(headers: typing.Any, name: str) -> typing.Optional[str]:
     if raw is not None and not isinstance(raw, str):
         raise ValueError(f"{name} header is not a string")
     return raw or None
+
+
+@functools.lru_cache(maxsize=None)
+def mldsa_available() -> bool:
+    """Whether this Python and cryptography build can verify ML-DSA-44 (not on Python 3.8); probed once."""
+    try:
+        _load_public_key(bytes(_PUBLIC_KEY_BYTES), "probe")
+    except RuntimeError:
+        return False
+    return True
 
 
 def _load_public_key(pub_bytes: bytes, kid: str) -> typing.Any:

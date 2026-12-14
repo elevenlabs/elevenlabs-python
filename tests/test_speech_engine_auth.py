@@ -14,6 +14,7 @@ from websockets.asyncio.client import connect as ws_connect
 from websockets.exceptions import InvalidStatus
 
 from elevenlabs.speech_engine import SpeechEngineServer
+from elevenlabs.speech_engine.upstream_auth import mldsa_available
 from elevenlabs.speech_engine.resource import (
     SpeechEngineResource,
     verify_speech_engine_jwt,
@@ -166,15 +167,16 @@ class _FakeClientWrapper:
 
 
 class TestVerifyRequest:
-    def test_rejects_valid_legacy_header(self) -> None:
-        # An engine resource verifies only the ML-DSA-44 signature header.
+    def test_legacy_header_only_without_mldsa(self) -> None:
+        # An engine resource verifies the ML-DSA-44 signature; HS256 only where ML-DSA-44 is unavailable (3.8).
         resource = SpeechEngineResource(
             "seng_test", client_wrapper=_FakeClientWrapper(TEST_API_KEY)
         )
         token = _create_test_jwt(_valid_payload())
-        assert not resource.verify_request(
-            {"x-elevenlabs-speech-engine-authorization": token}
-        )
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", FutureWarning)
+            accepted = resource.verify_request({"x-elevenlabs-speech-engine-authorization": token})
+        assert accepted == (not mldsa_available())
 
     def test_missing_header(self) -> None:
         resource = SpeechEngineResource(

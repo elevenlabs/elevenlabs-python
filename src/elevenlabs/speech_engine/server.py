@@ -17,6 +17,7 @@ from .upstream_auth import (
     UPSTREAM_AUTH_ENV,
     WS_URL_ENV,
     header_value,
+    mldsa_available,
     pinned_upstream_auth,
     verify_speech_engine_signature,
 )
@@ -204,10 +205,15 @@ class SpeechEngineServer:
                 f"or pass upstream_auth= / set {UPSTREAM_AUTH_ENV}. To run without "
                 "authentication (on-prem), pass disable_auth=True — but only behind an IP allowlist."
             )
+        if mldsa_available():
+            advice = (
+                "Use `engine.serve()` on the engine from client.speech_engine.get(...), or pass "
+                f"upstream_auth= and ws_url= or set {UPSTREAM_AUTH_ENV} and {WS_URL_ENV}."
+            )
+        else:
+            advice = "Upgrade to Python 3.9.2+ with cryptography>=48 to verify the ML-DSA-44 signature instead."
         warnings.warn(
-            "SpeechEngineServer is verifying the deprecated HS256 header signed with your API key. "
-            "Use `engine.serve()` on the engine from client.speech_engine.get(...), or pass "
-            f"upstream_auth= and ws_url= or set {UPSTREAM_AUTH_ENV} and {WS_URL_ENV}.",
+            f"SpeechEngineServer is verifying the deprecated HS256 header signed with your API key. {advice}",
             FutureWarning,
             stacklevel=3,
         )
