@@ -200,12 +200,13 @@ class SpeechEngineSession:
         return self
 
     def off(self, event: str, handler: Callback) -> "SpeechEngineSession":
-        """Remove *handler* from *event*."""
-        handlers = self._event_handlers.get(event, [])
-        try:
-            handlers.remove(handler)
-        except ValueError:
-            pass
+        """Remove one *handler* registration made with ``on`` or ``once``."""
+        for registry in (self._event_handlers, self._once_handlers):
+            try:
+                registry.get(event, []).remove(handler)
+                break
+            except ValueError:
+                continue
         return self
 
     def once(self, event: str, handler: Callback) -> "SpeechEngineSession":
