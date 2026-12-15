@@ -69,6 +69,18 @@ async def test_verify_request_falls_back_to_hs256() -> None:
 
 
 @pytest.mark.asyncio
+async def test_hs256_secret_is_the_request_api_key() -> None:
+    engine = await _client().speech_engine.get(
+        ENGINE, request_options={"additional_headers": {"xi-api-key": "engine-key"}}
+    )
+    header = "X-ElevenLabs-Speech-Engine-Authorization"
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", FutureWarning)
+        assert engine.verify_request({header: "Bearer " + _create_test_jwt(_valid_payload(), "engine-key")})
+        assert not engine.verify_request(LEGACY_HEADERS)  # signed with the client's key
+
+
+@pytest.mark.asyncio
 async def test_resource_serve_falls_back_to_hs256(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(resource_module, "_STARTUP_RETRY_DELAYS", (60.0,))
     engine = await _client().speech_engine.get(ENGINE)

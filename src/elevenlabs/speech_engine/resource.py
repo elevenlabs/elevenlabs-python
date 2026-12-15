@@ -2,6 +2,7 @@
 
 import asyncio
 import base64
+import functools
 import hashlib
 import hmac
 import json
@@ -26,6 +27,7 @@ from .upstream_auth import (
     pinned_upstream_auth,
     verify_speech_engine_signature,
 )
+from ..core.request_options import RequestOptions
 from ..types.speech_engine_response import SpeechEngineResponse
 
 logger = logging.getLogger("elevenlabs.speech_engine")
@@ -153,9 +155,12 @@ class SpeechEngineResource:
         response: typing.Optional[SpeechEngineResponse] = None,
         *,
         upstream_auth: typing.Any = None,
+        api_key: typing.Optional[str] = None,
     ) -> None:
         self.engine_id = engine_id
         self._client_wrapper = client_wrapper
+        # The xi-api-key override the engine was fetched with; refreshes and the HS256 check use it.
+        self._api_key = api_key
 
         # Full API response, accessible as engine.config.asr, engine.config.overrides, etc.
         # None when the resource is constructed directly without an API call.
@@ -167,6 +172,8 @@ class SpeechEngineResource:
         self._hs256_fallback = self._pinned is None and not mldsa_available()
 
     def _get_api_key(self) -> typing.Optional[str]:
+        if self._api_key:
+            return self._api_key
         if self._client_wrapper is None:
             return None
         headers = self._client_wrapper.get_headers()
@@ -264,12 +271,17 @@ class SpeechEngineResource:
         from ..core.client_wrapper import AsyncClientWrapper
         from .raw_client import AsyncRawSpeechEngineClient, RawSpeechEngineClient
 
+        options: typing.Optional[RequestOptions] = (
+            {"additional_headers": {"xi-api-key": self._api_key}} if self._api_key else None
+        )
         if isinstance(self._client_wrapper, AsyncClientWrapper):
-            response = (await AsyncRawSpeechEngineClient(client_wrapper=self._client_wrapper).get(self.engine_id)).data
+            raw_async = AsyncRawSpeechEngineClient(client_wrapper=self._client_wrapper)
+            response = (await raw_async.get(self.engine_id, request_options=options)).data
         else:
             raw = RawSpeechEngineClient(client_wrapper=self._client_wrapper)
             loop = asyncio.get_running_loop()
-            response = (await loop.run_in_executor(None, raw.get, self.engine_id)).data
+            fetch = functools.partial(raw.get, self.engine_id, request_options=options)
+            response = (await loop.run_in_executor(None, fetch)).data
         self.config = response
         fetched = self._parse_response_auth(response)
         if fetched is not None:

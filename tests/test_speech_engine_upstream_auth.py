@@ -413,6 +413,26 @@ class TestResource:
         assert engine.verify_request({SIG.lower(): KEY.sign(claims())})
 
     @pytest.mark.asyncio
+    @pytest.mark.parametrize("use_async", [True, False])
+    async def test_refresh_reuses_request_api_key(self, use_async: bool) -> None:
+        sent: typing.List[typing.Optional[str]] = []
+        api = FakeApi(_engine_json(upstream_auth(KEY)))
+        handler = api.handler
+
+        def recording(request: httpx.Request) -> httpx.Response:
+            sent.append(request.headers.get("xi-api-key"))
+            return handler(request)
+
+        api.handler = recording  # type: ignore[method-assign]
+        options: typing.Any = {"additional_headers": {"xi-api-key": "engine-key"}}
+        if use_async:
+            engine = await api.async_client().speech_engine.get(ENGINE, request_options=options)
+        else:
+            engine = api.sync_client().speech_engine.get(ENGINE, request_options=options)
+        await engine.refresh_upstream_auth()
+        assert sent == ["engine-key", "engine-key"]
+
+    @pytest.mark.asyncio
     async def test_verify_request_rejects_header_in_two_casings(self) -> None:
         engine = await FakeApi(_engine_json(upstream_auth(KEY))).async_client().speech_engine.get(ENGINE)
         good = KEY.sign(claims())
