@@ -1,11 +1,13 @@
 """Streaming text-to-speech with automatic reconnection example.
 
 This example demonstrates how to implement a resilient streaming TTS client
-that automatically reconnects when the connection drops mid-stream.
+that reconnects when the connection drops *before* any audio has been emitted.
 
-The ElevenLabs API may occasionally close streaming connections due to
-network issues, server restarts, or idle timeouts. A robust production
-client should handle these gracefully rather than failing the whole request.
+Important limitation: the streaming endpoint has no resume token. Once audio
+chunks have been delivered, starting a new synthesis of the same ``text`` and
+yielding its chunks would append a complete second rendering to the output.
+The helper therefore only reconnects while zero chunks have been emitted, and
+propagates mid-stream failures to the caller instead of duplicating audio.
 
 Usage:
     Set your API key via the ELEVENLABS_API_KEY environment variable,
@@ -25,53 +27,92 @@ from typing import Iterator, Optional
 
 from elevenlabs.client import ElevenLabs
 
+# Currently available default model. `eleven_monolingual_v1` was retired.
+DEFAULT_MODEL_ID = "eleven_multilingual_v2"
+
+
+def _is_transient(exc: Exception) -> bool:
+    """Return True only for connection-level, rate-limit or 5xx failures.
+
+    Authentication, validation and missing-voice errors are permanent:
+    retrying them only delays the failure and can duplicate a request.
+    """
+    status = getattr(exc, "status_code", None)
+    if status is None:
+        response = getattr(exc, "response", None)
+        status = getattr(response, "status_code", None)
+    if status is not None:
+        return status == 429 or 500 <= status < 600
+
+    # Exceptions without an HTTP status are transport-level (httpx/urllib3)
+    # only when their type says so; otherwise fail fast.
+    name = type(exc).__name__.lower()
+    return any(
+        key in name
+        for key in ("timeout", "connect", "network", "transport", "remoteprotocol")
+    )
+
 
 def generate_stream_with_reconnect(
     client: ElevenLabs,
     text: str,
     voice_id: str,
-    model_id: str = "eleven_monolingual_v1",
+    model_id: str = DEFAULT_MODEL_ID,
     max_retries: int = 3,
     retry_delay: float = 2.0,
 ) -> Iterator[bytes]:
-    """Yield audio chunks, transparently reconnecting on failure.
+    """Yield audio chunks, reconnecting only before the first chunk arrives.
 
     Args:
         client: An ElevenLabs API client instance.
         text: The text to synthesize.
         voice_id: The voice to use.
-        model_id: The model to use.
-        max_retries: How many times to retry after a disconnect.
-        retry_delay: Seconds to wait between retries.
+        model_id: The model to use. Defaults to ``DEFAULT_MODEL_ID``.
+        max_retries: Reconnect attempts after the initial one.
+        retry_delay: Seconds to wait between reconnects.
 
     Yields:
-        Raw PCM audio bytes produced by the streaming endpoint.
+        Audio bytes produced by the streaming endpoint.
 
     Raises:
-        RuntimeError: If all retries are exhausted.
+        Exception: The original exception for permanent failures, for
+            mid-stream disconnects (no safe resume), or on exhaustion.
     """
     last_exception: Optional[Exception] = None
 
-    for attempt in range(1, max_retries + 1):
+    for attempt in range(1, max_retries + 2):
+        emitted = 0
         try:
-            print(f"[streaming_reconnect] attempt {attempt}/{max_retries}")
-            audio_stream = client.text_to_speech.convert_as_stream(
+            print(f"[streaming_reconnect] attempt {attempt}/{max_retries + 1}")
+            audio_stream = client.text_to_speech.stream(
                 text=text,
                 voice_id=voice_id,
                 model_id=model_id,
             )
             for chunk in audio_stream:
+                emitted += 1
                 yield chunk
             print("[streaming_reconnect] stream completed successfully")
             return
-        except Exception as exc:  # noqa: BLE001 — reconnect covers all transient errors
+        except Exception as exc:
             last_exception = exc
+            if emitted > 0:
+                # Re-synthesizing would duplicate already-written audio.
+                print(
+                    f"[streaming_reconnect] disconnect after {emitted} chunks; "
+                    "no resume token available, not replaying"
+                )
+                raise
+            if not _is_transient(exc):
+                print(f"[streaming_reconnect] permanent failure: {exc!r}")
+                raise
+            if attempt > max_retries:
+                break
             print(
                 f"[streaming_reconnect] attempt {attempt} failed: {exc!r}. "
                 f"Retrying in {retry_delay}s..."
             )
-            if attempt < max_retries:
-                time.sleep(retry_delay)
+            time.sleep(retry_delay)
 
     raise RuntimeError(
         f"Streaming failed after {max_retries} reconnect attempts"
@@ -89,8 +130,8 @@ def main() -> None:
     voice_id = "21m00Tcm4TlvDq8ikWAM"
     text = (
         "This is a demonstration of ElevenLabs streaming synthesis with "
-        "automatic reconnection. If the network drops mid-stream, the client "
-        "will transparently retry instead of failing the whole request."
+        "automatic reconnection. If the network drops before the first audio "
+        "chunk, the client reconnects instead of failing the whole request."
     )
 
     output_path = "output_reconnect_demo.mp3"
