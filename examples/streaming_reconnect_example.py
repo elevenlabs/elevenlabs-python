@@ -30,6 +30,22 @@ from elevenlabs.client import ElevenLabs
 # Currently available default model. `eleven_monolingual_v1` was retired.
 DEFAULT_MODEL_ID = "eleven_multilingual_v2"
 
+try:
+    import httpx
+
+    # Recognise transport failures by exception type. httpx.ReadError and
+    # httpx.WriteError have no "timeout"/"connect" substring in their class
+    # names, so message/name matching would call a real disconnect permanent.
+    _TRANSPORT_ERRORS: tuple[type[BaseException], ...] = (
+        httpx.TimeoutException,
+        httpx.NetworkError,
+        httpx.ProtocolError,
+        httpx.RemoteProtocolError,
+        httpx.TransportError,
+    )
+except ImportError:  # pragma: no cover - httpx is an SDK dependency
+    _TRANSPORT_ERRORS = ()
+
 
 def _is_transient(exc: Exception) -> bool:
     """Return True only for connection-level, rate-limit or 5xx failures.
@@ -44,8 +60,10 @@ def _is_transient(exc: Exception) -> bool:
     if status is not None:
         return status == 429 or 500 <= status < 600
 
-    # Exceptions without an HTTP status are transport-level (httpx/urllib3)
-    # only when their type says so; otherwise fail fast.
+    if _TRANSPORT_ERRORS and isinstance(exc, _TRANSPORT_ERRORS):
+        return True
+
+    # Fallback for non-httpx transports (urllib3, requests).
     name = type(exc).__name__.lower()
     return any(
         key in name
