@@ -43,6 +43,24 @@ class TicketDeletedEventResponseAuthor_HumanAgent(UncheckedBaseModel):
 
 class TicketDeletedEventResponseAuthor_Requester(UncheckedBaseModel):
     type: typing.Literal["requester"] = "requester"
+    id: typing.Optional[str] = None
+    first_name: typing.Optional[str] = None
+    last_name: typing.Optional[str] = None
+    full_name: typing.Optional[str] = None
+    email: typing.Optional[str] = None
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
+class TicketDeletedEventResponseAuthor_ThirdParty(UncheckedBaseModel):
+    type: typing.Literal["third_party"] = "third_party"
     id: str
     first_name: typing.Optional[str] = None
     last_name: typing.Optional[str] = None
@@ -64,6 +82,7 @@ TicketDeletedEventResponseAuthor = typing_extensions.Annotated[
         TicketDeletedEventResponseAuthor_AiAgent,
         TicketDeletedEventResponseAuthor_HumanAgent,
         TicketDeletedEventResponseAuthor_Requester,
+        TicketDeletedEventResponseAuthor_ThirdParty,
     ],
     UnionMetadata(discriminant="type"),
 ]

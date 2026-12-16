@@ -38,6 +38,43 @@ class ChaptersClient:
         """
         return self._raw_client
 
+    def convert(
+        self, project_id: str, chapter_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> ConvertChapterResponseModel:
+        """
+        Starts conversion of a specific chapter.
+
+        Parameters
+        ----------
+        project_id : str
+            The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+
+        chapter_id : str
+            The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ConvertChapterResponseModel
+            Successful Response
+
+        Examples
+        --------
+        from elevenlabs import ElevenLabs
+
+        client = ElevenLabs(
+            api_key="YOUR_API_KEY",
+        )
+        client.studio.projects.chapters.convert(
+            project_id="21m00Tcm4TlvDq8ikWAM",
+            chapter_id="21m00Tcm4TlvDq8ikWAM",
+        )
+        """
+        _response = self._raw_client.convert(project_id, chapter_id, request_options=request_options)
+        return _response.data
+
     def list(self, project_id: str, *, request_options: typing.Optional[RequestOptions] = None) -> GetChaptersResponse:
         """
         Returns a list of a Studio project's chapters.
@@ -239,43 +276,6 @@ class ChaptersClient:
         _response = self._raw_client.delete(project_id, chapter_id, request_options=request_options)
         return _response.data
 
-    def convert(
-        self, project_id: str, chapter_id: str, *, request_options: typing.Optional[RequestOptions] = None
-    ) -> ConvertChapterResponseModel:
-        """
-        Starts conversion of a specific chapter.
-
-        Parameters
-        ----------
-        project_id : str
-            The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
-
-        chapter_id : str
-            The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
-
-        request_options : typing.Optional[RequestOptions]
-            Request-specific configuration.
-
-        Returns
-        -------
-        ConvertChapterResponseModel
-            Successful Response
-
-        Examples
-        --------
-        from elevenlabs import ElevenLabs
-
-        client = ElevenLabs(
-            api_key="YOUR_API_KEY",
-        )
-        client.studio.projects.chapters.convert(
-            project_id="21m00Tcm4TlvDq8ikWAM",
-            chapter_id="21m00Tcm4TlvDq8ikWAM",
-        )
-        """
-        _response = self._raw_client.convert(project_id, chapter_id, request_options=request_options)
-        return _response.data
-
     @property
     def snapshots(self):
         if self._snapshots is None:
@@ -301,6 +301,51 @@ class AsyncChaptersClient:
         AsyncRawChaptersClient
         """
         return self._raw_client
+
+    async def convert(
+        self, project_id: str, chapter_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> ConvertChapterResponseModel:
+        """
+        Starts conversion of a specific chapter.
+
+        Parameters
+        ----------
+        project_id : str
+            The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+
+        chapter_id : str
+            The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ConvertChapterResponseModel
+            Successful Response
+
+        Examples
+        --------
+        import asyncio
+
+        from elevenlabs import AsyncElevenLabs
+
+        client = AsyncElevenLabs(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.studio.projects.chapters.convert(
+                project_id="21m00Tcm4TlvDq8ikWAM",
+                chapter_id="21m00Tcm4TlvDq8ikWAM",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.convert(project_id, chapter_id, request_options=request_options)
+        return _response.data
 
     async def list(
         self, project_id: str, *, request_options: typing.Optional[RequestOptions] = None
@@ -545,51 +590,6 @@ class AsyncChaptersClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.delete(project_id, chapter_id, request_options=request_options)
-        return _response.data
-
-    async def convert(
-        self, project_id: str, chapter_id: str, *, request_options: typing.Optional[RequestOptions] = None
-    ) -> ConvertChapterResponseModel:
-        """
-        Starts conversion of a specific chapter.
-
-        Parameters
-        ----------
-        project_id : str
-            The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
-
-        chapter_id : str
-            The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
-
-        request_options : typing.Optional[RequestOptions]
-            Request-specific configuration.
-
-        Returns
-        -------
-        ConvertChapterResponseModel
-            Successful Response
-
-        Examples
-        --------
-        import asyncio
-
-        from elevenlabs import AsyncElevenLabs
-
-        client = AsyncElevenLabs(
-            api_key="YOUR_API_KEY",
-        )
-
-
-        async def main() -> None:
-            await client.studio.projects.chapters.convert(
-                project_id="21m00Tcm4TlvDq8ikWAM",
-                chapter_id="21m00Tcm4TlvDq8ikWAM",
-            )
-
-
-        asyncio.run(main())
-        """
-        _response = await self._raw_client.convert(project_id, chapter_id, request_options=request_options)
         return _response.data
 
     @property

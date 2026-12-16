@@ -36,8 +36,8 @@ class ProjectsClient:
         self._client_wrapper = client_wrapper
         self._pronunciation_dictionaries: typing.Optional[PronunciationDictionariesClient] = None
         self._content: typing.Optional[ContentClient] = None
-        self._snapshots: typing.Optional[SnapshotsClient] = None
         self._chapters: typing.Optional[ChaptersClient] = None
+        self._snapshots: typing.Optional[SnapshotsClient] = None
 
     @property
     def with_raw_response(self) -> RawProjectsClient:
@@ -562,20 +562,20 @@ class ProjectsClient:
         return self._content
 
     @property
-    def snapshots(self):
-        if self._snapshots is None:
-            from .snapshots.client import SnapshotsClient  # noqa: E402
-
-            self._snapshots = SnapshotsClient(client_wrapper=self._client_wrapper)
-        return self._snapshots
-
-    @property
     def chapters(self):
         if self._chapters is None:
             from .chapters.client import ChaptersClient  # noqa: E402
 
             self._chapters = ChaptersClient(client_wrapper=self._client_wrapper)
         return self._chapters
+
+    @property
+    def snapshots(self):
+        if self._snapshots is None:
+            from .snapshots.client import SnapshotsClient  # noqa: E402
+
+            self._snapshots = SnapshotsClient(client_wrapper=self._client_wrapper)
+        return self._snapshots
 
 
 class AsyncProjectsClient:
@@ -584,8 +584,8 @@ class AsyncProjectsClient:
         self._client_wrapper = client_wrapper
         self._pronunciation_dictionaries: typing.Optional[AsyncPronunciationDictionariesClient] = None
         self._content: typing.Optional[AsyncContentClient] = None
-        self._snapshots: typing.Optional[AsyncSnapshotsClient] = None
         self._chapters: typing.Optional[AsyncChaptersClient] = None
+        self._snapshots: typing.Optional[AsyncSnapshotsClient] = None
 
     @property
     def with_raw_response(self) -> AsyncRawProjectsClient:
@@ -1166,17 +1166,17 @@ class AsyncProjectsClient:
         return self._content
 
     @property
-    def snapshots(self):
-        if self._snapshots is None:
-            from .snapshots.client import AsyncSnapshotsClient  # noqa: E402
-
-            self._snapshots = AsyncSnapshotsClient(client_wrapper=self._client_wrapper)
-        return self._snapshots
-
-    @property
     def chapters(self):
         if self._chapters is None:
             from .chapters.client import AsyncChaptersClient  # noqa: E402
 
             self._chapters = AsyncChaptersClient(client_wrapper=self._client_wrapper)
         return self._chapters
+
+    @property
+    def snapshots(self):
+        if self._snapshots is None:
+            from .snapshots.client import AsyncSnapshotsClient  # noqa: E402
+
+            self._snapshots = AsyncSnapshotsClient(client_wrapper=self._client_wrapper)
+        return self._snapshots

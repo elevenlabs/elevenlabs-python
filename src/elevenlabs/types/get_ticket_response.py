@@ -21,7 +21,7 @@ class GetTicketResponse(UncheckedBaseModel):
     description: typing.Optional[str] = None
     status: TicketStatus
     priority: typing.Optional[TicketPriority] = None
-    requester: TicketRequesterResponse
+    requester: typing.Optional[TicketRequesterResponse] = None
     tag_ids: typing.List[str]
     assignee: typing.Optional[GetTicketResponseAssignee] = None
     secondary_assignee: typing.Optional[GetTicketResponseSecondaryAssignee] = None

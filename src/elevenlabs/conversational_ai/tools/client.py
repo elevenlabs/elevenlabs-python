@@ -301,6 +301,7 @@ class ToolsClient:
         *,
         cursor: typing.Optional[str] = None,
         page_size: typing.Optional[int] = None,
+        include_branches: typing.Optional[bool] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> GetToolDependentAgentsResponseModel:
         """
@@ -316,6 +317,9 @@ class ToolsClient:
 
         page_size : typing.Optional[int]
             How many documents to return at maximum. Can not exceed 100, defaults to 30.
+
+        include_branches : typing.Optional[bool]
+            Whether to also return the branches that reference this tool. Set this to false for a faster response if you only need the agents.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -336,10 +340,15 @@ class ToolsClient:
             tool_id="tool_id",
             cursor="cursor",
             page_size=1,
+            include_branches=True,
         )
         """
         _response = self._raw_client.get_dependent_agents(
-            tool_id, cursor=cursor, page_size=page_size, request_options=request_options
+            tool_id,
+            cursor=cursor,
+            page_size=page_size,
+            include_branches=include_branches,
+            request_options=request_options,
         )
         return _response.data
 
@@ -672,6 +681,7 @@ class AsyncToolsClient:
         *,
         cursor: typing.Optional[str] = None,
         page_size: typing.Optional[int] = None,
+        include_branches: typing.Optional[bool] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> GetToolDependentAgentsResponseModel:
         """
@@ -687,6 +697,9 @@ class AsyncToolsClient:
 
         page_size : typing.Optional[int]
             How many documents to return at maximum. Can not exceed 100, defaults to 30.
+
+        include_branches : typing.Optional[bool]
+            Whether to also return the branches that reference this tool. Set this to false for a faster response if you only need the agents.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -712,13 +725,18 @@ class AsyncToolsClient:
                 tool_id="tool_id",
                 cursor="cursor",
                 page_size=1,
+                include_branches=True,
             )
 
 
         asyncio.run(main())
         """
         _response = await self._raw_client.get_dependent_agents(
-            tool_id, cursor=cursor, page_size=page_size, request_options=request_options
+            tool_id,
+            cursor=cursor,
+            page_size=page_size,
+            include_branches=include_branches,
+            request_options=request_options,
         )
         return _response.data
 

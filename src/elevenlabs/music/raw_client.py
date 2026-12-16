@@ -57,6 +57,8 @@ class RawMusicClient:
         add_sfx: typing.Optional[bool] = OMIT,
         separate_tracks: typing.Optional[bool] = OMIT,
         use_audio_as_reference: typing.Optional[bool] = OMIT,
+        finetune_id: typing.Optional[str] = OMIT,
+        finetune_strength: typing.Optional[float] = OMIT,
         sign_with_c_2_pa: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> typing.Iterator[HttpResponse[typing.Iterator[bytes]]]:
@@ -92,6 +94,12 @@ class RawMusicClient:
         use_audio_as_reference : typing.Optional[bool]
             When true, analyze the video's audio track and use its genres, BPM, instrumentation, mood, and arc as reference characteristics for music generation.
 
+        finetune_id : typing.Optional[str]
+            The ID of the finetune to use for the generation
+
+        finetune_strength : typing.Optional[float]
+            How strongly the finetune influences the generation, where 1 is the strongest..
+
         sign_with_c_2_pa : typing.Optional[bool]
             Whether to sign the generated song with C2PA. Applicable only for mp3 files.
 
@@ -117,6 +125,8 @@ class RawMusicClient:
                 "add_sfx": add_sfx,
                 "separate_tracks": separate_tracks,
                 "use_audio_as_reference": use_audio_as_reference,
+                "finetune_id": finetune_id,
+                "finetune_strength": finetune_strength,
                 "sign_with_c2pa": sign_with_c_2_pa,
             },
             files={
@@ -927,6 +937,8 @@ class AsyncRawMusicClient:
         add_sfx: typing.Optional[bool] = OMIT,
         separate_tracks: typing.Optional[bool] = OMIT,
         use_audio_as_reference: typing.Optional[bool] = OMIT,
+        finetune_id: typing.Optional[str] = OMIT,
+        finetune_strength: typing.Optional[float] = OMIT,
         sign_with_c_2_pa: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> typing.AsyncIterator[AsyncHttpResponse[typing.AsyncIterator[bytes]]]:
@@ -962,6 +974,12 @@ class AsyncRawMusicClient:
         use_audio_as_reference : typing.Optional[bool]
             When true, analyze the video's audio track and use its genres, BPM, instrumentation, mood, and arc as reference characteristics for music generation.
 
+        finetune_id : typing.Optional[str]
+            The ID of the finetune to use for the generation
+
+        finetune_strength : typing.Optional[float]
+            How strongly the finetune influences the generation, where 1 is the strongest..
+
         sign_with_c_2_pa : typing.Optional[bool]
             Whether to sign the generated song with C2PA. Applicable only for mp3 files.
 
@@ -987,6 +1005,8 @@ class AsyncRawMusicClient:
                 "add_sfx": add_sfx,
                 "separate_tracks": separate_tracks,
                 "use_audio_as_reference": use_audio_as_reference,
+                "finetune_id": finetune_id,
+                "finetune_strength": finetune_strength,
                 "sign_with_c2pa": sign_with_c_2_pa,
             },
             files={

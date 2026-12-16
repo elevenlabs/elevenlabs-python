@@ -27,7 +27,7 @@ class WidgetTextContents(UncheckedBaseModel):
 
     new_call: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Text and ARIA label for the new call button. Displayed when the caller already finished at least one call in order ot start the next one.
+    Text and ARIA label for the new call button. Displayed when the caller already finished at least one call in order to start the next one.
     """
 
     resume_call: typing.Optional[str] = pydantic.Field(default=None)

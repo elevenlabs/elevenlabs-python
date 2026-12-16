@@ -8,7 +8,7 @@ from ..core.unchecked_base_model import UncheckedBaseModel
 
 
 class TicketEventRequesterAuthorResponse(UncheckedBaseModel):
-    id: str
+    id: typing.Optional[str] = None
     first_name: typing.Optional[str] = None
     last_name: typing.Optional[str] = None
     full_name: typing.Optional[str] = None

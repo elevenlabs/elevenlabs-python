@@ -388,6 +388,7 @@ class RawToolsClient:
         *,
         cursor: typing.Optional[str] = None,
         page_size: typing.Optional[int] = None,
+        include_branches: typing.Optional[bool] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[GetToolDependentAgentsResponseModel]:
         """
@@ -404,6 +405,9 @@ class RawToolsClient:
         page_size : typing.Optional[int]
             How many documents to return at maximum. Can not exceed 100, defaults to 30.
 
+        include_branches : typing.Optional[bool]
+            Whether to also return the branches that reference this tool. Set this to false for a faster response if you only need the agents.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -418,6 +422,7 @@ class RawToolsClient:
             params={
                 "cursor": cursor,
                 "page_size": page_size,
+                "include_branches": include_branches,
             },
             request_options=request_options,
         )
@@ -815,6 +820,7 @@ class AsyncRawToolsClient:
         *,
         cursor: typing.Optional[str] = None,
         page_size: typing.Optional[int] = None,
+        include_branches: typing.Optional[bool] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[GetToolDependentAgentsResponseModel]:
         """
@@ -831,6 +837,9 @@ class AsyncRawToolsClient:
         page_size : typing.Optional[int]
             How many documents to return at maximum. Can not exceed 100, defaults to 30.
 
+        include_branches : typing.Optional[bool]
+            Whether to also return the branches that reference this tool. Set this to false for a faster response if you only need the agents.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -845,6 +854,7 @@ class AsyncRawToolsClient:
             params={
                 "cursor": cursor,
                 "page_size": page_size,
+                "include_branches": include_branches,
             },
             request_options=request_options,
         )

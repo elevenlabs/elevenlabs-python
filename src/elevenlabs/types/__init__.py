@@ -1109,6 +1109,7 @@ if typing.TYPE_CHECKING:
     from .dynamic_variable_update_common_model import DynamicVariableUpdateCommonModel
     from .dynamic_variables_config import DynamicVariablesConfig
     from .dynamic_variables_config_workflow_override import DynamicVariablesConfigWorkflowOverride
+    from .eager_end_of_turn import EagerEndOfTurn
     from .eagerness import Eagerness
     from .edit_chapter_response_model import EditChapterResponseModel
     from .edit_project_response_model import EditProjectResponseModel
@@ -2812,6 +2813,7 @@ if typing.TYPE_CHECKING:
         TicketArchivedEventResponseAuthor_AiAgent,
         TicketArchivedEventResponseAuthor_HumanAgent,
         TicketArchivedEventResponseAuthor_Requester,
+        TicketArchivedEventResponseAuthor_ThirdParty,
     )
     from .ticket_assignee_changed_event_response import TicketAssigneeChangedEventResponse
     from .ticket_assignee_changed_event_response_after import (
@@ -2824,6 +2826,7 @@ if typing.TYPE_CHECKING:
         TicketAssigneeChangedEventResponseAuthor_AiAgent,
         TicketAssigneeChangedEventResponseAuthor_HumanAgent,
         TicketAssigneeChangedEventResponseAuthor_Requester,
+        TicketAssigneeChangedEventResponseAuthor_ThirdParty,
     )
     from .ticket_assignee_changed_event_response_before import (
         TicketAssigneeChangedEventResponseBefore,
@@ -2836,6 +2839,7 @@ if typing.TYPE_CHECKING:
         TicketCreatedEventResponseAuthor_AiAgent,
         TicketCreatedEventResponseAuthor_HumanAgent,
         TicketCreatedEventResponseAuthor_Requester,
+        TicketCreatedEventResponseAuthor_ThirdParty,
     )
     from .ticket_deadline_changed_event_response import TicketDeadlineChangedEventResponse
     from .ticket_deadline_changed_event_response_author import (
@@ -2843,6 +2847,7 @@ if typing.TYPE_CHECKING:
         TicketDeadlineChangedEventResponseAuthor_AiAgent,
         TicketDeadlineChangedEventResponseAuthor_HumanAgent,
         TicketDeadlineChangedEventResponseAuthor_Requester,
+        TicketDeadlineChangedEventResponseAuthor_ThirdParty,
     )
     from .ticket_deadline_status import TicketDeadlineStatus
     from .ticket_deleted_event_response import TicketDeletedEventResponse
@@ -2851,10 +2856,12 @@ if typing.TYPE_CHECKING:
         TicketDeletedEventResponseAuthor_AiAgent,
         TicketDeletedEventResponseAuthor_HumanAgent,
         TicketDeletedEventResponseAuthor_Requester,
+        TicketDeletedEventResponseAuthor_ThirdParty,
     )
     from .ticket_event_ai_agent_author_response import TicketEventAiAgentAuthorResponse
     from .ticket_event_human_agent_author_response import TicketEventHumanAgentAuthorResponse
     from .ticket_event_requester_author_response import TicketEventRequesterAuthorResponse
+    from .ticket_event_third_party_author_response import TicketEventThirdPartyAuthorResponse
     from .ticket_event_visibility import TicketEventVisibility
     from .ticket_human_agent_assignee_request import TicketHumanAgentAssigneeRequest
     from .ticket_human_agent_assignee_response import TicketHumanAgentAssigneeResponse
@@ -2876,6 +2883,7 @@ if typing.TYPE_CHECKING:
         TicketMessageEventResponseAuthor_AiAgent,
         TicketMessageEventResponseAuthor_HumanAgent,
         TicketMessageEventResponseAuthor_Requester,
+        TicketMessageEventResponseAuthor_ThirdParty,
     )
     from .ticket_priority import TicketPriority
     from .ticket_priority_changed_event_response import TicketPriorityChangedEventResponse
@@ -2884,6 +2892,7 @@ if typing.TYPE_CHECKING:
         TicketPriorityChangedEventResponseAuthor_AiAgent,
         TicketPriorityChangedEventResponseAuthor_HumanAgent,
         TicketPriorityChangedEventResponseAuthor_Requester,
+        TicketPriorityChangedEventResponseAuthor_ThirdParty,
     )
     from .ticket_requester_author_request import TicketRequesterAuthorRequest
     from .ticket_requester_by_email_request import TicketRequesterByEmailRequest
@@ -2901,6 +2910,7 @@ if typing.TYPE_CHECKING:
         TicketSecondaryAssigneeChangedEventResponseAuthor_AiAgent,
         TicketSecondaryAssigneeChangedEventResponseAuthor_HumanAgent,
         TicketSecondaryAssigneeChangedEventResponseAuthor_Requester,
+        TicketSecondaryAssigneeChangedEventResponseAuthor_ThirdParty,
     )
     from .ticket_secondary_assignee_changed_event_response_before import (
         TicketSecondaryAssigneeChangedEventResponseBefore,
@@ -2920,6 +2930,7 @@ if typing.TYPE_CHECKING:
         TicketStatusChangedEventResponseAuthor_AiAgent,
         TicketStatusChangedEventResponseAuthor_HumanAgent,
         TicketStatusChangedEventResponseAuthor_Requester,
+        TicketStatusChangedEventResponseAuthor_ThirdParty,
     )
     from .ticket_subject_changed_event_response import TicketSubjectChangedEventResponse
     from .ticket_subject_changed_event_response_author import (
@@ -2927,6 +2938,7 @@ if typing.TYPE_CHECKING:
         TicketSubjectChangedEventResponseAuthor_AiAgent,
         TicketSubjectChangedEventResponseAuthor_HumanAgent,
         TicketSubjectChangedEventResponseAuthor_Requester,
+        TicketSubjectChangedEventResponseAuthor_ThirdParty,
     )
     from .ticket_subscriber_request import TicketSubscriberRequest
     from .ticket_subscriber_response import TicketSubscriberResponse
@@ -2936,6 +2948,7 @@ if typing.TYPE_CHECKING:
         TicketSubscribersChangedEventResponseAuthor_AiAgent,
         TicketSubscribersChangedEventResponseAuthor_HumanAgent,
         TicketSubscribersChangedEventResponseAuthor_Requester,
+        TicketSubscribersChangedEventResponseAuthor_ThirdParty,
     )
     from .ticket_tag_ids_changed_event_response import TicketTagIdsChangedEventResponse
     from .ticket_tag_ids_changed_event_response_author import (
@@ -2943,6 +2956,7 @@ if typing.TYPE_CHECKING:
         TicketTagIdsChangedEventResponseAuthor_AiAgent,
         TicketTagIdsChangedEventResponseAuthor_HumanAgent,
         TicketTagIdsChangedEventResponseAuthor_Requester,
+        TicketTagIdsChangedEventResponseAuthor_ThirdParty,
     )
     from .ticket_tag_response import TicketTagResponse
     from .time_off_type import TimeOffType
@@ -3096,6 +3110,7 @@ if typing.TYPE_CHECKING:
     from .turn_eagerness import TurnEagerness
     from .turn_mode import TurnMode
     from .turn_model import TurnModel
+    from .turn_resumed import TurnResumed
     from .twilio_answered_by import TwilioAnsweredBy
     from .twilio_cold_blind_transfer_config_input import TwilioColdBlindTransferConfigInput
     from .twilio_cold_blind_transfer_config_input_post_dial_digits import (
@@ -4602,6 +4617,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "DynamicVariableUpdateCommonModel": ".dynamic_variable_update_common_model",
     "DynamicVariablesConfig": ".dynamic_variables_config",
     "DynamicVariablesConfigWorkflowOverride": ".dynamic_variables_config_workflow_override",
+    "EagerEndOfTurn": ".eager_end_of_turn",
     "Eagerness": ".eagerness",
     "EditChapterResponseModel": ".edit_chapter_response_model",
     "EditProjectResponseModel": ".edit_project_response_model",
@@ -6110,6 +6126,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TicketArchivedEventResponseAuthor_AiAgent": ".ticket_archived_event_response_author",
     "TicketArchivedEventResponseAuthor_HumanAgent": ".ticket_archived_event_response_author",
     "TicketArchivedEventResponseAuthor_Requester": ".ticket_archived_event_response_author",
+    "TicketArchivedEventResponseAuthor_ThirdParty": ".ticket_archived_event_response_author",
     "TicketAssigneeChangedEventResponse": ".ticket_assignee_changed_event_response",
     "TicketAssigneeChangedEventResponseAfter": ".ticket_assignee_changed_event_response_after",
     "TicketAssigneeChangedEventResponseAfter_AiAgent": ".ticket_assignee_changed_event_response_after",
@@ -6118,6 +6135,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TicketAssigneeChangedEventResponseAuthor_AiAgent": ".ticket_assignee_changed_event_response_author",
     "TicketAssigneeChangedEventResponseAuthor_HumanAgent": ".ticket_assignee_changed_event_response_author",
     "TicketAssigneeChangedEventResponseAuthor_Requester": ".ticket_assignee_changed_event_response_author",
+    "TicketAssigneeChangedEventResponseAuthor_ThirdParty": ".ticket_assignee_changed_event_response_author",
     "TicketAssigneeChangedEventResponseBefore": ".ticket_assignee_changed_event_response_before",
     "TicketAssigneeChangedEventResponseBefore_AiAgent": ".ticket_assignee_changed_event_response_before",
     "TicketAssigneeChangedEventResponseBefore_HumanAgent": ".ticket_assignee_changed_event_response_before",
@@ -6126,20 +6144,24 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TicketCreatedEventResponseAuthor_AiAgent": ".ticket_created_event_response_author",
     "TicketCreatedEventResponseAuthor_HumanAgent": ".ticket_created_event_response_author",
     "TicketCreatedEventResponseAuthor_Requester": ".ticket_created_event_response_author",
+    "TicketCreatedEventResponseAuthor_ThirdParty": ".ticket_created_event_response_author",
     "TicketDeadlineChangedEventResponse": ".ticket_deadline_changed_event_response",
     "TicketDeadlineChangedEventResponseAuthor": ".ticket_deadline_changed_event_response_author",
     "TicketDeadlineChangedEventResponseAuthor_AiAgent": ".ticket_deadline_changed_event_response_author",
     "TicketDeadlineChangedEventResponseAuthor_HumanAgent": ".ticket_deadline_changed_event_response_author",
     "TicketDeadlineChangedEventResponseAuthor_Requester": ".ticket_deadline_changed_event_response_author",
+    "TicketDeadlineChangedEventResponseAuthor_ThirdParty": ".ticket_deadline_changed_event_response_author",
     "TicketDeadlineStatus": ".ticket_deadline_status",
     "TicketDeletedEventResponse": ".ticket_deleted_event_response",
     "TicketDeletedEventResponseAuthor": ".ticket_deleted_event_response_author",
     "TicketDeletedEventResponseAuthor_AiAgent": ".ticket_deleted_event_response_author",
     "TicketDeletedEventResponseAuthor_HumanAgent": ".ticket_deleted_event_response_author",
     "TicketDeletedEventResponseAuthor_Requester": ".ticket_deleted_event_response_author",
+    "TicketDeletedEventResponseAuthor_ThirdParty": ".ticket_deleted_event_response_author",
     "TicketEventAiAgentAuthorResponse": ".ticket_event_ai_agent_author_response",
     "TicketEventHumanAgentAuthorResponse": ".ticket_event_human_agent_author_response",
     "TicketEventRequesterAuthorResponse": ".ticket_event_requester_author_response",
+    "TicketEventThirdPartyAuthorResponse": ".ticket_event_third_party_author_response",
     "TicketEventVisibility": ".ticket_event_visibility",
     "TicketHumanAgentAssigneeRequest": ".ticket_human_agent_assignee_request",
     "TicketHumanAgentAssigneeResponse": ".ticket_human_agent_assignee_response",
@@ -6156,12 +6178,14 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TicketMessageEventResponseAuthor_AiAgent": ".ticket_message_event_response_author",
     "TicketMessageEventResponseAuthor_HumanAgent": ".ticket_message_event_response_author",
     "TicketMessageEventResponseAuthor_Requester": ".ticket_message_event_response_author",
+    "TicketMessageEventResponseAuthor_ThirdParty": ".ticket_message_event_response_author",
     "TicketPriority": ".ticket_priority",
     "TicketPriorityChangedEventResponse": ".ticket_priority_changed_event_response",
     "TicketPriorityChangedEventResponseAuthor": ".ticket_priority_changed_event_response_author",
     "TicketPriorityChangedEventResponseAuthor_AiAgent": ".ticket_priority_changed_event_response_author",
     "TicketPriorityChangedEventResponseAuthor_HumanAgent": ".ticket_priority_changed_event_response_author",
     "TicketPriorityChangedEventResponseAuthor_Requester": ".ticket_priority_changed_event_response_author",
+    "TicketPriorityChangedEventResponseAuthor_ThirdParty": ".ticket_priority_changed_event_response_author",
     "TicketRequesterAuthorRequest": ".ticket_requester_author_request",
     "TicketRequesterByEmailRequest": ".ticket_requester_by_email_request",
     "TicketRequesterBySlackRequest": ".ticket_requester_by_slack_request",
@@ -6175,6 +6199,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TicketSecondaryAssigneeChangedEventResponseAuthor_AiAgent": ".ticket_secondary_assignee_changed_event_response_author",
     "TicketSecondaryAssigneeChangedEventResponseAuthor_HumanAgent": ".ticket_secondary_assignee_changed_event_response_author",
     "TicketSecondaryAssigneeChangedEventResponseAuthor_Requester": ".ticket_secondary_assignee_changed_event_response_author",
+    "TicketSecondaryAssigneeChangedEventResponseAuthor_ThirdParty": ".ticket_secondary_assignee_changed_event_response_author",
     "TicketSecondaryAssigneeChangedEventResponseBefore": ".ticket_secondary_assignee_changed_event_response_before",
     "TicketSecondaryAssigneeChangedEventResponseBefore_AiAgent": ".ticket_secondary_assignee_changed_event_response_before",
     "TicketSecondaryAssigneeChangedEventResponseBefore_HumanAgent": ".ticket_secondary_assignee_changed_event_response_before",
@@ -6190,11 +6215,13 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TicketStatusChangedEventResponseAuthor_AiAgent": ".ticket_status_changed_event_response_author",
     "TicketStatusChangedEventResponseAuthor_HumanAgent": ".ticket_status_changed_event_response_author",
     "TicketStatusChangedEventResponseAuthor_Requester": ".ticket_status_changed_event_response_author",
+    "TicketStatusChangedEventResponseAuthor_ThirdParty": ".ticket_status_changed_event_response_author",
     "TicketSubjectChangedEventResponse": ".ticket_subject_changed_event_response",
     "TicketSubjectChangedEventResponseAuthor": ".ticket_subject_changed_event_response_author",
     "TicketSubjectChangedEventResponseAuthor_AiAgent": ".ticket_subject_changed_event_response_author",
     "TicketSubjectChangedEventResponseAuthor_HumanAgent": ".ticket_subject_changed_event_response_author",
     "TicketSubjectChangedEventResponseAuthor_Requester": ".ticket_subject_changed_event_response_author",
+    "TicketSubjectChangedEventResponseAuthor_ThirdParty": ".ticket_subject_changed_event_response_author",
     "TicketSubscriberRequest": ".ticket_subscriber_request",
     "TicketSubscriberResponse": ".ticket_subscriber_response",
     "TicketSubscribersChangedEventResponse": ".ticket_subscribers_changed_event_response",
@@ -6202,11 +6229,13 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TicketSubscribersChangedEventResponseAuthor_AiAgent": ".ticket_subscribers_changed_event_response_author",
     "TicketSubscribersChangedEventResponseAuthor_HumanAgent": ".ticket_subscribers_changed_event_response_author",
     "TicketSubscribersChangedEventResponseAuthor_Requester": ".ticket_subscribers_changed_event_response_author",
+    "TicketSubscribersChangedEventResponseAuthor_ThirdParty": ".ticket_subscribers_changed_event_response_author",
     "TicketTagIdsChangedEventResponse": ".ticket_tag_ids_changed_event_response",
     "TicketTagIdsChangedEventResponseAuthor": ".ticket_tag_ids_changed_event_response_author",
     "TicketTagIdsChangedEventResponseAuthor_AiAgent": ".ticket_tag_ids_changed_event_response_author",
     "TicketTagIdsChangedEventResponseAuthor_HumanAgent": ".ticket_tag_ids_changed_event_response_author",
     "TicketTagIdsChangedEventResponseAuthor_Requester": ".ticket_tag_ids_changed_event_response_author",
+    "TicketTagIdsChangedEventResponseAuthor_ThirdParty": ".ticket_tag_ids_changed_event_response_author",
     "TicketTagResponse": ".ticket_tag_response",
     "TimeOffType": ".time_off_type",
     "TimeRange": ".time_range",
@@ -6343,6 +6372,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TurnEagerness": ".turn_eagerness",
     "TurnMode": ".turn_mode",
     "TurnModel": ".turn_model",
+    "TurnResumed": ".turn_resumed",
     "TwilioAnsweredBy": ".twilio_answered_by",
     "TwilioColdBlindTransferConfigInput": ".twilio_cold_blind_transfer_config_input",
     "TwilioColdBlindTransferConfigInputPostDialDigits": ".twilio_cold_blind_transfer_config_input_post_dial_digits",
@@ -7781,6 +7811,7 @@ __all__ = [
     "DynamicVariableUpdateCommonModel",
     "DynamicVariablesConfig",
     "DynamicVariablesConfigWorkflowOverride",
+    "EagerEndOfTurn",
     "Eagerness",
     "EditChapterResponseModel",
     "EditProjectResponseModel",
@@ -9289,6 +9320,7 @@ __all__ = [
     "TicketArchivedEventResponseAuthor_AiAgent",
     "TicketArchivedEventResponseAuthor_HumanAgent",
     "TicketArchivedEventResponseAuthor_Requester",
+    "TicketArchivedEventResponseAuthor_ThirdParty",
     "TicketAssigneeChangedEventResponse",
     "TicketAssigneeChangedEventResponseAfter",
     "TicketAssigneeChangedEventResponseAfter_AiAgent",
@@ -9297,6 +9329,7 @@ __all__ = [
     "TicketAssigneeChangedEventResponseAuthor_AiAgent",
     "TicketAssigneeChangedEventResponseAuthor_HumanAgent",
     "TicketAssigneeChangedEventResponseAuthor_Requester",
+    "TicketAssigneeChangedEventResponseAuthor_ThirdParty",
     "TicketAssigneeChangedEventResponseBefore",
     "TicketAssigneeChangedEventResponseBefore_AiAgent",
     "TicketAssigneeChangedEventResponseBefore_HumanAgent",
@@ -9305,20 +9338,24 @@ __all__ = [
     "TicketCreatedEventResponseAuthor_AiAgent",
     "TicketCreatedEventResponseAuthor_HumanAgent",
     "TicketCreatedEventResponseAuthor_Requester",
+    "TicketCreatedEventResponseAuthor_ThirdParty",
     "TicketDeadlineChangedEventResponse",
     "TicketDeadlineChangedEventResponseAuthor",
     "TicketDeadlineChangedEventResponseAuthor_AiAgent",
     "TicketDeadlineChangedEventResponseAuthor_HumanAgent",
     "TicketDeadlineChangedEventResponseAuthor_Requester",
+    "TicketDeadlineChangedEventResponseAuthor_ThirdParty",
     "TicketDeadlineStatus",
     "TicketDeletedEventResponse",
     "TicketDeletedEventResponseAuthor",
     "TicketDeletedEventResponseAuthor_AiAgent",
     "TicketDeletedEventResponseAuthor_HumanAgent",
     "TicketDeletedEventResponseAuthor_Requester",
+    "TicketDeletedEventResponseAuthor_ThirdParty",
     "TicketEventAiAgentAuthorResponse",
     "TicketEventHumanAgentAuthorResponse",
     "TicketEventRequesterAuthorResponse",
+    "TicketEventThirdPartyAuthorResponse",
     "TicketEventVisibility",
     "TicketHumanAgentAssigneeRequest",
     "TicketHumanAgentAssigneeResponse",
@@ -9335,12 +9372,14 @@ __all__ = [
     "TicketMessageEventResponseAuthor_AiAgent",
     "TicketMessageEventResponseAuthor_HumanAgent",
     "TicketMessageEventResponseAuthor_Requester",
+    "TicketMessageEventResponseAuthor_ThirdParty",
     "TicketPriority",
     "TicketPriorityChangedEventResponse",
     "TicketPriorityChangedEventResponseAuthor",
     "TicketPriorityChangedEventResponseAuthor_AiAgent",
     "TicketPriorityChangedEventResponseAuthor_HumanAgent",
     "TicketPriorityChangedEventResponseAuthor_Requester",
+    "TicketPriorityChangedEventResponseAuthor_ThirdParty",
     "TicketRequesterAuthorRequest",
     "TicketRequesterByEmailRequest",
     "TicketRequesterBySlackRequest",
@@ -9354,6 +9393,7 @@ __all__ = [
     "TicketSecondaryAssigneeChangedEventResponseAuthor_AiAgent",
     "TicketSecondaryAssigneeChangedEventResponseAuthor_HumanAgent",
     "TicketSecondaryAssigneeChangedEventResponseAuthor_Requester",
+    "TicketSecondaryAssigneeChangedEventResponseAuthor_ThirdParty",
     "TicketSecondaryAssigneeChangedEventResponseBefore",
     "TicketSecondaryAssigneeChangedEventResponseBefore_AiAgent",
     "TicketSecondaryAssigneeChangedEventResponseBefore_HumanAgent",
@@ -9369,11 +9409,13 @@ __all__ = [
     "TicketStatusChangedEventResponseAuthor_AiAgent",
     "TicketStatusChangedEventResponseAuthor_HumanAgent",
     "TicketStatusChangedEventResponseAuthor_Requester",
+    "TicketStatusChangedEventResponseAuthor_ThirdParty",
     "TicketSubjectChangedEventResponse",
     "TicketSubjectChangedEventResponseAuthor",
     "TicketSubjectChangedEventResponseAuthor_AiAgent",
     "TicketSubjectChangedEventResponseAuthor_HumanAgent",
     "TicketSubjectChangedEventResponseAuthor_Requester",
+    "TicketSubjectChangedEventResponseAuthor_ThirdParty",
     "TicketSubscriberRequest",
     "TicketSubscriberResponse",
     "TicketSubscribersChangedEventResponse",
@@ -9381,11 +9423,13 @@ __all__ = [
     "TicketSubscribersChangedEventResponseAuthor_AiAgent",
     "TicketSubscribersChangedEventResponseAuthor_HumanAgent",
     "TicketSubscribersChangedEventResponseAuthor_Requester",
+    "TicketSubscribersChangedEventResponseAuthor_ThirdParty",
     "TicketTagIdsChangedEventResponse",
     "TicketTagIdsChangedEventResponseAuthor",
     "TicketTagIdsChangedEventResponseAuthor_AiAgent",
     "TicketTagIdsChangedEventResponseAuthor_HumanAgent",
     "TicketTagIdsChangedEventResponseAuthor_Requester",
+    "TicketTagIdsChangedEventResponseAuthor_ThirdParty",
     "TicketTagResponse",
     "TimeOffType",
     "TimeRange",
@@ -9522,6 +9566,7 @@ __all__ = [
     "TurnEagerness",
     "TurnMode",
     "TurnModel",
+    "TurnResumed",
     "TwilioAnsweredBy",
     "TwilioColdBlindTransferConfigInput",
     "TwilioColdBlindTransferConfigInputPostDialDigits",

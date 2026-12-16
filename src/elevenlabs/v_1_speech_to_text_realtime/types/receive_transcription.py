@@ -6,6 +6,7 @@ from ...types.committed_transcript_entities_payload import CommittedTranscriptEn
 from ...types.committed_transcript_payload import CommittedTranscriptPayload
 from ...types.committed_transcript_with_timestamps_payload import CommittedTranscriptWithTimestampsPayload
 from ...types.diarized_transcript import DiarizedTranscript
+from ...types.eager_end_of_turn import EagerEndOfTurn
 from ...types.edited_transcript import EditedTranscript
 from ...types.keyterms_update_rejected import KeytermsUpdateRejected
 from ...types.keyterms_updated import KeytermsUpdated
@@ -29,10 +30,13 @@ from ...types.scribe_warning import ScribeWarning
 from ...types.session_started_payload import SessionStartedPayload
 from ...types.speaker_names import SpeakerNames
 from ...types.speakers_merged import SpeakersMerged
+from ...types.turn_resumed import TurnResumed
 
 ReceiveTranscription = typing.Union[
     SessionStartedPayload,
     PartialTranscriptPayload,
+    EagerEndOfTurn,
+    TurnResumed,
     CommittedTranscriptPayload,
     DiarizedTranscript,
     SpeakersMerged,

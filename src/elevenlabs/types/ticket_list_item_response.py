@@ -19,7 +19,7 @@ class TicketListItemResponse(UncheckedBaseModel):
     subject: str
     status: TicketStatus
     priority: typing.Optional[TicketPriority] = None
-    requester: TicketRequesterResponse
+    requester: typing.Optional[TicketRequesterResponse] = None
     assignee: typing.Optional[TicketListItemResponseAssignee] = None
     secondary_assignee: typing.Optional[TicketListItemResponseSecondaryAssignee] = None
     subscribers: typing.List[TicketSubscriberResponse]
