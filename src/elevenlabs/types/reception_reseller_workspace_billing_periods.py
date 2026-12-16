@@ -11,6 +11,11 @@ from .reception_reseller_billing_period import ReceptionResellerBillingPeriod
 class ReceptionResellerWorkspaceBillingPeriods(UncheckedBaseModel):
     workspace_id: str
     business_name: str
+    metadata: typing.Optional[typing.Dict[str, str]] = pydantic.Field(default=None)
+    """
+    Your own key-value pairs for the workspace.
+    """
+
     periods: typing.List[ReceptionResellerBillingPeriod] = pydantic.Field()
     """
     Closed periods, newest first.

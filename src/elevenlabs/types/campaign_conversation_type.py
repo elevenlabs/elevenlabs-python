@@ -2,4 +2,6 @@
 
 import typing
 
-CampaignConversationType = typing.Union[typing.Literal["initial", "retry", "callback", "redirect"], typing.Any]
+CampaignConversationType = typing.Union[
+    typing.Literal["initial", "retry", "callback", "redirect", "inbound"], typing.Any
+]

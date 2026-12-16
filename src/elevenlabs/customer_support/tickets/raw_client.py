@@ -156,9 +156,9 @@ class RawTicketsClient:
     def create(
         self,
         *,
-        requester: CreateTicketRequestRequester,
         author: CreateTicketRequestAuthor,
         subject: str,
+        requester: typing.Optional[CreateTicketRequestRequester] = OMIT,
         description: typing.Optional[str] = OMIT,
         priority: typing.Optional[TicketPriority] = OMIT,
         deadline_at_unix_secs: typing.Optional[int] = OMIT,
@@ -173,11 +173,11 @@ class RawTicketsClient:
 
         Parameters
         ----------
-        requester : CreateTicketRequestRequester
-
         author : CreateTicketRequestAuthor
 
         subject : str
+
+        requester : typing.Optional[CreateTicketRequestRequester]
 
         description : typing.Optional[str]
 
@@ -620,9 +620,9 @@ class AsyncRawTicketsClient:
     async def create(
         self,
         *,
-        requester: CreateTicketRequestRequester,
         author: CreateTicketRequestAuthor,
         subject: str,
+        requester: typing.Optional[CreateTicketRequestRequester] = OMIT,
         description: typing.Optional[str] = OMIT,
         priority: typing.Optional[TicketPriority] = OMIT,
         deadline_at_unix_secs: typing.Optional[int] = OMIT,
@@ -637,11 +637,11 @@ class AsyncRawTicketsClient:
 
         Parameters
         ----------
-        requester : CreateTicketRequestRequester
-
         author : CreateTicketRequestAuthor
 
         subject : str
+
+        requester : typing.Optional[CreateTicketRequestRequester]
 
         description : typing.Optional[str]
 

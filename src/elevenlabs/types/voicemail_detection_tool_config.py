@@ -9,16 +9,20 @@ from ..core.unchecked_base_model import UncheckedBaseModel
 
 class VoicemailDetectionToolConfig(UncheckedBaseModel):
     """
-    Allows the agent to detect when a voicemail system is encountered.
+    End the call when the agent detects a voicemail greeting instead of a human.
 
-    This tool should be invoked by the LLM when it detects that the call has been
-    answered by a voicemail system rather than a human. If a voicemail message
-    is configured, it will be played; otherwise the call will end immediately.
+    The agent can leave a spoken message before hanging up, run a saved tool
+    after the call ends, do both, or do neither.
     """
 
     voicemail_message: typing.Optional[str] = pydantic.Field(default=None)
     """
     Optional message to leave on voicemail when detected. If not provided, the call will end immediately when voicemail is detected. Supports dynamic variables (e.g., {{system__time}}, {{system__call_duration_secs}}, {{custom_variable}}).
+    """
+
+    follow_up_tool_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    ID of an existing workspace webhook, integration webhook, or code tool. Set this on the agent, not a workflow node. When voicemail is detected, the agent collects the tool's inputs and runs it after the call ends, even if no voicemail_message is set. For example, select a tool that sends the recipient a WhatsApp message. Set to null for no follow-up. The tool does not run in simulations or in workspaces that require PCI compliance.
     """
 
     if IS_PYDANTIC_V2:

@@ -5,14 +5,20 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.unchecked_base_model import UncheckedBaseModel
+from .llm import Llm
 from .llm_charge_type import LlmChargeType
 
 
 class ResellerLlmTokenUsage(UncheckedBaseModel):
     charge_type: LlmChargeType
+    model: typing.Optional[Llm] = pydantic.Field(default=None)
+    """
+    The LLM, as on your usage invoice; null for resellers not billed per model.
+    """
+
     quantity: float = pydantic.Field()
     """
-    Tokens, summed across models.
+    Tokens.
     """
 
     if IS_PYDANTIC_V2:

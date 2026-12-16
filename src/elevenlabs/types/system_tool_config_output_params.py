@@ -175,6 +175,7 @@ class SystemToolConfigOutputParams_UpdateState(UncheckedBaseModel):
 class SystemToolConfigOutputParams_VoicemailDetection(UncheckedBaseModel):
     system_tool_type: typing.Literal["voicemail_detection"] = "voicemail_detection"
     voicemail_message: typing.Optional[str] = None
+    follow_up_tool_id: typing.Optional[str] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

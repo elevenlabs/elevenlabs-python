@@ -149,9 +149,9 @@ class TicketsClient:
     def create(
         self,
         *,
-        requester: CreateTicketRequestRequester,
         author: CreateTicketRequestAuthor,
         subject: str,
+        requester: typing.Optional[CreateTicketRequestRequester] = OMIT,
         description: typing.Optional[str] = OMIT,
         priority: typing.Optional[TicketPriority] = OMIT,
         deadline_at_unix_secs: typing.Optional[int] = OMIT,
@@ -166,11 +166,11 @@ class TicketsClient:
 
         Parameters
         ----------
-        requester : CreateTicketRequestRequester
-
         author : CreateTicketRequestAuthor
 
         subject : str
+
+        requester : typing.Optional[CreateTicketRequestRequester]
 
         description : typing.Optional[str]
 
@@ -199,24 +199,20 @@ class TicketsClient:
         from elevenlabs import ElevenLabs
         from elevenlabs.customer_support.tickets import (
             CreateTicketRequestAuthor_HumanAgent,
-            CreateTicketRequestRequester_Email,
         )
 
         client = ElevenLabs(
             api_key="YOUR_API_KEY",
         )
         client.customer_support.tickets.create(
-            requester=CreateTicketRequestRequester_Email(
-                value="value",
-            ),
             author=CreateTicketRequestAuthor_HumanAgent(),
             subject="subject",
         )
         """
         _response = self._raw_client.create(
-            requester=requester,
             author=author,
             subject=subject,
+            requester=requester,
             description=description,
             priority=priority,
             deadline_at_unix_secs=deadline_at_unix_secs,
@@ -517,9 +513,9 @@ class AsyncTicketsClient:
     async def create(
         self,
         *,
-        requester: CreateTicketRequestRequester,
         author: CreateTicketRequestAuthor,
         subject: str,
+        requester: typing.Optional[CreateTicketRequestRequester] = OMIT,
         description: typing.Optional[str] = OMIT,
         priority: typing.Optional[TicketPriority] = OMIT,
         deadline_at_unix_secs: typing.Optional[int] = OMIT,
@@ -534,11 +530,11 @@ class AsyncTicketsClient:
 
         Parameters
         ----------
-        requester : CreateTicketRequestRequester
-
         author : CreateTicketRequestAuthor
 
         subject : str
+
+        requester : typing.Optional[CreateTicketRequestRequester]
 
         description : typing.Optional[str]
 
@@ -569,7 +565,6 @@ class AsyncTicketsClient:
         from elevenlabs import AsyncElevenLabs
         from elevenlabs.customer_support.tickets import (
             CreateTicketRequestAuthor_HumanAgent,
-            CreateTicketRequestRequester_Email,
         )
 
         client = AsyncElevenLabs(
@@ -579,9 +574,6 @@ class AsyncTicketsClient:
 
         async def main() -> None:
             await client.customer_support.tickets.create(
-                requester=CreateTicketRequestRequester_Email(
-                    value="value",
-                ),
                 author=CreateTicketRequestAuthor_HumanAgent(),
                 subject="subject",
             )
@@ -590,9 +582,9 @@ class AsyncTicketsClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.create(
-            requester=requester,
             author=author,
             subject=subject,
+            requester=requester,
             description=description,
             priority=priority,
             deadline_at_unix_secs=deadline_at_unix_secs,

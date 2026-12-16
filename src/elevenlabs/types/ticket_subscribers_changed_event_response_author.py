@@ -43,6 +43,24 @@ class TicketSubscribersChangedEventResponseAuthor_HumanAgent(UncheckedBaseModel)
 
 class TicketSubscribersChangedEventResponseAuthor_Requester(UncheckedBaseModel):
     type: typing.Literal["requester"] = "requester"
+    id: typing.Optional[str] = None
+    first_name: typing.Optional[str] = None
+    last_name: typing.Optional[str] = None
+    full_name: typing.Optional[str] = None
+    email: typing.Optional[str] = None
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
+class TicketSubscribersChangedEventResponseAuthor_ThirdParty(UncheckedBaseModel):
+    type: typing.Literal["third_party"] = "third_party"
     id: str
     first_name: typing.Optional[str] = None
     last_name: typing.Optional[str] = None
@@ -64,6 +82,7 @@ TicketSubscribersChangedEventResponseAuthor = typing_extensions.Annotated[
         TicketSubscribersChangedEventResponseAuthor_AiAgent,
         TicketSubscribersChangedEventResponseAuthor_HumanAgent,
         TicketSubscribersChangedEventResponseAuthor_Requester,
+        TicketSubscribersChangedEventResponseAuthor_ThirdParty,
     ],
     UnionMetadata(discriminant="type"),
 ]

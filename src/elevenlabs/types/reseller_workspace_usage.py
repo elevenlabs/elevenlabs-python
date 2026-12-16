@@ -15,6 +15,11 @@ class ResellerWorkspaceUsage(UncheckedBaseModel):
     llm_tokens: typing.List[ResellerLlmTokenUsage]
     workspace_id: str
     business_name: str
+    metadata: typing.Optional[typing.Dict[str, str]] = pydantic.Field(default=None)
+    """
+    Your own key-value pairs for the workspace.
+    """
+
     phone_numbers: typing.List[str] = pydantic.Field()
     """
     Numbers assigned to the business's receptionists now.

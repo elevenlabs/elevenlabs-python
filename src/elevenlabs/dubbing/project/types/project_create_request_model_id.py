@@ -2,4 +2,6 @@
 
 import typing
 
-ProjectCreateRequestModelId = typing.Union[typing.Literal["dubbing_v1"], typing.Literal["dubbing_v2"], str]
+ProjectCreateRequestModelId = typing.Union[
+    typing.Literal["dubbing_v1"], typing.Literal["dubbing_v2"], typing.Literal["dubbing_v2.5"], str
+]

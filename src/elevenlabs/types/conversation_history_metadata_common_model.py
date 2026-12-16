@@ -8,6 +8,7 @@ from ..core.unchecked_base_model import UncheckedBaseModel
 from .agent_definition_source import AgentDefinitionSource
 from .async_conversation_metadata import AsyncConversationMetadata
 from .authorization_method import AuthorizationMethod
+from .batch_calling_campaign_information import BatchCallingCampaignInformation
 from .conversation_charging_common_model import ConversationChargingCommonModel
 from .conversation_deletion_settings import ConversationDeletionSettings
 from .conversation_history_batch_call_model import ConversationHistoryBatchCallModel
@@ -40,6 +41,7 @@ class ConversationHistoryMetadataCommonModel(UncheckedBaseModel):
     charging: typing.Optional[ConversationChargingCommonModel] = None
     phone_call: typing.Optional[ConversationHistoryMetadataCommonModelPhoneCall] = None
     batch_call: typing.Optional[ConversationHistoryBatchCallModel] = None
+    campaign: typing.Optional[BatchCallingCampaignInformation] = None
     termination_reason: typing.Optional[str] = None
     error: typing.Optional[ConversationHistoryErrorCommonModel] = None
     warnings: typing.Optional[typing.List[str]] = None

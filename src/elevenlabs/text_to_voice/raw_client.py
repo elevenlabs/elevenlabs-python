@@ -16,6 +16,7 @@ from ..types.allowed_output_formats import AllowedOutputFormats
 from ..types.voice import Voice
 from ..types.voice_design_preview_response import VoiceDesignPreviewResponse
 from .types.voice_design_request_model_model_id import VoiceDesignRequestModelModelId
+from .types.voice_remix_request_model_model_id import VoiceRemixRequestModelModelId
 from pydantic import ValidationError
 
 # this is used as the default value for optional parameters
@@ -270,7 +271,7 @@ class RawTextToVoiceClient:
             Output format of the generated audio. Formatted as codec_sample_rate_bitrate. So an mp3 with 22.05kHz sample rate at 32kbs is represented as mp3_22050_32. MP3 with 192kbps bitrate requires you to be subscribed to Creator tier or above. PCM with 44.1kHz sample rate requires you to be subscribed to Pro tier or above. Note that the μ-law format (sometimes written mu-law, often approximated as u-law) is commonly used for Twilio audio inputs.
 
         model_id : typing.Optional[VoiceDesignRequestModelModelId]
-            Model to use for the voice generation. Possible values: eleven_multilingual_ttv_v2, eleven_ttv_v3.
+            Model to use for the voice generation. Possible values: eleven_multilingual_ttv_v2, eleven_ttv_v3, eleven_ttv_v4.
 
         text : typing.Optional[str]
             Text to generate, text length has to be between 100 and 1000.
@@ -400,6 +401,7 @@ class RawTextToVoiceClient:
         remixing_session_id: typing.Optional[str] = OMIT,
         remixing_session_iteration_id: typing.Optional[str] = OMIT,
         prompt_strength: typing.Optional[float] = OMIT,
+        model_id: typing.Optional[VoiceRemixRequestModelModelId] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[VoiceDesignPreviewResponse]:
         """
@@ -443,6 +445,9 @@ class RawTextToVoiceClient:
         prompt_strength : typing.Optional[float]
             Controls the balance of prompt versus reference audio when generating voice samples. 0 means almost no prompt influence, 1 means almost no reference audio influence. Only supported when using the eleven_ttv_v3 model.
 
+        model_id : typing.Optional[VoiceRemixRequestModelModelId]
+            Model to use for the remix. Possible values: eleven_ttv_v3, eleven_ttv_v4.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -468,6 +473,7 @@ class RawTextToVoiceClient:
                 "remixing_session_id": remixing_session_id,
                 "remixing_session_iteration_id": remixing_session_iteration_id,
                 "prompt_strength": prompt_strength,
+                "model_id": model_id,
             },
             headers={
                 "content-type": "application/json",
@@ -765,7 +771,7 @@ class AsyncRawTextToVoiceClient:
             Output format of the generated audio. Formatted as codec_sample_rate_bitrate. So an mp3 with 22.05kHz sample rate at 32kbs is represented as mp3_22050_32. MP3 with 192kbps bitrate requires you to be subscribed to Creator tier or above. PCM with 44.1kHz sample rate requires you to be subscribed to Pro tier or above. Note that the μ-law format (sometimes written mu-law, often approximated as u-law) is commonly used for Twilio audio inputs.
 
         model_id : typing.Optional[VoiceDesignRequestModelModelId]
-            Model to use for the voice generation. Possible values: eleven_multilingual_ttv_v2, eleven_ttv_v3.
+            Model to use for the voice generation. Possible values: eleven_multilingual_ttv_v2, eleven_ttv_v3, eleven_ttv_v4.
 
         text : typing.Optional[str]
             Text to generate, text length has to be between 100 and 1000.
@@ -895,6 +901,7 @@ class AsyncRawTextToVoiceClient:
         remixing_session_id: typing.Optional[str] = OMIT,
         remixing_session_iteration_id: typing.Optional[str] = OMIT,
         prompt_strength: typing.Optional[float] = OMIT,
+        model_id: typing.Optional[VoiceRemixRequestModelModelId] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[VoiceDesignPreviewResponse]:
         """
@@ -938,6 +945,9 @@ class AsyncRawTextToVoiceClient:
         prompt_strength : typing.Optional[float]
             Controls the balance of prompt versus reference audio when generating voice samples. 0 means almost no prompt influence, 1 means almost no reference audio influence. Only supported when using the eleven_ttv_v3 model.
 
+        model_id : typing.Optional[VoiceRemixRequestModelModelId]
+            Model to use for the remix. Possible values: eleven_ttv_v3, eleven_ttv_v4.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -963,6 +973,7 @@ class AsyncRawTextToVoiceClient:
                 "remixing_session_id": remixing_session_id,
                 "remixing_session_iteration_id": remixing_session_iteration_id,
                 "prompt_strength": prompt_strength,
+                "model_id": model_id,
             },
             headers={
                 "content-type": "application/json",

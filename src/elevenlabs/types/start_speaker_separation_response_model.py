@@ -10,7 +10,7 @@ from ..core.unchecked_base_model import UncheckedBaseModel
 class StartSpeakerSeparationResponseModel(UncheckedBaseModel):
     status: str = pydantic.Field()
     """
-    The status of the start speaker seperation request. If the request was successful, the status will be 'ok'. Otherwise an error message with status 500 will be returned.
+    The status of the start speaker separation request. If the request was successful, the status will be 'ok'. Otherwise an error message with status 500 will be returned.
     """
 
     if IS_PYDANTIC_V2:

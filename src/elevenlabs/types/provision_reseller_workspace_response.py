@@ -12,6 +12,11 @@ from .team_invite_result import TeamInviteResult
 class ProvisionResellerWorkspaceResponse(UncheckedBaseModel):
     workspace_id: str
     business_name: str
+    metadata: typing.Optional[typing.Dict[str, str]] = pydantic.Field(default=None)
+    """
+    Your own key-value pairs for the workspace.
+    """
+
     billing_tier: typing.Optional[str] = None
     receptionist_count: int
     calls_last_30_days: int
@@ -44,11 +49,6 @@ class ProvisionResellerWorkspaceResponse(UncheckedBaseModel):
     onboarding_completed_at_unix: typing.Optional[int] = pydantic.Field(default=None)
     """
     When onboarding finished. Until then the onboarding wizard may replace or remove the workspace's business data.
-    """
-
-    metadata: typing.Optional[typing.Dict[str, str]] = pydantic.Field(default=None)
-    """
-    Your own key-value pairs for the workspace.
     """
 
     member_results: typing.Optional[typing.List[TeamInviteResult]] = None
