@@ -1450,6 +1450,7 @@ class AsyncConversation(BaseConversation):
             def __init__(self, conversation, ws):
                 self.conversation = conversation
                 self.ws = ws
+                self.loop = asyncio.get_running_loop()
                 self.callback_agent_response = conversation.callback_agent_response
                 self.callback_agent_response_correction = conversation.callback_agent_response_correction
                 self.callback_agent_chat_response_part = conversation.callback_agent_chat_response_part
@@ -1497,7 +1498,8 @@ class AsyncConversation(BaseConversation):
             def handle_client_tool_call(self, tool_name, parameters):
                 def send_response(response):
                     if not self.conversation._should_stop.is_set():
-                        asyncio.create_task(self.ws.send(json.dumps(response)))
+                        # May run on the ClientTools thread; the socket belongs to this loop.
+                        asyncio.run_coroutine_threadsafe(self.ws.send(json.dumps(response)), self.loop)
 
                 self.conversation.client_tools.execute_tool(tool_name, parameters, send_response)
 
