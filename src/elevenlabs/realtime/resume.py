@@ -1,0 +1,265 @@
+import collections
+import random
+import typing
+
+RESUME_WINDOW_SECONDS = 600.0
+MAX_RECONNECT_ATTEMPTS = 15
+HANDSHAKE_TIMEOUT_SECONDS = 20.0
+REPLAY_PIECE_BYTES = 8192
+REPLAY_PACING_SECONDS = 0.01
+
+# How long after its audio was sent a commit can still arrive (VAD silence, decoding,
+# the server's checkpoint write). Audio sent earlier than this before the latest
+# received commit lies before that commit's end, where no resume rewinds to.
+COMMIT_LAG_SECONDS = 60.0
+MAX_BUFFERED_SECONDS = RESUME_WINDOW_SECONDS + COMMIT_LAG_SECONDS
+# A resumed socket that lasts this long counts as progress, like a new commit: the
+# next drop gets a fresh attempt budget and window.
+STABLE_SECONDS = 60.0
+
+RESUMABLE_CLOSE_CODES = frozenset({1001, 1005, 1006, 1011, 1012, 1013, 1014})
+TRANSIENT_REFUSALS = frozenset({"rate_limited", "resource_exhausted"})
+
+
+def reconnect_delay(attempt: int) -> float:
+    return min(10.0, 0.5 * 2 ** (attempt - 1)) * random.uniform(0.5, 1.0)
+
+
+def audio_layout(audio_format: str, sample_rate: int) -> typing.Tuple[int, int]:
+    """Sample rate and bytes per sample of the session timeline the server counts in."""
+    kind, _, rate = audio_format.partition("_")
+    return (int(rate) if rate.isdigit() else sample_rate), (1 if kind == "ulaw" else 2)
+
+
+class _Audio:
+    __slots__ = ("start", "data", "sent_at")
+
+    def __init__(self, start: int, data: bytes, sent_at: float):
+        self.start = start
+        self.data = data
+        self.sent_at = sent_at
+
+    @property
+    def end(self) -> int:
+        return self.start + len(self.data)
+
+
+class _Commit:
+    __slots__ = ("position",)
+
+    def __init__(self, position: int):
+        self.position = position
+
+
+COMMIT = object()
+OVERFLOW = object()
+
+
+class ReplayCursor:
+    __slots__ = ("index", "offset")
+
+    def __init__(self, index: int, offset: int):
+        self.index = index
+        self.offset = offset
+
+
+class SentAudio:
+    """
+    The session's audio as sent, positioned in bytes on the session timeline, with
+    each manual commit where it was made. Entries are addressed by a running index
+    so a replay keeps its place while live audio is appended and old audio dropped.
+    """
+
+    def __init__(self, sample_rate: int, bytes_per_sample: int):
+        self.sample_rate = sample_rate
+        self.bytes_per_sample = bytes_per_sample
+        self._entries: typing.Deque[typing.Union[_Audio, _Commit]] = collections.deque()
+        self._dropped = 0
+        self.end = 0
+
+    @property
+    def start(self) -> int:
+        for entry in self._entries:
+            if isinstance(entry, _Audio):
+                return entry.start
+        return self.end
+
+    def reset(self) -> None:
+        self._dropped += len(self._entries)
+        self._entries.clear()
+        self.end = 0
+
+    def add_audio(self, data: bytes, now: float) -> None:
+        if not data:
+            return
+        self._entries.append(_Audio(self.end, data, now))
+        self.end += len(data)
+        limit = int(MAX_BUFFERED_SECONDS * self.sample_rate) * self.bytes_per_sample
+        while self._entries and self.end - self.start > limit:
+            self._pop()
+
+    def add_commit(self) -> None:
+        self._entries.append(_Commit(self.end))
+
+    def mark(self) -> int:
+        return self._dropped + len(self._entries)
+
+    def restart_from(self, mark: int, now: float) -> None:
+        """Starts a new timeline at 0 holding only what was added after `mark`."""
+        kept = [entry for i, entry in enumerate(self._entries, self._dropped) if i >= mark]
+        self.reset()
+        for entry in kept:
+            if isinstance(entry, _Audio):
+                self.add_audio(entry.data, now)
+            else:
+                self.add_commit()
+
+    def holds(self, position: int) -> bool:
+        return self.start <= position <= self.end
+
+    def forget_before(self, position: int) -> None:
+        while self._entries:
+            head = self._entries[0]
+            if isinstance(head, _Commit):
+                if head.position > position:
+                    return
+            elif head.end > position:
+                return
+            self._pop()
+
+    def forget_sent_before(self, cutoff: float) -> None:
+        while self._entries:
+            head = self._entries[0]
+            if isinstance(head, _Audio) and head.sent_at >= cutoff:
+                return
+            self._pop()
+
+    def cursor_at(self, position: int) -> ReplayCursor:
+        for i, entry in enumerate(self._entries):
+            if isinstance(entry, _Commit):
+                if entry.position > position:
+                    return ReplayCursor(self._dropped + i, 0)
+            elif entry.end > position:
+                return ReplayCursor(self._dropped + i, max(0, position - entry.start))
+        return ReplayCursor(self._dropped + len(self._entries), 0)
+
+    def take(
+        self, cursor: ReplayCursor, limit: int, now: float
+    ) -> typing.Union[bytes, object, None]:
+        """
+        The next piece to resend from the cursor: audio, COMMIT, None once caught up, or
+        OVERFLOW when the size limit dropped audio the replay had not resent yet.
+        """
+        if cursor.index < self._dropped:
+            return OVERFLOW
+        k = cursor.index - self._dropped
+        if k >= len(self._entries):
+            return None
+        if isinstance(self._entries[k], _Commit):
+            cursor.index, cursor.offset = cursor.index + 1, 0
+            return COMMIT
+        piece = bytearray()
+        while k < len(self._entries) and len(piece) < limit:
+            entry = self._entries[k]
+            if not isinstance(entry, _Audio):
+                break
+            entry.sent_at = now
+            rest = entry.data[cursor.offset:]
+            room = limit - len(piece)
+            if len(rest) > room:
+                room -= room % self.bytes_per_sample
+                piece += rest[:room]
+                cursor.offset += room
+                break
+            piece += rest
+            k += 1
+            cursor.index, cursor.offset = cursor.index + 1, 0
+        return bytes(piece)
+
+    def _pop(self) -> None:
+        self._entries.popleft()
+        self._dropped += 1
+
+
+class SessionResume:
+    """What a connection keeps to resume its session after the socket drops."""
+
+    def __init__(
+        self,
+        connect: typing.Callable[[typing.Dict[str, str]], typing.Awaitable[typing.Any]],
+        sample_rate: int,
+        bytes_per_sample: int,
+    ):
+        self._connect = connect
+        self.audio = SentAudio(sample_rate, bytes_per_sample)
+        self.enabled = True
+        self.live = True
+        self.session_id: typing.Optional[str] = None
+        self.token: typing.Optional[str] = None
+        self.last_segment_index = -1
+        self.drop_mark = 0
+        self.streak_started: typing.Optional[float] = None
+        self.attempts = 0
+        self.resumed_at: typing.Optional[float] = None
+        self._stop_when_live = False
+
+    @property
+    def resumable(self) -> bool:
+        return self.enabled and bool(self.session_id and self.token)
+
+    def started(self, message: typing.Dict[str, typing.Any]) -> None:
+        token = message.get("resume_token")
+        if not token:
+            if self.live:
+                self.stop()
+            else:
+                self._stop_when_live = True
+            return
+        self.session_id = message.get("session_id")
+        self.token = token
+
+    def new_session(self, now: float) -> None:
+        """Keeps only the audio sent since the drop, to resend to the new session."""
+        self.session_id = None
+        self.token = None
+        self.last_segment_index = -1
+        self.audio.restart_from(self.drop_mark, now)
+
+    def go_live(self) -> None:
+        self.live = True
+        if self._stop_when_live:
+            self.stop()
+
+    def stop(self) -> None:
+        self.enabled = False
+        self.live = True
+        self._stop_when_live = False
+        self.audio.reset()
+
+    def progressed(self) -> None:
+        self.streak_started = None
+        self.attempts = 0
+
+    def is_new_commit(self, message: typing.Dict[str, typing.Any]) -> bool:
+        index = message.get("segment_index")
+        if not isinstance(index, int):
+            return True
+        if index <= self.last_segment_index:
+            return False
+        self.last_segment_index = index
+        return True
+
+    def position(self, seconds: float) -> int:
+        return int(round(seconds * self.audio.sample_rate)) * self.audio.bytes_per_sample
+
+    def connect(self) -> typing.Awaitable[typing.Any]:
+        """Asks to resume the session, or opens a new one once the session is gone."""
+        if not self.resumable:
+            return self._connect({})
+        return self._connect(
+            {
+                "xi-session-id": typing.cast(str, self.session_id),
+                "xi-resume-token": typing.cast(str, self.token),
+                "xi-resume-last-segment-index": str(self.last_segment_index),
+            }
+        )

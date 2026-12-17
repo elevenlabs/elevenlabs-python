@@ -1,9 +1,16 @@
 import asyncio
+import base64
+import binascii
 import inspect
 import json
 import subprocess
+import time
 import typing
 from enum import Enum
+
+from . import resume as _resume
+from .resume import SessionResume
+from websockets.exceptions import ConnectionClosed, InvalidStatus
 
 if typing.TYPE_CHECKING:
     from websockets.asyncio.client import ClientConnection
@@ -42,7 +49,27 @@ class RealtimeEvents(str, Enum):
     SESSION_TIME_LIMIT_EXCEEDED = "session_time_limit_exceeded"
     CHUNK_SIZE_EXCEEDED = "chunk_size_exceeded"
     INSUFFICIENT_AUDIO_ACTIVITY = "insufficient_audio_activity"
+    RECONNECTING = "reconnecting"
+    SESSION_RESUMED = "session_resumed"
+    SESSION_STATE_RESET = "session_state_reset"
 
+
+_ERROR_EVENTS = frozenset({
+    RealtimeEvents.AUTH_ERROR,
+    RealtimeEvents.QUOTA_EXCEEDED,
+    RealtimeEvents.COMMIT_THROTTLED,
+    RealtimeEvents.TRANSCRIBER_ERROR,
+    RealtimeEvents.UNACCEPTED_TERMS,
+    RealtimeEvents.UNACCEPTED_TERMS_ERROR,
+    RealtimeEvents.RATE_LIMITED,
+    RealtimeEvents.INPUT_ERROR,
+    RealtimeEvents.INVALID_REQUEST,
+    RealtimeEvents.QUEUE_OVERFLOW,
+    RealtimeEvents.RESOURCE_EXHAUSTED,
+    RealtimeEvents.SESSION_TIME_LIMIT_EXCEEDED,
+    RealtimeEvents.CHUNK_SIZE_EXCEEDED,
+    RealtimeEvents.INSUFFICIENT_AUDIO_ACTIVITY,
+})
 
 
 class RealtimeConnection:
@@ -71,12 +98,22 @@ class RealtimeConnection:
         ```
     """
 
-    def __init__(self, websocket: "ClientConnection", current_sample_rate: int, ffmpeg_process: typing.Optional[subprocess.Popen] = None):
+    def __init__(
+        self,
+        websocket: "ClientConnection",
+        current_sample_rate: int,
+        ffmpeg_process: typing.Optional[subprocess.Popen] = None,
+        session_resume: typing.Optional[SessionResume] = None,
+    ):
         self.websocket = websocket
         self.current_sample_rate = current_sample_rate
         self.ffmpeg_process = ffmpeg_process
         self._event_handlers: typing.Dict[str, typing.List[typing.Callable]] = {}
         self._message_task: typing.Optional[asyncio.Task] = None
+        self._resume = session_resume
+        self._replay_task: typing.Optional[asyncio.Task] = None
+        self._closing = False
+        self._server_error = False
 
     def on(self, event: str, callback: typing.Callable) -> None:
         """
@@ -109,50 +146,264 @@ class RealtimeConnection:
 
     async def _start_message_handler(self) -> None:
         """Start handling incoming WebSocket messages"""
+        failure: typing.Optional[Exception] = None
         try:
-            async for message in self.websocket:
-                try:
-                    data = json.loads(message)
-                    message_type = data.get("message_type")
-
-                    # Try to match message_type to a known event
-                    try:
-                        event = RealtimeEvents(message_type)
-                        self._emit(event, data)
-
-                        # The server sends "unaccepted_terms"; also emit under the
-                        # older event name so existing subscribers keep firing.
-                        if event is RealtimeEvents.UNACCEPTED_TERMS:
-                            self._emit(RealtimeEvents.UNACCEPTED_TERMS_ERROR, data)
-
-                        # Also emit generic ERROR event for specific error types
-                        error_events = {
-                            RealtimeEvents.AUTH_ERROR,
-                            RealtimeEvents.QUOTA_EXCEEDED,
-                            RealtimeEvents.COMMIT_THROTTLED,
-                            RealtimeEvents.TRANSCRIBER_ERROR,
-                            RealtimeEvents.UNACCEPTED_TERMS,
-                            RealtimeEvents.UNACCEPTED_TERMS_ERROR,
-                            RealtimeEvents.RATE_LIMITED,
-                            RealtimeEvents.INPUT_ERROR,
-                            RealtimeEvents.INVALID_REQUEST,
-                            RealtimeEvents.QUEUE_OVERFLOW,
-                            RealtimeEvents.RESOURCE_EXHAUSTED,
-                            RealtimeEvents.SESSION_TIME_LIMIT_EXCEEDED,
-                            RealtimeEvents.CHUNK_SIZE_EXCEEDED,
-                            RealtimeEvents.INSUFFICIENT_AUDIO_ACTIVITY,
-                        }
-                        if event in error_events:
-                            self._emit(RealtimeEvents.ERROR, data)
-                    except ValueError:
-                        # Unknown message type, ignore
-                        pass
-                except json.JSONDecodeError as e:
-                    self._emit(RealtimeEvents.ERROR, {"error": f"Failed to parse message: {e}"})
-        except Exception as e:
-            self._emit(RealtimeEvents.ERROR, {"error": str(e)})
+            while True:
+                failure = await self._receive(self.websocket)
+                if not await self._resume_after_drop():
+                    break
+                failure = None
         finally:
+            if failure is not None:
+                self._emit(RealtimeEvents.ERROR, {"error": str(failure)})
             self._emit_close()
+
+    async def _receive(self, websocket: "ClientConnection") -> typing.Optional[Exception]:
+        try:
+            async for message in websocket:
+                self._handle_message(message)
+        except Exception as e:
+            return e
+        return None
+
+    def _handle_message(self, message: typing.Union[str, bytes]) -> None:
+        try:
+            data = json.loads(message)
+        except json.JSONDecodeError as e:
+            self._emit(RealtimeEvents.ERROR, {"error": f"Failed to parse message: {e}"})
+            return
+        message_type = data.get("message_type")
+        is_error = "error" in data
+        try:
+            event = RealtimeEvents(message_type)
+        except ValueError:
+            self._server_error = is_error
+            return
+        self._server_error = is_error or event in _ERROR_EVENTS or event is RealtimeEvents.ERROR
+
+        resume = self._resume
+        if resume is not None and resume.enabled:
+            if event is RealtimeEvents.SESSION_STARTED:
+                resume.started(data)
+            elif event is RealtimeEvents.COMMITTED_TRANSCRIPT:
+                if not resume.is_new_commit(data):
+                    return
+                resume.progressed()
+                if resume.live:
+                    resume.audio.forget_sent_before(time.monotonic() - _resume.COMMIT_LAG_SECONDS)
+
+        self._emit(event, data)
+
+        # The server sends "unaccepted_terms"; also emit under the
+        # older event name so existing subscribers keep firing.
+        if event is RealtimeEvents.UNACCEPTED_TERMS:
+            self._emit(RealtimeEvents.UNACCEPTED_TERMS_ERROR, data)
+
+        if event in _ERROR_EVENTS:
+            self._emit(RealtimeEvents.ERROR, data)
+
+    async def _resume_after_drop(self) -> bool:
+        """
+        Reconnects a session the server can resume after its socket dropped. False when
+        the close is final: asked for, after a server error, or once resuming gives up.
+        """
+        resume = self._resume
+        if resume is None or not resume.enabled:
+            return False
+        close_info = self._close_info(self.websocket)
+        if (
+            not resume.resumable
+            or self._closing
+            or self._server_error
+            or close_info["code"] not in _resume.RESUMABLE_CLOSE_CODES
+            # The server names a reason whenever it ends a session on purpose; a
+            # connection that just dropped has none.
+            or close_info["reason"]
+        ):
+            resume.stop()
+            return False
+
+        if resume.live:
+            resume.drop_mark = resume.audio.mark()
+        resume.live = False
+        await self._cancel_replay()
+        loop = asyncio.get_running_loop()
+        now = loop.time()
+        if resume.resumed_at is not None and now - resume.resumed_at >= _resume.STABLE_SECONDS:
+            resume.progressed()
+        if resume.streak_started is None:
+            resume.streak_started = now
+        deadline = resume.streak_started + _resume.RESUME_WINDOW_SECONDS
+        while resume.attempts < _resume.MAX_RECONNECT_ATTEMPTS and not self._closing:
+            resume.attempts += 1
+            delay = _resume.reconnect_delay(resume.attempts)
+            if loop.time() + delay >= deadline:
+                break
+            self._emit(
+                RealtimeEvents.RECONNECTING,
+                {
+                    "session_id": resume.session_id,
+                    "attempt": resume.attempts,
+                    "delay_seconds": round(delay, 3),
+                    **close_info,
+                },
+            )
+            await asyncio.sleep(delay)
+            if self._closing:
+                break
+            outcome = await self._attempt_resume(resume)
+            if outcome is None:
+                continue
+            if outcome and self._closing:
+                await self._cancel_replay()
+                await self._discard(self.websocket)
+            elif outcome:
+                resume.resumed_at = loop.time()
+                return True
+            break
+        resume.stop()
+        return False
+
+    async def _attempt_resume(self, resume: SessionResume) -> typing.Optional[bool]:
+        """True once the session continues on a new socket, False if it cannot, None to retry."""
+        try:
+            websocket = await resume.connect()
+        except InvalidStatus as e:
+            status = e.response.status_code
+            return False if 400 <= status < 500 and status not in (408, 429) else None
+        except Exception:
+            return None
+        try:
+            raw = await asyncio.wait_for(websocket.recv(), _resume.HANDSHAKE_TIMEOUT_SECONDS)
+            data = json.loads(raw)
+            if not isinstance(data, dict):
+                raise ValueError("unexpected handshake message")
+        except asyncio.CancelledError:
+            await self._discard(websocket)
+            raise
+        except Exception:
+            await self._discard(websocket)
+            return None
+
+        message_type = data.get("message_type")
+        if message_type == RealtimeEvents.SESSION_RESUMED.value:
+            return await self._continue_session(resume, websocket, data)
+        if message_type in (
+            RealtimeEvents.SESSION_STATE_RESET.value,
+            RealtimeEvents.SESSION_STARTED.value,
+        ):
+            self.websocket = websocket
+            previous_session_id = resume.session_id
+            if previous_session_id is not None:
+                resume.new_session(time.monotonic())
+                if message_type == RealtimeEvents.SESSION_STARTED.value:
+                    self._emit_reset(previous_session_id, "not_resumed")
+            self._handle_message(raw)
+            self._replay_task = asyncio.create_task(
+                self._replay(resume, websocket, resume.audio.cursor_at(0))
+            )
+            return True
+        await self._discard(websocket)
+        if message_type in _resume.TRANSIENT_REFUSALS:
+            return None
+        self._handle_message(raw)
+        return False
+
+    async def _continue_session(
+        self, resume: SessionResume, websocket: "ClientConnection", data: typing.Dict[str, typing.Any]
+    ) -> typing.Optional[bool]:
+        try:
+            position = resume.position(float(data["audio_position_seconds"]))
+        except (KeyError, TypeError, ValueError):
+            position = -1
+        if not resume.audio.holds(position):
+            await self._discard(websocket)
+            self._deliver_missed_commit(resume, data)
+            previous_session_id = resume.session_id
+            resume.new_session(time.monotonic())
+            self._emit_reset(previous_session_id, "audio_unavailable")
+            return await self._attempt_resume(resume)
+        self.websocket = websocket
+        self._server_error = False
+        resume.token = data.get("resume_token") or resume.token
+        resume.audio.forget_before(position)
+        cursor = resume.audio.cursor_at(position)
+        self._emit(RealtimeEvents.SESSION_RESUMED, data)
+        self._deliver_missed_commit(resume, data)
+        self._replay_task = asyncio.create_task(self._replay(resume, websocket, cursor))
+        return True
+
+    def _deliver_missed_commit(self, resume: SessionResume, data: typing.Dict[str, typing.Any]) -> None:
+        last = data.get("last_committed_transcript")
+        if isinstance(last, dict) and resume.is_new_commit(last):
+            self._emit(
+                RealtimeEvents.COMMITTED_TRANSCRIPT,
+                {"message_type": RealtimeEvents.COMMITTED_TRANSCRIPT.value, **last},
+            )
+
+    def _emit_reset(self, previous_session_id: typing.Optional[str], reason: str) -> None:
+        self._emit(
+            RealtimeEvents.SESSION_STATE_RESET,
+            {
+                "message_type": RealtimeEvents.SESSION_STATE_RESET.value,
+                "previous_session_id": previous_session_id,
+                "reason": reason,
+            },
+        )
+
+    async def _replay(
+        self, resume: SessionResume, websocket: "ClientConnection", cursor: _resume.ReplayCursor
+    ) -> None:
+        """Resends the audio and commits after the resume position, then goes live."""
+        try:
+            while True:
+                piece = resume.audio.take(cursor, _resume.REPLAY_PIECE_BYTES, time.monotonic())
+                if piece is None:
+                    resume.go_live()
+                    return
+                if piece is _resume.OVERFLOW:
+                    resume.stop()
+                    self._emit(
+                        RealtimeEvents.ERROR,
+                        {"error": "More audio was sent while reconnecting than can be kept to resume the session"},
+                    )
+                    await self._discard(websocket)
+                    return
+                if piece is _resume.COMMIT:
+                    message = self._commit_message()
+                else:
+                    message = self._audio_message(
+                        base64.b64encode(typing.cast(bytes, piece)).decode("ascii")
+                    )
+                await websocket.send(json.dumps(message))
+                await asyncio.sleep(_resume.REPLAY_PACING_SECONDS)
+        except ConnectionClosed:
+            pass
+
+    async def _cancel_replay(self) -> None:
+        task, self._replay_task = self._replay_task, None
+        if task and not task.done():
+            task.cancel()
+            await asyncio.wait({task})
+
+    @staticmethod
+    async def _discard(websocket: "ClientConnection") -> None:
+        try:
+            await websocket.close()
+        except Exception:
+            pass
+
+    @staticmethod
+    def _close_info(websocket: "ClientConnection") -> typing.Dict[str, typing.Any]:
+        # websockets 13.x and 14.x asyncio Connection has no close_code/close_reason;
+        # those live on its sans-I/O protocol (15+ also exposes them on the
+        # connection by delegating to the protocol).
+        protocol = getattr(websocket, "protocol", None)
+        source = protocol if hasattr(protocol, "close_code") else websocket
+        return {
+            "code": getattr(source, "close_code", None),
+            "reason": getattr(source, "close_reason", None),
+        }
 
     def _emit_close(self) -> None:
         """Emit the CLOSE event with the WebSocket close code and reason.
@@ -162,15 +413,7 @@ class RealtimeConnection:
         completed a close handshake). Zero-argument handlers registered
         before close metadata existed keep being called with no arguments.
         """
-        # websockets 13.x and 14.x asyncio Connection has no close_code/close_reason;
-        # those live on its sans-I/O protocol (15+ also exposes them on the
-        # connection by delegating to the protocol).
-        protocol = getattr(self.websocket, "protocol", None)
-        source = protocol if hasattr(protocol, "close_code") else self.websocket
-        close_info = {
-            "code": getattr(source, "close_code", None),
-            "reason": getattr(source, "close_reason", None),
-        }
+        close_info = self._close_info(self.websocket)
         for handler in self._event_handlers.get(RealtimeEvents.CLOSE, []):
             try:
                 try:
@@ -214,15 +457,17 @@ class RealtimeConnection:
         if not self.websocket:
             raise RuntimeError("WebSocket is not connected")
 
-        message = {
-            "message_type": "input_audio_chunk",
-            "audio_base_64": data.get("audio_base_64", ""),
-            "commit": False,
-            "sample_rate": self.current_sample_rate,
-            "previous_text": data.get("previous_text"),
-        }
-
-        await self.websocket.send(json.dumps(message))
+        audio_base_64 = data.get("audio_base_64", "")
+        message = self._audio_message(audio_base_64, data.get("previous_text"))
+        resume = self._resume
+        if resume is None or not resume.enabled:
+            await self.websocket.send(json.dumps(message))
+            return
+        try:
+            resume.audio.add_audio(base64.b64decode(audio_base_64), time.monotonic())
+        except (binascii.Error, TypeError, ValueError):
+            pass
+        await self._send_live(resume, message)
 
     async def commit(self) -> None:
         """
@@ -249,14 +494,42 @@ class RealtimeConnection:
         if not self.websocket:
             raise RuntimeError("WebSocket is not connected")
 
-        message = {
+        message = self._commit_message()
+        resume = self._resume
+        if resume is None or not resume.enabled:
+            await self.websocket.send(json.dumps(message))
+            return
+        resume.audio.add_commit()
+        await self._send_live(resume, message)
+
+    async def _send_live(self, resume: SessionResume, message: typing.Dict[str, typing.Any]) -> None:
+        """Sends now, or leaves the message buffered for the replay after a reconnect."""
+        if not resume.live:
+            return
+        try:
+            await self.websocket.send(json.dumps(message))
+        except ConnectionClosed:
+            if not resume.resumable or self._closing:
+                raise
+
+    def _audio_message(
+        self, audio_base_64: str, previous_text: typing.Optional[str] = None
+    ) -> typing.Dict[str, typing.Any]:
+        return {
+            "message_type": "input_audio_chunk",
+            "audio_base_64": audio_base_64,
+            "commit": False,
+            "sample_rate": self.current_sample_rate,
+            "previous_text": previous_text,
+        }
+
+    def _commit_message(self) -> typing.Dict[str, typing.Any]:
+        return {
             "message_type": "input_audio_chunk",
             "audio_base_64": "",
             "commit": True,
             "sample_rate": self.current_sample_rate,
         }
-
-        await self.websocket.send(json.dumps(message))
 
     async def close(self) -> None:
         """
@@ -275,7 +548,9 @@ class RealtimeConnection:
             ))
             ```
         """
+        self._closing = True
         await self._cleanup()
+        await self._cancel_replay()
         if self.websocket:
             await self.websocket.close(1000, "User ended conversation")
         if self._message_task and not self._message_task.done():
