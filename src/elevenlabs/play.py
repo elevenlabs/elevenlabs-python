@@ -91,15 +91,15 @@ def stream(audio_stream: Iterator[bytes]) -> bytes:
         stderr=subprocess.DEVNULL,
     )
 
-    audio = b""
+    audio = bytearray()
 
     for chunk in audio_stream:
         if chunk is not None:
             mpv_process.stdin.write(chunk)  # type: ignore
             mpv_process.stdin.flush()  # type: ignore
-            audio += chunk
+            audio.extend(chunk)
     if mpv_process.stdin:
         mpv_process.stdin.close()
     mpv_process.wait()
 
-    return audio
+    return bytes(audio)
