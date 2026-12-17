@@ -7,6 +7,7 @@ import typing
 from ...core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ...core.request_options import RequestOptions
 from ...types.conv_ai_secret_locator import ConvAiSecretLocator
+from ...types.large_result_handling import LargeResultHandling
 from ...types.mcp_approval_policy import McpApprovalPolicy
 from ...types.mcp_server_config_input import McpServerConfigInput
 from ...types.mcp_server_response_model import McpServerResponseModel
@@ -194,6 +195,7 @@ class McpServersClient:
         tool_call_sound: typing.Optional[ToolCallSoundType] = OMIT,
         tool_call_sound_behavior: typing.Optional[ToolCallSoundBehavior] = OMIT,
         execution_mode: typing.Optional[ToolExecutionMode] = OMIT,
+        large_result_handling: typing.Optional[LargeResultHandling] = OMIT,
         response_timeout_secs: typing.Optional[int] = OMIT,
         request_headers: typing.Optional[
             typing.Dict[str, typing.Optional[McpServerConfigUpdateRequestModelRequestHeadersValue]]
@@ -237,6 +239,9 @@ class McpServersClient:
 
         execution_mode : typing.Optional[ToolExecutionMode]
             If set, overrides the server's execution_mode setting for this tool
+
+        large_result_handling : typing.Optional[LargeResultHandling]
+            If set, changes how the agent receives large results from the tools of this MCP server.
 
         response_timeout_secs : typing.Optional[int]
             The maximum time in seconds to wait for each MCP tool call to complete.
@@ -285,6 +290,7 @@ class McpServersClient:
             tool_call_sound=tool_call_sound,
             tool_call_sound_behavior=tool_call_sound_behavior,
             execution_mode=execution_mode,
+            large_result_handling=large_result_handling,
             response_timeout_secs=response_timeout_secs,
             request_headers=request_headers,
             request_meta=request_meta,
@@ -520,6 +526,7 @@ class AsyncMcpServersClient:
         tool_call_sound: typing.Optional[ToolCallSoundType] = OMIT,
         tool_call_sound_behavior: typing.Optional[ToolCallSoundBehavior] = OMIT,
         execution_mode: typing.Optional[ToolExecutionMode] = OMIT,
+        large_result_handling: typing.Optional[LargeResultHandling] = OMIT,
         response_timeout_secs: typing.Optional[int] = OMIT,
         request_headers: typing.Optional[
             typing.Dict[str, typing.Optional[McpServerConfigUpdateRequestModelRequestHeadersValue]]
@@ -563,6 +570,9 @@ class AsyncMcpServersClient:
 
         execution_mode : typing.Optional[ToolExecutionMode]
             If set, overrides the server's execution_mode setting for this tool
+
+        large_result_handling : typing.Optional[LargeResultHandling]
+            If set, changes how the agent receives large results from the tools of this MCP server.
 
         response_timeout_secs : typing.Optional[int]
             The maximum time in seconds to wait for each MCP tool call to complete.
@@ -619,6 +629,7 @@ class AsyncMcpServersClient:
             tool_call_sound=tool_call_sound,
             tool_call_sound_behavior=tool_call_sound_behavior,
             execution_mode=execution_mode,
+            large_result_handling=large_result_handling,
             response_timeout_secs=response_timeout_secs,
             request_headers=request_headers,
             request_meta=request_meta,
