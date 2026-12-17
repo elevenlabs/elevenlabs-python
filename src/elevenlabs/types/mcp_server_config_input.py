@@ -5,6 +5,7 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.unchecked_base_model import UncheckedBaseModel
+from .large_result_handling import LargeResultHandling
 from .mcp_approval_policy import McpApprovalPolicy
 from .mcp_server_config_input_auth_connection import McpServerConfigInputAuthConnection
 from .mcp_server_config_input_request_headers_value import McpServerConfigInputRequestHeadersValue
@@ -95,6 +96,11 @@ class McpServerConfigInput(UncheckedBaseModel):
     execution_mode: typing.Optional[ToolExecutionMode] = pydantic.Field(default=None)
     """
     Determines when and how all tools from this MCP server execute: 'immediate' executes the tool right away when requested by the LLM, 'post_tool_speech' waits for the agent to finish speaking before executing, 'async' runs the tool in the background without blocking - best for long-running operations.
+    """
+
+    large_result_handling: typing.Optional[LargeResultHandling] = pydantic.Field(default=None)
+    """
+    How the agent receives a result too large to keep in the conversation. With enabled true, the agent sees a preview and reads the parts it needs; with enabled false, it always gets the whole result. A new server that leaves this out gets enabled true. Applies to every tool from this MCP server unless overridden per tool.
     """
 
     response_timeout_secs: typing.Optional[int] = pydantic.Field(default=None)

@@ -8,6 +8,7 @@ import pydantic
 import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.unchecked_base_model import UncheckedBaseModel, UnionMetadata
+from .end_procedure_completion_behavior import EndProcedureCompletionBehavior
 from .end_procedure_tool_error_status import EndProcedureToolErrorStatus
 from .knowledge_base_rag_chunk_model import KnowledgeBaseRagChunkModel
 from .knowledge_base_rag_tool_status import KnowledgeBaseRagToolStatus
@@ -69,6 +70,7 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelInputResult_EndPro
     status: typing.Optional[typing.Literal["success"]] = None
     procedure_id: str
     procedure_name: str
+    completion_behavior: typing.Optional[EndProcedureCompletionBehavior] = None
     message: typing.Optional[str] = None
 
     if IS_PYDANTIC_V2:

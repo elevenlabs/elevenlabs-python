@@ -9,6 +9,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, update_forward_refs
 from ..core.unchecked_base_model import UncheckedBaseModel
 from .dynamic_variable_assignment import DynamicVariableAssignment
 from .integration_type import IntegrationType
+from .large_result_handling import LargeResultHandling
 from .mcp_approval_policy import McpApprovalPolicy
 from .mcp_tool_config_output_input_overrides_value import McpToolConfigOutputInputOverridesValue
 from .pre_tool_speech_mode import PreToolSpeechMode
@@ -73,6 +74,11 @@ class McpToolConfigOutput(UncheckedBaseModel):
     tool_error_handling_mode: typing.Optional[ToolErrorHandlingMode] = pydantic.Field(default=None)
     """
     Controls how tool errors are processed before being shared with the agent. 'auto' determines handling based on tool type (summarized for native integrations, hide for others), 'summarized' sends an LLM-generated summary, 'passthrough' sends the raw error, 'hide' does not share the error with the agent.
+    """
+
+    large_result_handling: typing.Optional[LargeResultHandling] = pydantic.Field(default=None)
+    """
+    How the agent receives a result too large to keep in the conversation. With enabled true, the agent sees a preview of a large result and reads the parts it needs; webhook and API integration tools then accept responses up to 2 MiB when the conversation has read_tool_result. With enabled false, the agent always gets the whole result, and webhook and API integration responses over 256 KiB fail. When omitted or null, a new tool gets enabled true and an update keeps the stored value. A tool returned with null behaves as enabled false.
     """
 
     integration_type: IntegrationType = pydantic.Field()

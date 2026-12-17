@@ -6,6 +6,7 @@ import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.unchecked_base_model import UncheckedBaseModel
 from .dynamic_variable_assignment import DynamicVariableAssignment
+from .large_result_handling import LargeResultHandling
 from .mcp_tool_config_override_output_input_overrides_value import McpToolConfigOverrideOutputInputOverridesValue
 from .mcp_tool_config_override_output_tool_call_sound import McpToolConfigOverrideOutputToolCallSound
 from .pre_tool_speech_mode import PreToolSpeechMode
@@ -54,6 +55,11 @@ class McpToolConfigOverrideOutput(UncheckedBaseModel):
     execution_mode: typing.Optional[ToolExecutionMode] = pydantic.Field(default=None)
     """
     If set, overrides the server's execution_mode setting for this tool
+    """
+
+    large_result_handling: typing.Optional[LargeResultHandling] = pydantic.Field(default=None)
+    """
+    If set, replaces the server's whole large_result_handling setting for this tool.
     """
 
     response_timeout_secs: typing.Optional[int] = pydantic.Field(default=None)

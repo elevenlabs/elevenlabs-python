@@ -234,10 +234,15 @@ class RawTranscriptClient:
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
     def regenerate(
-        self, project_id: str, language_id: str, *, request_options: typing.Optional[RequestOptions] = None
+        self,
+        project_id: str,
+        language_id: str,
+        *,
+        segment_ids: typing.Optional[typing.Sequence[str]] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[DubbingRegenerateResponse]:
         """
-        Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions (charged like a generation, less the free-regeneration allowance). Accepted asynchronously: the target returns to `processing` and sends a `dubbing_language_completed` event to the project's `webhook_ids` when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply — nothing is dispatched and nothing is charged.
+        Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions plus any segments named in `segment_ids` (charged like a generation, less the free-regeneration allowance). Name unedited segments in `segment_ids` to get a fresh take of them. Accepted asynchronously: the target returns to `processing` and sends a `dubbing_language_completed` event to the project's `webhook_ids` when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply and no `segment_ids` are given — nothing is dispatched and nothing is charged.
 
         Parameters
         ----------
@@ -246,6 +251,9 @@ class RawTranscriptClient:
 
         language_id : str
             Identifier of the language target.
+
+        segment_ids : typing.Optional[typing.Sequence[str]]
+            Segments to re-dub even though they have not been edited, for a fresh take. Billed like edited segments. Edited segments are re-dubbed either way.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -258,7 +266,9 @@ class RawTranscriptClient:
         _response = self._client_wrapper.httpx_client.request(
             f"v1/dubbing/project/{jsonable_encoder(project_id)}/language/{jsonable_encoder(language_id)}/transcript/regenerate",
             method="POST",
-            json={},
+            json={
+                "segment_ids": segment_ids,
+            },
             headers={
                 "content-type": "application/json",
             },
@@ -507,10 +517,15 @@ class AsyncRawTranscriptClient:
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
     async def regenerate(
-        self, project_id: str, language_id: str, *, request_options: typing.Optional[RequestOptions] = None
+        self,
+        project_id: str,
+        language_id: str,
+        *,
+        segment_ids: typing.Optional[typing.Sequence[str]] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[DubbingRegenerateResponse]:
         """
-        Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions (charged like a generation, less the free-regeneration allowance). Accepted asynchronously: the target returns to `processing` and sends a `dubbing_language_completed` event to the project's `webhook_ids` when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply — nothing is dispatched and nothing is charged.
+        Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions plus any segments named in `segment_ids` (charged like a generation, less the free-regeneration allowance). Name unedited segments in `segment_ids` to get a fresh take of them. Accepted asynchronously: the target returns to `processing` and sends a `dubbing_language_completed` event to the project's `webhook_ids` when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply and no `segment_ids` are given — nothing is dispatched and nothing is charged.
 
         Parameters
         ----------
@@ -519,6 +534,9 @@ class AsyncRawTranscriptClient:
 
         language_id : str
             Identifier of the language target.
+
+        segment_ids : typing.Optional[typing.Sequence[str]]
+            Segments to re-dub even though they have not been edited, for a fresh take. Billed like edited segments. Edited segments are re-dubbed either way.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -531,7 +549,9 @@ class AsyncRawTranscriptClient:
         _response = await self._client_wrapper.httpx_client.request(
             f"v1/dubbing/project/{jsonable_encoder(project_id)}/language/{jsonable_encoder(language_id)}/transcript/regenerate",
             method="POST",
-            json={},
+            json={
+                "segment_ids": segment_ids,
+            },
             headers={
                 "content-type": "application/json",
             },

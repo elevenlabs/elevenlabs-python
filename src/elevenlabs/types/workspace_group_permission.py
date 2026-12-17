@@ -39,6 +39,7 @@ WorkspaceGroupPermission = typing.Union[
         "group_members_manage",
         "workspace_members_invite",
         "workspace_members_remove",
+        "workspace_members_update",
         "terms_of_service_accept",
         "audit_log_read",
         "conversation_privacy_manage",

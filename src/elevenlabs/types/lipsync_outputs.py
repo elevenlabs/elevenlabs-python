@@ -7,16 +7,15 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.unchecked_base_model import UncheckedBaseModel
 
 
-class ListGroupSessionsParams(UncheckedBaseModel):
+class LipsyncOutputs(UncheckedBaseModel):
     """
-    List scheduled group sessions for a group service in a date range.
-
-    Group services are scheduled in advance (e.g. yoga classes, workshops) and
-    callers register against an existing session. Use this for group services;
-    use ``check_service_availability`` for appointment / rental services.
+    Signed, time-limited download URLs for a lipsync job's outputs.
     """
 
-    smb_tool_type: typing.Optional[typing.Literal["list_group_sessions"]] = None
+    synced_video: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Signed URL for the lipsynced video, in MP4. The link is valid for at least one hour after it is issued; re-read the job for a fresh one.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
