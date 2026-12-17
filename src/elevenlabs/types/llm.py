@@ -78,6 +78,7 @@ Llm = typing.Union[
         "glm-52",
         "deepseek-v41-flash",
         "deepseek-v41-flash-1214",
+        "qwen4-35b-a3b",
         "nemotron-35-super-vl-nvfp4",
         "gemini-2.5-flash-preview-09-2025",
         "gemini-2.5-flash-lite-preview-09-2025",

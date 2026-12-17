@@ -5,12 +5,14 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.unchecked_base_model import UncheckedBaseModel
+from .end_procedure_completion_behavior import EndProcedureCompletionBehavior
 
 
 class EndProcedureToolResultSuccessModel(UncheckedBaseModel):
     status: typing.Optional[typing.Literal["success"]] = None
     procedure_id: str
     procedure_name: str
+    completion_behavior: typing.Optional[EndProcedureCompletionBehavior] = None
     message: typing.Optional[str] = None
 
     if IS_PYDANTIC_V2:

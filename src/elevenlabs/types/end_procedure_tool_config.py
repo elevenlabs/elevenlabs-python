@@ -5,11 +5,13 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.unchecked_base_model import UncheckedBaseModel
+from .end_procedure_completion_behavior import EndProcedureCompletionBehavior
 from .end_procedure_tool_config_procedures_value import EndProcedureToolConfigProceduresValue
 
 
 class EndProcedureToolConfig(UncheckedBaseModel):
     procedures: typing.Optional[typing.Dict[str, EndProcedureToolConfigProceduresValue]] = None
+    completion_behavior: typing.Optional[EndProcedureCompletionBehavior] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

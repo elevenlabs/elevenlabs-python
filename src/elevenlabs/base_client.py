@@ -24,6 +24,7 @@ if typing.TYPE_CHECKING:
     from .flows.client import AsyncFlowsClient, FlowsClient
     from .forced_alignment.client import AsyncForcedAlignmentClient, ForcedAlignmentClient
     from .history.client import AsyncHistoryClient, HistoryClient
+    from .lipsync.client import AsyncLipsyncClient, LipsyncClient
     from .models.client import AsyncModelsClient, ModelsClient
     from .music.client import AsyncMusicClient, MusicClient
     from .productions.client import AsyncProductionsClient, ProductionsClient
@@ -131,6 +132,7 @@ class BaseElevenLabs:
         self._voices: typing.Optional[VoicesClient] = None
         self._studio: typing.Optional[StudioClient] = None
         self._audio_native: typing.Optional[AudioNativeClient] = None
+        self._lipsync: typing.Optional[LipsyncClient] = None
         self._dubbing: typing.Optional[DubbingClient] = None
         self._models: typing.Optional[ModelsClient] = None
         self._content_provenance: typing.Optional[ContentProvenanceClient] = None
@@ -257,6 +259,14 @@ class BaseElevenLabs:
 
             self._audio_native = AudioNativeClient(client_wrapper=self._client_wrapper)
         return self._audio_native
+
+    @property
+    def lipsync(self):
+        if self._lipsync is None:
+            from .lipsync.client import LipsyncClient  # noqa: E402
+
+            self._lipsync = LipsyncClient(client_wrapper=self._client_wrapper)
+        return self._lipsync
 
     @property
     def dubbing(self):
@@ -518,6 +528,7 @@ class AsyncBaseElevenLabs:
         self._voices: typing.Optional[AsyncVoicesClient] = None
         self._studio: typing.Optional[AsyncStudioClient] = None
         self._audio_native: typing.Optional[AsyncAudioNativeClient] = None
+        self._lipsync: typing.Optional[AsyncLipsyncClient] = None
         self._dubbing: typing.Optional[AsyncDubbingClient] = None
         self._models: typing.Optional[AsyncModelsClient] = None
         self._content_provenance: typing.Optional[AsyncContentProvenanceClient] = None
@@ -644,6 +655,14 @@ class AsyncBaseElevenLabs:
 
             self._audio_native = AsyncAudioNativeClient(client_wrapper=self._client_wrapper)
         return self._audio_native
+
+    @property
+    def lipsync(self):
+        if self._lipsync is None:
+            from .lipsync.client import AsyncLipsyncClient  # noqa: E402
+
+            self._lipsync = AsyncLipsyncClient(client_wrapper=self._client_wrapper)
+        return self._lipsync
 
     @property
     def dubbing(self):

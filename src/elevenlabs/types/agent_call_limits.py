@@ -15,7 +15,7 @@ class AgentCallLimits(UncheckedBaseModel):
 
     daily_limit: typing.Optional[int] = pydantic.Field(default=None)
     """
-    The maximum number of conversations per day
+    The maximum number of conversations per day. -1 indicates that there is no maximum
     """
 
     bursting_enabled: typing.Optional[bool] = pydantic.Field(default=None)

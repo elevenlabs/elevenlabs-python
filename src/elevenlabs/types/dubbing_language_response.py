@@ -41,7 +41,7 @@ class DubbingLanguageResponse(UncheckedBaseModel):
 
     voice_settings: typing.Optional[DubbingVoiceSettings] = pydantic.Field(default=None)
     """
-    Voice settings applied to every speaker in this language, or null if the defaults apply.
+    Voice settings applied to every speaker in this language. Null on V1 models when none were set, where the strength is chosen per language pair.
     """
 
     outputs: typing.Optional[DubbingLanguageOutputs] = pydantic.Field(default=None)

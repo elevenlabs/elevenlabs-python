@@ -9,6 +9,12 @@ from .unit_test_tool_call_parameter import UnitTestToolCallParameter
 
 
 class ToolResponseMockConfigInput(UncheckedBaseModel):
+    """
+    For the escalate system tool in a simulation, `is_error` picks the outcome
+    (false: handed over, true: failed) and `mock_result` is ignored. An exact
+    condition on `escalation_rule` limits the mock to that rule.
+    """
+
     parameter_conditions: typing.Optional[typing.List[UnitTestToolCallParameter]] = pydantic.Field(default=None)
     """
     If the list is empty, the mock will always activate.

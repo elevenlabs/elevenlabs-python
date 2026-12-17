@@ -3185,7 +3185,7 @@ client.text_to_voice.create_previews(
 <dl>
 <dd>
 
-**loudness:** `typing.Optional[float]` — Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS.
+**loudness:** `typing.Optional[float]` — Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS. Not supported with eleven_ttv_v4; describe the loudness in the voice description instead, such as 'a soft, whispery voice'.
     
 </dd>
 </dl>
@@ -3209,7 +3209,7 @@ client.text_to_voice.create_previews(
 <dl>
 <dd>
 
-**guidance_scale:** `typing.Optional[float]` — Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale.
+**guidance_scale:** `typing.Optional[float]` — Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale. With eleven_ttv_v4, values are limited to 2.5 to 7.5, and remixes don't use it.
     
 </dd>
 </dl>
@@ -3436,7 +3436,7 @@ client.text_to_voice.design(
 <dl>
 <dd>
 
-**loudness:** `typing.Optional[float]` — Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS.
+**loudness:** `typing.Optional[float]` — Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS. Not supported with eleven_ttv_v4; describe the loudness in the voice description instead, such as 'a soft, whispery voice'.
     
 </dd>
 </dl>
@@ -3452,7 +3452,7 @@ client.text_to_voice.design(
 <dl>
 <dd>
 
-**guidance_scale:** `typing.Optional[float]` — Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale.
+**guidance_scale:** `typing.Optional[float]` — Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale. With eleven_ttv_v4, values are limited to 2.5 to 7.5, and remixes don't use it.
     
 </dd>
 </dl>
@@ -3500,7 +3500,7 @@ client.text_to_voice.design(
 <dl>
 <dd>
 
-**reference_audio_base_64:** `typing.Optional[str]` — Reference audio to use for the voice generation. The audio should be base64 encoded. Only supported when using the  eleven_ttv_v3 model.
+**reference_audio_base_64:** `typing.Optional[str]` — Reference audio to use for the voice generation. The audio should be base64 encoded. Not supported with eleven_multilingual_ttv_v2.
     
 </dd>
 </dl>
@@ -3508,7 +3508,7 @@ client.text_to_voice.design(
 <dl>
 <dd>
 
-**prompt_strength:** `typing.Optional[float]` — Controls the balance of prompt versus reference audio when generating voice samples. 0 means almost no prompt influence, 1 means almost no reference audio influence. Only supported when using the eleven_ttv_v3 model.
+**prompt_strength:** `typing.Optional[float]` — How strongly the prompt edits the voice, from 0 (subtle) to 1 (full edit). Higher values follow the prompt more closely but can sound less like the original voice. Defaults to 0.6 with eleven_ttv_v4.
     
 </dd>
 </dl>
@@ -3590,7 +3590,7 @@ client.text_to_voice.remix(
 <dl>
 <dd>
 
-**voice_description:** `str` — Description of the changes to make to the voice.
+**voice_description:** `str` — The change to make to the voice, such as 'Make this sound older.'
     
 </dd>
 </dl>
@@ -3622,7 +3622,7 @@ client.text_to_voice.remix(
 <dl>
 <dd>
 
-**loudness:** `typing.Optional[float]` — Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS.
+**loudness:** `typing.Optional[float]` — Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS. Not supported with eleven_ttv_v4; describe the loudness in the voice description instead, such as 'a soft, whispery voice'.
     
 </dd>
 </dl>
@@ -3638,7 +3638,7 @@ client.text_to_voice.remix(
 <dl>
 <dd>
 
-**guidance_scale:** `typing.Optional[float]` — Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale.
+**guidance_scale:** `typing.Optional[float]` — Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale. With eleven_ttv_v4, values are limited to 2.5 to 7.5, and remixes don't use it.
     
 </dd>
 </dl>
@@ -3670,7 +3670,7 @@ client.text_to_voice.remix(
 <dl>
 <dd>
 
-**prompt_strength:** `typing.Optional[float]` — Controls the balance of prompt versus reference audio when generating voice samples. 0 means almost no prompt influence, 1 means almost no reference audio influence. Only supported when using the eleven_ttv_v3 model.
+**prompt_strength:** `typing.Optional[float]` — How strongly the prompt edits the voice, from 0 (subtle) to 1 (full edit). Higher values follow the prompt more closely but can sound less like the original voice. Defaults to 0.6 with eleven_ttv_v4.
     
 </dd>
 </dl>
@@ -5624,6 +5624,268 @@ client.audio_native.update_content_from_url(
 <dd>
 
 **title:** `typing.Optional[str]` — Title used in the player and inserted at the top of the uploaded article. If not provided, the default title set in the Player settings is used.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Lipsync
+<details><summary><code>client.lipsync.<a href="src/elevenlabs/lipsync/client.py">create</a>(...) -> LipsyncResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a lipsync job, which re-renders the speakers' lip movements in a video to match an audio track: the video's own audio, or separately supplied audio (`audio_file` or `audio_url`) that replaces it.
+
+Returns as soon as the job exists, before the media has been fetched. The job starts `processing`; fetch it until it is `completed`, when `outputs.synced_video` holds the lipsynced video, or `failed`.
+
+The video can be at most 60 minutes long. The lipsynced video keeps the source's resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs processing at once, or 5 on an enterprise plan.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.lipsync.create(
+    video_file="example_video_file",
+    audio_file="example_audio_file",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**video_file:** `typing.Optional[core.File]` — The video to lipsync, of at most 3 GiB and 60 minutes. Provide this or `video_url`, not both.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**video_url:** `typing.Optional[str]` — Public HTTP(S) URL the video is fetched from server-side, subject to the same limits as `video_file`. Provide this or `video_file`, not both.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**audio_file:** `typing.Optional[core.File]` — Optional audio to lipsync the video to, replacing its own audio track: an audio file, or a video file whose audio track is used, of at most 3 GiB. It must not be longer than the video. Provide at most one of this or `audio_url`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**audio_url:** `typing.Optional[str]` — Public HTTP(S) URL of optional audio to lipsync the video to, fetched server-side, subject to the same limits as `audio_file`. Provide at most one of this or `audio_file`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**model_id:** `typing.Optional[typing.Literal]` — Identifier of the lipsync model to use.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**reference:** `typing.Optional[str]` — Optional free-form string (at most 500 characters) to identify the job on your end. Stored and echoed back verbatim; it does not affect the lipsync.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.lipsync.<a href="src/elevenlabs/lipsync/client.py">get</a>(...) -> LipsyncResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get a lipsync job's status. Once it is `completed`, `outputs.synced_video` holds a signed download URL for the lipsynced video; if it `failed`, `error` says why.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.lipsync.get(
+    lipsync_id="lipsync_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**lipsync_id:** `str` — Identifier of the lipsync job to fetch.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.lipsync.<a href="src/elevenlabs/lipsync/client.py">delete</a>(...)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete a lipsync job and all of its media, including the lipsynced video. The job can no longer be fetched.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.lipsync.delete(
+    lipsync_id="lipsync_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**lipsync_id:** `str` — Identifier of the lipsync job to delete.
     
 </dd>
 </dl>
@@ -21656,6 +21918,14 @@ client.conversational_ai.mcp_servers.update(
 <dl>
 <dd>
 
+**large_result_handling:** `typing.Optional[LargeResultHandling]` — If set, changes how the agent receives large results from the tools of this MCP server.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **response_timeout_secs:** `typing.Optional[int]` — The maximum time in seconds to wait for each MCP tool call to complete.
     
 </dd>
@@ -32538,6 +32808,14 @@ client.conversational_ai.mcp_servers.tool_configs.create(
 <dl>
 <dd>
 
+**large_result_handling:** `typing.Optional[LargeResultHandling]` — If set, replaces the server's whole large_result_handling setting for this tool.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **response_timeout_secs:** `typing.Optional[int]` — If set, overrides the server's response timeout for this MCP tool.
     
 </dd>
@@ -32871,6 +33149,14 @@ client.conversational_ai.mcp_servers.tool_configs.update(
 <dd>
 
 **execution_mode:** `typing.Optional[ToolExecutionMode]` — If set, overrides the server's execution_mode setting for this tool
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**large_result_handling:** `typing.Optional[LargeResultHandling]` — If set, replaces the server's whole large_result_handling setting for this tool.
     
 </dd>
 </dl>
@@ -38730,7 +39016,7 @@ client.dubbing.project.language.transcript.update_segments(
 <dl>
 <dd>
 
-Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions (charged like a generation, less the free-regeneration allowance). Accepted asynchronously: the target returns to `processing` and sends a `dubbing_language_completed` event to the project's `webhook_ids` when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply — nothing is dispatched and nothing is charged.
+Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions plus any segments named in `segment_ids` (charged like a generation, less the free-regeneration allowance). Name unedited segments in `segment_ids` to get a fresh take of them. Accepted asynchronously: the target returns to `processing` and sends a `dubbing_language_completed` event to the project's `webhook_ids` when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply and no `segment_ids` are given — nothing is dispatched and nothing is charged.
 </dd>
 </dl>
 </dd>
@@ -38755,6 +39041,9 @@ client = ElevenLabs(
 client.dubbing.project.language.transcript.regenerate(
     project_id="proj_1601kwkyxp0hfzvtmyxwqxx6mcy3",
     language_id="lang_1001kwkyxp0je6ktn4knsfrasx5s",
+    segment_ids=[
+        "0199a3f0-3e4f-7abc-8def-0123456789cd"
+    ],
 )
 
 ```
@@ -38780,6 +39069,14 @@ client.dubbing.project.language.transcript.regenerate(
 <dd>
 
 **language_id:** `str` — Identifier of the language target.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**segment_ids:** `typing.Optional[typing.List[str]]` — Segments to re-dub even though they have not been edited, for a fresh take. Billed like edited segments. Edited segments are re-dubbed either way.
     
 </dd>
 </dl>

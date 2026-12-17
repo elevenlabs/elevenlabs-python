@@ -4,7 +4,7 @@ dynamic = ["version"]
 
 [tool.poetry]
 name = "elevenlabs"
-version = "2.84.0"
+version = "2.85.0"
 description = ""
 readme = "README.md"
 authors = []

@@ -9,6 +9,7 @@ import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, update_forward_refs
 from ..core.unchecked_base_model import UncheckedBaseModel, UnionMetadata
 from .agent_transfer_output import AgentTransferOutput
+from .end_procedure_completion_behavior import EndProcedureCompletionBehavior
 from .end_procedure_tool_config_procedures_value import EndProcedureToolConfigProceduresValue
 from .phone_number_transfer import PhoneNumberTransfer
 from .search_strategy import SearchStrategy
@@ -33,6 +34,7 @@ class SystemToolConfigOutputParams_EndCall(UncheckedBaseModel):
 class SystemToolConfigOutputParams_EndProcedure(UncheckedBaseModel):
     system_tool_type: typing.Literal["end_procedure"] = "end_procedure"
     procedures: typing.Optional[typing.Dict[str, EndProcedureToolConfigProceduresValue]] = None
+    completion_behavior: typing.Optional[EndProcedureCompletionBehavior] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

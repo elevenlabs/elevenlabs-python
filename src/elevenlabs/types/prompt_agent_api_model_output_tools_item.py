@@ -12,6 +12,7 @@ from .api_integration_webhook_overrides import ApiIntegrationWebhookOverrides
 from .dynamic_variable_assignment import DynamicVariableAssignment
 from .dynamic_variables_config import DynamicVariablesConfig
 from .integration_type import IntegrationType
+from .large_result_handling import LargeResultHandling
 from .mcp_approval_policy import McpApprovalPolicy
 from .mcp_tool_config_output_input_overrides_value import McpToolConfigOutputInputOverridesValue
 from .pre_tool_speech_mode import PreToolSpeechMode
@@ -41,6 +42,7 @@ class PromptAgentApiModelOutputToolsItem_ApiIntegrationWebhook(UncheckedBaseMode
     tool_call_sound: typing.Optional[ToolCallSoundType] = None
     tool_call_sound_behavior: ToolCallSoundBehavior
     tool_error_handling_mode: ToolErrorHandlingMode
+    large_result_handling: typing.Optional[LargeResultHandling] = None
     dynamic_variables: DynamicVariablesConfig
     execution_mode: ToolExecutionMode
     tool_version: str
@@ -75,6 +77,7 @@ class PromptAgentApiModelOutputToolsItem_Client(UncheckedBaseModel):
     tool_call_sound: typing.Optional[ToolCallSoundType] = None
     tool_call_sound_behavior: typing.Optional[ToolCallSoundBehavior] = None
     tool_error_handling_mode: typing.Optional[ToolErrorHandlingMode] = None
+    large_result_handling: typing.Optional[LargeResultHandling] = None
     parameters: typing.Optional["ObjectJsonSchemaPropertyOutput"] = None
     expects_response: typing.Optional[bool] = None
     dynamic_variables: typing.Optional[DynamicVariablesConfig] = None
@@ -107,6 +110,7 @@ class PromptAgentApiModelOutputToolsItem_Mcp(UncheckedBaseModel):
     tool_call_sound: typing.Optional[ToolCallSoundType] = None
     tool_call_sound_behavior: typing.Optional[ToolCallSoundBehavior] = None
     tool_error_handling_mode: typing.Optional[ToolErrorHandlingMode] = None
+    large_result_handling: typing.Optional[LargeResultHandling] = None
     integration_type: IntegrationType
     parameters: typing.Optional["ObjectJsonSchemaPropertyOutput"] = None
     approval_policy: typing.Optional[McpApprovalPolicy] = None
@@ -158,6 +162,7 @@ class PromptAgentApiModelOutputToolsItem_System(UncheckedBaseModel):
     tool_call_sound: typing.Optional[ToolCallSoundType] = None
     tool_call_sound_behavior: typing.Optional[ToolCallSoundBehavior] = None
     tool_error_handling_mode: typing.Optional[ToolErrorHandlingMode] = None
+    large_result_handling: typing.Optional[LargeResultHandling] = None
     params: SystemToolConfigOutputParams
 
     if IS_PYDANTIC_V2:
@@ -187,6 +192,7 @@ class PromptAgentApiModelOutputToolsItem_Webhook(UncheckedBaseModel):
     tool_call_sound: typing.Optional[ToolCallSoundType] = None
     tool_call_sound_behavior: typing.Optional[ToolCallSoundBehavior] = None
     tool_error_handling_mode: typing.Optional[ToolErrorHandlingMode] = None
+    large_result_handling: typing.Optional[LargeResultHandling] = None
     dynamic_variables: typing.Optional[DynamicVariablesConfig] = None
     execution_mode: typing.Optional[ToolExecutionMode] = None
     api_schema: WebhookToolApiSchemaConfigOutput

@@ -1132,6 +1132,7 @@ if typing.TYPE_CHECKING:
     from .end_call_tool_config import EndCallToolConfig
     from .end_call_tool_result_model import EndCallToolResultModel
     from .end_call_trigger_action import EndCallTriggerAction
+    from .end_procedure_completion_behavior import EndProcedureCompletionBehavior
     from .end_procedure_tool_config import EndProcedureToolConfig
     from .end_procedure_tool_config_procedures_value import EndProcedureToolConfigProceduresValue
     from .end_procedure_tool_error_status import EndProcedureToolErrorStatus
@@ -1651,6 +1652,7 @@ if typing.TYPE_CHECKING:
     from .language_preset_translation import LanguagePresetTranslation
     from .language_response import LanguageResponse
     from .languages_response import LanguagesResponse, LanguagesResponse_Pair, LanguagesResponse_Single
+    from .large_result_handling import LargeResultHandling
     from .lead_delivery_view import LeadDeliveryView
     from .lead_delivery_view_stage import LeadDeliveryViewStage
     from .lead_detail_response import LeadDetailResponse
@@ -1660,6 +1662,9 @@ if typing.TYPE_CHECKING:
     from .library_voice_match_response_model import LibraryVoiceMatchResponseModel
     from .library_voice_response import LibraryVoiceResponse
     from .library_voice_response_category import LibraryVoiceResponseCategory
+    from .lipsync_outputs import LipsyncOutputs
+    from .lipsync_response import LipsyncResponse
+    from .lipsync_response_status import LipsyncResponseStatus
     from .list_agent_procedures_params import ListAgentProceduresParams
     from .list_agent_references_params import ListAgentReferencesParams
     from .list_agent_rules_params import ListAgentRulesParams
@@ -1675,6 +1680,7 @@ if typing.TYPE_CHECKING:
         ListAuthConnectionsResponseAuthConnectionsItem_Mtls,
         ListAuthConnectionsResponseAuthConnectionsItem_Oauth2ClientCredentials,
         ListAuthConnectionsResponseAuthConnectionsItem_Oauth2Jwt,
+        ListAuthConnectionsResponseAuthConnectionsItem_Oauth2PasswordGrant,
         ListAuthConnectionsResponseAuthConnectionsItem_PrivateKeyJwt,
         ListAuthConnectionsResponseAuthConnectionsItem_RefreshTokenAuth,
         ListAuthConnectionsResponseAuthConnectionsItem_SlackBotAuth,
@@ -1686,7 +1692,6 @@ if typing.TYPE_CHECKING:
     from .list_clients_params import ListClientsParams
     from .list_crawl_jobs_response_model import ListCrawlJobsResponseModel
     from .list_customer_facing_agents_params import ListCustomerFacingAgentsParams
-    from .list_group_sessions_params import ListGroupSessionsParams
     from .list_holidays_params import ListHolidaysParams
     from .list_knowledge_gaps_params import ListKnowledgeGapsParams
     from .list_locations_params import ListLocationsParams
@@ -1871,6 +1876,7 @@ if typing.TYPE_CHECKING:
     from .o_auth_2_jwt_response_algorithm import OAuth2JwtResponseAlgorithm
     from .o_auth_2_jwt_response_jwt_usage import OAuth2JwtResponseJwtUsage
     from .o_auth_2_jwt_response_token_response_field import OAuth2JwtResponseTokenResponseField
+    from .o_auth_2_password_grant_response import OAuth2PasswordGrantResponse
     from .o_tel_attribute import OTelAttribute
     from .o_tel_attribute_value_value import OTelAttributeValueValue
     from .o_tel_resource import OTelResource
@@ -4640,6 +4646,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "EndCallToolConfig": ".end_call_tool_config",
     "EndCallToolResultModel": ".end_call_tool_result_model",
     "EndCallTriggerAction": ".end_call_trigger_action",
+    "EndProcedureCompletionBehavior": ".end_procedure_completion_behavior",
     "EndProcedureToolConfig": ".end_procedure_tool_config",
     "EndProcedureToolConfigProceduresValue": ".end_procedure_tool_config_procedures_value",
     "EndProcedureToolErrorStatus": ".end_procedure_tool_error_status",
@@ -5087,6 +5094,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "LanguagesResponse": ".languages_response",
     "LanguagesResponse_Pair": ".languages_response",
     "LanguagesResponse_Single": ".languages_response",
+    "LargeResultHandling": ".large_result_handling",
     "LeadDeliveryView": ".lead_delivery_view",
     "LeadDeliveryViewStage": ".lead_delivery_view_stage",
     "LeadDetailResponse": ".lead_detail_response",
@@ -5096,6 +5104,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "LibraryVoiceMatchResponseModel": ".library_voice_match_response_model",
     "LibraryVoiceResponse": ".library_voice_response",
     "LibraryVoiceResponseCategory": ".library_voice_response_category",
+    "LipsyncOutputs": ".lipsync_outputs",
+    "LipsyncResponse": ".lipsync_response",
+    "LipsyncResponseStatus": ".lipsync_response_status",
     "ListAgentProceduresParams": ".list_agent_procedures_params",
     "ListAgentReferencesParams": ".list_agent_references_params",
     "ListAgentRulesParams": ".list_agent_rules_params",
@@ -5110,6 +5121,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListAuthConnectionsResponseAuthConnectionsItem_Mtls": ".list_auth_connections_response_auth_connections_item",
     "ListAuthConnectionsResponseAuthConnectionsItem_Oauth2ClientCredentials": ".list_auth_connections_response_auth_connections_item",
     "ListAuthConnectionsResponseAuthConnectionsItem_Oauth2Jwt": ".list_auth_connections_response_auth_connections_item",
+    "ListAuthConnectionsResponseAuthConnectionsItem_Oauth2PasswordGrant": ".list_auth_connections_response_auth_connections_item",
     "ListAuthConnectionsResponseAuthConnectionsItem_PrivateKeyJwt": ".list_auth_connections_response_auth_connections_item",
     "ListAuthConnectionsResponseAuthConnectionsItem_RefreshTokenAuth": ".list_auth_connections_response_auth_connections_item",
     "ListAuthConnectionsResponseAuthConnectionsItem_SlackBotAuth": ".list_auth_connections_response_auth_connections_item",
@@ -5120,7 +5132,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListClientsParams": ".list_clients_params",
     "ListCrawlJobsResponseModel": ".list_crawl_jobs_response_model",
     "ListCustomerFacingAgentsParams": ".list_customer_facing_agents_params",
-    "ListGroupSessionsParams": ".list_group_sessions_params",
     "ListHolidaysParams": ".list_holidays_params",
     "ListKnowledgeGapsParams": ".list_knowledge_gaps_params",
     "ListLocationsParams": ".list_locations_params",
@@ -5291,6 +5302,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "OAuth2JwtResponseAlgorithm": ".o_auth_2_jwt_response_algorithm",
     "OAuth2JwtResponseJwtUsage": ".o_auth_2_jwt_response_jwt_usage",
     "OAuth2JwtResponseTokenResponseField": ".o_auth_2_jwt_response_token_response_field",
+    "OAuth2PasswordGrantResponse": ".o_auth_2_password_grant_response",
     "OTelAttribute": ".o_tel_attribute",
     "OTelAttributeValueValue": ".o_tel_attribute_value_value",
     "OTelResource": ".o_tel_resource",
@@ -7834,6 +7846,7 @@ __all__ = [
     "EndCallToolConfig",
     "EndCallToolResultModel",
     "EndCallTriggerAction",
+    "EndProcedureCompletionBehavior",
     "EndProcedureToolConfig",
     "EndProcedureToolConfigProceduresValue",
     "EndProcedureToolErrorStatus",
@@ -8281,6 +8294,7 @@ __all__ = [
     "LanguagesResponse",
     "LanguagesResponse_Pair",
     "LanguagesResponse_Single",
+    "LargeResultHandling",
     "LeadDeliveryView",
     "LeadDeliveryViewStage",
     "LeadDetailResponse",
@@ -8290,6 +8304,9 @@ __all__ = [
     "LibraryVoiceMatchResponseModel",
     "LibraryVoiceResponse",
     "LibraryVoiceResponseCategory",
+    "LipsyncOutputs",
+    "LipsyncResponse",
+    "LipsyncResponseStatus",
     "ListAgentProceduresParams",
     "ListAgentReferencesParams",
     "ListAgentRulesParams",
@@ -8304,6 +8321,7 @@ __all__ = [
     "ListAuthConnectionsResponseAuthConnectionsItem_Mtls",
     "ListAuthConnectionsResponseAuthConnectionsItem_Oauth2ClientCredentials",
     "ListAuthConnectionsResponseAuthConnectionsItem_Oauth2Jwt",
+    "ListAuthConnectionsResponseAuthConnectionsItem_Oauth2PasswordGrant",
     "ListAuthConnectionsResponseAuthConnectionsItem_PrivateKeyJwt",
     "ListAuthConnectionsResponseAuthConnectionsItem_RefreshTokenAuth",
     "ListAuthConnectionsResponseAuthConnectionsItem_SlackBotAuth",
@@ -8314,7 +8332,6 @@ __all__ = [
     "ListClientsParams",
     "ListCrawlJobsResponseModel",
     "ListCustomerFacingAgentsParams",
-    "ListGroupSessionsParams",
     "ListHolidaysParams",
     "ListKnowledgeGapsParams",
     "ListLocationsParams",
@@ -8485,6 +8502,7 @@ __all__ = [
     "OAuth2JwtResponseAlgorithm",
     "OAuth2JwtResponseJwtUsage",
     "OAuth2JwtResponseTokenResponseField",
+    "OAuth2PasswordGrantResponse",
     "OTelAttribute",
     "OTelAttributeValueValue",
     "OTelResource",
