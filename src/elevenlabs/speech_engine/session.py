@@ -1,6 +1,7 @@
 """SpeechEngineSession — WebSocket session for Speech Engine conversations."""
 
 import asyncio
+import inspect
 import json
 import logging
 import typing
@@ -113,7 +114,7 @@ def _wire_handlers(
     if on_init:
         async def _init_handler(conversation_id: str) -> None:
             result = on_init(conversation_id, session)
-            if asyncio.iscoroutine(result):
+            if inspect.isawaitable(result):
                 await result
         session.on("init", _init_handler)
 
@@ -122,28 +123,28 @@ def _wire_handlers(
             transcript: typing.List[ConversationMessage],
         ) -> None:
             result = on_transcript(transcript, session)
-            if asyncio.iscoroutine(result):
+            if inspect.isawaitable(result):
                 await result
         session.on("user_transcript", _transcript_handler)
 
     if on_close:
         async def _close_handler() -> None:
             result = on_close(session)
-            if asyncio.iscoroutine(result):
+            if inspect.isawaitable(result):
                 await result
         session.on("close", _close_handler)
 
     if on_disconnect:
         async def _disconnect_handler() -> None:
             result = on_disconnect(session)
-            if asyncio.iscoroutine(result):
+            if inspect.isawaitable(result):
                 await result
         session.on("disconnected", _disconnect_handler)
 
     if on_error:
         async def _error_handler(err: Exception) -> None:
             result = on_error(err, session)
-            if asyncio.iscoroutine(result):
+            if inspect.isawaitable(result):
                 await result
         session.on("error", _error_handler)
 
@@ -435,7 +436,7 @@ class SpeechEngineSession:
         try:
             for handler in handlers:
                 result = handler(transcript)
-                if asyncio.iscoroutine(result):
+                if inspect.isawaitable(result):
                     await result
         except asyncio.CancelledError:
             raise
@@ -512,7 +513,7 @@ class SpeechEngineSession:
         for handler in all_handlers:
             try:
                 result = handler(*args)
-                if asyncio.iscoroutine(result):
+                if inspect.isawaitable(result):
                     await result
             except asyncio.CancelledError:
                 raise

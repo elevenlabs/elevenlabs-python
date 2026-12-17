@@ -14,6 +14,7 @@ from elevenlabs.speech_engine import (
     INIT,
     USER_TRANSCRIPT,
     ConversationMessage,
+    SpeechEngineServer,
     SpeechEngineSession,
 )
 
@@ -124,6 +125,23 @@ async def test_emits_init_with_conversation_id(
     assert session.conversation_id == "conv_42"
 
 
+@pytest.mark.asyncio
+async def test_awaits_init_future_before_next_handler(
+    ws: MockWebSocket, session: SpeechEngineSession
+) -> None:
+    loop = asyncio.get_running_loop()
+    ready = loop.create_future()  # type: asyncio.Future[None]
+    observed = []  # type: typing.List[bool]
+
+    session.on(INIT, lambda _: ready)
+    session.on(INIT, lambda _: observed.append(ready.done()))
+    loop.call_soon(ready.set_result, None)
+    ws.receive_message({"type": "init", "conversation_id": "conv_42"})
+    await _run_until_idle(session, ws)
+
+    assert observed == [True]
+
+
 # ---------------------------------------------------------------------------
 # user_transcript events
 # ---------------------------------------------------------------------------
@@ -176,6 +194,32 @@ async def test_cancels_previous_handler_on_new_transcript(
     await _run_until_idle(session, ws)
 
     assert cancelled.is_set()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("via_server", [False, True])
+async def test_interrupt_cancels_future_returned_by_handler(ws: MockWebSocket, via_server: bool) -> None:
+    pending = asyncio.get_running_loop().create_future()  # type: asyncio.Future[None]
+    cancelled_at_next_turn = []  # type: typing.List[bool]
+
+    def handler(
+        transcript: typing.List[ConversationMessage], *args: typing.Any
+    ) -> typing.Optional["asyncio.Future[None]"]:
+        if len(transcript) == len(TRANSCRIPT):
+            return pending
+        cancelled_at_next_turn.append(pending.cancelled())
+        return None
+
+    if via_server:
+        session = SpeechEngineServer(on_transcript=handler).handle_connection(ws)
+    else:
+        session = SpeechEngineSession(ws).on(USER_TRANSCRIPT, handler)
+
+    ws.receive_message({"type": "user_transcript", "user_transcript": TRANSCRIPT, "event_id": 1})
+    ws.receive_message({"type": "user_transcript", "user_transcript": TRANSCRIPT_2, "event_id": 2})
+    await _run_until_idle(session, ws)
+
+    assert cancelled_at_next_turn == [True]
 
 
 # ---------------------------------------------------------------------------
