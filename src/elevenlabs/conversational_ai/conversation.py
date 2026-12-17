@@ -393,11 +393,31 @@ class ConversationInitiationData:
         conversation_config_override: Optional[dict] = None,
         dynamic_variables: Optional[dict] = None,
         user_id: Optional[str] = None,
+        branch_id: Optional[str] = None,
+        starting_workflow_node_id: Optional[str] = None,
+        procedure_ids: Optional[List[str]] = None,
+        start_procedure_ids: Optional[List[str]] = None,
     ):
+        """
+        Args:
+            extra_body: Extra body parameters for a custom LLM, sent as ``custom_llm_extra_body``.
+            conversation_config_override: Overrides for the agent's conversation config.
+            dynamic_variables: Values for the agent's dynamic variables.
+            user_id: The ID of the user conversing with the agent.
+            branch_id: The ID of the agent branch to use for the conversation.
+            starting_workflow_node_id: The workflow node to start the conversation at instead of the default entry.
+            procedure_ids: The procedures available to the starting agent. An empty list disables all of the
+                agent's procedures.
+            start_procedure_ids: Free-form procedures that start when the conversation starts.
+        """
         self.extra_body = extra_body or {}
         self.conversation_config_override = conversation_config_override or {}
         self.dynamic_variables = dynamic_variables or {}
         self.user_id = user_id
+        self.branch_id = branch_id
+        self.starting_workflow_node_id = starting_workflow_node_id
+        self.procedure_ids = procedure_ids
+        self.start_procedure_ids = start_procedure_ids
 
 
 @dataclass
@@ -537,6 +557,10 @@ class BaseConversation:
             conversation_config_override=dict(src.conversation_config_override),
             dynamic_variables=dict(src.dynamic_variables),
             user_id=src.user_id,
+            branch_id=src.branch_id,
+            starting_workflow_node_id=src.starting_workflow_node_id,
+            procedure_ids=list(src.procedure_ids) if src.procedure_ids is not None else None,
+            start_procedure_ids=list(src.start_procedure_ids) if src.start_procedure_ids is not None else None,
         )
         if audio_interface is None:
             self.config.conversation_config_override.setdefault("text_only", True)
@@ -603,6 +627,12 @@ class BaseConversation:
         return json.dumps(message)
 
     def _create_initiation_message(self):
+        optional_fields = {
+            "branch_id": self.config.branch_id,
+            "starting_workflow_node_id": self.config.starting_workflow_node_id,
+            "procedure_ids": self.config.procedure_ids,
+            "start_procedure_ids": self.config.start_procedure_ids,
+        }
         return json.dumps(
             {
                 "type": "conversation_initiation_client_data",
@@ -614,6 +644,7 @@ class BaseConversation:
                     "version": __version__,
                 },
                 **({"user_id": self.user_id} if self.user_id else {}),
+                **{key: value for key, value in optional_fields.items() if value is not None},
             }
         )
 
