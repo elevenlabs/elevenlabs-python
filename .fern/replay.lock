@@ -186,7 +186,13 @@ generations:
     cli_version: unknown
     generator_versions:
       fernapi/fern-python-sdk: 4.64.1
-current_generation: 36c43dd9887184cea230f95c0624f6aa2b70fae6
+  - commit_sha: b0e15f15f3e06de2e56441bc15541979cf070dc4
+    tree_hash: 604f7b07f26e9a863bbf3a59f461da0b48ee46ed
+    timestamp: 2026-12-17T13:20:16.929Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-python-sdk: 4.64.1
+current_generation: b0e15f15f3e06de2e56441bc15541979cf070dc4
 patches:
   - id: patch-560b8934
     content_hash: sha256:7cc64e2c0e717976480e69331fa8402968c0ed67dc8d7dd94b304a0ad98e606a
