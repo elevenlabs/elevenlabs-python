@@ -108,8 +108,8 @@ class SubtitlingClient(BaseService):
             "X-Fern-Runtime": f"python/{_platform.python_version()}",
             "X-Fern-Platform": f"{_platform.system().lower()}/{_platform.release()}",
             "X-Fern-SDK-Name": "elevenlabs",
-            "X-Fern-SDK-Version": "3.0.904",
-            "User-Agent": "elevenlabs/3.0.904",
+            "X-Fern-SDK-Version": "3.0.906",
+            "User-Agent": "elevenlabs/3.0.906",
         }
         headers = merge_handshake_headers(
             identity_headers, global_headers, client_headers, static_headers
@@ -245,8 +245,8 @@ class AsyncSubtitlingClient(SubtitlingClient):
             "X-Fern-Runtime": f"python/{_platform.python_version()}",
             "X-Fern-Platform": f"{_platform.system().lower()}/{_platform.release()}",
             "X-Fern-SDK-Name": "elevenlabs",
-            "X-Fern-SDK-Version": "3.0.904",
-            "User-Agent": "elevenlabs/3.0.904",
+            "X-Fern-SDK-Version": "3.0.906",
+            "User-Agent": "elevenlabs/3.0.906",
         }
         headers = merge_handshake_headers(
             identity_headers, global_headers, client_headers, static_headers
