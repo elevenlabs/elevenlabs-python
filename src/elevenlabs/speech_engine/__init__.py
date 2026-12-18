@@ -18,7 +18,7 @@ from .session_types import (
     ConversationMessage,
     WebSocketLike,
 )
-from .types import ReceiveUpstreamMessage, SendUpstreamMessage
+from ..types import ReceiveUpstreamMessage, SendUpstreamMessage
 
 __all__ = [
     "ConversationMessage",

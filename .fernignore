@@ -9,6 +9,11 @@ src/elevenlabs/webhooks_custom.py
 src/elevenlabs/music_custom.py
 src/elevenlabs/url_utils.py
 src/elevenlabs/speech_engine_custom.py
+src/elevenlabs/flows_custom.py
+src/elevenlabs/agents_custom.py
+src/elevenlabs/agent_workflows/
+src/elevenlabs/agent_tools/
+src/elevenlabs/agent_builder/
 
 # Speech Engine: the server-side session/server/resource layer is hand-written
 # and coexists with the generated REST + socket clients in the same package.
@@ -30,6 +35,6 @@ README.md
 AGENTS.md
 
 # Ignore custom tests
-tests/
+tests/custom/
 .fern/replay.lock
 .gitattributes

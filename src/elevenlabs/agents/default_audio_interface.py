@@ -16,9 +16,19 @@ class DefaultAudioInterface(AudioInterface):
         except ImportError:
             raise ImportError("To use DefaultAudioInterface you must install pyaudio.")
         self.pyaudio = pyaudio
+        self._running = False
+        self._lock = threading.Lock()
 
     def start(self, input_callback: Callable[[bytes], None]):
-        # Audio input is using callbacks from pyaudio which we simply pass through.
+        with self._lock:
+            self._stop()
+            self._start(input_callback)
+
+    def stop(self):
+        with self._lock:
+            self._stop()
+
+    def _start(self, input_callback: Callable[[bytes], None]):
         self.input_callback = input_callback
 
         # Audio output is buffered so we can handle interruptions.
@@ -26,6 +36,12 @@ class DefaultAudioInterface(AudioInterface):
         self.output_queue: queue.Queue[bytes] = queue.Queue()
         self.should_stop = threading.Event()
         self.output_thread = threading.Thread(target=self._output_thread)
+        should_stop = self.should_stop
+
+        def in_callback(in_data, frame_count, time_info, status):
+            if not should_stop.is_set():
+                input_callback(in_data)
+            return (None, self.pyaudio.paContinue)
 
         self.p = self.pyaudio.PyAudio()
         self.in_stream = self.p.open(
@@ -33,7 +49,7 @@ class DefaultAudioInterface(AudioInterface):
             channels=1,
             rate=16000,
             input=True,
-            stream_callback=self._in_callback,
+            stream_callback=in_callback,
             frames_per_buffer=self.INPUT_FRAMES_PER_BUFFER,
             start=True,
         )
@@ -47,8 +63,12 @@ class DefaultAudioInterface(AudioInterface):
         )
 
         self.output_thread.start()
+        self._running = True
 
-    def stop(self):
+    def _stop(self):
+        if not self._running:
+            return
+        self._running = False
         self.should_stop.set()
         self.output_thread.join()
         self.in_stream.stop_stream()
@@ -78,11 +98,6 @@ class DefaultAudioInterface(AudioInterface):
             except queue.Empty:
                 pass
 
-    def _in_callback(self, in_data, frame_count, time_info, status):
-        if self.input_callback:
-            self.input_callback(in_data)
-        return (None, self.pyaudio.paContinue)
-
 
 class AsyncDefaultAudioInterface(AsyncAudioInterface):
     INPUT_FRAMES_PER_BUFFER = 4000  # 250ms @ 16kHz
@@ -94,23 +109,38 @@ class AsyncDefaultAudioInterface(AsyncAudioInterface):
         except ImportError:
             raise ImportError("To use AsyncDefaultAudioInterface you must install pyaudio.")
         self.pyaudio = pyaudio
+        self._running = False
 
     async def start(self, input_callback: Callable[[bytes], Awaitable[None]]):
-        # Audio input is using callbacks from pyaudio which we adapt to async
+        if self._running:
+            await self.stop()
         self.input_callback = input_callback
 
         # Audio output is buffered so we can handle interruptions.
         # Start a separate task to handle writing to the output stream.
         self.output_queue: asyncio.Queue[bytes] = asyncio.Queue()
         self.should_stop = asyncio.Event()
-        
+        should_stop = self.should_stop
+        loop = asyncio.get_running_loop()
+
+        def in_callback(in_data, frame_count, time_info, status):
+            if not should_stop.is_set():
+                coroutine = input_callback(in_data)
+                try:
+                    asyncio.run_coroutine_threadsafe(coroutine, loop)
+                except RuntimeError:
+                    coroutine.close()
+                    if not loop.is_closed():
+                        raise
+            return (None, self.pyaudio.paContinue)
+
         self.p = self.pyaudio.PyAudio()
         self.in_stream = self.p.open(
             format=self.pyaudio.paInt16,
             channels=1,
             rate=16000,
             input=True,
-            stream_callback=self._in_callback,
+            stream_callback=in_callback,
             frames_per_buffer=self.INPUT_FRAMES_PER_BUFFER,
             start=True,
         )
@@ -124,15 +154,26 @@ class AsyncDefaultAudioInterface(AsyncAudioInterface):
         )
 
         # Start the output task
-        self.output_task = asyncio.create_task(self._output_task())
+        self.output_task = asyncio.create_task(self._output_task(should_stop, self.output_queue, self.out_stream))
+        self._running = True
 
     async def stop(self):
-        self.should_stop.set()
-        await self.output_task
-        self.in_stream.stop_stream()
-        self.in_stream.close()
-        self.out_stream.close()
-        self.p.terminate()
+        if not self._running:
+            return
+        self._running = False
+        should_stop, output_task, in_stream, out_stream, p = (
+            self.should_stop,
+            self.output_task,
+            self.in_stream,
+            self.out_stream,
+            self.p,
+        )
+        should_stop.set()
+        await output_task
+        in_stream.stop_stream()
+        in_stream.close()
+        out_stream.close()
+        p.terminate()
 
     async def output(self, audio: bytes):
         await self.output_queue.put(audio)
@@ -153,21 +194,10 @@ class AsyncDefaultAudioInterface(AsyncAudioInterface):
                 except:
                     break
 
-    async def _output_task(self):
-        while not self.should_stop.is_set():
+    async def _output_task(self, should_stop: asyncio.Event, output_queue: "asyncio.Queue[bytes]", out_stream):
+        while not should_stop.is_set():
             try:
-                audio = await asyncio.wait_for(self.output_queue.get(), timeout=0.25)
-                self.out_stream.write(audio)
+                audio = await asyncio.wait_for(output_queue.get(), timeout=0.25)
+                out_stream.write(audio)
             except asyncio.TimeoutError:
                 pass
-
-    def _in_callback(self, in_data, frame_count, time_info, status):
-        if self.input_callback:
-            # Schedule the async callback to run in the event loop
-            try:
-                loop = asyncio.get_event_loop()
-                asyncio.run_coroutine_threadsafe(self.input_callback(in_data), loop)
-            except RuntimeError:
-                # No event loop running, ignore
-                pass
-        return (None, self.pyaudio.paContinue)

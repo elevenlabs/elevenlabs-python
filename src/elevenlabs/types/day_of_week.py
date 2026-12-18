@@ -1,0 +1,1 @@
+DayOfWeek = int
