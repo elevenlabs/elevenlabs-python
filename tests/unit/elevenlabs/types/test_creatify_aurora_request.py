@@ -1,0 +1,30 @@
+from elevenlabs.types.creatify_aurora_request import CreatifyAuroraRequest
+
+
+def _decode_bytes(value):
+    """
+    Recursively decodes `bytes` back to `str`, so a binary field's round-trip compares equal to
+    the wire-shaped `str` it was validated from: pydantic coerces a `str` input into `bytes` for a
+    `bytes`-typed field, and `model_dump_original` returns it as `bytes`, not the original `str`.
+    """
+    if isinstance(value, bytes):
+        return value.decode("utf-8")
+    if isinstance(value, dict):
+        return {key: _decode_bytes(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [_decode_bytes(item) for item in value]
+    return value
+
+
+def test_fully_populated_round_trip():
+    wire = {
+        "webhook": {"type": "all"},
+        "model_id": "creatify-aurora",
+        "image": {"type": "generation", "generation_id": "test-value"},
+        "audio": {"type": "generation", "generation_id": "test-value"},
+        "resolution": "480p",
+        "guidance_scale": 0,
+        "audio_guidance_scale": 0,
+    }
+    instance = CreatifyAuroraRequest.model_validate_original(wire)
+    assert _decode_bytes(instance.model_dump_original()) == wire
