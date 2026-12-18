@@ -4,7 +4,7 @@ import hmac
 import hashlib
 from unittest import mock
 
-from elevenlabs.client import ElevenLabs
+from elevenlabs.client import AsyncElevenLabs, ElevenLabs
 from elevenlabs.errors import BadRequestError
 
 import pytest
@@ -138,3 +138,27 @@ def test_construct_event_mocked_time(mock_time):
     # Verify event construction
     event = client.webhooks.construct_event(body, sig_header, webhook_secret)
     assert event == payload, "Event should match the original payload"
+
+
+@pytest.mark.parametrize("timestamp", ["not-a-number", "123.5", "12abc"])
+def test_construct_event_malformed_timestamp(timestamp):
+    """A non-integer timestamp is rejected with BadRequestError, not ValueError."""
+    client = ElevenLabs()
+    sig_header = f"t={timestamp},v0=deadbeef"
+
+    with pytest.raises(BadRequestError) as excinfo:
+        client.webhooks.construct_event("{}", sig_header, "test_secret")
+
+    assert "Invalid timestamp" in str(excinfo.value)
+
+
+@pytest.mark.parametrize("timestamp", ["not-a-number", "123.5", "12abc"])
+def test_construct_event_malformed_timestamp_async_client(timestamp):
+    """The async client rejects a non-integer timestamp the same way."""
+    client = AsyncElevenLabs()
+    sig_header = f"t={timestamp},v0=deadbeef"
+
+    with pytest.raises(BadRequestError) as excinfo:
+        client.webhooks.construct_event("{}", sig_header, "test_secret")
+
+    assert "Invalid timestamp" in str(excinfo.value)
