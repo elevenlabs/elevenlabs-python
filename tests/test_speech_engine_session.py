@@ -890,6 +890,22 @@ async def test_skips_duplicate_event_id(
 
 
 @pytest.mark.asyncio
+async def test_skips_duplicate_event_id_after_response_finishes(
+    ws: MockWebSocket, session: SpeechEngineSession
+) -> None:
+    async def handler(transcript: typing.List[ConversationMessage]) -> None:
+        await session.send_response(transcript[-1].content)
+
+    session.on(USER_TRANSCRIPT, handler)
+    event = {"type": "user_transcript", "user_transcript": TRANSCRIPT, "event_id": 30}
+    ws.receive_message(event)
+    ws.receive_message(event)
+    await _run_until_idle(session, ws)
+
+    assert [message["content"] for message in _parsed_sent(ws)] == ["I need a pizza", ""]
+
+
+@pytest.mark.asyncio
 async def test_does_not_skip_different_event_id(
     ws: MockWebSocket, session: SpeechEngineSession
 ) -> None:
