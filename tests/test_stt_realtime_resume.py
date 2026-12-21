@@ -919,6 +919,28 @@ async def test_first_live_commit_counts_replayed_and_live_audio(reset):
 
 
 @pytest.mark.asyncio
+async def test_first_commit_after_a_reset_is_held_before_the_new_session_starts():
+    first, second = FakeLeg(), FakeLeg()
+    connection, connect, patcher = await open_connection([first, second])
+    try:
+        first.push(started())
+        first.drop()
+        await until(lambda: connect.await_count == 2)
+        second.push({"message_type": "session_state_reset", "previous_session_id": SESSION_ID, "reason": "expired"})
+        await until(lambda: connection._resume.live)
+        await connection.send({"audio_base_64": b64(pcm(1600, 1))})
+        await connection.commit()
+        assert second.kinds() == ["audio"]
+        second.push(started(session_id="sess_2"))
+        await connection.send({"audio_base_64": b64(pcm(3200, 2))})
+        await connection.commit()
+        assert second.kinds() == ["audio", "audio", "commit"]
+    finally:
+        await connection.close()
+        patcher.stop()
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize("outcome", ["resume", "reset", "close", "give_up"])
 async def test_url_stream_waits_for_live_or_stops(outcome, monkeypatch):
     monkeypatch.setattr(resume_module, "MAX_RECONNECT_ATTEMPTS", 1)

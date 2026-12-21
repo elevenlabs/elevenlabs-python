@@ -571,7 +571,7 @@ class RealtimeConnection:
         """Sends now, or leaves the message buffered for the replay after a reconnect."""
         if not resume.live:
             return
-        guard_commit = resume.awaiting_first_commit and resume.resumable
+        guard_commit = resume.awaiting_first_commit and resume.enabled
         if guard_commit and message["commit"] and not resume.has_enough_audio_to_commit():
             return
         websocket = self.websocket
