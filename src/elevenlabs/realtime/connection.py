@@ -123,8 +123,7 @@ class RealtimeConnection:
         self._message_task: typing.Optional[asyncio.Task] = None
         self._resume = session_resume
         self._replay_task: typing.Optional[asyncio.Task] = None
-        self._live = asyncio.Event()
-        self._live.set()
+        self._live_event: typing.Optional[asyncio.Event] = None
         self._closing = False
         self._server_error = False
         self._resume_refusal: typing.Optional[str] = None
@@ -188,10 +187,19 @@ class RealtimeConnection:
                 self._emit(RealtimeEvents.ERROR, {"error": str(failure)})
             self._emit_close()
 
+    @property
+    def _live(self) -> asyncio.Event:
+        # Created on first use: before 3.10 an Event binds to the loop current at creation,
+        # and a connection can be constructed outside a running loop.
+        if self._live_event is None:
+            self._live_event = asyncio.Event()
+            self._live_event.set()
+        return self._live_event
+
     async def _wait_until_live(self) -> bool:
         while not self._live.is_set():
             await self._live.wait()
-        return not self._closing
+        return self._resume is None or not self._closing
 
     async def _receive(self, websocket: "ClientConnection") -> typing.Optional[Exception]:
         try:
@@ -233,7 +241,7 @@ class RealtimeConnection:
             elif event is RealtimeEvents.DIARIZED_TRANSCRIPT:
                 if not resume.first_delivery(data.get("segment_index"), event):
                     return
-            elif event in _COMMIT_DETAILS and not resume.first_delivery(resume.commit_index, event):
+            elif event in _COMMIT_DETAILS and not resume.should_deliver_detail(event, data.get("text")):
                 return
 
         if handshake_refused and event is RealtimeEvents.ERROR:
@@ -388,7 +396,8 @@ class RealtimeConnection:
     ) -> None:
         """Resends the audio and commits after the resume position, then goes live."""
         bytes_per_second = resume.audio.sample_rate * resume.audio.bytes_per_sample
-        uncommitted = 0
+        resume.uncommitted_bytes = 0
+        resume.awaiting_first_commit = True
         try:
             context = resume.audio.previous_text_without_audio
             if context is not None:
@@ -409,16 +418,17 @@ class RealtimeConnection:
                     await self._discard(websocket)
                     return
                 if piece is _resume.COMMIT:
-                    if uncommitted >= _resume.MIN_COMMIT_AUDIO_SECONDS * bytes_per_second:
+                    if resume.has_enough_audio_to_commit():
                         await websocket.send(json.dumps(self._commit_message()))
-                        uncommitted = 0
+                        resume.uncommitted_bytes = 0
+                        resume.awaiting_first_commit = False
                     continue
                 audio = typing.cast(bytes, piece)
                 b64 = base64.b64encode(audio).decode("ascii")
                 message = self._audio_message(b64, None if context is not None else cursor.previous_text)
                 await websocket.send(json.dumps(message))
                 resume.drop_position += len(audio)
-                uncommitted += len(audio)
+                resume.uncommitted_bytes += len(audio)
                 await asyncio.sleep(len(audio) / bytes_per_second / _resume.REPLAY_SPEED)
         except ConnectionClosed:
             pass
@@ -507,10 +517,12 @@ class RealtimeConnection:
             await self.websocket.send(json.dumps(message))
             return
         try:
-            resume.audio.add_audio(base64.b64decode(audio_base_64), time.monotonic(), previous_text)
+            audio = base64.b64decode(audio_base_64)
+            resume.audio.add_audio(audio, time.monotonic(), previous_text)
+            audio_size = len(audio)
         except (binascii.Error, TypeError, ValueError):
-            pass
-        await self._send_live(resume, message)
+            audio_size = 0
+        await self._send_live(resume, message, audio_size)
 
     async def commit(self) -> None:
         """
@@ -553,15 +565,27 @@ class RealtimeConnection:
         if self._closing or (resume._stop_when_live and getattr(self.websocket, "state", State.OPEN) != State.OPEN):
             raise RuntimeError("WebSocket is not connected")
 
-    async def _send_live(self, resume: SessionResume, message: typing.Dict[str, typing.Any]) -> None:
+    async def _send_live(
+        self, resume: SessionResume, message: typing.Dict[str, typing.Any], audio_size: int = 0
+    ) -> None:
         """Sends now, or leaves the message buffered for the replay after a reconnect."""
         if not resume.live:
             return
+        guard_commit = resume.awaiting_first_commit and resume.resumable
+        if guard_commit and message["commit"] and not resume.has_enough_audio_to_commit():
+            return
+        websocket = self.websocket
         try:
-            await self.websocket.send(json.dumps(message))
+            await websocket.send(json.dumps(message))
         except ConnectionClosed:
             if not resume.resumable or self._closing:
                 raise
+            return
+        if guard_commit and websocket is self.websocket:
+            if message["commit"]:
+                resume.awaiting_first_commit = False
+            else:
+                resume.uncommitted_bytes += audio_size
 
     def _audio_message(
         self, audio_base_64: str, previous_text: typing.Optional[str] = None

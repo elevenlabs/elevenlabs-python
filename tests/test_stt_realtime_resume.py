@@ -16,6 +16,12 @@ from elevenlabs.realtime.scribe import AudioFormat, CommitStrategy, ScribeRealti
 
 RATE = 16000
 SESSION_ID = "sess_1"
+FOLLOW_UPS = (
+    "edited_transcript",
+    "committed_transcript_entities",
+    "committed_transcript_with_timestamps",
+    "redacted_transcript",
+)
 
 
 class _Drop:
@@ -559,6 +565,25 @@ async def test_resume_off_leaves_the_url_and_drops_unchanged():
 
 
 @pytest.mark.asyncio
+async def test_url_stream_reports_send_failure_after_socket_closes_with_resume_off():
+    leg = FakeLeg()
+    connection, _, patcher = await open_connection([leg], session_resume=False)
+    try:
+        events = Recorder(connection)
+        leg.push(started(token=None))
+        await leg.close()
+        await until(lambda: "close" in events.names())
+        process = connection.ffmpeg_process = Mock()
+        process.stdout.read.side_effect = [pcm(500, 1), b""]
+        await ScribeRealtime(api_key="test-key")._stream_ffmpeg_to_websocket(connection)
+        assert events.names() == ["session_started", "close", "error"]
+        assert events.events[-1][1]["error"].startswith("Failed to send audio: ")
+    finally:
+        await connection.close()
+        patcher.stop()
+
+
+@pytest.mark.asyncio
 async def test_resume_position_outside_the_buffer_starts_a_new_session():
     leg1, leg2, leg3 = FakeLeg(), FakeLeg(), FakeLeg()
     connection, connect, patcher = await open_connection([leg1, leg2, OSError("down"), leg3])
@@ -863,6 +888,37 @@ async def test_replay_skips_short_commits_and_carries_their_audio(reset):
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("reset", [False, True])
+async def test_first_live_commit_counts_replayed_and_live_audio(reset):
+    first, second = FakeLeg(), FakeLeg()
+    connection, connect, patcher = await open_connection([first, second])
+    try:
+        first.push(started())
+        await connection.send({"audio_base_64": b64(pcm(1600, 1))})
+        if not reset:
+            await connection.send({"audio_base_64": b64(pcm(3200, 2))})
+        first.drop()
+        await until(lambda: connect.await_count == 2)
+        if reset:
+            await connection.send({"audio_base_64": b64(pcm(3200, 2))})
+            second.push(started(session_id="sess_2"))
+        else:
+            second.push(resumed(3200))
+        await until(lambda: connection._resume.live)
+        await connection.commit()
+        assert second.kinds() == ["audio"]
+        await connection.send({"audio_base_64": b64(pcm(1600, 3))})
+        await connection.commit()
+        await connection.send({"audio_base_64": b64(pcm(1600, 4))})
+        await connection.commit()
+        assert second.kinds() == ["audio", "audio", "commit", "audio", "commit"]
+        assert second.audio() == pcm(3200, 2) + pcm(1600, 3) + pcm(1600, 4)
+    finally:
+        await connection.close()
+        patcher.stop()
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize("outcome", ["resume", "reset", "close", "give_up"])
 async def test_url_stream_waits_for_live_or_stops(outcome, monkeypatch):
     monkeypatch.setattr(resume_module, "MAX_RECONNECT_ATTEMPTS", 1)
@@ -917,43 +973,115 @@ async def test_url_stream_waits_for_live_or_stops(outcome, monkeypatch):
         patcher.stop()
 
 
+def follow_ups(text):
+    return [{"message_type": kind, "text": text} for kind in FOLLOW_UPS]
+
+
 @pytest.mark.asyncio
-async def test_per_commit_messages_follow_duplicate_indices_and_reset_with_the_session():
+async def test_follow_ups_can_arrive_after_the_next_commit():
+    leg = FakeLeg()
+    connection, _, patcher = await open_connection([leg])
+    try:
+        received = []
+        for kind in FOLLOW_UPS:
+            connection.on(kind, received.append)
+        leg.push(started())
+        leg.push(committed(0))
+        leg.push(committed(1))
+        messages = follow_ups("text 0") + follow_ups("text 1")
+        for message in messages:
+            leg.push(message)
+        await leg.close()
+        await connection._message_task
+        assert received == messages
+    finally:
+        await connection.close()
+        patcher.stop()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "before_drop, repeated, after_resume, expected",
+    [
+        pytest.param(
+            [committed(0), committed(1), *follow_ups("text 0")],
+            committed(0),
+            follow_ups("text 0"),
+            follow_ups("text 0"),
+            id="repeat",
+        ),
+        pytest.param(
+            [committed(0), committed(1), *follow_ups("text 0")],
+            committed(1),
+            follow_ups("text 1"),
+            follow_ups("text 0") + follow_ups("text 1"),
+            id="missing-original",
+        ),
+        pytest.param(
+            [committed(0, "hello"), *follow_ups("hello"), committed(1, "hello")],
+            committed(0, "hello"),
+            follow_ups("hello") * 2,
+            follow_ups("hello") * 2,
+            id="identical-text",
+        ),
+    ],
+)
+async def test_repeated_commit_suppresses_only_one_delivered_copy_per_type(
+    before_drop, repeated, after_resume, expected
+):
+    first, second = FakeLeg(), FakeLeg()
+    connection, _, patcher = await open_connection([first, second])
+    try:
+        received = []
+        for kind in FOLLOW_UPS:
+            connection.on(kind, received.append)
+        first.push(started())
+        for message in before_drop:
+            first.push(message)
+        first.drop()
+        second.push(resumed(0))
+        second.push(repeated)
+        for message in after_resume:
+            second.push(message)
+        await second.close()
+        await connection._message_task
+        assert received == expected
+    finally:
+        await connection.close()
+        patcher.stop()
+
+
+@pytest.mark.asyncio
+async def test_follow_ups_with_different_text_and_diarized_transcripts_across_reset():
     first, second, third = FakeLeg(), FakeLeg(), FakeLeg()
     connection, connect, patcher = await open_connection([first, second, third])
     try:
         received = []
-        kinds = [
-            "committed_transcript_with_timestamps",
-            "committed_transcript_entities",
-            "edited_transcript",
-            "redacted_transcript",
-        ]
-        for kind in [*kinds, "diarized_transcript"]:
+        for kind in ["edited_transcript", "diarized_transcript"]:
             connection.on(kind, lambda data: received.append(data["text"]))
 
         first.push(started())
         first.push(committed(0))
-        for kind in kinds:
-            first.push({"message_type": kind, "text": kind})
+        first.push({"message_type": "edited_transcript", "text": "edited"})
         first.push(committed(1))
+        first.push({"message_type": "edited_transcript", "text": "text 1"})
         first.push({"message_type": "diarized_transcript", "segment_index": 0, "text": "original"})
         first.drop()
         second.push(resumed(0))
         second.push(committed(0))
-        for kind in kinds:
-            second.push({"message_type": kind, "text": "duplicate"})
+        second.push({"message_type": "edited_transcript", "text": "edited"})
         second.push({"message_type": "diarized_transcript", "segment_index": 0, "text": "duplicate"})
         second.push({"message_type": "diarized_transcript", "segment_index": 1, "text": "next"})
         second.push(committed(1))
-        for kind in kinds:
-            second.push({"message_type": kind, "text": "second " + kind})
         second.drop()
         third.push(started(session_id="sess_2"))
-        third.push(committed(0))
-        third.push({"message_type": "edited_transcript", "text": "new"})
-        await until(lambda: "new" in received)
-        assert received == [*kinds, "original", "next", *("second " + k for k in kinds), "new"]
+        third.push(committed(0, "text 1"))
+        third.push(committed(0, "text 1"))
+        third.push({"message_type": "edited_transcript", "text": "text 1"})
+        third.push({"message_type": "diarized_transcript", "segment_index": 0, "text": "fresh"})
+        await third.close()
+        await connection._message_task
+        assert received == ["edited", "text 1", "original", "edited", "next", "text 1", "fresh"]
     finally:
         await connection.close()
         patcher.stop()

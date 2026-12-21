@@ -190,6 +190,8 @@ async def transcribe(chunks) -> None:
 
 Pass `"session_resume": True` to keep a session going when its connection drops. After an abnormal close the connection reconnects on its own, the server continues the same session, and the SDK resends the audio the server had not committed yet. Each committed transcript is delivered once, including one the server committed while the connection was down. You can keep calling `send()` and `commit()` while it reconnects. The SDK resends audio at up to 8 times real time, then sends any audio you queued in the meantime.
 
+With manual commits, the first commit after a resume or reset needs at least 0.3 seconds of audio, including replayed audio. If you call `commit()` too early, the SDK keeps the audio for your next `commit()`.
+
 - `RealtimeEvents.RECONNECTING`: before each attempt, with `session_id`, `attempt`, `delay_seconds`, and the `code` and `reason` of the dropped connection.
 - `RealtimeEvents.SESSION_RESUMED`: the server continued the session, with `session_id`, `audio_position_seconds` and `last_committed_transcript`.
 - `RealtimeEvents.SESSION_STATE_RESET`: the session could not be continued, with `previous_session_id` and `reason`. `SESSION_STARTED` follows for the new session, which receives the audio sent while disconnected. Audio from before the drop that was not committed yet is not transcribed.
