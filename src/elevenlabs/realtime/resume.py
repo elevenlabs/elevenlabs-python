@@ -1,4 +1,5 @@
 import collections
+import json
 import random
 import typing
 
@@ -212,7 +213,7 @@ class SessionResume:
         self.token: typing.Optional[str] = None
         self.last_segment_index = -1
         self._delivered: typing.Dict[typing.Tuple[int, str], None] = {}
-        self._delivered_commits: typing.Deque[typing.Tuple[str, typing.Set[str]]] = collections.deque(maxlen=256)
+        self._delivered_details: typing.Deque[str] = collections.deque(maxlen=256)
         self._repeated_commits: typing.Deque[typing.Tuple[str, typing.Set[str]]] = collections.deque(maxlen=32)
         self.uncommitted_bytes = 0
         self.awaiting_first_commit = False
@@ -243,7 +244,7 @@ class SessionResume:
         self.token = None
         self.last_segment_index = -1
         self._delivered.clear()
-        self._delivered_commits.clear()
+        self._delivered_details.clear()
         self._repeated_commits.clear()
         self.audio.restart_from(self.drop_position, now)
         self.drop_position = 0
@@ -270,8 +271,6 @@ class SessionResume:
             if isinstance(text, str):
                 self._repeated_commits.append((text, set()))
             return False
-        if isinstance(text, str):
-            self._delivered_commits.append((text, set()))
         if isinstance(index, int):
             self.last_segment_index = index
         return True
@@ -287,17 +286,18 @@ class SessionResume:
             del self._delivered[next(iter(self._delivered))]
         return True
 
-    def should_deliver_detail(self, message_type: str, text: typing.Optional[str]) -> bool:
-        if not isinstance(text, str):
-            return True
-        # Follow-ups carry no segment index and can arrive after later commits, so they are
-        # matched by text: to a delivered commit still waiting for one of that type first,
-        # otherwise to a commit the server sent again, whose follow-up is then a repeat.
-        for commits, deliver in ((self._delivered_commits, True), (self._repeated_commits, False)):
-            for commit_text, received in commits:
-                if commit_text == text and message_type not in received:
-                    received.add(message_type)
-                    return deliver
+    def should_deliver_detail(self, message: typing.Dict[str, typing.Any]) -> bool:
+        # Follow-ups carry no segment index and can arrive after later commits, so only an exact
+        # copy of one already delivered counts as a repeat, at most one per type for each commit
+        # the server sent again; anything that differs is delivered.
+        message_type, text = message.get("message_type"), message.get("text")
+        key = json.dumps(message, sort_keys=True, default=str)
+        if key in self._delivered_details:
+            for commit_text, dropped in self._repeated_commits:
+                if commit_text == text and message_type not in dropped:
+                    dropped.add(typing.cast(str, message_type))
+                    return False
+        self._delivered_details.append(key)
         return True
 
     def has_enough_audio_to_commit(self) -> bool:

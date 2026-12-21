@@ -1057,6 +1057,13 @@ async def test_follow_ups_can_arrive_after_the_next_commit():
             tagged_follow_ups("hello", 0) + tagged_follow_ups("hello", 1),
             id="identical-text-late-follow-up",
         ),
+        pytest.param(
+            [committed(0, "hello"), *tagged_follow_ups("hello", 0), committed(1, "hello")],
+            committed(0, "hello"),
+            tagged_follow_ups("hello", 0) + tagged_follow_ups("hello", 1),
+            tagged_follow_ups("hello", 0) + tagged_follow_ups("hello", 1),
+            id="identical-text-repeat-first",
+        ),
     ],
 )
 async def test_repeated_commit_suppresses_only_one_delivered_copy_per_type(

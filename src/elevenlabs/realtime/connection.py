@@ -241,7 +241,7 @@ class RealtimeConnection:
             elif event is RealtimeEvents.DIARIZED_TRANSCRIPT:
                 if not resume.first_delivery(data.get("segment_index"), event):
                     return
-            elif event in _COMMIT_DETAILS and not resume.should_deliver_detail(event, data.get("text")):
+            elif event in _COMMIT_DETAILS and not resume.should_deliver_detail(data):
                 return
 
         if handshake_refused and event is RealtimeEvents.ERROR:
