@@ -375,7 +375,7 @@ class RealtimeConnection:
 
     def _deliver_missed_commit(self, resume: SessionResume, data: typing.Dict[str, typing.Any]) -> None:
         last = data.get("last_committed_transcript")
-        if isinstance(last, dict) and resume.is_new_commit(last):
+        if isinstance(last, dict) and resume.is_new_commit(last, sent_again=False):
             self._emit(
                 RealtimeEvents.COMMITTED_TRANSCRIPT,
                 {"message_type": RealtimeEvents.COMMITTED_TRANSCRIPT.value, **last},

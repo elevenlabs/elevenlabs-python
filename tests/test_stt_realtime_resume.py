@@ -1054,7 +1054,7 @@ async def test_follow_ups_can_arrive_after_the_next_commit():
             [committed(0, "hello"), *tagged_follow_ups("hello", 0), committed(1, "hello")],
             committed(0, "hello"),
             tagged_follow_ups("hello", 1) + tagged_follow_ups("hello", 0),
-            tagged_follow_ups("hello", 0) + tagged_follow_ups("hello", 1),
+            tagged_follow_ups("hello", 0) + tagged_follow_ups("hello", 1) + tagged_follow_ups("hello", 0),
             id="identical-text-late-follow-up",
         ),
         pytest.param(
@@ -1063,6 +1063,13 @@ async def test_follow_ups_can_arrive_after_the_next_commit():
             tagged_follow_ups("hello", 0) + tagged_follow_ups("hello", 1),
             tagged_follow_ups("hello", 0) + tagged_follow_ups("hello", 1),
             id="identical-text-repeat-first",
+        ),
+        pytest.param(
+            [committed(0, "Yes."), *follow_ups("Yes.")],
+            committed(0, "Yes."),
+            [committed(1, "No."), *follow_ups("No."), committed(2, "Yes."), *follow_ups("Yes.")],
+            follow_ups("Yes.") + follow_ups("No.") + follow_ups("Yes."),
+            id="repeat-without-follow-ups-expires",
         ),
     ],
 )
@@ -1086,6 +1093,31 @@ async def test_repeated_commit_suppresses_only_one_delivered_copy_per_type(
         await second.close()
         await connection._message_task
         assert received == expected
+    finally:
+        await connection.close()
+        patcher.stop()
+
+
+@pytest.mark.asyncio
+async def test_last_committed_transcript_already_received_does_not_drop_follow_ups():
+    first, second = FakeLeg(), FakeLeg()
+    connection, _, patcher = await open_connection([first, second])
+    try:
+        received = []
+        for kind in FOLLOW_UPS:
+            connection.on(kind, received.append)
+        first.push(started())
+        first.push(committed(0, "hello"))
+        for message in follow_ups("hello"):
+            first.push(message)
+        first.drop()
+        second.push(resumed(0, last={"segment_index": 0, "text": "hello"}))
+        second.push(committed(1, "hello"))
+        for message in follow_ups("hello"):
+            second.push(message)
+        await second.close()
+        await connection._message_task
+        assert received == follow_ups("hello") * 2
     finally:
         await connection.close()
         patcher.stop()

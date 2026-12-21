@@ -264,11 +264,11 @@ class SessionResume:
         self.streak_started = None
         self.attempts = 0
 
-    def is_new_commit(self, message: typing.Dict[str, typing.Any]) -> bool:
+    def is_new_commit(self, message: typing.Dict[str, typing.Any], sent_again: bool = True) -> bool:
         index = message.get("segment_index")
         text = message.get("text")
         if isinstance(index, int) and index <= self.last_segment_index:
-            if isinstance(text, str):
+            if sent_again and isinstance(text, str):
                 self._repeated_commits.append((text, set()))
             return False
         if isinstance(index, int):
@@ -287,16 +287,20 @@ class SessionResume:
         return True
 
     def should_deliver_detail(self, message: typing.Dict[str, typing.Any]) -> bool:
-        # Follow-ups carry no segment index and can arrive after later commits, so only an exact
-        # copy of one already delivered counts as a repeat, at most one per type for each commit
-        # the server sent again; anything that differs is delivered.
+        # Follow-ups carry no segment index and can arrive after later commits. For each commit
+        # the server sent again, the first follow-up of each type that arrives after it settles
+        # that type: dropped if it is an exact copy of one already delivered, delivered otherwise.
+        # A repeat can then slip through, but a follow-up is never lost to a stale repeat.
         message_type, text = message.get("message_type"), message.get("text")
         key = json.dumps(message, sort_keys=True, default=str)
-        if key in self._delivered_details:
-            for commit_text, dropped in self._repeated_commits:
-                if commit_text == text and message_type not in dropped:
-                    dropped.add(typing.cast(str, message_type))
-                    return False
+        pending = [(commit_text, settled) for commit_text, settled in self._repeated_commits if message_type not in settled]
+        if pending:
+            if key in self._delivered_details:
+                for commit_text, settled in pending:
+                    if commit_text == text:
+                        settled.add(typing.cast(str, message_type))
+                        return False
+            pending[0][1].add(typing.cast(str, message_type))
         self._delivered_details.append(key)
         return True
 
