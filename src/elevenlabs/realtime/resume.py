@@ -287,20 +287,18 @@ class SessionResume:
         return True
 
     def should_deliver_detail(self, message: typing.Dict[str, typing.Any]) -> bool:
-        # Follow-ups carry no segment index and can arrive after later commits. For each commit
-        # the server sent again, the first follow-up of each type that arrives after it settles
-        # that type: dropped if it is an exact copy of one already delivered, delivered otherwise.
-        # A repeat can then slip through, but a follow-up is never lost to a stale repeat.
+        # Follow-ups carry no segment index and can arrive after later commits. The first
+        # follow-up of each type after commits the server sent again settles that type for all
+        # of them: dropped if it is an exact copy of one already delivered for one of them,
+        # delivered otherwise. A repeat can then slip through, but none can drop a later
+        # follow-up.
         message_type, text = message.get("message_type"), message.get("text")
         key = json.dumps(message, sort_keys=True, default=str)
         pending = [(commit_text, settled) for commit_text, settled in self._repeated_commits if message_type not in settled]
-        if pending:
-            if key in self._delivered_details:
-                for commit_text, settled in pending:
-                    if commit_text == text:
-                        settled.add(typing.cast(str, message_type))
-                        return False
-            pending[0][1].add(typing.cast(str, message_type))
+        for _, settled in pending:
+            settled.add(typing.cast(str, message_type))
+        if key in self._delivered_details and any(commit_text == text for commit_text, _ in pending):
+            return False
         self._delivered_details.append(key)
         return True
 

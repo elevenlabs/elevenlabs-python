@@ -1099,6 +1099,31 @@ async def test_repeated_commit_suppresses_only_one_delivered_copy_per_type(
 
 
 @pytest.mark.asyncio
+async def test_a_follow_up_settles_every_waiting_repeat():
+    first, second = FakeLeg(), FakeLeg()
+    connection, _, patcher = await open_connection([first, second])
+    try:
+        received = []
+        for kind in FOLLOW_UPS:
+            connection.on(kind, received.append)
+        first.push(started())
+        for message in [committed(0, "A"), *follow_ups("A"), committed(1, "B"), *follow_ups("B")]:
+            first.push(message)
+        first.drop()
+        second.push(resumed(0))
+        for message in [committed(0, "A"), committed(1, "B"), committed(2, "X"), *follow_ups("X")]:
+            second.push(message)
+        for message in [committed(3, "B"), *follow_ups("B")]:
+            second.push(message)
+        await second.close()
+        await connection._message_task
+        assert received == follow_ups("A") + follow_ups("B") + follow_ups("X") + follow_ups("B")
+    finally:
+        await connection.close()
+        patcher.stop()
+
+
+@pytest.mark.asyncio
 async def test_last_committed_transcript_already_received_does_not_drop_follow_ups():
     first, second = FakeLeg(), FakeLeg()
     connection, _, patcher = await open_connection([first, second])
