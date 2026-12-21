@@ -78,6 +78,7 @@ class SentAudio:
         self._entries: typing.Deque[typing.Union[_Audio, _Commit]] = collections.deque()
         self._dropped = 0
         self.end = 0
+        self._first_previous_text: typing.Optional[str] = None
 
     @property
     def start(self) -> int:
@@ -90,10 +91,15 @@ class SentAudio:
         self._dropped += len(self._entries)
         self._entries.clear()
         self.end = 0
+        self._first_previous_text = None
 
     def add_audio(self, data: bytes, now: float, previous_text: typing.Optional[str] = None) -> None:
         if not data:
+            if self.end == 0 and previous_text is not None:
+                self._first_previous_text = previous_text
             return
+        if self.end == 0 and previous_text is None:
+            previous_text = self._first_previous_text
         self._entries.append(_Audio(self.end, data, now, previous_text))
         self.end += len(data)
         limit = int(MAX_BUFFERED_SECONDS * self.sample_rate) * self.bytes_per_sample
