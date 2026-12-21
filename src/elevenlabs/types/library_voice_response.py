@@ -179,6 +179,13 @@ class LibraryVoiceResponse(UncheckedBaseModel):
     Whether the voice is bookmarked by the current user. Only relevant when is_added_by_user is True.
     """
 
+    add_blocked_reason: typing.Optional[typing.Literal["custom_rates_disabled_by_workspace"]] = pydantic.Field(
+        default=None
+    )
+    """
+    Set when a workspace setting stops the requesting workspace from adding this voice. Null does not guarantee that adding it succeeds. custom_rates_disabled_by_workspace: the voice has a custom rate and the workspace has turned off voices with custom rates.
+    """
+
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
     else:

@@ -2,4 +2,4 @@
 
 import typing
 
-EndProcedureToolErrorStatus = typing.Union[typing.Literal["not_found", "invalid_id"], typing.Any]
+EndProcedureToolErrorStatus = typing.Union[typing.Literal["not_found", "invalid_id", "not_active"], typing.Any]

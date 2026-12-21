@@ -12,6 +12,7 @@ from ...types.reception_widget_appearance import ReceptionWidgetAppearance
 from .raw_client import AsyncRawReceptionistsClient, RawReceptionistsClient
 
 if typing.TYPE_CHECKING:
+    from .conversations.client import AsyncConversationsClient, ConversationsClient
     from .procedures.client import AsyncProceduresClient, ProceduresClient
     from .rules.client import AsyncRulesClient, RulesClient
     from .transfer_rules.client import AsyncTransferRulesClient, TransferRulesClient
@@ -26,6 +27,7 @@ class ReceptionistsClient:
         self._rules: typing.Optional[RulesClient] = None
         self._procedures: typing.Optional[ProceduresClient] = None
         self._transfer_rules: typing.Optional[TransferRulesClient] = None
+        self._conversations: typing.Optional[ConversationsClient] = None
 
     @property
     def with_raw_response(self) -> RawReceptionistsClient:
@@ -194,6 +196,14 @@ class ReceptionistsClient:
             self._transfer_rules = TransferRulesClient(client_wrapper=self._client_wrapper)
         return self._transfer_rules
 
+    @property
+    def conversations(self):
+        if self._conversations is None:
+            from .conversations.client import ConversationsClient  # noqa: E402
+
+            self._conversations = ConversationsClient(client_wrapper=self._client_wrapper)
+        return self._conversations
+
 
 class AsyncReceptionistsClient:
     def __init__(self, *, client_wrapper: AsyncClientWrapper):
@@ -202,6 +212,7 @@ class AsyncReceptionistsClient:
         self._rules: typing.Optional[AsyncRulesClient] = None
         self._procedures: typing.Optional[AsyncProceduresClient] = None
         self._transfer_rules: typing.Optional[AsyncTransferRulesClient] = None
+        self._conversations: typing.Optional[AsyncConversationsClient] = None
 
     @property
     def with_raw_response(self) -> AsyncRawReceptionistsClient:
@@ -393,3 +404,11 @@ class AsyncReceptionistsClient:
 
             self._transfer_rules = AsyncTransferRulesClient(client_wrapper=self._client_wrapper)
         return self._transfer_rules
+
+    @property
+    def conversations(self):
+        if self._conversations is None:
+            from .conversations.client import AsyncConversationsClient  # noqa: E402
+
+            self._conversations = AsyncConversationsClient(client_wrapper=self._client_wrapper)
+        return self._conversations

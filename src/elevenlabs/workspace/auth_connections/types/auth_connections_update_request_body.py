@@ -106,12 +106,35 @@ class AuthConnectionsUpdateRequestBody_Oauth2Jwt(UncheckedBaseModel):
             extra = pydantic.Extra.allow
 
 
+class AuthConnectionsUpdateRequestBody_Mtls(UncheckedBaseModel):
+    """
+    Updated auth connection fields
+    """
+
+    auth_type: typing.Literal["mtls"] = "mtls"
+    provider: typing.Optional[str] = None
+    client_certificate: typing.Optional[str] = None
+    client_key: typing.Optional[str] = None
+    ca_certificate: typing.Optional[str] = None
+    key_passphrase: typing.Optional[str] = None
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
 AuthConnectionsUpdateRequestBody = typing_extensions.Annotated[
     typing.Union[
         AuthConnectionsUpdateRequestBody_Oauth2ClientCredentials,
         AuthConnectionsUpdateRequestBody_BasicAuth,
         AuthConnectionsUpdateRequestBody_BearerAuth,
         AuthConnectionsUpdateRequestBody_Oauth2Jwt,
+        AuthConnectionsUpdateRequestBody_Mtls,
     ],
     UnionMetadata(discriminant="auth_type"),
 ]

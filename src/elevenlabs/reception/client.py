@@ -12,6 +12,7 @@ if typing.TYPE_CHECKING:
     from .billing.client import AsyncBillingClient, BillingClient
     from .bulk_operations.client import AsyncBulkOperationsClient, BulkOperationsClient
     from .business_profile.client import AsyncBusinessProfileClient, BusinessProfileClient
+    from .conversations.client import AsyncConversationsClient, ConversationsClient
     from .email_branding.client import AsyncEmailBrandingClient, EmailBrandingClient
     from .holidays.client import AsyncHolidaysClient, HolidaysClient
     from .knowledge_sources.client import AsyncKnowledgeSourcesClient, KnowledgeSourcesClient
@@ -51,6 +52,7 @@ class ReceptionClient:
         self._welcome_email: typing.Optional[WelcomeEmailClient] = None
         self._billing: typing.Optional[BillingClient] = None
         self._bulk_operations: typing.Optional[BulkOperationsClient] = None
+        self._conversations: typing.Optional[ConversationsClient] = None
         self._team: typing.Optional[TeamClient] = None
 
     @property
@@ -209,6 +211,14 @@ class ReceptionClient:
         return self._bulk_operations
 
     @property
+    def conversations(self):
+        if self._conversations is None:
+            from .conversations.client import ConversationsClient  # noqa: E402
+
+            self._conversations = ConversationsClient(client_wrapper=self._client_wrapper)
+        return self._conversations
+
+    @property
     def team(self):
         if self._team is None:
             from .team.client import TeamClient  # noqa: E402
@@ -239,6 +249,7 @@ class AsyncReceptionClient:
         self._welcome_email: typing.Optional[AsyncWelcomeEmailClient] = None
         self._billing: typing.Optional[AsyncBillingClient] = None
         self._bulk_operations: typing.Optional[AsyncBulkOperationsClient] = None
+        self._conversations: typing.Optional[AsyncConversationsClient] = None
         self._team: typing.Optional[AsyncTeamClient] = None
 
     @property
@@ -395,6 +406,14 @@ class AsyncReceptionClient:
 
             self._bulk_operations = AsyncBulkOperationsClient(client_wrapper=self._client_wrapper)
         return self._bulk_operations
+
+    @property
+    def conversations(self):
+        if self._conversations is None:
+            from .conversations.client import AsyncConversationsClient  # noqa: E402
+
+            self._conversations = AsyncConversationsClient(client_wrapper=self._client_wrapper)
+        return self._conversations
 
     @property
     def team(self):

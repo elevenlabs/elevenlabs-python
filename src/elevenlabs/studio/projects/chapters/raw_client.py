@@ -30,7 +30,12 @@ class RawChaptersClient:
         self._client_wrapper = client_wrapper
 
     def convert(
-        self, project_id: str, chapter_id: str, *, request_options: typing.Optional[RequestOptions] = None
+        self,
+        project_id: str,
+        chapter_id: str,
+        *,
+        regenerate_outdated: typing.Optional[bool] = None,
+        request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[ConvertChapterResponseModel]:
         """
         Starts conversion of a specific chapter.
@@ -43,6 +48,9 @@ class RawChaptersClient:
         chapter_id : str
             The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
 
+        regenerate_outdated : typing.Optional[bool]
+            Whether to also regenerate the converted paragraphs whose audio no longer matches the current settings.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -54,6 +62,9 @@ class RawChaptersClient:
         _response = self._client_wrapper.httpx_client.request(
             f"v1/studio/projects/{jsonable_encoder(project_id)}/chapters/{jsonable_encoder(chapter_id)}/convert",
             method="POST",
+            params={
+                "regenerate_outdated": regenerate_outdated,
+            },
             request_options=request_options,
         )
         try:
@@ -412,7 +423,12 @@ class AsyncRawChaptersClient:
         self._client_wrapper = client_wrapper
 
     async def convert(
-        self, project_id: str, chapter_id: str, *, request_options: typing.Optional[RequestOptions] = None
+        self,
+        project_id: str,
+        chapter_id: str,
+        *,
+        regenerate_outdated: typing.Optional[bool] = None,
+        request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[ConvertChapterResponseModel]:
         """
         Starts conversion of a specific chapter.
@@ -425,6 +441,9 @@ class AsyncRawChaptersClient:
         chapter_id : str
             The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
 
+        regenerate_outdated : typing.Optional[bool]
+            Whether to also regenerate the converted paragraphs whose audio no longer matches the current settings.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -436,6 +455,9 @@ class AsyncRawChaptersClient:
         _response = await self._client_wrapper.httpx_client.request(
             f"v1/studio/projects/{jsonable_encoder(project_id)}/chapters/{jsonable_encoder(chapter_id)}/convert",
             method="POST",
+            params={
+                "regenerate_outdated": regenerate_outdated,
+            },
             request_options=request_options,
         )
         try:

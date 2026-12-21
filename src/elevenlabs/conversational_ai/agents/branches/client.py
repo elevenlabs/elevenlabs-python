@@ -546,6 +546,63 @@ class BranchesClient:
         )
         return _response.data
 
+    def revert(
+        self,
+        agent_id: str,
+        branch_id: str,
+        *,
+        version_id: str,
+        expected_tip_version_id: str,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> typing.Any:
+        """
+        Commit a new version on the branch with the content of an earlier version of the agent. The request fails with 409 if the branch tip is no longer `expected_tip_version_id`.
+
+        Parameters
+        ----------
+        agent_id : str
+            The id of an agent. This is returned on agent creation.
+
+        branch_id : str
+            Unique identifier for the branch.
+
+        version_id : str
+            Version of the agent whose content the branch goes back to.
+
+        expected_tip_version_id : str
+            Tip version of the branch the caller last saw. If the branch has a different tip when the revert runs, nothing changes and the request fails with 409 `branch_tip_changed`: load the branch again and retry.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        typing.Any
+            Successful Response
+
+        Examples
+        --------
+        from elevenlabs import ElevenLabs
+
+        client = ElevenLabs(
+            api_key="YOUR_API_KEY",
+        )
+        client.conversational_ai.agents.branches.revert(
+            agent_id="agent_3701k3ttaq12ewp8b7qv5rfyszkz",
+            branch_id="agtbrch_8901k4t9z5defmb8vh3e9361y7nj",
+            version_id="agtvrsn_0901k4aafjxxfxt93gd841r7tv5t",
+            expected_tip_version_id="agtvrsn_0901k4aafjxxfxt93gd841r7tv5t",
+        )
+        """
+        _response = self._raw_client.revert(
+            agent_id,
+            branch_id,
+            version_id=version_id,
+            expected_tip_version_id=expected_tip_version_id,
+            request_options=request_options,
+        )
+        return _response.data
+
 
 class AsyncBranchesClient:
     def __init__(self, *, client_wrapper: AsyncClientWrapper):
@@ -1136,6 +1193,71 @@ class AsyncBranchesClient:
             conflict_resolutions=conflict_resolutions,
             branch_tip_id=branch_tip_id,
             source_tip_id=source_tip_id,
+            request_options=request_options,
+        )
+        return _response.data
+
+    async def revert(
+        self,
+        agent_id: str,
+        branch_id: str,
+        *,
+        version_id: str,
+        expected_tip_version_id: str,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> typing.Any:
+        """
+        Commit a new version on the branch with the content of an earlier version of the agent. The request fails with 409 if the branch tip is no longer `expected_tip_version_id`.
+
+        Parameters
+        ----------
+        agent_id : str
+            The id of an agent. This is returned on agent creation.
+
+        branch_id : str
+            Unique identifier for the branch.
+
+        version_id : str
+            Version of the agent whose content the branch goes back to.
+
+        expected_tip_version_id : str
+            Tip version of the branch the caller last saw. If the branch has a different tip when the revert runs, nothing changes and the request fails with 409 `branch_tip_changed`: load the branch again and retry.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        typing.Any
+            Successful Response
+
+        Examples
+        --------
+        import asyncio
+
+        from elevenlabs import AsyncElevenLabs
+
+        client = AsyncElevenLabs(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.conversational_ai.agents.branches.revert(
+                agent_id="agent_3701k3ttaq12ewp8b7qv5rfyszkz",
+                branch_id="agtbrch_8901k4t9z5defmb8vh3e9361y7nj",
+                version_id="agtvrsn_0901k4aafjxxfxt93gd841r7tv5t",
+                expected_tip_version_id="agtvrsn_0901k4aafjxxfxt93gd841r7tv5t",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.revert(
+            agent_id,
+            branch_id,
+            version_id=version_id,
+            expected_tip_version_id=expected_tip_version_id,
             request_options=request_options,
         )
         return _response.data
