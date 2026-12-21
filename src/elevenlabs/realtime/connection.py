@@ -358,6 +358,9 @@ class RealtimeConnection:
     ) -> None:
         """Resends the audio and commits after the resume position, then goes live."""
         try:
+            context = resume.audio.previous_text_without_audio
+            if context is not None:
+                await websocket.send(json.dumps(self._audio_message("", context)))
             while True:
                 piece = resume.audio.take(cursor, _resume.REPLAY_PIECE_BYTES, time.monotonic())
                 if piece is None:

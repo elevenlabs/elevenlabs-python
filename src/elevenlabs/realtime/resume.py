@@ -87,6 +87,10 @@ class SentAudio:
                 return entry.start
         return self.end
 
+    @property
+    def previous_text_without_audio(self) -> typing.Optional[str]:
+        return self._first_previous_text if self.end == 0 else None
+
     def reset(self) -> None:
         self._dropped += len(self._entries)
         self._entries.clear()

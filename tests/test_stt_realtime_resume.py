@@ -271,6 +271,26 @@ async def test_replays_previous_text_sent_with_an_empty_first_chunk(monkeypatch)
 
 
 @pytest.mark.asyncio
+async def test_resends_previous_text_when_no_audio_followed_it_before_a_drop():
+    leg1, leg2 = FakeLeg(), FakeLeg()
+    connection, connect, patcher = await open_connection([leg1, leg2])
+    try:
+        leg1.push(started())
+        await connection.send({"audio_base_64": "", "previous_text": "Earlier speech"})
+        leg1.drop()
+        await until(lambda: connect.await_count == 2)
+        leg2.push(resumed(0))
+        await until(lambda: connection._resume.live)
+        await connection.send({"audio_base_64": b64(pcm(3200, 1))})
+
+        assert [message.get("previous_text") for message in leg2.sent] == ["Earlier speech", None]
+        assert leg2.sent[0]["audio_base_64"] == ""
+    finally:
+        await connection.close()
+        patcher.stop()
+
+
+@pytest.mark.asyncio
 async def test_missed_commit_is_redecoded_once_after_the_server_rewinds():
     leg1, leg2 = FakeLeg(), FakeLeg()
     connection, connect, patcher = await open_connection([leg1, leg2])
