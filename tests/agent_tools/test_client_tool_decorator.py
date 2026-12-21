@@ -99,6 +99,46 @@ def test_typed_dicts_lists_and_nesting() -> None:
     assert prefs["properties"]["channel"]["enum"] == ["email", "sms"]
 
 
+def test_typed_dict_markers_inside_annotated() -> None:
+    # PEP 655 allows Required and NotRequired inside Annotated as well as around it. The pinned mypy rejects that
+    # order, so those lines are ignored.
+    class Shipping(TypedDict):
+        """Where to ship.
+
+        Attributes:
+            city: City
+        """
+
+        city: str
+        postcode: Annotated[NotRequired[str], Param("Postcode, if the caller knows it")]  # type: ignore[valid-type]
+
+    class Contact(TypedDict, total=False):
+        channel: Annotated[Required[Literal["email", "sms"]], Param("How to contact the shopper")]  # type: ignore[valid-type]
+        quiet_hours: Annotated[bool, Param("Only contact during the day")]
+
+    @client_tool
+    def ship(shipping: Shipping, contact: Contact) -> None:
+        """Ship the order.
+
+        Args:
+            shipping: Where to ship it
+            contact: How to reach the shopper
+        """
+
+    props = ship.tool.to_json()["parameters"]["properties"]
+    assert props["shipping"]["required"] == ["city"]
+    assert props["shipping"]["properties"]["postcode"] == {
+        "description": "Postcode, if the caller knows it",
+        "type": "string",
+    }
+    assert props["contact"]["required"] == ["channel"]
+    assert props["contact"]["properties"]["channel"] == {
+        "description": "How to contact the shopper",
+        "enum": ["email", "sms"],
+        "type": "string",
+    }
+
+
 def test_name_description_and_constant() -> None:
     @client_tool(name="beep", description="Play a sound on the device")
     def play(
