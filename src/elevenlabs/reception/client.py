@@ -20,6 +20,10 @@ if TYPE_CHECKING:
         TeamClient as _TeamClient,
         AsyncTeamClient as _AsyncTeamClient,
     )
+    from .conversations.client import (
+        ConversationsClient as _ConversationsClient,
+        AsyncConversationsClient as _AsyncConversationsClient,
+    )
     from .phone_numbers.client import (
         PhoneNumbersClient as _PhoneNumbersClient,
         AsyncPhoneNumbersClient as _AsyncPhoneNumbersClient,
@@ -104,6 +108,7 @@ class ReceptionClient(BaseService):
         self._raw_client = self.with_raw_response
         self._receptionists: Any = None
         self._team: Any = None
+        self._conversations: Any = None
         self._phone_numbers: Any = None
         self._assets: Any = None
         self._workspaces: Any = None
@@ -151,6 +156,21 @@ class ReceptionClient(BaseService):
             _child._update_request_handler()
             self._team = _child
         return self._team
+
+    @property
+    def conversations(self) -> "_ConversationsClient":
+        """Lazily construct and return the conversations sub-resource client."""
+        if self._conversations is None:
+            from .conversations.client import ConversationsClient
+
+            _child = ConversationsClient(base_url=self.base_url)
+            _child._default_headers = self._default_headers.copy()
+            _child._global_headers = self._global_headers
+            _child._timeout = self._timeout
+            _child._service_config = self._service_config
+            _child._update_request_handler()
+            self._conversations = _child
+        return self._conversations
 
     @property
     def phone_numbers(self) -> "_PhoneNumbersClient":
@@ -424,6 +444,8 @@ class ReceptionClient(BaseService):
             self._receptionists.set_base_url(base_url)
         if self._team is not None:
             self._team.set_base_url(base_url)
+        if self._conversations is not None:
+            self._conversations.set_base_url(base_url)
         if self._phone_numbers is not None:
             self._phone_numbers.set_base_url(base_url)
         if self._assets is not None:
@@ -482,6 +504,8 @@ class ReceptionClient(BaseService):
             self._receptionists.set_config(config)
         if self._team is not None:
             self._team.set_config(config)
+        if self._conversations is not None:
+            self._conversations.set_config(config)
         if self._phone_numbers is not None:
             self._phone_numbers.set_config(config)
         if self._assets is not None:
@@ -535,6 +559,8 @@ class ReceptionClient(BaseService):
             self._receptionists.set_timeout(timeout)
         if self._team is not None:
             self._team.set_timeout(timeout)
+        if self._conversations is not None:
+            self._conversations.set_timeout(timeout)
         if self._phone_numbers is not None:
             self._phone_numbers.set_timeout(timeout)
         if self._assets is not None:
@@ -631,6 +657,21 @@ class AsyncReceptionClient(ReceptionClient):
             _child._update_request_handler()
             self._team = _child
         return self._team
+
+    @property
+    def conversations(self) -> "_AsyncConversationsClient":
+        """Lazily construct and return the async conversations sub-resource client."""
+        if self._conversations is None:
+            from .conversations.client import AsyncConversationsClient
+
+            _child = AsyncConversationsClient(base_url=self.base_url)
+            _child._default_headers = self._default_headers.copy()
+            _child._global_headers = self._global_headers
+            _child._timeout = self._timeout
+            _child._service_config = self._service_config
+            _child._update_request_handler()
+            self._conversations = _child
+        return self._conversations
 
     @property
     def phone_numbers(self) -> "_AsyncPhoneNumbersClient":

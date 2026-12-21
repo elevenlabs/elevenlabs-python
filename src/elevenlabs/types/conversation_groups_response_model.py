@@ -5,23 +5,21 @@ from typing import Optional
 from typing import Any
 from typing import Union
 from .utils.base_model import BaseModel
-from .realtime_conversation_group_response_model import (
-    RealtimeConversationGroupResponseModel,
-)
+from .conversation_group_response_model import ConversationGroupResponseModel
 
 
-class RealtimeConversationGroupsResponseModel(BaseModel):
-    """RealtimeConversationGroupsResponseModel
+class ConversationGroupsResponseModel(BaseModel):
+    """ConversationGroupsResponseModel
 
     :param conversation_groups: conversation_groups
-    :type conversation_groups: List[RealtimeConversationGroupResponseModel]
+    :type conversation_groups: List[ConversationGroupResponseModel]
     :param next_cursor: Cursor to pass to the next request to fetch the following page., defaults to None
     :type next_cursor: str, optional
     :param has_more: Whether more conversation groups are available beyond this page., defaults to None
     :type has_more: bool, optional
     """
 
-    conversation_groups: List[RealtimeConversationGroupResponseModel]
+    conversation_groups: List[ConversationGroupResponseModel]
     next_cursor: Optional[str] = Field(
         default=None,
         description="Cursor to pass to the next request to fetch the following page.",

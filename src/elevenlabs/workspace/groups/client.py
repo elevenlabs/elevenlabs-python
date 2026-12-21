@@ -303,7 +303,7 @@ class GroupsClient(BaseService):
         )
         client.workspace.groups.update_usage_limit(
             group_id="group_id",
-            usage_limit=1,
+            usage_limit=0,
         )
         """
 
@@ -539,7 +539,7 @@ class AsyncGroupsClient(GroupsClient):
         async def main() -> None:
             await client.workspace.groups.update_usage_limit(
                 group_id="group_id",
-                usage_limit=1,
+                usage_limit=0,
             )
 
 

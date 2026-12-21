@@ -92,12 +92,15 @@ def test_convert_sends_real_wire_request(transport):
     stub = transport(200, {"status": "test-value"}, "application/json")
     service = BaseElevenLabs(base_url=BASE_URL).studio.projects.chapters
 
-    result = service.convert(project_id="test-value", chapter_id="test-value")
+    result = service.convert(
+        project_id="test-value", chapter_id="test-value", regenerate_outdated=True
+    )
 
     assert len(stub.captured) == 1
     captured = stub.captured[0]
     assert captured.method == "POST"
     assert captured.path == "/v1/studio/projects/test-value/chapters/test-value/convert"
+    assert captured.query.get("regenerate_outdated") == ["true"]
     assert result is not None
 
 

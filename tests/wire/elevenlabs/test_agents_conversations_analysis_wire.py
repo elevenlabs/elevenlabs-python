@@ -209,6 +209,7 @@ def test_run_sends_real_wire_request(transport):
                 "evaluation_criteria_results": {
                     "key": {
                         "criteria_id": "test-value",
+                        "name": "test-value",
                         "result": "success",
                         "rationale": "test-value",
                         "score": 1,
@@ -226,6 +227,7 @@ def test_run_sends_real_wire_request(transport):
                 "evaluation_criteria_results_list": [
                     {
                         "criteria_id": "test-value",
+                        "name": "test-value",
                         "result": "success",
                         "rationale": "test-value",
                         "score": 1,
@@ -514,6 +516,7 @@ def test_run_evaluation_sends_real_wire_request(transport):
                 "evaluation_criteria_results": {
                     "key": {
                         "criteria_id": "test-value",
+                        "name": "test-value",
                         "result": "success",
                         "rationale": "test-value",
                         "score": 1,
@@ -531,6 +534,7 @@ def test_run_evaluation_sends_real_wire_request(transport):
                 "evaluation_criteria_results_list": [
                     {
                         "criteria_id": "test-value",
+                        "name": "test-value",
                         "result": "success",
                         "rationale": "test-value",
                         "score": 1,

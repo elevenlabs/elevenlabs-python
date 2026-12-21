@@ -168,8 +168,8 @@ class PronunciationRulesClient(BaseService):
             xi_workspace_id="xi-workspace-id",
             rules=[
                 {
-                    "word": "auteExcept",
-                    "pronunciation": "quis elit e"
+                    "word": "exnon aute co",
+                    "pronunciation": "laboris"
                 }
             ],
         )
@@ -354,8 +354,8 @@ class AsyncPronunciationRulesClient(PronunciationRulesClient):
                 xi_workspace_id="xi-workspace-id",
                 rules=[
                     {
-                        "word": "auteExcept",
-                        "pronunciation": "quis elit e"
+                        "word": "exnon aute co",
+                        "pronunciation": "laboris"
                     }
                 ],
             )

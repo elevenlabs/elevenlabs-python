@@ -1,4 +1,5 @@
 from __future__ import annotations
+from typing import List
 from pydantic import Field
 from typing import Optional
 from typing import Any
@@ -21,6 +22,8 @@ class PatchAgentIssueRequestModel(BaseModel):
     :type assignee_user_id: str, optional
     :param priority: If provided, updates how urgently the agent issue needs attention. Pass null to clear it. Omit to leave unchanged., defaults to None
     :type priority: AgentIssuePriority, optional
+    :param labels: If provided, replaces the agent issue's labels with this list. Pass an empty list to remove them all. Omit to leave unchanged. Each label is trimmed and must be 1 to 50 characters; duplicates are dropped., defaults to None
+    :type labels: List[str], optional
     """
 
     title: Optional[str] = Field(
@@ -42,4 +45,8 @@ class PatchAgentIssueRequestModel(BaseModel):
     priority: Optional[AgentIssuePriority] = Field(
         default=None,
         description="If provided, updates how urgently the agent issue needs attention. Pass null to clear it. Omit to leave unchanged.",
+    )
+    labels: Optional[List[str]] = Field(
+        default=None,
+        description="If provided, replaces the agent issue's labels with this list. Pass an empty list to remove them all. Omit to leave unchanged. Each label is trimmed and must be 1 to 50 characters; duplicates are dropped.",
     )

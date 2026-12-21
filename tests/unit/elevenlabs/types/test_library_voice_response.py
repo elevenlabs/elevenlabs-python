@@ -58,6 +58,7 @@ def test_fully_populated_round_trip():
         "image_url": "test-value",
         "is_added_by_user": True,
         "is_bookmarked": True,
+        "add_blocked_reason": "custom_rates_disabled_by_workspace",
     }
     instance = LibraryVoiceResponse.model_validate_original(wire)
     assert _decode_bytes(instance.model_dump_original()) == wire

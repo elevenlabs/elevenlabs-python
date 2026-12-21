@@ -312,7 +312,7 @@ class OrdersClient(BaseService):
         )
         client.productions.orders.list(
             page_size=20,
-            offset=6,
+            offset=2,
             status=[
                 "open"
             ],
@@ -365,7 +365,7 @@ class OrdersClient(BaseService):
     def create(
         self,
         *,
-        request: CreateOrderRequest = None,
+        request: Optional[CreateOrderRequest] = None,
         request_options: Optional[RequestOptions] = None,
     ) -> CreateOrderResponse:
         """
@@ -464,7 +464,7 @@ class OrdersClient(BaseService):
             environment=ElevenLabsEnvironment.PRODUCTION,
         )
         client.productions.orders.get(
-            order_id="prodorder_fjti8jyo53bmr0urqpc7tg1ee3",
+            order_id="prodorder_jcf96ednllfuhozfltew590ksm",
         )
         """
 
@@ -533,7 +533,7 @@ class OrdersClient(BaseService):
             environment=ElevenLabsEnvironment.PRODUCTION,
         )
         client.productions.orders.update(
-            order_id="prodorder_uxh2101ek0y4z82n6ytjig82mv",
+            order_id="prodorder_tl9bo97m1huh7fmv7mx174ittp",
             request={
                 "name": "name"
             },
@@ -610,7 +610,7 @@ class OrdersClient(BaseService):
             environment=ElevenLabsEnvironment.PRODUCTION,
         )
         client.productions.orders.submit(
-            order_id="prodorder_spw0zaouovm1tk2ia6vh8jlaex",
+            order_id="prodorder_ehqrxyrznvsgel90y1kyoxeehf",
         )
         """
 
@@ -692,7 +692,7 @@ class RawOrdersClient:
     def create(
         self,
         *,
-        request: CreateOrderRequest = None,
+        request: Optional[CreateOrderRequest] = None,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[CreateOrderResponse]:
         data = OrdersClient.create(
@@ -854,7 +854,7 @@ class AsyncOrdersClient(OrdersClient):
         async def main() -> None:
             await client.productions.orders.list(
                 page_size=20,
-                offset=6,
+                offset=2,
                 status=[
                     "open"
                 ],
@@ -885,7 +885,7 @@ class AsyncOrdersClient(OrdersClient):
     def create(  # type: ignore[override]
         self,
         *,
-        request: CreateOrderRequest = None,
+        request: Optional[CreateOrderRequest] = None,
         request_options: Optional[RequestOptions] = None,
     ) -> Awaitable[CreateOrderResponse]:
         """
@@ -965,7 +965,7 @@ class AsyncOrdersClient(OrdersClient):
 
         async def main() -> None:
             await client.productions.orders.get(
-                order_id="prodorder_fjti8jyo53bmr0urqpc7tg1ee3",
+                order_id="prodorder_jcf96ednllfuhozfltew590ksm",
             )
 
 
@@ -1012,7 +1012,7 @@ class AsyncOrdersClient(OrdersClient):
 
         async def main() -> None:
             await client.productions.orders.update(
-                order_id="prodorder_uxh2101ek0y4z82n6ytjig82mv",
+                order_id="prodorder_tl9bo97m1huh7fmv7mx174ittp",
                 request={
                     "name": "name"
                 },
@@ -1060,7 +1060,7 @@ class AsyncOrdersClient(OrdersClient):
 
         async def main() -> None:
             await client.productions.orders.submit(
-                order_id="prodorder_spw0zaouovm1tk2ia6vh8jlaex",
+                order_id="prodorder_ehqrxyrznvsgel90y1kyoxeehf",
             )
 
 
@@ -1110,7 +1110,7 @@ class AsyncRawOrdersClient:
     async def create(
         self,
         *,
-        request: CreateOrderRequest = None,
+        request: Optional[CreateOrderRequest] = None,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[CreateOrderResponse]:
         data = await AsyncOrdersClient.create(

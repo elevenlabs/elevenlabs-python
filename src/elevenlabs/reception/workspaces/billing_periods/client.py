@@ -107,7 +107,7 @@ class BillingPeriodsClient(BaseService):
             environment=ElevenLabsEnvironment.PRODUCTION,
         )
         client.reception.workspaces.billing_periods.list(
-            periods=7,
+            periods=8,
             ended_after_unix=9,
             cursor="cursor",
             page_size=50,
@@ -197,8 +197,8 @@ class BillingPeriodsClient(BaseService):
         )
         client.reception.workspaces.billing_periods.get(
             workspace_id="3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93",
-            periods=8,
-            ended_after_unix=8,
+            periods=9,
+            ended_after_unix=3,
         )
         """
 
@@ -369,7 +369,7 @@ class AsyncBillingPeriodsClient(BillingPeriodsClient):
 
         async def main() -> None:
             await client.reception.workspaces.billing_periods.list(
-                periods=7,
+                periods=8,
                 ended_after_unix=9,
                 cursor="cursor",
                 page_size=50,
@@ -439,8 +439,8 @@ class AsyncBillingPeriodsClient(BillingPeriodsClient):
         async def main() -> None:
             await client.reception.workspaces.billing_periods.get(
                 workspace_id="3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93",
-                periods=8,
-                ended_after_unix=8,
+                periods=9,
+                ended_after_unix=3,
             )
 
 

@@ -28,6 +28,10 @@ if TYPE_CHECKING:
         RulesClient as _RulesClient,
         AsyncRulesClient as _AsyncRulesClient,
     )
+    from .conversations.client import (
+        ConversationsClient as _ConversationsClient,
+        AsyncConversationsClient as _AsyncConversationsClient,
+    )
     from .procedures.client import (
         ProceduresClient as _ProceduresClient,
         AsyncProceduresClient as _AsyncProceduresClient,
@@ -51,6 +55,7 @@ class ReceptionistsClient(BaseService):
         super().__init__(*args, **kwargs)
         self._raw_client = self.with_raw_response
         self._rules: Any = None
+        self._conversations: Any = None
         self._procedures: Any = None
         self._transfer_rules: Any = None
         self._list_config: SdkConfig = {}
@@ -71,6 +76,21 @@ class ReceptionistsClient(BaseService):
             _child._update_request_handler()
             self._rules = _child
         return self._rules
+
+    @property
+    def conversations(self) -> "_ConversationsClient":
+        """Lazily construct and return the conversations sub-resource client."""
+        if self._conversations is None:
+            from .conversations.client import ConversationsClient
+
+            _child = ConversationsClient(base_url=self.base_url)
+            _child._default_headers = self._default_headers.copy()
+            _child._global_headers = self._global_headers
+            _child._timeout = self._timeout
+            _child._service_config = self._service_config
+            _child._update_request_handler()
+            self._conversations = _child
+        return self._conversations
 
     @property
     def procedures(self) -> "_ProceduresClient":
@@ -117,6 +137,8 @@ class ReceptionistsClient(BaseService):
         super().set_base_url(base_url)
         if self._rules is not None:
             self._rules.set_base_url(base_url)
+        if self._conversations is not None:
+            self._conversations.set_base_url(base_url)
         if self._procedures is not None:
             self._procedures.set_base_url(base_url)
         if self._transfer_rules is not None:
@@ -143,6 +165,8 @@ class ReceptionistsClient(BaseService):
         super().set_config(config)
         if self._rules is not None:
             self._rules.set_config(config)
+        if self._conversations is not None:
+            self._conversations.set_config(config)
         if self._procedures is not None:
             self._procedures.set_config(config)
         if self._transfer_rules is not None:
@@ -164,6 +188,8 @@ class ReceptionistsClient(BaseService):
         super().set_timeout(timeout)
         if self._rules is not None:
             self._rules.set_timeout(timeout)
+        if self._conversations is not None:
+            self._conversations.set_timeout(timeout)
         if self._procedures is not None:
             self._procedures.set_timeout(timeout)
         if self._transfer_rules is not None:
@@ -334,7 +360,7 @@ class ReceptionistsClient(BaseService):
                 "orb_color_2": "#9ce6e6",
                 "variant": "tiny",
                 "placement": "top-left",
-                "dismissible": True
+                "dismissible": False
             },
         )
         """
@@ -561,6 +587,21 @@ class AsyncReceptionistsClient(ReceptionistsClient):
         return self._rules
 
     @property
+    def conversations(self) -> "_AsyncConversationsClient":
+        """Lazily construct and return the async conversations sub-resource client."""
+        if self._conversations is None:
+            from .conversations.client import AsyncConversationsClient
+
+            _child = AsyncConversationsClient(base_url=self.base_url)
+            _child._default_headers = self._default_headers.copy()
+            _child._global_headers = self._global_headers
+            _child._timeout = self._timeout
+            _child._service_config = self._service_config
+            _child._update_request_handler()
+            self._conversations = _child
+        return self._conversations
+
+    @property
     def procedures(self) -> "_AsyncProceduresClient":
         """Lazily construct and return the async procedures sub-resource client."""
         if self._procedures is None:
@@ -704,7 +745,7 @@ class AsyncReceptionistsClient(ReceptionistsClient):
                     "orb_color_2": "#9ce6e6",
                     "variant": "tiny",
                     "placement": "top-left",
-                    "dismissible": True
+                    "dismissible": False
                 },
             )
 

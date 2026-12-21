@@ -1102,9 +1102,9 @@ class VoicesClient(BaseService):
             use_cases=[
                 "use_cases"
             ],
-            min_notice_period_days=4,
+            min_notice_period_days=3,
             include_custom_rates=False,
-            include_live_moderated=True,
+            include_live_moderated=False,
             owner_id="owner_id",
         )
         """
@@ -1298,13 +1298,13 @@ class VoicesClient(BaseService):
                 "descriptives"
             ],
             featured=True,
-            min_notice_period_days=8,
-            include_custom_rates=False,
-            include_live_moderated=True,
+            min_notice_period_days=0,
+            include_custom_rates=True,
+            include_live_moderated=False,
             reader_app_enabled=True,
             owner_id="owner_id",
             sort="created_date",
-            page=1,
+            page=2,
         )
         """
 
@@ -2349,9 +2349,9 @@ class AsyncVoicesClient(VoicesClient):
                 use_cases=[
                     "use_cases"
                 ],
-                min_notice_period_days=4,
+                min_notice_period_days=3,
                 include_custom_rates=False,
-                include_live_moderated=True,
+                include_live_moderated=False,
                 owner_id="owner_id",
             )
 
@@ -2500,13 +2500,13 @@ class AsyncVoicesClient(VoicesClient):
                     "descriptives"
                 ],
                 featured=True,
-                min_notice_period_days=8,
-                include_custom_rates=False,
-                include_live_moderated=True,
+                min_notice_period_days=0,
+                include_custom_rates=True,
+                include_live_moderated=False,
                 reader_app_enabled=True,
                 owner_id="owner_id",
                 sort="created_date",
-                page=1,
+                page=2,
             )
 
 

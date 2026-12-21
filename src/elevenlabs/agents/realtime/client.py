@@ -7,13 +7,13 @@ from ...types.utils.base_model import construct_lenient
 from ...types.utils.base_model import build_request_model
 from ...types import (
     ClientSecretResponse,
+    ConversationGroupResponseModel,
+    ConversationGroupsResponseModel,
     CreateClientSecretRequest,
-    CreateRealtimeConversationGroupRequestModel,
+    CreateConversationGroupRequestModel,
     HttpValidationError,
-    RealtimeConversationGroupResponseModel,
-    RealtimeConversationGroupsResponseModel,
     SetConversationGroupRequestModel,
-    UpdateRealtimeConversationGroupRequestModel,
+    UpdateConversationGroupRequestModel,
 )
 from ...net.transport.serializer import Serializer
 from ...net.transport.http_response import HttpResponse
@@ -143,7 +143,7 @@ class RealtimeClient(BaseService):
         search: Union[str, None] = SENTINEL,
         cursor: Union[str, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> RealtimeConversationGroupsResponseModel:
+    ) -> ConversationGroupsResponseModel:
         """
         List the realtime conversation groups the current user can view.
 
@@ -163,7 +163,7 @@ class RealtimeClient(BaseService):
 
         Returns
         -------
-        RealtimeConversationGroupsResponseModel
+        ConversationGroupsResponseModel
             Successful Response
 
         Examples
@@ -205,16 +205,14 @@ class RealtimeClient(BaseService):
 
         response, status, _ = self.send_request(serialized_request)
         return _typing_cast(
-            RealtimeConversationGroupsResponseModel,
+            ConversationGroupsResponseModel,
             (
                 None
                 if response in (b"", "")
                 else (
-                    RealtimeConversationGroupsResponseModel.model_validate(response)
+                    ConversationGroupsResponseModel.model_validate(response)
                     if should_validate_response(resolved_config)
-                    else construct_lenient(
-                        RealtimeConversationGroupsResponseModel, response
-                    )
+                    else construct_lenient(ConversationGroupsResponseModel, response)
                 )
             ),
         )
@@ -226,7 +224,7 @@ class RealtimeClient(BaseService):
         title: str,
         description: Union[str, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> RealtimeConversationGroupResponseModel:
+    ) -> ConversationGroupResponseModel:
         """
         Create a realtime conversation group owned by the current user.
 
@@ -243,7 +241,7 @@ class RealtimeClient(BaseService):
 
         Returns
         -------
-        RealtimeConversationGroupResponseModel
+        ConversationGroupResponseModel
             Successful Response
 
         Examples
@@ -264,7 +262,7 @@ class RealtimeClient(BaseService):
         )
 
         request_body = build_request_model(
-            CreateRealtimeConversationGroupRequestModel,
+            CreateConversationGroupRequestModel,
             title=title,
             **dict[str, Any](
                 {
@@ -274,7 +272,7 @@ class RealtimeClient(BaseService):
                 }
             ),
         )
-        Validator(CreateRealtimeConversationGroupRequestModel).validate(
+        Validator(CreateConversationGroupRequestModel).validate(
             request_body, "request_body"
         )
         serialized_request = (
@@ -291,16 +289,14 @@ class RealtimeClient(BaseService):
 
         response, status, _ = self.send_request(serialized_request)
         return _typing_cast(
-            RealtimeConversationGroupResponseModel,
+            ConversationGroupResponseModel,
             (
                 None
                 if response in (b"", "")
                 else (
-                    RealtimeConversationGroupResponseModel.model_validate(response)
+                    ConversationGroupResponseModel.model_validate(response)
                     if should_validate_response(resolved_config)
-                    else construct_lenient(
-                        RealtimeConversationGroupResponseModel, response
-                    )
+                    else construct_lenient(ConversationGroupResponseModel, response)
                 )
             ),
         )
@@ -311,7 +307,7 @@ class RealtimeClient(BaseService):
         conversation_group_id: str,
         *,
         request_options: Optional[RequestOptions] = None,
-    ) -> RealtimeConversationGroupResponseModel:
+    ) -> ConversationGroupResponseModel:
         """
         Get a realtime conversation group by id.
 
@@ -325,7 +321,7 @@ class RealtimeClient(BaseService):
 
         Returns
         -------
-        RealtimeConversationGroupResponseModel
+        ConversationGroupResponseModel
             Successful Response
 
         Examples
@@ -361,16 +357,14 @@ class RealtimeClient(BaseService):
 
         response, status, _ = self.send_request(serialized_request)
         return _typing_cast(
-            RealtimeConversationGroupResponseModel,
+            ConversationGroupResponseModel,
             (
                 None
                 if response in (b"", "")
                 else (
-                    RealtimeConversationGroupResponseModel.model_validate(response)
+                    ConversationGroupResponseModel.model_validate(response)
                     if should_validate_response(resolved_config)
-                    else construct_lenient(
-                        RealtimeConversationGroupResponseModel, response
-                    )
+                    else construct_lenient(ConversationGroupResponseModel, response)
                 )
             ),
         )
@@ -383,7 +377,7 @@ class RealtimeClient(BaseService):
         title: Union[str, None] = SENTINEL,
         description: Union[str, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> RealtimeConversationGroupResponseModel:
+    ) -> ConversationGroupResponseModel:
         """
         Rename or re-describe a realtime conversation group.
 
@@ -403,7 +397,7 @@ class RealtimeClient(BaseService):
 
         Returns
         -------
-        RealtimeConversationGroupResponseModel
+        ConversationGroupResponseModel
             Successful Response
 
         Examples
@@ -426,7 +420,7 @@ class RealtimeClient(BaseService):
         )
 
         request_body = build_request_model(
-            UpdateRealtimeConversationGroupRequestModel,
+            UpdateConversationGroupRequestModel,
             **dict[str, Any](
                 {
                     k: v
@@ -435,7 +429,7 @@ class RealtimeClient(BaseService):
                 }
             ),
         )
-        Validator(UpdateRealtimeConversationGroupRequestModel).validate(
+        Validator(UpdateConversationGroupRequestModel).validate(
             request_body, "request_body"
         )
         serialized_request = (
@@ -453,16 +447,14 @@ class RealtimeClient(BaseService):
 
         response, status, _ = self.send_request(serialized_request)
         return _typing_cast(
-            RealtimeConversationGroupResponseModel,
+            ConversationGroupResponseModel,
             (
                 None
                 if response in (b"", "")
                 else (
-                    RealtimeConversationGroupResponseModel.model_validate(response)
+                    ConversationGroupResponseModel.model_validate(response)
                     if should_validate_response(resolved_config)
-                    else construct_lenient(
-                        RealtimeConversationGroupResponseModel, response
-                    )
+                    else construct_lenient(ConversationGroupResponseModel, response)
                 )
             ),
         )
@@ -652,7 +644,7 @@ class RealtimeClient(BaseService):
     def create_client_secret(
         self,
         *,
-        request: CreateClientSecretRequest = None,
+        request: Optional[CreateClientSecretRequest] = None,
         request_options: Optional[RequestOptions] = None,
     ) -> ClientSecretResponse:
         """
@@ -747,7 +739,7 @@ class RawRealtimeClient:
         search: Union[str, None] = SENTINEL,
         cursor: Union[str, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[RealtimeConversationGroupsResponseModel]:
+    ) -> HttpResponse[ConversationGroupsResponseModel]:
         data = RealtimeClient.list_conversation_groups(
             self._client,
             **dict[str, Any](
@@ -771,7 +763,7 @@ class RawRealtimeClient:
         title: str,
         description: Union[str, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[RealtimeConversationGroupResponseModel]:
+    ) -> HttpResponse[ConversationGroupResponseModel]:
         data = RealtimeClient.create_conversation_group(
             self._client,
             title=title,
@@ -791,7 +783,7 @@ class RawRealtimeClient:
         conversation_group_id: str,
         *,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[RealtimeConversationGroupResponseModel]:
+    ) -> HttpResponse[ConversationGroupResponseModel]:
         data = RealtimeClient.get_conversation_group(
             self._client, conversation_group_id, request_options=request_options
         )
@@ -804,7 +796,7 @@ class RawRealtimeClient:
         title: Union[str, None] = SENTINEL,
         description: Union[str, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[RealtimeConversationGroupResponseModel]:
+    ) -> HttpResponse[ConversationGroupResponseModel]:
         data = RealtimeClient.update_conversation_group(
             self._client,
             conversation_group_id,
@@ -856,7 +848,7 @@ class RawRealtimeClient:
     def create_client_secret(
         self,
         *,
-        request: CreateClientSecretRequest = None,
+        request: Optional[CreateClientSecretRequest] = None,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[ClientSecretResponse]:
         data = RealtimeClient.create_client_secret(
@@ -886,7 +878,7 @@ class AsyncRealtimeClient(RealtimeClient):
         search: Union[str, None] = SENTINEL,
         cursor: Union[str, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> Awaitable[RealtimeConversationGroupsResponseModel]:
+    ) -> Awaitable[ConversationGroupsResponseModel]:
         """
         List the realtime conversation groups the current user can view.
 
@@ -906,7 +898,7 @@ class AsyncRealtimeClient(RealtimeClient):
 
         Returns
         -------
-        RealtimeConversationGroupsResponseModel
+        ConversationGroupsResponseModel
             Successful Response
 
         Examples
@@ -952,7 +944,7 @@ class AsyncRealtimeClient(RealtimeClient):
         title: str,
         description: Union[str, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> Awaitable[RealtimeConversationGroupResponseModel]:
+    ) -> Awaitable[ConversationGroupResponseModel]:
         """
         Create a realtime conversation group owned by the current user.
 
@@ -969,7 +961,7 @@ class AsyncRealtimeClient(RealtimeClient):
 
         Returns
         -------
-        RealtimeConversationGroupResponseModel
+        ConversationGroupResponseModel
             Successful Response
 
         Examples
@@ -1009,7 +1001,7 @@ class AsyncRealtimeClient(RealtimeClient):
         conversation_group_id: str,
         *,
         request_options: Optional[RequestOptions] = None,
-    ) -> Awaitable[RealtimeConversationGroupResponseModel]:
+    ) -> Awaitable[ConversationGroupResponseModel]:
         """
         Get a realtime conversation group by id.
 
@@ -1023,7 +1015,7 @@ class AsyncRealtimeClient(RealtimeClient):
 
         Returns
         -------
-        RealtimeConversationGroupResponseModel
+        ConversationGroupResponseModel
             Successful Response
 
         Examples
@@ -1057,7 +1049,7 @@ class AsyncRealtimeClient(RealtimeClient):
         title: Union[str, None] = SENTINEL,
         description: Union[str, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> Awaitable[RealtimeConversationGroupResponseModel]:
+    ) -> Awaitable[ConversationGroupResponseModel]:
         """
         Rename or re-describe a realtime conversation group.
 
@@ -1077,7 +1069,7 @@ class AsyncRealtimeClient(RealtimeClient):
 
         Returns
         -------
-        RealtimeConversationGroupResponseModel
+        ConversationGroupResponseModel
             Successful Response
 
         Examples
@@ -1257,7 +1249,7 @@ class AsyncRealtimeClient(RealtimeClient):
     def create_client_secret(  # type: ignore[override]
         self,
         *,
-        request: CreateClientSecretRequest = None,
+        request: Optional[CreateClientSecretRequest] = None,
         request_options: Optional[RequestOptions] = None,
     ) -> Awaitable[ClientSecretResponse]:
         """
@@ -1325,7 +1317,7 @@ class AsyncRawRealtimeClient:
         search: Union[str, None] = SENTINEL,
         cursor: Union[str, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[RealtimeConversationGroupsResponseModel]:
+    ) -> HttpResponse[ConversationGroupsResponseModel]:
         data = await AsyncRealtimeClient.list_conversation_groups(
             self._client,
             **dict[str, Any](
@@ -1349,7 +1341,7 @@ class AsyncRawRealtimeClient:
         title: str,
         description: Union[str, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[RealtimeConversationGroupResponseModel]:
+    ) -> HttpResponse[ConversationGroupResponseModel]:
         data = await AsyncRealtimeClient.create_conversation_group(
             self._client,
             title=title,
@@ -1369,7 +1361,7 @@ class AsyncRawRealtimeClient:
         conversation_group_id: str,
         *,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[RealtimeConversationGroupResponseModel]:
+    ) -> HttpResponse[ConversationGroupResponseModel]:
         data = await AsyncRealtimeClient.get_conversation_group(
             self._client, conversation_group_id, request_options=request_options
         )
@@ -1382,7 +1374,7 @@ class AsyncRawRealtimeClient:
         title: Union[str, None] = SENTINEL,
         description: Union[str, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[RealtimeConversationGroupResponseModel]:
+    ) -> HttpResponse[ConversationGroupResponseModel]:
         data = await AsyncRealtimeClient.update_conversation_group(
             self._client,
             conversation_group_id,
@@ -1434,7 +1426,7 @@ class AsyncRawRealtimeClient:
     async def create_client_secret(
         self,
         *,
-        request: CreateClientSecretRequest = None,
+        request: Optional[CreateClientSecretRequest] = None,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[ClientSecretResponse]:
         data = await AsyncRealtimeClient.create_client_secret(

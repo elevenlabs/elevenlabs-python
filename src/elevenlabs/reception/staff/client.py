@@ -246,7 +246,7 @@ class StaffClient(BaseService):
         )
         client.reception.staff.create(
             xi_workspace_id="xi-workspace-id",
-            name="ullamco ",
+            name="elit ",
             email="jane@example.com",
         )
         """
@@ -891,7 +891,7 @@ class AsyncStaffClient(StaffClient):
         async def main() -> None:
             await client.reception.staff.create(
                 xi_workspace_id="xi-workspace-id",
-                name="ullamco ",
+                name="elit ",
                 email="jane@example.com",
             )
 

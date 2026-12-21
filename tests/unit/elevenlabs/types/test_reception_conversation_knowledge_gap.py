@@ -1,5 +1,5 @@
-from elevenlabs.types.realtime_conversation_group_sharing_summary import (
-    RealtimeConversationGroupSharingSummary,
+from elevenlabs.types.reception_conversation_knowledge_gap import (
+    ReceptionConversationKnowledgeGap,
 )
 
 
@@ -19,6 +19,12 @@ def _decode_bytes(value):
 
 
 def test_fully_populated_round_trip():
-    wire = {"people_count": 1, "shared_with_everyone": True, "everyone_role": "admin"}
-    instance = RealtimeConversationGroupSharingSummary.model_validate_original(wire)
+    wire = {
+        "knowledge_gap_id": "test-value",
+        "question": "test-value",
+        "answer": "test-value",
+        "status": "open",
+        "created_at_unix": 1,
+    }
+    instance = ReceptionConversationKnowledgeGap.model_validate_original(wire)
     assert _decode_bytes(instance.model_dump_original()) == wire

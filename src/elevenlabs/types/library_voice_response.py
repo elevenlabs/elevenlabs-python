@@ -15,6 +15,10 @@ LibraryVoiceResponseCategory = typing.Union[
     typing.Any,
 ]
 
+LibraryVoiceResponseAddBlockedReason = typing.Union[
+    typing.Literal["custom_rates_disabled_by_workspace"], typing.Any
+]
+
 
 class LibraryVoiceResponse(BaseModel):
     """LibraryVoiceResponse
@@ -83,6 +87,8 @@ class LibraryVoiceResponse(BaseModel):
     :type is_added_by_user: bool, optional
     :param is_bookmarked: Whether the voice is bookmarked by the current user. Only relevant when is_added_by_user is True., defaults to None
     :type is_bookmarked: bool, optional
+    :param add_blocked_reason: Set when a workspace setting stops the requesting workspace from adding this voice. Null does not guarantee that adding it succeeds. custom_rates_disabled_by_workspace: the voice has a custom rate and the workspace has turned off voices with custom rates., defaults to None
+    :type add_blocked_reason: LibraryVoiceResponseAddBlockedReason, optional
     """
 
     public_owner_id: str = Field(description="The public owner id of the voice.")
@@ -168,4 +174,8 @@ class LibraryVoiceResponse(BaseModel):
     is_bookmarked: Optional[bool] = Field(
         default=None,
         description="Whether the voice is bookmarked by the current user. Only relevant when is_added_by_user is True.",
+    )
+    add_blocked_reason: Optional[LibraryVoiceResponseAddBlockedReason] = Field(
+        default=None,
+        description="Set when a workspace setting stops the requesting workspace from adding this voice. Null does not guarantee that adding it succeeds. custom_rates_disabled_by_workspace: the voice has a custom rate and the workspace has turned off voices with custom rates.",
     )

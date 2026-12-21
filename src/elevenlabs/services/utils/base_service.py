@@ -65,13 +65,13 @@ class BaseService:
             http_client = client_wrapper._service._http_client
             follow_redirects = client_wrapper._service._follow_redirects
             logger = client_wrapper._service._logger
-        self.base_url = self._normalize_base_url(base_url)
+        self.base_url: Optional[str] = self._normalize_base_url(base_url)
         self._default_headers = DefaultHeaders()
         self._global_headers: Dict[str, Any] = {}
         self._timeout: float = 60.0
         self._http_client: Optional["HttpxSessionLike"] = http_client
-        self._follow_redirects = follow_redirects
-        self._logger = logger
+        self._follow_redirects: bool = follow_redirects
+        self._logger: Optional[logging.Logger] = logger
         self._service_config: "SdkConfig" = {}
         self._last_response: Any = None
 

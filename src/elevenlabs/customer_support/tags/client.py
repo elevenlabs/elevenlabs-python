@@ -124,7 +124,7 @@ class TagsClient(BaseService):
             ids=[
                 "ids"
             ],
-            include_archived=False,
+            include_archived=True,
             page_size=100,
             cursor="cursor",
         )
@@ -454,7 +454,7 @@ class AsyncTagsClient(TagsClient):
                 ids=[
                     "ids"
                 ],
-                include_archived=False,
+                include_archived=True,
                 page_size=100,
                 cursor="cursor",
             )

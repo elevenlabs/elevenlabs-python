@@ -531,6 +531,7 @@ def test_get_shared_sends_real_wire_request(transport):
                     "image_url": "test-value",
                     "is_added_by_user": True,
                     "is_bookmarked": True,
+                    "add_blocked_reason": "custom_rates_disabled_by_workspace",
                 }
             ],
             "has_more": True,

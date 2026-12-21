@@ -4,7 +4,7 @@ from typing import Optional
 from typing import Any
 from typing import Union
 from .utils.base_model import BaseModel
-from .literal_json_schema_property import LiteralJsonSchemaProperty
+from .data_collection_json_schema_property import DataCollectionJsonSchemaProperty
 
 
 class DataCollectionResultCommonModel(BaseModel):
@@ -17,7 +17,7 @@ class DataCollectionResultCommonModel(BaseModel):
     :param value: value, defaults to None
     :type value: Any, optional
     :param json_schema: json_schema, defaults to None
-    :type json_schema: LiteralJsonSchemaProperty, optional
+    :type json_schema: DataCollectionJsonSchemaProperty, optional
     :param rationale: rationale
     :type rationale: str
     """
@@ -25,5 +25,5 @@ class DataCollectionResultCommonModel(BaseModel):
     data_collection_id: str
     name: Optional[str] = Field(default=None)
     value: Optional[Any] = Field(default=None)
-    json_schema: Optional[LiteralJsonSchemaProperty] = Field(default=None)
+    json_schema: Optional[DataCollectionJsonSchemaProperty] = Field(default=None)
     rationale: str

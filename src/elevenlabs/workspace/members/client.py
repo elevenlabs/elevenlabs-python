@@ -349,7 +349,7 @@ class MembersClient(BaseService):
         )
         client.workspace.members.update_usage_limit(
             user_id="user_id",
-            usage_limit=4,
+            usage_limit=1,
         )
         """
 
@@ -689,7 +689,7 @@ class AsyncMembersClient(MembersClient):
         async def main() -> None:
             await client.workspace.members.update_usage_limit(
                 user_id="user_id",
-                usage_limit=4,
+                usage_limit=1,
             )
 
 

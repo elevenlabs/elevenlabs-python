@@ -5,13 +5,11 @@ from typing import Any
 from typing import Union
 from .utils.base_model import BaseModel
 from .resource_access_info import ResourceAccessInfo
-from .realtime_conversation_group_sharing_summary import (
-    RealtimeConversationGroupSharingSummary,
-)
+from .conversation_group_sharing_summary import ConversationGroupSharingSummary
 
 
-class RealtimeConversationGroupResponseModel(BaseModel):
-    """RealtimeConversationGroupResponseModel
+class ConversationGroupResponseModel(BaseModel):
+    """ConversationGroupResponseModel
 
     :param id: id
     :type id: str
@@ -22,7 +20,7 @@ class RealtimeConversationGroupResponseModel(BaseModel):
     :param access_info: access_info
     :type access_info: ResourceAccessInfo
     :param sharing: How widely a group is shared, besides its owner and workspace admins (who always have access).
-    :type sharing: RealtimeConversationGroupSharingSummary
+    :type sharing: ConversationGroupSharingSummary
     :param created_at_unix_secs: created_at_unix_secs
     :type created_at_unix_secs: int
     """
@@ -31,7 +29,7 @@ class RealtimeConversationGroupResponseModel(BaseModel):
     title: str
     description: Optional[str]
     access_info: ResourceAccessInfo
-    sharing: RealtimeConversationGroupSharingSummary = Field(
+    sharing: ConversationGroupSharingSummary = Field(
         description="How widely a group is shared, besides its owner and workspace admins (who always have access)."
     )
     created_at_unix_secs: int

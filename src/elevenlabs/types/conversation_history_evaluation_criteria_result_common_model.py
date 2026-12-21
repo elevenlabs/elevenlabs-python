@@ -13,6 +13,8 @@ class ConversationHistoryEvaluationCriteriaResultCommonModel(BaseModel):
 
     :param criteria_id: criteria_id
     :type criteria_id: str
+    :param name: name, defaults to None
+    :type name: str, optional
     :param result: result
     :type result: EvaluationSuccessResult
     :param rationale: rationale
@@ -26,6 +28,7 @@ class ConversationHistoryEvaluationCriteriaResultCommonModel(BaseModel):
     """
 
     criteria_id: str
+    name: Optional[str] = Field(default=None)
     result: EvaluationSuccessResult
     rationale: str
     scoring_mode: Optional[CriteriaScoringMode] = Field(default=None)

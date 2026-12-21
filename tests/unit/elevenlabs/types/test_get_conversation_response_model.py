@@ -137,6 +137,7 @@ def test_fully_populated_round_trip():
             "evaluation_criteria_results": {
                 "key": {
                     "criteria_id": "test-value",
+                    "name": "test-value",
                     "result": "success",
                     "rationale": "test-value",
                     "score": 1,
@@ -154,6 +155,7 @@ def test_fully_populated_round_trip():
             "evaluation_criteria_results_list": [
                 {
                     "criteria_id": "test-value",
+                    "name": "test-value",
                     "result": "success",
                     "rationale": "test-value",
                     "score": 1,

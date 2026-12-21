@@ -121,7 +121,7 @@ class AttentionClient(BaseService):
         )
         client.agents.outbound_campaigns.attention.list(
             campaign_id="campaign_id",
-            include_resolved=True,
+            include_resolved=False,
             page_size=100,
             cursor="cursor",
         )
@@ -432,7 +432,7 @@ class AsyncAttentionClient(AttentionClient):
         async def main() -> None:
             await client.agents.outbound_campaigns.attention.list(
                 campaign_id="campaign_id",
-                include_resolved=True,
+                include_resolved=False,
                 page_size=100,
                 cursor="cursor",
             )

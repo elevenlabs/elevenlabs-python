@@ -622,7 +622,7 @@ class ConversationsClient(BaseService):
             branch_id="branch_id",
             version_id="version_id",
             environment="environment",
-            debug_events_request=True,
+            debug_events_request=False,
         )
         """
 
@@ -905,13 +905,13 @@ class ConversationsClient(BaseService):
                 "triggered_procedure_ids"
             ],
             call_successful="success",
-            call_start_before_unix=7,
-            call_start_after_unix=3,
-            call_duration_min_secs=0,
-            call_duration_max_secs=8,
-            rating_max=3,
+            call_start_before_unix=0,
+            call_start_after_unix=4,
+            call_duration_min_secs=8,
+            call_duration_max_secs=5,
+            rating_max=2,
             rating_min=2,
-            has_feedback_comment=False,
+            has_feedback_comment=True,
             user_id="user_id",
             evaluation_params=[
                 "evaluation_params"
@@ -948,7 +948,7 @@ class ConversationsClient(BaseService):
             tool_ids_errored=[
                 "tool_ids_errored"
             ],
-            include_invalid_tool_calls=False,
+            include_invalid_tool_calls=True,
             main_languages=[
                 "main_languages"
             ],
@@ -962,7 +962,7 @@ class ConversationsClient(BaseService):
             summary_mode="exclude",
             search="search",
             conversation_initiation_source="unknown",
-            text_only=False,
+            text_only=True,
             conversation_product_type="agents",
             branch_id="branch_id",
             version_id="version_id",
@@ -1887,7 +1887,7 @@ class ConversationsClient(BaseService):
         )
         client.agents.conversations.get_turn(
             conversation_id="conversation_id",
-            turn_id="6411339748",
+            turn_id="321856",
         )
         """
 
@@ -1930,7 +1930,7 @@ class ConversationsClient(BaseService):
         self,
         conversation_id: str,
         *,
-        request: StopConversationTurnRequest = None,
+        request: Optional[StopConversationTurnRequest] = None,
         request_options: Optional[RequestOptions] = None,
     ) -> Union[ConversationTurn, ConversationTurn]:
         """
@@ -2062,7 +2062,7 @@ class ConversationsClient(BaseService):
         )
         response = client.agents.conversations.stream_turn_events(
             conversation_id="conversation_id",
-            turn_id="73979115",
+            turn_id="81050569316",
             last_event_id="Last-Event-ID",
         )
         for chunk in response:
@@ -2457,7 +2457,7 @@ class RawConversationsClient:
         self,
         conversation_id: str,
         *,
-        request: StopConversationTurnRequest = None,
+        request: Optional[StopConversationTurnRequest] = None,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[Union[ConversationTurn, ConversationTurn]]:
         data = ConversationsClient.stop_turn(
@@ -2760,7 +2760,7 @@ class AsyncConversationsClient(ConversationsClient):
                 branch_id="branch_id",
                 version_id="version_id",
                 environment="environment",
-                debug_events_request=True,
+                debug_events_request=False,
             )
 
 
@@ -3021,13 +3021,13 @@ class AsyncConversationsClient(ConversationsClient):
                     "triggered_procedure_ids"
                 ],
                 call_successful="success",
-                call_start_before_unix=7,
-                call_start_after_unix=3,
-                call_duration_min_secs=0,
-                call_duration_max_secs=8,
-                rating_max=3,
+                call_start_before_unix=0,
+                call_start_after_unix=4,
+                call_duration_min_secs=8,
+                call_duration_max_secs=5,
+                rating_max=2,
                 rating_min=2,
-                has_feedback_comment=False,
+                has_feedback_comment=True,
                 user_id="user_id",
                 evaluation_params=[
                     "evaluation_params"
@@ -3064,7 +3064,7 @@ class AsyncConversationsClient(ConversationsClient):
                 tool_ids_errored=[
                     "tool_ids_errored"
                 ],
-                include_invalid_tool_calls=False,
+                include_invalid_tool_calls=True,
                 main_languages=[
                     "main_languages"
                 ],
@@ -3078,7 +3078,7 @@ class AsyncConversationsClient(ConversationsClient):
                 summary_mode="exclude",
                 search="search",
                 conversation_initiation_source="unknown",
-                text_only=False,
+                text_only=True,
                 conversation_product_type="agents",
                 branch_id="branch_id",
                 version_id="version_id",
@@ -3715,7 +3715,7 @@ class AsyncConversationsClient(ConversationsClient):
         async def main() -> None:
             await client.agents.conversations.get_turn(
                 conversation_id="conversation_id",
-                turn_id="6411339748",
+                turn_id="321856",
             )
 
 
@@ -3729,7 +3729,7 @@ class AsyncConversationsClient(ConversationsClient):
         self,
         conversation_id: str,
         *,
-        request: StopConversationTurnRequest = None,
+        request: Optional[StopConversationTurnRequest] = None,
         request_options: Optional[RequestOptions] = None,
     ) -> Awaitable[Union[ConversationTurn, ConversationTurn]]:
         """
@@ -3822,7 +3822,7 @@ class AsyncConversationsClient(ConversationsClient):
         async def main() -> None:
             async for chunk in client.agents.conversations.stream_turn_events(
                 conversation_id="conversation_id",
-                turn_id="73979115",
+                turn_id="81050569316",
                 last_event_id="Last-Event-ID",
             ):
                 print(chunk)
@@ -4223,7 +4223,7 @@ class AsyncRawConversationsClient:
         self,
         conversation_id: str,
         *,
-        request: StopConversationTurnRequest = None,
+        request: Optional[StopConversationTurnRequest] = None,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[Union[ConversationTurn, ConversationTurn]]:
         data = await AsyncConversationsClient.stop_turn(

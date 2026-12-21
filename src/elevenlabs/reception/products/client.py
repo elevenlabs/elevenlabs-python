@@ -352,10 +352,10 @@ class ProductsClient(BaseService):
             intake_questions=[
                 {
                     "id": "intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-                    "label": "veniam cons"
+                    "label": "do tempor v"
                 }
             ],
-            name="cupidatat",
+            name="proident eiusm",
         )
         """
 
@@ -581,7 +581,7 @@ class ProductsClient(BaseService):
             intake_questions=[
                 {
                     "id": "intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-                    "label": "veniam cons"
+                    "label": "do tempor v"
                 }
             ],
         )
@@ -1055,10 +1055,10 @@ class AsyncProductsClient(ProductsClient):
                 intake_questions=[
                     {
                         "id": "intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-                        "label": "veniam cons"
+                        "label": "do tempor v"
                     }
                 ],
-                name="cupidatat",
+                name="proident eiusm",
             )
 
 
@@ -1236,7 +1236,7 @@ class AsyncProductsClient(ProductsClient):
                 intake_questions=[
                     {
                         "id": "intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-                        "label": "veniam cons"
+                        "label": "do tempor v"
                     }
                 ],
             )

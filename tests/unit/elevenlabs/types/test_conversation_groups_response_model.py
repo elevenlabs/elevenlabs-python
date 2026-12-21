@@ -1,5 +1,5 @@
-from elevenlabs.types.realtime_conversation_groups_response_model import (
-    RealtimeConversationGroupsResponseModel,
+from elevenlabs.types.conversation_groups_response_model import (
+    ConversationGroupsResponseModel,
 )
 
 
@@ -38,5 +38,5 @@ def test_fully_populated_round_trip():
         "next_cursor": "test-value",
         "has_more": True,
     }
-    instance = RealtimeConversationGroupsResponseModel.model_validate_original(wire)
+    instance = ConversationGroupsResponseModel.model_validate_original(wire)
     assert _decode_bytes(instance.model_dump_original()) == wire

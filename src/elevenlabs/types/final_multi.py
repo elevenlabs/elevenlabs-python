@@ -3,6 +3,7 @@ from enum import Enum
 from pydantic import Field
 from typing import Optional
 from typing import Any
+from typing import cast as _typing_cast
 from .utils.base_model import BaseModel
 
 
@@ -35,7 +36,8 @@ class FinalMulti(BaseModel):
     """
 
     is_final: FinalMultiIsFinal = Field(
-        default=True, description="Marks the end of the closing flush sequence."
+        default=_typing_cast("FinalMultiIsFinal", True),
+        description="Marks the end of the closing flush sequence.",
     )
     context_id: Optional[str] = Field(
         default=None,

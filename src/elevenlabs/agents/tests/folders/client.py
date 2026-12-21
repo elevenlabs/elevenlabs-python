@@ -352,7 +352,7 @@ class FoldersClient(BaseService):
         )
         client.agents.tests.folders.delete(
             folder_id="tfld_7301khxdkycse5f88fzjdtrterzm",
-            force=False,
+            force=True,
         )
         """
 
@@ -656,7 +656,7 @@ class AsyncFoldersClient(FoldersClient):
         async def main() -> None:
             await client.agents.tests.folders.delete(
                 folder_id="tfld_7301khxdkycse5f88fzjdtrterzm",
-                force=False,
+                force=True,
             )
 
 

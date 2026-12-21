@@ -21,6 +21,7 @@ def _decode_bytes(value):
 def test_fully_populated_round_trip():
     wire = {
         "criteria_id": "test-value",
+        "name": "test-value",
         "result": "success",
         "rationale": "test-value",
         "scoring_mode": "binary",

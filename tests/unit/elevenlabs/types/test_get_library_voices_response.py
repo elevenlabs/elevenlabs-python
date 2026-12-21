@@ -60,6 +60,7 @@ def test_fully_populated_round_trip():
                 "image_url": "test-value",
                 "is_added_by_user": True,
                 "is_bookmarked": True,
+                "add_blocked_reason": "custom_rates_disabled_by_workspace",
             }
         ],
         "has_more": True,

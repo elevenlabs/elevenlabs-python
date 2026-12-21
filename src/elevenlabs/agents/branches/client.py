@@ -11,6 +11,7 @@ from ...types import (
     BodyCreateANewBranchV1ConvaiAgentsAgentIdBranchesPost,
     BodyMergeABranchIntoATargetBranchV1ConvaiAgentsAgentIdBranchesSourceBranchIdMergePost,
     BodyRebaseABranchOntoMainV1ConvaiAgentsAgentIdBranchesBranchIdRebasePost,
+    BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost,
     BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch,
     BranchProtectionStatus,
     ConflictResolution,
@@ -49,6 +50,7 @@ class BranchesClient(BaseService):
         self._merge_config: SdkConfig = {}
         self._preview_rebase_config: SdkConfig = {}
         self._rebase_config: SdkConfig = {}
+        self._revert_config: SdkConfig = {}
 
     def set_list_config(self, config: SdkConfig):
         """
@@ -130,6 +132,16 @@ class BranchesClient(BaseService):
         self._rebase_config = config
         return self
 
+    def set_revert_config(self, config: SdkConfig):
+        """
+        Sets method-level configuration for revert.
+
+        :param SdkConfig config: Configuration dictionary to override service-level defaults.
+        :return: The service instance for method chaining.
+        """
+        self._revert_config = config
+        return self
+
     @property
     def with_raw_response(self) -> "RawBranchesClient":
         """
@@ -188,10 +200,10 @@ class BranchesClient(BaseService):
         )
         client.agents.branches.list(
             agent_id="agent_3701k3ttaq12ewp8b7qv5rfyszkz",
-            include_archived=True,
+            include_archived=False,
             limit=100,
             page=1,
-            include_commit_status=True,
+            include_commit_status=False,
         )
         """
 
@@ -974,6 +986,89 @@ class BranchesClient(BaseService):
         response, status, _ = self.send_request(serialized_request)
         return _typing_cast(Any, response)
 
+    @cast_models
+    def revert(
+        self,
+        agent_id: str,
+        branch_id: str,
+        *,
+        version_id: str,
+        expected_tip_version_id: str,
+        request_options: Optional[RequestOptions] = None,
+    ) -> Any:
+        """
+        Commit a new version on the branch with the content of an earlier version of the agent. The request fails with 409 if the branch tip is no longer `expected_tip_version_id`.
+
+        Parameters
+        ----------
+        agent_id : str
+            The id of an agent. This is returned on agent creation.
+
+        branch_id : str
+            Unique identifier for the branch.
+
+        version_id : str
+            Version of the agent whose content the branch goes back to.
+
+        expected_tip_version_id : str
+            Tip version of the branch the caller last saw. If the branch has a different tip when the revert runs, nothing changes and the request fails with 409 `branch_tip_changed`: load the branch again and retry.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        typing.Any
+            Successful Response
+
+        Examples
+        --------
+        from elevenlabs import ElevenLabs
+        from elevenlabs.environment import ElevenLabsEnvironment
+
+        client = ElevenLabs(
+            environment=ElevenLabsEnvironment.PRODUCTION,
+        )
+        client.agents.branches.revert(
+            agent_id="agent_3701k3ttaq12ewp8b7qv5rfyszkz",
+            branch_id="agtbrch_8901k4t9z5defmb8vh3e9361y7nj",
+            version_id="agtvrsn_0901k4aafjxxfxt93gd841r7tv5t",
+            expected_tip_version_id="agtvrsn_0901k4aafjxxfxt93gd841r7tv5t",
+        )
+        """
+
+        Validator(str).validate(agent_id, "agent_id")
+        Validator(str).validate(branch_id, "branch_id")
+
+        resolved_config = self._get_resolved_config(
+            self._revert_config, request_options
+        )
+
+        request_body = build_request_model(
+            BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost,
+            version_id=version_id,
+            expected_tip_version_id=expected_tip_version_id,
+        )
+        Validator(
+            BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost
+        ).validate(request_body, "request_body")
+        serialized_request = (
+            Serializer(
+                f"{self._resolve_base_url(resolved_config) or ElevenLabsEnvironment.DEFAULT.url}/v1/convai/agents/{{agent_id}}/branches/{{branch_id}}/revert",
+                [],
+                resolved_config,
+            )
+            .add_header("xi-api-key", self._global_headers.get("xi-api-key"))
+            .add_path("agent_id", agent_id)
+            .add_path("branch_id", branch_id)
+            .serialize()
+            .set_method("POST")
+            .set_body(request_body)
+        )
+
+        response, status, _ = self.send_request(serialized_request)
+        return _typing_cast(Any, response)
+
 
 class RawBranchesClient:
     """
@@ -1221,6 +1316,25 @@ class RawBranchesClient:
         )
         return HttpResponse(data=data, response=self._client._last_response)
 
+    def revert(
+        self,
+        agent_id: str,
+        branch_id: str,
+        *,
+        version_id: str,
+        expected_tip_version_id: str,
+        request_options: Optional[RequestOptions] = None,
+    ) -> HttpResponse[Any]:
+        data = BranchesClient.revert(
+            self._client,
+            agent_id,
+            branch_id,
+            version_id=version_id,
+            expected_tip_version_id=expected_tip_version_id,
+            request_options=request_options,
+        )
+        return HttpResponse(data=data, response=self._client._last_response)
+
 
 class AsyncBranchesClient(BranchesClient):
     """
@@ -1289,10 +1403,10 @@ class AsyncBranchesClient(BranchesClient):
         async def main() -> None:
             await client.agents.branches.list(
                 agent_id="agent_3701k3ttaq12ewp8b7qv5rfyszkz",
-                include_archived=True,
+                include_archived=False,
                 limit=100,
                 page=1,
-                include_commit_status=True,
+                include_commit_status=False,
             )
 
 
@@ -1888,6 +2002,71 @@ class AsyncBranchesClient(BranchesClient):
             request_options=request_options,
         )
 
+    def revert(  # type: ignore[override]
+        self,
+        agent_id: str,
+        branch_id: str,
+        *,
+        version_id: str,
+        expected_tip_version_id: str,
+        request_options: Optional[RequestOptions] = None,
+    ) -> Awaitable[Any]:
+        """
+        Commit a new version on the branch with the content of an earlier version of the agent. The request fails with 409 if the branch tip is no longer `expected_tip_version_id`.
+
+        Parameters
+        ----------
+        agent_id : str
+            The id of an agent. This is returned on agent creation.
+
+        branch_id : str
+            Unique identifier for the branch.
+
+        version_id : str
+            Version of the agent whose content the branch goes back to.
+
+        expected_tip_version_id : str
+            Tip version of the branch the caller last saw. If the branch has a different tip when the revert runs, nothing changes and the request fails with 409 `branch_tip_changed`: load the branch again and retry.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        typing.Any
+            Successful Response
+
+        Examples
+        --------
+        import asyncio
+
+        from elevenlabs import AsyncElevenLabs
+        from elevenlabs.environment import ElevenLabsEnvironment
+
+        client = AsyncElevenLabs(
+            environment=ElevenLabsEnvironment.PRODUCTION,
+        )
+
+
+        async def main() -> None:
+            await client.agents.branches.revert(
+                agent_id="agent_3701k3ttaq12ewp8b7qv5rfyszkz",
+                branch_id="agtbrch_8901k4t9z5defmb8vh3e9361y7nj",
+                version_id="agtvrsn_0901k4aafjxxfxt93gd841r7tv5t",
+                expected_tip_version_id="agtvrsn_0901k4aafjxxfxt93gd841r7tv5t",
+            )
+
+
+        asyncio.run(main())
+        """
+        return to_async(super().revert)(
+            agent_id,
+            branch_id,
+            version_id=version_id,
+            expected_tip_version_id=expected_tip_version_id,
+            request_options=request_options,
+        )
+
 
 class AsyncRawBranchesClient:
     """
@@ -2127,6 +2306,25 @@ class AsyncRawBranchesClient:
                     if v is not SENTINEL
                 }
             ),
+            request_options=request_options,
+        )
+        return HttpResponse(data=data, response=self._client._last_response)
+
+    async def revert(
+        self,
+        agent_id: str,
+        branch_id: str,
+        *,
+        version_id: str,
+        expected_tip_version_id: str,
+        request_options: Optional[RequestOptions] = None,
+    ) -> HttpResponse[Any]:
+        data = await AsyncBranchesClient.revert(
+            self._client,
+            agent_id,
+            branch_id,
+            version_id=version_id,
+            expected_tip_version_id=expected_tip_version_id,
             request_options=request_options,
         )
         return HttpResponse(data=data, response=self._client._last_response)

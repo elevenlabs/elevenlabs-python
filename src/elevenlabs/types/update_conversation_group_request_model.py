@@ -6,7 +6,7 @@ from typing import Union
 from .utils.base_model import BaseModel
 
 
-class UpdateRealtimeConversationGroupRequestModel(BaseModel):
+class UpdateConversationGroupRequestModel(BaseModel):
     """Only fields present in the request are applied; `description=None` clears it.
 
     :param title: Name of the conversation group. Names are unique per workspace, ignoring case and extra whitespace, and at most 64 characters., defaults to None

@@ -9,7 +9,7 @@ from typing import Annotated
 from pydantic import TypeAdapter
 from .utils.base_model import BaseModel
 
-Type12 = typing.Union[
+Type13 = typing.Union[
     typing.Literal["boolean", "string", "integer", "number"], typing.Any
 ]
 

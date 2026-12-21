@@ -267,7 +267,7 @@ class FinetunesClient(BaseService):
             environment=ElevenLabsEnvironment.PRODUCTION,
         )
         client.music.finetunes.create(
-            name="nostrud",
+            name="dolore",
             primary_genre="primary_genre",
         )
         """
@@ -831,7 +831,7 @@ class AsyncFinetunesClient(FinetunesClient):
 
         async def main() -> None:
             await client.music.finetunes.create(
-                name="nostrud",
+                name="dolore",
                 primary_genre="primary_genre",
             )
 

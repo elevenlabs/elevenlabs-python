@@ -145,7 +145,7 @@ class BaseModel(PydanticBaseModel):
     )
 
     @classmethod
-    def model_construct(
+    def model_construct(  # type: ignore[override]
         cls, _fields_set: Optional[Set[str]] = None, **values: Any
     ) -> Self:
         # pydantic < 2.7 maps `alias`, not `validation_alias`, onto fields here. This repeats its
@@ -250,7 +250,7 @@ class BaseModel(PydanticBaseModel):
         return result
 
     @classmethod
-    def model_validate_original(cls, obj: Any) -> "BaseModel":
+    def model_validate_original(cls, obj: Any) -> Self:
         """
         Parse and validate object using original field names from OpenAPI spec.
 
@@ -280,7 +280,7 @@ class BaseModel(PydanticBaseModel):
         return self.model_dump_original(**kwargs)
 
     @classmethod
-    def _unmap(cls, obj: Any) -> "BaseModel":
+    def _unmap(cls, obj: Any) -> Self:
         """
         Legacy alias for model_validate_original() for backward compatibility.
 

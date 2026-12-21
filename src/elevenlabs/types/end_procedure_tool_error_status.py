@@ -3,5 +3,5 @@ import typing
 from typing import Any
 
 EndProcedureToolErrorStatus = typing.Union[
-    typing.Literal["not_found", "invalid_id"], typing.Any
+    typing.Literal["not_found", "invalid_id", "not_active"], typing.Any
 ]

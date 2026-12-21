@@ -125,8 +125,8 @@ class RulesClient(BaseService):
         client.reception.receptionists.rules.create(
             agent_id="agent_4801jx8k3m5n7p9q2r4s6t8v0w2y",
             xi_workspace_id="xi-workspace-id",
-            title="dolore dolor ",
-            description="irure",
+            title="adipisicing",
+            description="enim nis",
         )
         """
 
@@ -229,8 +229,8 @@ class RulesClient(BaseService):
             agent_id="agent_4801jx8k3m5n7p9q2r4s6t8v0w2y",
             rule_id="rule_4801jx8k3m5n7p9q2r4s6t8v0w2y",
             xi_workspace_id="xi-workspace-id",
-            title="sed sint ex",
-            description="reprehende",
+            title="euproident ",
+            description="ut dolore Duis ",
         )
         """
 
@@ -499,8 +499,8 @@ class AsyncRulesClient(RulesClient):
             await client.reception.receptionists.rules.create(
                 agent_id="agent_4801jx8k3m5n7p9q2r4s6t8v0w2y",
                 xi_workspace_id="xi-workspace-id",
-                title="dolore dolor ",
-                description="irure",
+                title="adipisicing",
+                description="enim nis",
             )
 
 
@@ -574,8 +574,8 @@ class AsyncRulesClient(RulesClient):
                 agent_id="agent_4801jx8k3m5n7p9q2r4s6t8v0w2y",
                 rule_id="rule_4801jx8k3m5n7p9q2r4s6t8v0w2y",
                 xi_workspace_id="xi-workspace-id",
-                title="sed sint ex",
-                description="reprehende",
+                title="euproident ",
+                description="ut dolore Duis ",
             )
 
 

@@ -1827,9 +1827,9 @@ client.voices.find_similar_voices(
     use_cases=[
         "use_cases"
     ],
-    min_notice_period_days=4,
+    min_notice_period_days=3,
     include_custom_rates=False,
-    include_live_moderated=True,
+    include_live_moderated=False,
     owner_id="owner_id",
 )
 ```
@@ -1879,13 +1879,13 @@ client.voices.get_shared(
         "descriptives"
     ],
     featured=True,
-    min_notice_period_days=8,
-    include_custom_rates=False,
-    include_live_moderated=True,
+    min_notice_period_days=0,
+    include_custom_rates=True,
+    include_live_moderated=False,
     reader_app_enabled=True,
     owner_id="owner_id",
     sort="created_date",
-    page=1,
+    page=2,
 )
 ```
 
@@ -2170,7 +2170,7 @@ client.pronunciation_dictionaries.list(
     page_size=30,
     sort="creation_time_unix",
     sort_direction="sort_direction",
-    include_archived=True,
+    include_archived=False,
 )
 ```
 
@@ -2332,12 +2332,14 @@ client = ElevenLabs(
 )
 client.studio.projects.convert(
     project_id="21m00Tcm4TlvDq8ikWAM",
+    regenerate_outdated=True,
 )
 ```
 
 **Parameters:**
 
 - `project_id` (required)
+- `regenerate_outdated`
 
 </details>
 
@@ -2416,6 +2418,7 @@ client = ElevenLabs(
 client.studio.projects.chapters.convert(
     project_id="21m00Tcm4TlvDq8ikWAM",
     chapter_id="21m00Tcm4TlvDq8ikWAM",
+    regenerate_outdated=False,
 )
 ```
 
@@ -2423,6 +2426,7 @@ client.studio.projects.chapters.convert(
 
 - `project_id` (required)
 - `chapter_id` (required)
+- `regenerate_outdated`
 
 </details>
 
@@ -3826,8 +3830,8 @@ client = ElevenLabs(
 client.reception.receptionists.rules.create(
     agent_id="agent_4801jx8k3m5n7p9q2r4s6t8v0w2y",
     xi_workspace_id="xi-workspace-id",
-    title="dolore dolor ",
-    description="irure",
+    title="adipisicing",
+    description="enim nis",
 )
 ```
 
@@ -3857,8 +3861,8 @@ client.reception.receptionists.rules.update(
     agent_id="agent_4801jx8k3m5n7p9q2r4s6t8v0w2y",
     rule_id="rule_4801jx8k3m5n7p9q2r4s6t8v0w2y",
     xi_workspace_id="xi-workspace-id",
-    title="sed sint ex",
-    description="reprehende",
+    title="euproident ",
+    description="ut dolore Duis ",
 )
 ```
 
@@ -4111,8 +4115,8 @@ client = ElevenLabs(
 client.workspace.audit_logs.list(
     limit=50,
     cursor="cursor",
-    time_from_unix_ms=2,
-    time_to_unix_ms=5,
+    time_from_unix_ms=9,
+    time_to_unix_ms=10,
     actor_uid="actor_uid",
     class_name="Account Change",
     activity_name="Account Security Change",
@@ -4347,7 +4351,7 @@ client = ElevenLabs(
 )
 client.workspace.groups.update_usage_limit(
     group_id="group_id",
-    usage_limit=1,
+    usage_limit=0,
 )
 ```
 
@@ -4498,7 +4502,7 @@ client = ElevenLabs(
 )
 client.workspace.members.update_usage_limit(
     user_id="user_id",
-    usage_limit=4,
+    usage_limit=1,
 )
 ```
 
@@ -5041,7 +5045,7 @@ client = ElevenLabs(
 )
 client.tokens.single_use.create(
     token_type="realtime_scribe",
-    max_session_duration_seconds=6,
+    max_session_duration_seconds=4,
 )
 ```
 
@@ -5136,7 +5140,7 @@ client.agents.conversations.get_webrtc_token(
     branch_id="branch_id",
     version_id="version_id",
     environment="environment",
-    debug_events_request=True,
+    debug_events_request=False,
 )
 ```
 
@@ -5180,13 +5184,13 @@ client.agents.conversations.list(
         "triggered_procedure_ids"
     ],
     call_successful="success",
-    call_start_before_unix=7,
-    call_start_after_unix=3,
-    call_duration_min_secs=0,
-    call_duration_max_secs=8,
-    rating_max=3,
+    call_start_before_unix=0,
+    call_start_after_unix=4,
+    call_duration_min_secs=8,
+    call_duration_max_secs=5,
+    rating_max=2,
     rating_min=2,
-    has_feedback_comment=False,
+    has_feedback_comment=True,
     user_id="user_id",
     evaluation_params=[
         "evaluation_params"
@@ -5223,7 +5227,7 @@ client.agents.conversations.list(
     tool_ids_errored=[
         "tool_ids_errored"
     ],
-    include_invalid_tool_calls=False,
+    include_invalid_tool_calls=True,
     main_languages=[
         "main_languages"
     ],
@@ -5237,7 +5241,7 @@ client.agents.conversations.list(
     summary_mode="exclude",
     search="search",
     conversation_initiation_source="unknown",
-    text_only=False,
+    text_only=True,
     conversation_product_type="agents",
     branch_id="branch_id",
     version_id="version_id",
@@ -5577,7 +5581,7 @@ client = ElevenLabs(
 )
 client.agents.conversations.get_turn(
     conversation_id="conversation_id",
-    turn_id="6411339748",
+    turn_id="321856",
 )
 ```
 
@@ -5635,7 +5639,7 @@ client = ElevenLabs(
 )
 response = client.agents.conversations.stream_turn_events(
     conversation_id="conversation_id",
-    turn_id="73979115",
+    turn_id="81050569316",
     last_event_id="Last-Event-ID",
 )
 for chunk in response:
@@ -5647,6 +5651,136 @@ for chunk in response:
 - `conversation_id` (required)
 - `turn_id` (required)
 - `last_event_id`
+
+</details>
+
+<details><summary><code>client.reception.conversations.list(...)</code></summary>
+
+`GET /v1/reception/conversations`
+
+List Conversations
+
+#### 🔌 Usage
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+client.reception.conversations.list(
+    xi_workspace_id="xi-workspace-id",
+    agent_id="agent_id",
+    cursor="cursor",
+    page_size=30,
+    call_start_after_unix=2,
+    call_start_before_unix=10,
+)
+```
+
+**Parameters:**
+
+- `xi_workspace_id` (required)
+- `agent_id`
+- `cursor`
+- `page_size`
+- `call_start_after_unix`
+- `call_start_before_unix`
+
+</details>
+
+<details><summary><code>client.reception.receptionists.conversations.list(...)</code></summary>
+
+`GET /v1/reception/customer-facing-agents/{agent_id}/conversations`
+
+List Receptionist Conversations
+
+#### 🔌 Usage
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+client.reception.receptionists.conversations.list(
+    agent_id="agent_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    xi_workspace_id="xi-workspace-id",
+    cursor="cursor",
+    page_size=30,
+    call_start_after_unix=7,
+    call_start_before_unix=8,
+)
+```
+
+**Parameters:**
+
+- `agent_id` (required)
+- `xi_workspace_id` (required)
+- `cursor`
+- `page_size`
+- `call_start_after_unix`
+- `call_start_before_unix`
+
+</details>
+
+<details><summary><code>client.reception.conversations.get(...)</code></summary>
+
+`GET /v1/reception/conversations/{conversation_id}`
+
+Get Conversation
+
+#### 🔌 Usage
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+client.reception.conversations.get(
+    conversation_id="conversation_id",
+    xi_workspace_id="xi-workspace-id",
+)
+```
+
+**Parameters:**
+
+- `conversation_id` (required)
+- `xi_workspace_id` (required)
+
+</details>
+
+<details><summary><code>client.reception.conversations.get_recording(...)</code></summary>
+
+`GET /v1/reception/conversations/{conversation_id}/recording`
+
+Get Conversation Recording
+
+#### 🔌 Usage
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+response = client.reception.conversations.get_recording(
+    conversation_id="conversation_id",
+    xi_workspace_id="xi-workspace-id",
+)
+for chunk in response:
+    print(chunk)
+```
+
+**Parameters:**
+
+- `conversation_id` (required)
+- `xi_workspace_id` (required)
 
 </details>
 
@@ -5991,7 +6125,7 @@ client.agents.list(
     page_size=30,
     search="search",
     archived=True,
-    show_only_owned_agents=True,
+    show_only_owned_agents=False,
     created_by_user_id="created_by_user_id",
     tags=[
         "tags"
@@ -6508,7 +6642,7 @@ client.agents.knowledge_base.get_or_create_rag_indexes(
     items=[
         {
             "document_id": "document_id",
-            "create_if_missing": False,
+            "create_if_missing": True,
             "model": "e5_mistral_7b_instruct"
         }
     ],
@@ -6595,9 +6729,9 @@ client = ElevenLabs(
     environment=ElevenLabsEnvironment.PRODUCTION,
 )
 client.agents.llm_usage.calculate(
-    prompt_length=9,
-    number_of_pages=4,
-    rag_enabled=False,
+    prompt_length=6,
+    number_of_pages=9,
+    rag_enabled=True,
 )
 ```
 
@@ -6784,7 +6918,7 @@ client.agents.tests.list(
     types=[
         "llm"
     ],
-    include_folders=False,
+    include_folders=True,
     sort_mode="default",
     sharing_mode="all",
     created_by_user_id="created_by_user_id",
@@ -6899,7 +7033,7 @@ client = ElevenLabs(
 )
 client.agents.tests.folders.delete(
     folder_id="tfld_7301khxdkycse5f88fzjdtrterzm",
-    force=False,
+    force=True,
 )
 ```
 
@@ -6932,8 +7066,8 @@ client.agents.tests.invocations.list(
     branch_id="branch_id",
     created_by_user_id="created_by_user_id",
     test_id="test_id",
-    start_time=3,
-    end_time=7,
+    start_time=4,
+    end_time=5,
     version_id="version_id",
     page_size=30,
     search="search",
@@ -7119,8 +7253,8 @@ client = ElevenLabs(
 client.agents.users.list(
     agent_id="agent_id",
     branch_id="branch_id",
-    call_start_before_unix=1,
-    call_start_after_unix=10,
+    call_start_before_unix=3,
+    call_start_after_unix=7,
     search="search",
     page_size=30,
     sort_by="last_contact_unix_secs",
@@ -7290,12 +7424,12 @@ client.agents.conversations.messages.text_search(
         "triggered_procedure_ids"
     ],
     call_successful="success",
-    call_start_before_unix=10,
-    call_start_after_unix=7,
-    call_duration_min_secs=7,
+    call_start_before_unix=7,
+    call_start_after_unix=4,
+    call_duration_min_secs=5,
     call_duration_max_secs=10,
-    rating_max=3,
-    rating_min=2,
+    rating_max=4,
+    rating_min=5,
     has_feedback_comment=True,
     user_id="user_id",
     evaluation_params=[
@@ -7325,7 +7459,7 @@ client.agents.conversations.messages.text_search(
     tool_ids_errored=[
         "tool_ids_errored"
     ],
-    include_invalid_tool_calls=True,
+    include_invalid_tool_calls=False,
     main_languages=[
         "main_languages"
     ],
@@ -7640,7 +7774,7 @@ client.customer_support.tags.list(
     ids=[
         "ids"
     ],
-    include_archived=False,
+    include_archived=True,
     page_size=100,
     cursor="cursor",
 )
@@ -8063,7 +8197,7 @@ client = ElevenLabs(
 client.agents.issues.add_turn_comment(
     issue_id="issue_id",
     request=AddTurnCommentRequestModel(
-        turn_index=8,
+        turn_index=5,
         comment="comment"
     ),
 )
@@ -8435,7 +8569,7 @@ client = ElevenLabs(
 client.agents.triage_tickets.add_turn_comment(
     agentqa_ticket_id="agentqa_ticket_id",
     request=AddTurnCommentRequestModel(
-        turn_index=8,
+        turn_index=5,
         comment="comment"
     ),
 )
@@ -8988,7 +9122,7 @@ client = ElevenLabs(
 )
 client.agents.knowledge_base.documents.delete(
     documentation_id="21m00Tcm4TlvDq8ikWAM",
-    force=True,
+    force=False,
 )
 ```
 
@@ -9523,11 +9657,11 @@ client = ElevenLabs(
 )
 client.agents.conversations.topics.get(
     agent_id="agent_id",
-    page_size=97,
+    page_size=87,
     sort_by="conversations",
     sort_direction="asc",
-    from_unix_secs=7,
-    to_unix_secs=6,
+    from_unix_secs=3,
+    to_unix_secs=3,
     include_evaluation_criteria=True,
     cursor="cursor",
 )
@@ -9566,7 +9700,7 @@ client = ElevenLabs(
 )
 client.agents.tools.list(
     search="search",
-    page_size=77,
+    page_size=62,
     show_only_owned_documents=True,
     created_by_user_id="created_by_user_id",
     types=[
@@ -9797,11 +9931,11 @@ client.agents.tools.executions.get(
     tool_id="tool_id",
     cursor="cursor",
     page_size=30,
-    is_error=True,
+    is_error=False,
     agent_id="agent_id",
     branch_id="branch_id",
-    start_time=6.87,
-    end_time=9.37,
+    start_time=9.96,
+    end_time=9.97,
 )
 ```
 
@@ -9838,7 +9972,7 @@ client = ElevenLabs(
 )
 client.agents.analysis_items.list(
     search="search",
-    page_size=81,
+    page_size=10,
     kind="evaluation",
     analysis_item_ids=[
         "analysis_item_ids"
@@ -9988,7 +10122,7 @@ client = ElevenLabs(
 )
 client.agents.analysis_items.delete(
     analysis_item_id="analysis_item_id",
-    force=True,
+    force=False,
 )
 ```
 
@@ -10105,8 +10239,8 @@ client = ElevenLabs(
     environment=ElevenLabsEnvironment.PRODUCTION,
 )
 client.agents.secrets.list(
-    page_size=33,
-    dependency_limit=41,
+    page_size=62,
+    dependency_limit=24,
     search="search",
     include_dependencies=True,
     cursor="cursor",
@@ -10440,7 +10574,7 @@ client = ElevenLabs(
 )
 response = client.agents.batch_calls.export(
     batch_id="batch_id",
-    limit=7,
+    limit=2,
 )
 for chunk in response:
     print(chunk)
@@ -10518,7 +10652,7 @@ client = ElevenLabs(
 )
 client.agents.mcp_servers.create(
     config={
-        "url": "eu culpa vel",
+        "url": "cupidatat ni",
         "name": "name"
     },
 )
@@ -10904,10 +11038,10 @@ client = ElevenLabs(
 )
 client.agents.branches.list(
     agent_id="agent_3701k3ttaq12ewp8b7qv5rfyszkz",
-    include_archived=True,
+    include_archived=False,
     limit=100,
     page=1,
-    include_commit_status=True,
+    include_commit_status=False,
 )
 ```
 
@@ -11141,6 +11275,36 @@ client.agents.branches.rebase(
 - `agent_id` (required)
 - `branch_id` (required)
 - `source_branch_id`
+
+</details>
+
+<details><summary><code>client.agents.branches.revert(...)</code></summary>
+
+`POST /v1/convai/agents/{agent_id}/branches/{branch_id}/revert`
+
+Revert A Branch To A Version
+
+#### 🔌 Usage
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+client.agents.branches.revert(
+    agent_id="agent_3701k3ttaq12ewp8b7qv5rfyszkz",
+    branch_id="agtbrch_8901k4t9z5defmb8vh3e9361y7nj",
+    version_id="agtvrsn_0901k4aafjxxfxt93gd841r7tv5t",
+    expected_tip_version_id="agtvrsn_0901k4aafjxxfxt93gd841r7tv5t",
+)
+```
+
+**Parameters:**
+
+- `agent_id` (required)
+- `branch_id` (required)
 
 </details>
 
@@ -12114,7 +12278,7 @@ client = ElevenLabs(
 )
 response = client.agents.outbound_campaigns.calls.export(
     campaign_id="campaign_id",
-    limit=8,
+    limit=1,
 )
 for chunk in response:
     print(chunk)
@@ -12146,7 +12310,7 @@ client = ElevenLabs(
 )
 client.agents.outbound_campaigns.attention.list(
     campaign_id="campaign_id",
-    include_resolved=True,
+    include_resolved=False,
     page_size=100,
     cursor="cursor",
 )
@@ -12628,8 +12792,8 @@ client = ElevenLabs(
 client.reception.receptionists.procedures.create(
     agent_id="agent_4801jx8k3m5n7p9q2r4s6t8v0w2y",
     xi_workspace_id="xi-workspace-id",
-    name="reprehen",
-    trigger="sitadipi",
+    name="cillum com",
+    trigger="officia et dolo",
     body="1. Ask for the caller's name and order number.\n2. Look up the order and read back its status.",
 )
 ```
@@ -12660,8 +12824,8 @@ client.reception.receptionists.procedures.update(
     agent_id="agent_4801jx8k3m5n7p9q2r4s6t8v0w2y",
     procedure_id="agtprc_4801jx8k3m5n7p9q2r4s6t8v0w2y",
     xi_workspace_id="xi-workspace-id",
-    name="enim nis",
-    trigger="euproident ",
+    name="enim qu",
+    trigger="est dolore ad o",
     body="1. Ask for the caller's name and order number.\n2. Look up the order and read back its status.",
 )
 ```
@@ -13222,7 +13386,7 @@ client.customer_support.sla_policies.create(
     targets=[
         {
             "metric": "first_response",
-            "duration_secs": 1
+            "duration_secs": 10
         }
     ],
 )
@@ -13972,7 +14136,7 @@ client = ElevenLabs(
     environment=ElevenLabsEnvironment.PRODUCTION,
 )
 client.music.finetunes.create(
-    name="nostrud",
+    name="dolore",
     primary_genre="primary_genre",
 )
 ```
@@ -14076,7 +14240,7 @@ client = ElevenLabs(
 )
 client.productions.orders.list(
     page_size=20,
-    offset=6,
+    offset=2,
     status=[
         "open"
     ],
@@ -14136,7 +14300,7 @@ client = ElevenLabs(
     environment=ElevenLabsEnvironment.PRODUCTION,
 )
 client.productions.orders.get(
-    order_id="prodorder_fjti8jyo53bmr0urqpc7tg1ee3",
+    order_id="prodorder_jcf96ednllfuhozfltew590ksm",
 )
 ```
 
@@ -14162,7 +14326,7 @@ client = ElevenLabs(
     environment=ElevenLabsEnvironment.PRODUCTION,
 )
 client.productions.orders.update(
-    order_id="prodorder_uxh2101ek0y4z82n6ytjig82mv",
+    order_id="prodorder_tl9bo97m1huh7fmv7mx174ittp",
     request={
         "name": "name"
     },
@@ -14191,7 +14355,7 @@ client = ElevenLabs(
     environment=ElevenLabsEnvironment.PRODUCTION,
 )
 client.productions.orders.submit(
-    order_id="prodorder_spw0zaouovm1tk2ia6vh8jlaex",
+    order_id="prodorder_ehqrxyrznvsgel90y1kyoxeehf",
 )
 ```
 
@@ -14219,7 +14383,7 @@ client = ElevenLabs(
     environment=ElevenLabsEnvironment.PRODUCTION,
 )
 client.productions.orders.media.register(
-    order_id="prodorder_lhzk7fj17br7z8jh3g5e8j249p",
+    order_id="prodorder_21rpaf06haiuchf2q7kjg3drgw",
     declared_language="declared_language",
 )
 ```
@@ -14246,8 +14410,8 @@ client = ElevenLabs(
     environment=ElevenLabsEnvironment.PRODUCTION,
 )
 client.productions.orders.media.get(
-    order_id="prodorder_amncisgk6c1dtw8bnuc48f630g",
-    media_id="prodmedia_4hprtlwlnemnuiip38fw6oaxf9",
+    order_id="prodorder_64ur21d241nromcbrf6v2vlat0",
+    media_id="prodmedia_f4g1ydldpxgqfyhv6x2dgcj76l",
 )
 ```
 
@@ -14276,16 +14440,16 @@ client = ElevenLabs(
     environment=ElevenLabsEnvironment.PRODUCTION,
 )
 client.productions.orders.items.upsert(
-    order_id="prodorder_1yjnvg5xlm727mbbxwjo9h420z",
+    order_id="prodorder_74do761uszhgkfak3ibmtm2sb4",
     request={
         "item": {
-            "media_id": "prodmedia_e75b645t0dopq8w2dbfa16xgtl",
+            "media_id": "prodmedia_1qrkhhppc0ii46w5xgt15ruu6z",
             "source_language": "source_language",
             "destination_languages": [
                 "destination_languages"
             ],
             "include_captions": True,
-            "include_source_captions": False
+            "include_source_captions": True
         }
     },
 )
@@ -14313,8 +14477,8 @@ client = ElevenLabs(
     environment=ElevenLabsEnvironment.PRODUCTION,
 )
 client.productions.orders.items.remove(
-    order_id="prodorder_4xt3egvw2g8mbcluxwmxxkxpu9",
-    item_id="proditem_sh2o0ihren6kh2cozmla7zbryt",
+    order_id="prodorder_oh628zaf0yiwyo7wsgb3uo5rsr",
+    item_id="proditem_349lybbnxainmfxeo8ngo1h5p3",
 )
 ```
 
@@ -14343,7 +14507,7 @@ client = ElevenLabs(
     environment=ElevenLabsEnvironment.PRODUCTION,
 )
 client.productions.orders.deliverables.list(
-    order_id="prodorder_90ksm7mw9axjnzx94trynt2tmo",
+    order_id="prodorder_g3zckcye116u2cq36n1hb505ak",
 )
 ```
 
@@ -15129,7 +15293,7 @@ client = ElevenLabs(
 )
 client.reception.assets.create(
     xi_workspace_id="xi-workspace-id",
-    name="aliquip",
+    name="etirure",
 )
 ```
 
@@ -15241,8 +15405,8 @@ client = ElevenLabs(
     environment=ElevenLabsEnvironment.PRODUCTION,
 )
 client.workspace.usage.get_usage_by_product_over_time(
-    start_time=2442110220521052,
-    end_time=8355647036742726,
+    start_time=2538330230766999,
+    end_time=678136241572428,
     time_zone="UTC",
 )
 ```
@@ -15265,9 +15429,9 @@ client = ElevenLabs(
     environment=ElevenLabsEnvironment.PRODUCTION,
 )
 client.workspace.usage.get_usage(
-    start_time=2222855354068138,
-    end_time=3484943973083065,
-    interval_seconds=3248431291382400,
+    start_time=4117043667601248,
+    end_time=6359919052243265,
+    interval_seconds=2175822763776000,
 )
 ```
 
@@ -15290,7 +15454,7 @@ client = ElevenLabs(
 )
 client.reception.workspaces.usage.list(
     start_unix=2,
-    end_unix=2,
+    end_unix=3,
     cursor="cursor",
     page_size=50,
 )
@@ -15322,8 +15486,8 @@ client = ElevenLabs(
 )
 client.reception.workspaces.usage.get(
     workspace_id="3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93",
-    start_unix=2,
-    end_unix=7,
+    start_unix=3,
+    end_unix=9,
 )
 ```
 
@@ -15414,10 +15578,10 @@ client.reception.services.create(
     intake_questions=[
         {
             "id": "intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-            "label": "veniam cons"
+            "label": "do tempor v"
         }
     ],
-    name="veniam ",
+    name="incididunt",
     variants=[
         {
             "id": "variant_4801jx8k3m5n7p9q2r4s6t8v0w2y",
@@ -15428,7 +15592,7 @@ client.reception.services.create(
     add_ons=[
         {
             "id": "addon_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-            "name": "dolor aut",
+            "name": "consequ",
             "add_duration_minutes": 10,
             "add_price": 5
         }
@@ -15438,7 +15602,7 @@ client.reception.services.create(
     promotions=[
         {
             "id": "promo_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-            "name": "repre",
+            "name": "occaecat",
             "promotional_price": 35,
             "start_date": "2026-12-01",
             "end_date": "2026-12-31"
@@ -15502,7 +15666,7 @@ client.reception.services.update(
     intake_questions=[
         {
             "id": "intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-            "label": "veniam cons"
+            "label": "do tempor v"
         }
     ],
     variants=[
@@ -15515,7 +15679,7 @@ client.reception.services.update(
     add_ons=[
         {
             "id": "addon_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-            "name": "dolor aut",
+            "name": "consequ",
             "add_duration_minutes": 10,
             "add_price": 5
         }
@@ -15525,7 +15689,7 @@ client.reception.services.update(
     promotions=[
         {
             "id": "promo_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-            "name": "repre",
+            "name": "occaecat",
             "promotional_price": 35,
             "start_date": "2026-12-01",
             "end_date": "2026-12-31"
@@ -15587,11 +15751,11 @@ client = ElevenLabs(
 client.reception.services.confirm_update(
     service_id="service_4801jx8k3m5n7p9q2r4s6t8v0w2y",
     xi_workspace_id="xi-workspace-id",
-    reprice=False,
+    reprice=True,
     intake_questions=[
         {
             "id": "intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-            "label": "veniam cons"
+            "label": "do tempor v"
         }
     ],
     variants=[
@@ -15604,7 +15768,7 @@ client.reception.services.confirm_update(
     add_ons=[
         {
             "id": "addon_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-            "name": "dolor aut",
+            "name": "consequ",
             "add_duration_minutes": 10,
             "add_price": 5
         }
@@ -15614,7 +15778,7 @@ client.reception.services.confirm_update(
     promotions=[
         {
             "id": "promo_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-            "name": "repre",
+            "name": "occaecat",
             "promotional_price": 35,
             "start_date": "2026-12-01",
             "end_date": "2026-12-31"
@@ -15683,10 +15847,10 @@ client.reception.products.create(
     intake_questions=[
         {
             "id": "intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-            "label": "veniam cons"
+            "label": "do tempor v"
         }
     ],
-    name="cupidatat",
+    name="proident eiusm",
 )
 ```
 
@@ -15745,7 +15909,7 @@ client.reception.products.update(
     intake_questions=[
         {
             "id": "intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-            "label": "veniam cons"
+            "label": "do tempor v"
         }
     ],
 )
@@ -15894,7 +16058,7 @@ client = ElevenLabs(
 )
 client.reception.staff.create(
     xi_workspace_id="xi-workspace-id",
-    name="ullamco ",
+    name="elit ",
     email="jane@example.com",
 )
 ```
@@ -16045,7 +16209,7 @@ client.reception.receptionists.update(
         "orb_color_2": "#9ce6e6",
         "variant": "tiny",
         "placement": "top-left",
-        "dismissible": True
+        "dismissible": False
     },
 )
 ```
@@ -16105,9 +16269,9 @@ client = ElevenLabs(
 client.reception.receptionists.transfer_rules.create(
     agent_id="agent_4801jx8k3m5n7p9q2r4s6t8v0w2y",
     xi_workspace_id="xi-workspace-id",
-    label="laboris",
-    phone_number="labor",
-    condition="Lorem ad conse",
+    label="eu Ut",
+    phone_number="dolore ve",
+    condition="anim voluptat",
 )
 ```
 
@@ -16137,9 +16301,9 @@ client.reception.receptionists.transfer_rules.update(
     agent_id="agent_4801jx8k3m5n7p9q2r4s6t8v0w2y",
     rule_id="transferrule_4801jx8k3m5n7p9q2r4s6t8v0w2y",
     xi_workspace_id="xi-workspace-id",
-    label="consectetu",
-    phone_number="pariat",
-    condition="Lorem culpa l",
+    label="consequat",
+    phone_number="ut exercitati",
+    condition="exercitation ",
 )
 ```
 
@@ -16228,8 +16392,8 @@ client.reception.pronunciation_rules.set(
     xi_workspace_id="xi-workspace-id",
     rules=[
         {
-            "word": "auteExcept",
-            "pronunciation": "quis elit e"
+            "word": "exnon aute co",
+            "pronunciation": "laboris"
         }
     ],
 )
@@ -16261,8 +16425,8 @@ client = ElevenLabs(
 )
 client.reception.holidays.list(
     xi_workspace_id="xi-workspace-id",
-    start_unix=7,
-    end_unix=7,
+    start_unix=10,
+    end_unix=0,
     time_off_type="staff",
     resource_id="resource_id",
     location_id="location_id",
@@ -16311,7 +16475,7 @@ client.reception.holidays.create(
     override_hours=[
         {
             "start_hour": 9,
-            "start_minute": 9,
+            "start_minute": 2,
             "end_hour": 17,
             "end_minute": 30
         }
@@ -16386,7 +16550,7 @@ client.reception.holidays.update(
     override_hours=[
         {
             "start_hour": 9,
-            "start_minute": 9,
+            "start_minute": 2,
             "end_hour": 17,
             "end_minute": 30
         }
@@ -16474,7 +16638,7 @@ client = ElevenLabs(
 )
 client.reception.locations.create(
     xi_workspace_id="xi-workspace-id",
-    name="minim",
+    name="mollit est ali",
     max_concurrent_appointments=3,
 )
 ```
@@ -16783,7 +16947,7 @@ client = ElevenLabs(
     environment=ElevenLabsEnvironment.PRODUCTION,
 )
 client.reception.workspaces.billing_periods.list(
-    periods=7,
+    periods=8,
     ended_after_unix=9,
     cursor="cursor",
     page_size=50,
@@ -16816,8 +16980,8 @@ client = ElevenLabs(
 )
 client.reception.workspaces.billing_periods.get(
     workspace_id="3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93",
-    periods=8,
-    ended_after_unix=8,
+    periods=9,
+    ended_after_unix=3,
 )
 ```
 

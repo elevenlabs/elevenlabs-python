@@ -715,7 +715,7 @@ class TestsClient(BaseService):
             types=[
                 "llm"
             ],
-            include_folders=False,
+            include_folders=True,
             sort_mode="default",
             sharing_mode="all",
             created_by_user_id="created_by_user_id",
@@ -1298,7 +1298,7 @@ class AsyncTestsClient(TestsClient):
                 types=[
                     "llm"
                 ],
-                include_folders=False,
+                include_folders=True,
                 sort_mode="default",
                 sharing_mode="all",
                 created_by_user_id="created_by_user_id",

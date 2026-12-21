@@ -127,9 +127,9 @@ class TransferRulesClient(BaseService):
         client.reception.receptionists.transfer_rules.create(
             agent_id="agent_4801jx8k3m5n7p9q2r4s6t8v0w2y",
             xi_workspace_id="xi-workspace-id",
-            label="laboris",
-            phone_number="labor",
-            condition="Lorem ad conse",
+            label="eu Ut",
+            phone_number="dolore ve",
+            condition="anim voluptat",
         )
         """
 
@@ -240,9 +240,9 @@ class TransferRulesClient(BaseService):
             agent_id="agent_4801jx8k3m5n7p9q2r4s6t8v0w2y",
             rule_id="transferrule_4801jx8k3m5n7p9q2r4s6t8v0w2y",
             xi_workspace_id="xi-workspace-id",
-            label="consectetu",
-            phone_number="pariat",
-            condition="Lorem culpa l",
+            label="consequat",
+            phone_number="ut exercitati",
+            condition="exercitation ",
         )
         """
 
@@ -531,9 +531,9 @@ class AsyncTransferRulesClient(TransferRulesClient):
             await client.reception.receptionists.transfer_rules.create(
                 agent_id="agent_4801jx8k3m5n7p9q2r4s6t8v0w2y",
                 xi_workspace_id="xi-workspace-id",
-                label="laboris",
-                phone_number="labor",
-                condition="Lorem ad conse",
+                label="eu Ut",
+                phone_number="dolore ve",
+                condition="anim voluptat",
             )
 
 
@@ -615,9 +615,9 @@ class AsyncTransferRulesClient(TransferRulesClient):
                 agent_id="agent_4801jx8k3m5n7p9q2r4s6t8v0w2y",
                 rule_id="transferrule_4801jx8k3m5n7p9q2r4s6t8v0w2y",
                 xi_workspace_id="xi-workspace-id",
-                label="consectetu",
-                phone_number="pariat",
-                condition="Lorem culpa l",
+                label="consequat",
+                phone_number="ut exercitati",
+                condition="exercitation ",
             )
 
 

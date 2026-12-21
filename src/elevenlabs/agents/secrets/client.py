@@ -163,8 +163,8 @@ class SecretsClient(BaseService):
             environment=ElevenLabsEnvironment.PRODUCTION,
         )
         client.agents.secrets.list(
-            page_size=33,
-            dependency_limit=41,
+            page_size=62,
+            dependency_limit=24,
             search="search",
             include_dependencies=True,
             cursor="cursor",
@@ -760,8 +760,8 @@ class AsyncSecretsClient(SecretsClient):
 
         async def main() -> None:
             await client.agents.secrets.list(
-                page_size=33,
-                dependency_limit=41,
+                page_size=62,
+                dependency_limit=24,
                 search="search",
                 include_dependencies=True,
                 cursor="cursor",

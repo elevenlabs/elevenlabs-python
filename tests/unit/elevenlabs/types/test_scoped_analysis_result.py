@@ -24,6 +24,7 @@ def test_fully_populated_round_trip():
         "evaluation_criteria_results": {
             "key": {
                 "criteria_id": "test-value",
+                "name": "test-value",
                 "result": "success",
                 "rationale": "test-value",
                 "scoring_mode": "binary",

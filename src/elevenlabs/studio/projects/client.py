@@ -907,7 +907,11 @@ class ProjectsClient(BaseService):
 
     @cast_models
     def convert(
-        self, project_id: str, *, request_options: Optional[RequestOptions] = None
+        self,
+        project_id: str,
+        *,
+        regenerate_outdated: Union[bool, None] = SENTINEL,
+        request_options: Optional[RequestOptions] = None,
     ) -> ConvertProjectResponseModel:
         """
         Starts conversion of a Studio project and all of its chapters.
@@ -916,6 +920,9 @@ class ProjectsClient(BaseService):
         ----------
         project_id : str
             The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+
+        regenerate_outdated : typing.Optional[bool]
+            Whether to also regenerate the converted paragraphs whose audio no longer matches the current settings.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -935,10 +942,14 @@ class ProjectsClient(BaseService):
         )
         client.studio.projects.convert(
             project_id="21m00Tcm4TlvDq8ikWAM",
+            regenerate_outdated=True,
         )
         """
 
         Validator(str).validate(project_id, "project_id")
+        Validator(bool).is_optional().is_nullable().validate(
+            regenerate_outdated, "regenerate_outdated"
+        )
 
         resolved_config = self._get_resolved_config(
             self._convert_config, request_options
@@ -952,6 +963,7 @@ class ProjectsClient(BaseService):
             )
             .add_header("xi-api-key", self._global_headers.get("xi-api-key"))
             .add_path("project_id", project_id)
+            .add_query("regenerate_outdated", regenerate_outdated)
             .serialize()
             .set_method("POST")
         )
@@ -1201,10 +1213,23 @@ class RawProjectsClient:
         return HttpResponse(data=data, response=self._client._last_response)
 
     def convert(
-        self, project_id: str, *, request_options: Optional[RequestOptions] = None
+        self,
+        project_id: str,
+        *,
+        regenerate_outdated: Union[bool, None] = SENTINEL,
+        request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[ConvertProjectResponseModel]:
         data = ProjectsClient.convert(
-            self._client, project_id, request_options=request_options
+            self._client,
+            project_id,
+            **dict[str, Any](
+                {
+                    k: v
+                    for k, v in {"regenerate_outdated": regenerate_outdated}.items()
+                    if v is not SENTINEL
+                }
+            ),
+            request_options=request_options,
         )
         return HttpResponse(data=data, response=self._client._last_response)
 
@@ -1792,7 +1817,11 @@ class AsyncProjectsClient(ProjectsClient):
         return to_async(super().delete)(project_id, request_options=request_options)
 
     def convert(  # type: ignore[override]
-        self, project_id: str, *, request_options: Optional[RequestOptions] = None
+        self,
+        project_id: str,
+        *,
+        regenerate_outdated: Union[bool, None] = SENTINEL,
+        request_options: Optional[RequestOptions] = None,
     ) -> Awaitable[ConvertProjectResponseModel]:
         """
         Starts conversion of a Studio project and all of its chapters.
@@ -1801,6 +1830,9 @@ class AsyncProjectsClient(ProjectsClient):
         ----------
         project_id : str
             The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+
+        regenerate_outdated : typing.Optional[bool]
+            Whether to also regenerate the converted paragraphs whose audio no longer matches the current settings.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1825,12 +1857,23 @@ class AsyncProjectsClient(ProjectsClient):
         async def main() -> None:
             await client.studio.projects.convert(
                 project_id="21m00Tcm4TlvDq8ikWAM",
+                regenerate_outdated=True,
             )
 
 
         asyncio.run(main())
         """
-        return to_async(super().convert)(project_id, request_options=request_options)
+        return to_async(super().convert)(
+            project_id,
+            **dict[str, Any](
+                {
+                    k: v
+                    for k, v in {"regenerate_outdated": regenerate_outdated}.items()
+                    if v is not SENTINEL
+                }
+            ),
+            request_options=request_options,
+        )
 
     def get_muted_tracks(  # type: ignore[override]
         self, project_id: str, *, request_options: Optional[RequestOptions] = None
@@ -2039,10 +2082,23 @@ class AsyncRawProjectsClient:
         return HttpResponse(data=data, response=self._client._last_response)
 
     async def convert(
-        self, project_id: str, *, request_options: Optional[RequestOptions] = None
+        self,
+        project_id: str,
+        *,
+        regenerate_outdated: Union[bool, None] = SENTINEL,
+        request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[ConvertProjectResponseModel]:
         data = await AsyncProjectsClient.convert(
-            self._client, project_id, request_options=request_options
+            self._client,
+            project_id,
+            **dict[str, Any](
+                {
+                    k: v
+                    for k, v in {"regenerate_outdated": regenerate_outdated}.items()
+                    if v is not SENTINEL
+                }
+            ),
+            request_options=request_options,
         )
         return HttpResponse(data=data, response=self._client._last_response)
 

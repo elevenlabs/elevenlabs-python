@@ -64,14 +64,19 @@ def has_handshake_header(
     return any(key.lower() == name.lower() for key in (headers or {}))
 
 
+_legacy_async_connect: typing.Any
+_resolved_async_connect: typing.Any
 try:
-    from websockets.legacy.client import connect as _legacy_async_connect  # type: ignore
+    from websockets.legacy.client import connect as _legacy_connect  # type: ignore
+
+    _legacy_async_connect = _legacy_connect
 except ImportError:
     _legacy_async_connect = None
 
 if _legacy_async_connect is None:
-    from websockets import connect as _resolved_async_connect  # type: ignore
+    from websockets import connect as _modern_connect  # type: ignore
 
+    _resolved_async_connect = _modern_connect
     _HEADER_KWARG = "additional_headers"
 else:
     _resolved_async_connect = _legacy_async_connect

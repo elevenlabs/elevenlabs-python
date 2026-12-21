@@ -23,6 +23,7 @@ def test_fully_populated_round_trip():
         "status": "open",
         "assignee_user_id": "test-value",
         "priority": "low",
+        "labels": ["test-value"],
     }
     instance = PatchAgentIssueRequestModel.model_validate_original(wire)
     assert _decode_bytes(instance.model_dump_original()) == wire

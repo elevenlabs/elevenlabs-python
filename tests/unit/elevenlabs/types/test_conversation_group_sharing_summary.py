@@ -1,5 +1,5 @@
-from elevenlabs.types.update_realtime_conversation_group_request_model import (
-    UpdateRealtimeConversationGroupRequestModel,
+from elevenlabs.types.conversation_group_sharing_summary import (
+    ConversationGroupSharingSummary,
 )
 
 
@@ -19,6 +19,6 @@ def _decode_bytes(value):
 
 
 def test_fully_populated_round_trip():
-    wire = {"title": "test-value", "description": "test-value"}
-    instance = UpdateRealtimeConversationGroupRequestModel.model_validate_original(wire)
+    wire = {"people_count": 1, "shared_with_everyone": True, "everyone_role": "admin"}
+    instance = ConversationGroupSharingSummary.model_validate_original(wire)
     assert _decode_bytes(instance.model_dump_original()) == wire

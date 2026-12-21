@@ -1,5 +1,5 @@
-from elevenlabs.types.realtime_conversation_group_response_model import (
-    RealtimeConversationGroupResponseModel,
+from elevenlabs.types.reception_conversation_analysis import (
+    ReceptionConversationAnalysis,
 )
 
 
@@ -20,23 +20,11 @@ def _decode_bytes(value):
 
 def test_fully_populated_round_trip():
     wire = {
-        "id": "test-value",
         "title": "test-value",
-        "description": "test-value",
-        "access_info": {
-            "is_creator": True,
-            "creator_name": "test-value",
-            "creator_email": "test-value",
-            "role": "admin",
-            "anonymous_access_level_override": "admin",
-            "access_source": "creator",
-        },
-        "sharing": {
-            "people_count": 1,
-            "shared_with_everyone": True,
-            "everyone_role": "admin",
-        },
-        "created_at_unix_secs": 1,
+        "summary": "test-value",
+        "intent": "test-value",
+        "priority": "emergency",
+        "is_spam": True,
     }
-    instance = RealtimeConversationGroupResponseModel.model_validate_original(wire)
+    instance = ReceptionConversationAnalysis.model_validate_original(wire)
     assert _decode_bytes(instance.model_dump_original()) == wire

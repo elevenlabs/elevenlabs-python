@@ -9,6 +9,7 @@ from .update_o_auth_2_client_creds_request import UpdateOAuth2ClientCredsRequest
 from .update_basic_auth_request import UpdateBasicAuthRequest
 from .update_bearer_auth_request import UpdateBearerAuthRequest
 from .update_o_auth_2_jwt_request import UpdateOAuth2JwtRequest
+from .update_mtls_auth_request import UpdateMtlsAuthRequest
 
 
 # fernMode variant type for a shared-component member of UpdateAuthConnectionsRequestBody
@@ -35,6 +36,11 @@ class UpdateAuthConnectionsRequestBody_Oauth2Jwt(UpdateOAuth2JwtRequest):
     auth_type: Literal["oauth2_jwt"] = Field(default="oauth2_jwt")
 
 
+# fernMode variant type for a shared-component member of UpdateAuthConnectionsRequestBody
+class UpdateAuthConnectionsRequestBody_Mtls(UpdateMtlsAuthRequest):
+    auth_type: Literal["mtls"] = Field(default="mtls")
+
+
 # Union type for UpdateAuthConnectionsRequestBody
 # Pydantic selects the member by the value of its "auth_type" field
 UpdateAuthConnectionsRequestBody = Annotated[
@@ -43,6 +49,7 @@ UpdateAuthConnectionsRequestBody = Annotated[
         UpdateAuthConnectionsRequestBody_BasicAuth,
         UpdateAuthConnectionsRequestBody_BearerAuth,
         UpdateAuthConnectionsRequestBody_Oauth2Jwt,
+        UpdateAuthConnectionsRequestBody_Mtls,
     ],
     Field(discriminator="auth_type"),
 ]

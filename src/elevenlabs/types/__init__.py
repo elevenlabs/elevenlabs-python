@@ -674,6 +674,7 @@ if typing.TYPE_CHECKING:
         UpdateAuthConnectionsRequestBody_BasicAuth as UpdateAuthConnectionsRequestBody_BasicAuth,
         UpdateAuthConnectionsRequestBody_BearerAuth as UpdateAuthConnectionsRequestBody_BearerAuth,
         UpdateAuthConnectionsRequestBody_Oauth2Jwt as UpdateAuthConnectionsRequestBody_Oauth2Jwt,
+        UpdateAuthConnectionsRequestBody_Mtls as UpdateAuthConnectionsRequestBody_Mtls,
     )
     from .update_auth_connections_response import (
         UpdateAuthConnectionsResponse as UpdateAuthConnectionsResponse,
@@ -910,6 +911,14 @@ if typing.TYPE_CHECKING:
     )
     from .stop_conversation_turn_request import (
         StopConversationTurnRequest as StopConversationTurnRequest,
+    )
+    from .reception_conversations_page import (
+        ReceptionConversationsPage as ReceptionConversationsPage,
+    )
+    from .reception_conversation_detail import (
+        ReceptionConversationDetail as ReceptionConversationDetail,
+        ReceptionConversationDetailDirection as ReceptionConversationDetailDirection,
+        ReceptionConversationDetailStatus as ReceptionConversationDetailStatus,
     )
     from .body_handle_an_outbound_call_via_twilio_v_1_convai_twilio_outbound_call_post import (
         BodyHandleAnOutboundCallViaTwilioV1ConvaiTwilioOutboundCallPost as BodyHandleAnOutboundCallViaTwilioV1ConvaiTwilioOutboundCallPost,
@@ -1549,6 +1558,9 @@ if typing.TYPE_CHECKING:
     from .body_rebase_a_branch_onto_main_v_1_convai_agents_agent_id_branches_branch_id_rebase_post import (
         BodyRebaseABranchOntoMainV1ConvaiAgentsAgentIdBranchesBranchIdRebasePost as BodyRebaseABranchOntoMainV1ConvaiAgentsAgentIdBranchesBranchIdRebasePost,
     )
+    from .body_revert_a_branch_to_a_version_v_1_convai_agents_agent_id_branches_branch_id_revert_post import (
+        BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost as BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost,
+    )
     from .agent_version_metadata import AgentVersionMetadata as AgentVersionMetadata
     from .list_response_agent_deployment_history_item import (
         ListResponseAgentDeploymentHistoryItem as ListResponseAgentDeploymentHistoryItem,
@@ -1826,17 +1838,17 @@ if typing.TYPE_CHECKING:
         UpdateTicketRequestSecondaryAssignee_AiAgent as UpdateTicketRequestSecondaryAssignee_AiAgent,
         UpdateTicketRequestSecondaryAssignee_HumanAgent as UpdateTicketRequestSecondaryAssignee_HumanAgent,
     )
-    from .realtime_conversation_groups_response_model import (
-        RealtimeConversationGroupsResponseModel as RealtimeConversationGroupsResponseModel,
+    from .conversation_groups_response_model import (
+        ConversationGroupsResponseModel as ConversationGroupsResponseModel,
     )
-    from .create_realtime_conversation_group_request_model import (
-        CreateRealtimeConversationGroupRequestModel as CreateRealtimeConversationGroupRequestModel,
+    from .create_conversation_group_request_model import (
+        CreateConversationGroupRequestModel as CreateConversationGroupRequestModel,
     )
-    from .realtime_conversation_group_response_model import (
-        RealtimeConversationGroupResponseModel as RealtimeConversationGroupResponseModel,
+    from .conversation_group_response_model import (
+        ConversationGroupResponseModel as ConversationGroupResponseModel,
     )
-    from .update_realtime_conversation_group_request_model import (
-        UpdateRealtimeConversationGroupRequestModel as UpdateRealtimeConversationGroupRequestModel,
+    from .update_conversation_group_request_model import (
+        UpdateConversationGroupRequestModel as UpdateConversationGroupRequestModel,
     )
     from .set_conversation_group_request_model import (
         SetConversationGroupRequestModel as SetConversationGroupRequestModel,
@@ -2771,6 +2783,7 @@ if typing.TYPE_CHECKING:
     from .library_voice_response import (
         LibraryVoiceResponse as LibraryVoiceResponse,
         LibraryVoiceResponseCategory as LibraryVoiceResponseCategory,
+        LibraryVoiceResponseAddBlockedReason as LibraryVoiceResponseAddBlockedReason,
     )
     from .library_voice_match_response_model import (
         LibraryVoiceMatchResponseModel as LibraryVoiceMatchResponseModel,
@@ -3215,6 +3228,9 @@ if typing.TYPE_CHECKING:
     from .dependent_integration_connection_identifier import (
         DependentIntegrationConnectionIdentifier as DependentIntegrationConnectionIdentifier,
     )
+    from .dependent_environment_variable_identifier import (
+        DependentEnvironmentVariableIdentifier as DependentEnvironmentVariableIdentifier,
+    )
     from .dependent_available_tool_identifier import (
         DependentAvailableToolIdentifier as DependentAvailableToolIdentifier,
         DependentAvailableToolIdentifierType as DependentAvailableToolIdentifierType,
@@ -3283,6 +3299,10 @@ if typing.TYPE_CHECKING:
         UpdateOAuth2JwtRequestAlgorithm as UpdateOAuth2JwtRequestAlgorithm,
         UpdateOAuth2JwtRequestTokenResponseField as UpdateOAuth2JwtRequestTokenResponseField,
         UpdateOAuth2JwtRequestJwtUsage as UpdateOAuth2JwtRequestJwtUsage,
+    )
+    from .update_mtls_auth_request import (
+        UpdateMtlsAuthRequest as UpdateMtlsAuthRequest,
+        UpdateMtlsAuthRequestAuthType as UpdateMtlsAuthRequestAuthType,
     )
     from .workspace_service_account_response_model import (
         WorkspaceServiceAccountResponseModel as WorkspaceServiceAccountResponseModel,
@@ -3534,10 +3554,10 @@ if typing.TYPE_CHECKING:
     )
     from .scoped_analysis_result import ScopedAnalysisResult as ScopedAnalysisResult
     from .criteria_scoring_mode import CriteriaScoringMode as CriteriaScoringMode
-    from .literal_json_schema_property import (
-        LiteralJsonSchemaProperty as LiteralJsonSchemaProperty,
-        LiteralJsonSchemaPropertyType as LiteralJsonSchemaPropertyType,
-        LiteralJsonSchemaPropertyConstantValue as LiteralJsonSchemaPropertyConstantValue,
+    from .data_collection_json_schema_property import (
+        DataCollectionJsonSchemaProperty as DataCollectionJsonSchemaProperty,
+        DataCollectionJsonSchemaPropertyType as DataCollectionJsonSchemaPropertyType,
+        DataCollectionJsonSchemaPropertyConstantValue as DataCollectionJsonSchemaPropertyConstantValue,
         Type11 as Type11,
     )
     from .allowed_values import AllowedValues as AllowedValues
@@ -4035,6 +4055,38 @@ if typing.TYPE_CHECKING:
     from .agent_response_metadata_client_event_data import (
         AgentResponseMetadataClientEventData as AgentResponseMetadataClientEventData,
     )
+    from .reception_conversation import (
+        ReceptionConversation as ReceptionConversation,
+        ReceptionConversationDirection as ReceptionConversationDirection,
+        ReceptionConversationStatus as ReceptionConversationStatus,
+    )
+    from .usage_channel import UsageChannel as UsageChannel
+    from .reception_conversation_usage import (
+        ReceptionConversationUsage as ReceptionConversationUsage,
+    )
+    from .reception_conversation_analysis import (
+        ReceptionConversationAnalysis as ReceptionConversationAnalysis,
+    )
+    from .reseller_channel_usage import ResellerChannelUsage as ResellerChannelUsage
+    from .reseller_llm_token_usage import ResellerLlmTokenUsage as ResellerLlmTokenUsage
+    from .reception_usage_state import ReceptionUsageState as ReceptionUsageState
+    from .llm_charge_type import LlmChargeType as LlmChargeType
+    from .priority_intent import PriorityIntent as PriorityIntent
+    from .reception_transcript_turn import (
+        ReceptionTranscriptTurn as ReceptionTranscriptTurn,
+    )
+    from .reception_conversation_caller_message import (
+        ReceptionConversationCallerMessage as ReceptionConversationCallerMessage,
+    )
+    from .reception_conversation_knowledge_gap import (
+        ReceptionConversationKnowledgeGap as ReceptionConversationKnowledgeGap,
+    )
+    from .reception_transcript_role import (
+        ReceptionTranscriptRole as ReceptionTranscriptRole,
+    )
+    from .reception_knowledge_gap_status import (
+        ReceptionKnowledgeGapStatus as ReceptionKnowledgeGapStatus,
+    )
     from .conversation_initiation_client_data_request_input import (
         ConversationInitiationClientDataRequestInput as ConversationInitiationClientDataRequestInput,
     )
@@ -4196,6 +4248,12 @@ if typing.TYPE_CHECKING:
         ObjectJsonSchemaPropertyOutputAdditionalProperties as ObjectJsonSchemaPropertyOutputAdditionalProperties,
     )
     from .required_constraints import RequiredConstraints as RequiredConstraints
+    from .literal_json_schema_property import (
+        LiteralJsonSchemaProperty as LiteralJsonSchemaProperty,
+        LiteralJsonSchemaPropertyType as LiteralJsonSchemaPropertyType,
+        LiteralJsonSchemaPropertyConstantValue as LiteralJsonSchemaPropertyConstantValue,
+        Type12 as Type12,
+    )
     from .array_json_schema_property_output import (
         ArrayJsonSchemaPropertyOutput as ArrayJsonSchemaPropertyOutput,
         ArrayJsonSchemaPropertyOutputType as ArrayJsonSchemaPropertyOutputType,
@@ -4550,7 +4608,7 @@ if typing.TYPE_CHECKING:
     from .llm_literal_json_schema_property import (
         LlmLiteralJsonSchemaProperty as LlmLiteralJsonSchemaProperty,
         LlmLiteralJsonSchemaPropertyType as LlmLiteralJsonSchemaPropertyType,
-        Type12 as Type12,
+        Type13 as Type13,
     )
     from .search_strategy import SearchStrategy as SearchStrategy
     from .procedure_version_ref import ProcedureVersionRef as ProcedureVersionRef
@@ -6557,7 +6615,7 @@ if typing.TYPE_CHECKING:
         DataCollectionValueSchema as DataCollectionValueSchema,
         DataCollectionValueSchemaType as DataCollectionValueSchemaType,
         DataCollectionValueSchemaConstantValue as DataCollectionValueSchemaConstantValue,
-        Type13 as Type13,
+        Type14 as Type14,
     )
     from .user_data_collection_analysis_item_input import (
         UserDataCollectionAnalysisItemInput as UserDataCollectionAnalysisItemInput,
@@ -7077,9 +7135,9 @@ if typing.TYPE_CHECKING:
         TicketEventHumanAgentAuthorResponse as TicketEventHumanAgentAuthorResponse,
         TicketEventHumanAgentAuthorResponseType as TicketEventHumanAgentAuthorResponseType,
     )
-    from .realtime_conversation_group_sharing_summary import (
-        RealtimeConversationGroupSharingSummary as RealtimeConversationGroupSharingSummary,
-        RealtimeConversationGroupSharingSummaryEveryoneRole as RealtimeConversationGroupSharingSummaryEveryoneRole,
+    from .conversation_group_sharing_summary import (
+        ConversationGroupSharingSummary as ConversationGroupSharingSummary,
+        ConversationGroupSharingSummaryEveryoneRole as ConversationGroupSharingSummaryEveryoneRole,
     )
     from .open_ai_session_config_input import (
         OpenAiSessionConfigInput as OpenAiSessionConfigInput,
@@ -7557,13 +7615,9 @@ if typing.TYPE_CHECKING:
         MetronomeUsageColumnFilterOperation as MetronomeUsageColumnFilterOperation,
         MetronomeUsageColumnFilterValuesItem as MetronomeUsageColumnFilterValuesItem,
     )
-    from .reseller_channel_usage import ResellerChannelUsage as ResellerChannelUsage
-    from .reseller_llm_token_usage import ResellerLlmTokenUsage as ResellerLlmTokenUsage
     from .reseller_receptionist_usage import (
         ResellerReceptionistUsage as ResellerReceptionistUsage,
     )
-    from .usage_channel import UsageChannel as UsageChannel
-    from .llm_charge_type import LlmChargeType as LlmChargeType
     from .pricing_mode import PricingMode as PricingMode
     from .reception_intake_question import (
         ReceptionIntakeQuestion as ReceptionIntakeQuestion,
@@ -8843,6 +8897,7 @@ _MODEL_TO_MODULE = {
     "UpdateAuthConnectionsRequestBody_BasicAuth": "update_auth_connections_request_body",
     "UpdateAuthConnectionsRequestBody_BearerAuth": "update_auth_connections_request_body",
     "UpdateAuthConnectionsRequestBody_Oauth2Jwt": "update_auth_connections_request_body",
+    "UpdateAuthConnectionsRequestBody_Mtls": "update_auth_connections_request_body",
     "UpdateAuthConnectionsResponse": "update_auth_connections_response",
     "UpdateAuthConnectionsResponse_Oauth2ClientCredentials": "update_auth_connections_response",
     "UpdateAuthConnectionsResponse_RefreshTokenAuth": "update_auth_connections_response",
@@ -8969,6 +9024,10 @@ _MODEL_TO_MODULE = {
     "StreamEnvelopeEvent_AgentToolResponseFullPayload": "stream_envelope",
     "StreamEnvelopeEvent_AgentResponseMetadata": "stream_envelope",
     "StopConversationTurnRequest": "stop_conversation_turn_request",
+    "ReceptionConversationsPage": "reception_conversations_page",
+    "ReceptionConversationDetail": "reception_conversation_detail",
+    "ReceptionConversationDetailDirection": "reception_conversation_detail",
+    "ReceptionConversationDetailStatus": "reception_conversation_detail",
     "BodyHandleAnOutboundCallViaTwilioV1ConvaiTwilioOutboundCallPost": "body_handle_an_outbound_call_via_twilio_v_1_convai_twilio_outbound_call_post",
     "TwilioOutboundCallResponse": "twilio_outbound_call_response",
     "BodyRegisterATwilioCallAndReturnTwiMlV1ConvaiTwilioRegisterCallPost": "body_register_a_twilio_call_and_return_twi_ml_v_1_convai_twilio_register_call_post",
@@ -9293,6 +9352,7 @@ _MODEL_TO_MODULE = {
     "MergePreviewResponseModelPhoneNumbersItem_SipTrunk": "merge_preview_response_model",
     "BodyMergeABranchIntoATargetBranchV1ConvaiAgentsAgentIdBranchesSourceBranchIdMergePost": "body_merge_a_branch_into_a_target_branch_v_1_convai_agents_agent_id_branches_source_branch_id_merge_post",
     "BodyRebaseABranchOntoMainV1ConvaiAgentsAgentIdBranchesBranchIdRebasePost": "body_rebase_a_branch_onto_main_v_1_convai_agents_agent_id_branches_branch_id_rebase_post",
+    "BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost": "body_revert_a_branch_to_a_version_v_1_convai_agents_agent_id_branches_branch_id_revert_post",
     "AgentVersionMetadata": "agent_version_metadata",
     "ListResponseAgentDeploymentHistoryItem": "list_response_agent_deployment_history_item",
     "BodyCreateOrUpdateDeploymentsV1ConvaiAgentsAgentIdDeploymentsPost": "body_create_or_update_deployments_v_1_convai_agents_agent_id_deployments_post",
@@ -9442,10 +9502,10 @@ _MODEL_TO_MODULE = {
     "UpdateTicketRequestAssignee_HumanAgent": "update_ticket_request",
     "UpdateTicketRequestSecondaryAssignee_AiAgent": "update_ticket_request",
     "UpdateTicketRequestSecondaryAssignee_HumanAgent": "update_ticket_request",
-    "RealtimeConversationGroupsResponseModel": "realtime_conversation_groups_response_model",
-    "CreateRealtimeConversationGroupRequestModel": "create_realtime_conversation_group_request_model",
-    "RealtimeConversationGroupResponseModel": "realtime_conversation_group_response_model",
-    "UpdateRealtimeConversationGroupRequestModel": "update_realtime_conversation_group_request_model",
+    "ConversationGroupsResponseModel": "conversation_groups_response_model",
+    "CreateConversationGroupRequestModel": "create_conversation_group_request_model",
+    "ConversationGroupResponseModel": "conversation_group_response_model",
+    "UpdateConversationGroupRequestModel": "update_conversation_group_request_model",
     "SetConversationGroupRequestModel": "set_conversation_group_request_model",
     "CreateClientSecretRequest": "create_client_secret_request",
     "ClientSecretResponse": "client_secret_response",
@@ -9918,6 +9978,7 @@ _MODEL_TO_MODULE = {
     "VoiceAccentResponseModel": "voice_accent_response_model",
     "LibraryVoiceResponse": "library_voice_response",
     "LibraryVoiceResponseCategory": "library_voice_response",
+    "LibraryVoiceResponseAddBlockedReason": "library_voice_response",
     "LibraryVoiceMatchResponseModel": "library_voice_match_response_model",
     "QualityPresetType": "quality_preset_type",
     "PodcastConversationMode": "podcast_conversation_mode",
@@ -10161,6 +10222,7 @@ _MODEL_TO_MODULE = {
     "AuthConnectionDependenciesMcpServersItem_Unknown": "auth_connection_dependencies",
     "AuthConnectionStatus": "auth_connection_status",
     "DependentIntegrationConnectionIdentifier": "dependent_integration_connection_identifier",
+    "DependentEnvironmentVariableIdentifier": "dependent_environment_variable_identifier",
     "DependentAvailableToolIdentifier": "dependent_available_tool_identifier",
     "DependentAvailableToolIdentifierType": "dependent_available_tool_identifier",
     "DependentAvailableToolIdentifierAccessLevel": "dependent_available_tool_identifier",
@@ -10200,6 +10262,8 @@ _MODEL_TO_MODULE = {
     "UpdateOAuth2JwtRequestAlgorithm": "update_o_auth_2_jwt_request",
     "UpdateOAuth2JwtRequestTokenResponseField": "update_o_auth_2_jwt_request",
     "UpdateOAuth2JwtRequestJwtUsage": "update_o_auth_2_jwt_request",
+    "UpdateMtlsAuthRequest": "update_mtls_auth_request",
+    "UpdateMtlsAuthRequestAuthType": "update_mtls_auth_request",
     "WorkspaceServiceAccountResponseModel": "workspace_service_account_response_model",
     "DefaultSharingGroupResponseModel": "default_sharing_group_response_model",
     "DefaultSharingGroupResponseModelPermissionLevel": "default_sharing_group_response_model",
@@ -10318,10 +10382,10 @@ _MODEL_TO_MODULE = {
     "DataCollectionResultCommonModel": "data_collection_result_common_model",
     "ScopedAnalysisResult": "scoped_analysis_result",
     "CriteriaScoringMode": "criteria_scoring_mode",
-    "LiteralJsonSchemaProperty": "literal_json_schema_property",
-    "LiteralJsonSchemaPropertyType": "literal_json_schema_property",
-    "LiteralJsonSchemaPropertyConstantValue": "literal_json_schema_property",
-    "Type11": "literal_json_schema_property",
+    "DataCollectionJsonSchemaProperty": "data_collection_json_schema_property",
+    "DataCollectionJsonSchemaPropertyType": "data_collection_json_schema_property",
+    "DataCollectionJsonSchemaPropertyConstantValue": "data_collection_json_schema_property",
+    "Type11": "data_collection_json_schema_property",
     "AllowedValues": "allowed_values",
     "AnalysisScope": "analysis_scope",
     "ConversationConfigClientOverrideOutput": "conversation_config_client_override_output",
@@ -10597,6 +10661,22 @@ _MODEL_TO_MODULE = {
     "McpToolCallClientEventFailureDataState": "mcp_tool_call_client_event_failure_data",
     "AgentToolResponseFullPayloadClientEventData": "agent_tool_response_full_payload_client_event_data",
     "AgentResponseMetadataClientEventData": "agent_response_metadata_client_event_data",
+    "ReceptionConversation": "reception_conversation",
+    "ReceptionConversationDirection": "reception_conversation",
+    "ReceptionConversationStatus": "reception_conversation",
+    "UsageChannel": "usage_channel",
+    "ReceptionConversationUsage": "reception_conversation_usage",
+    "ReceptionConversationAnalysis": "reception_conversation_analysis",
+    "ResellerChannelUsage": "reseller_channel_usage",
+    "ResellerLlmTokenUsage": "reseller_llm_token_usage",
+    "ReceptionUsageState": "reception_usage_state",
+    "LlmChargeType": "llm_charge_type",
+    "PriorityIntent": "priority_intent",
+    "ReceptionTranscriptTurn": "reception_transcript_turn",
+    "ReceptionConversationCallerMessage": "reception_conversation_caller_message",
+    "ReceptionConversationKnowledgeGap": "reception_conversation_knowledge_gap",
+    "ReceptionTranscriptRole": "reception_transcript_role",
+    "ReceptionKnowledgeGapStatus": "reception_knowledge_gap_status",
     "ConversationInitiationClientDataRequestInput": "conversation_initiation_client_data_request_input",
     "TelephonyCallConfigInput": "telephony_call_config_input",
     "ConversationConfigClientOverrideInput": "conversation_config_client_override_input",
@@ -10694,6 +10774,10 @@ _MODEL_TO_MODULE = {
     "ObjectJsonSchemaPropertyOutputPropertiesValue": "object_json_schema_property_output",
     "ObjectJsonSchemaPropertyOutputAdditionalProperties": "object_json_schema_property_output",
     "RequiredConstraints": "required_constraints",
+    "LiteralJsonSchemaProperty": "literal_json_schema_property",
+    "LiteralJsonSchemaPropertyType": "literal_json_schema_property",
+    "LiteralJsonSchemaPropertyConstantValue": "literal_json_schema_property",
+    "Type12": "literal_json_schema_property",
     "ArrayJsonSchemaPropertyOutput": "array_json_schema_property_output",
     "ArrayJsonSchemaPropertyOutputType": "array_json_schema_property_output",
     "ArrayJsonSchemaPropertyOutputItems": "array_json_schema_property_output",
@@ -10923,7 +11007,7 @@ _MODEL_TO_MODULE = {
     "AstConditionalOperatorNodeOutputType": "ast_conditional_operator_node_output",
     "LlmLiteralJsonSchemaProperty": "llm_literal_json_schema_property",
     "LlmLiteralJsonSchemaPropertyType": "llm_literal_json_schema_property",
-    "Type12": "llm_literal_json_schema_property",
+    "Type13": "llm_literal_json_schema_property",
     "SearchStrategy": "search_strategy",
     "ProcedureVersionRef": "procedure_version_ref",
     "ProcedureDraftRef": "procedure_draft_ref",
@@ -12125,7 +12209,7 @@ _MODEL_TO_MODULE = {
     "DataCollectionValueSchema": "data_collection_value_schema",
     "DataCollectionValueSchemaType": "data_collection_value_schema",
     "DataCollectionValueSchemaConstantValue": "data_collection_value_schema",
-    "Type13": "data_collection_value_schema",
+    "Type14": "data_collection_value_schema",
     "UserDataCollectionAnalysisItemInput": "user_data_collection_analysis_item_input",
     "UserDataCollectionAnalysisItemInputSource": "user_data_collection_analysis_item_input",
     "UserDataCollectionAnalysisItemInputKind": "user_data_collection_analysis_item_input",
@@ -12440,8 +12524,8 @@ _MODEL_TO_MODULE = {
     "TicketEventAiAgentAuthorResponseType": "ticket_event_ai_agent_author_response",
     "TicketEventHumanAgentAuthorResponse": "ticket_event_human_agent_author_response",
     "TicketEventHumanAgentAuthorResponseType": "ticket_event_human_agent_author_response",
-    "RealtimeConversationGroupSharingSummary": "realtime_conversation_group_sharing_summary",
-    "RealtimeConversationGroupSharingSummaryEveryoneRole": "realtime_conversation_group_sharing_summary",
+    "ConversationGroupSharingSummary": "conversation_group_sharing_summary",
+    "ConversationGroupSharingSummaryEveryoneRole": "conversation_group_sharing_summary",
     "OpenAiSessionConfigInput": "open_ai_session_config_input",
     "OpenAiSessionConfigInputType": "open_ai_session_config_input",
     "OpenAiSessionConfigInputToolsItem": "open_ai_session_config_input",
@@ -12746,11 +12830,7 @@ _MODEL_TO_MODULE = {
     "MetronomeUsageColumnFilterColumn": "metronome_usage_column_filter",
     "MetronomeUsageColumnFilterOperation": "metronome_usage_column_filter",
     "MetronomeUsageColumnFilterValuesItem": "metronome_usage_column_filter",
-    "ResellerChannelUsage": "reseller_channel_usage",
-    "ResellerLlmTokenUsage": "reseller_llm_token_usage",
     "ResellerReceptionistUsage": "reseller_receptionist_usage",
-    "UsageChannel": "usage_channel",
-    "LlmChargeType": "llm_charge_type",
     "PricingMode": "pricing_mode",
     "ReceptionIntakeQuestion": "reception_intake_question",
     "ReceptionServiceVariant": "reception_service_variant",
@@ -13520,6 +13600,7 @@ _REBUILD_NAMES = frozenset(
         "UpdateAuthConnectionsRequestBody_BasicAuth",
         "UpdateAuthConnectionsRequestBody_BearerAuth",
         "UpdateAuthConnectionsRequestBody_Oauth2Jwt",
+        "UpdateAuthConnectionsRequestBody_Mtls",
         "UpdateAuthConnectionsResponse_Oauth2ClientCredentials",
         "UpdateAuthConnectionsResponse_RefreshTokenAuth",
         "UpdateAuthConnectionsResponse_Oauth2PasswordGrant",
@@ -13606,6 +13687,8 @@ _REBUILD_NAMES = frozenset(
         "StreamEnvelopeEvent_AgentToolResponseFullPayload",
         "StreamEnvelopeEvent_AgentResponseMetadata",
         "StopConversationTurnRequest",
+        "ReceptionConversationsPage",
+        "ReceptionConversationDetail",
         "BodyHandleAnOutboundCallViaTwilioV1ConvaiTwilioOutboundCallPost",
         "TwilioOutboundCallResponse",
         "BodyRegisterATwilioCallAndReturnTwiMlV1ConvaiTwilioRegisterCallPost",
@@ -13856,6 +13939,7 @@ _REBUILD_NAMES = frozenset(
         "MergePreviewResponseModelPhoneNumbersItem_SipTrunk",
         "BodyMergeABranchIntoATargetBranchV1ConvaiAgentsAgentIdBranchesSourceBranchIdMergePost",
         "BodyRebaseABranchOntoMainV1ConvaiAgentsAgentIdBranchesBranchIdRebasePost",
+        "BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost",
         "AgentVersionMetadata",
         "ListResponseAgentDeploymentHistoryItem",
         "BodyCreateOrUpdateDeploymentsV1ConvaiAgentsAgentIdDeploymentsPost",
@@ -13972,10 +14056,10 @@ _REBUILD_NAMES = frozenset(
         "UpdateTicketRequestAssignee_HumanAgent",
         "UpdateTicketRequestSecondaryAssignee_AiAgent",
         "UpdateTicketRequestSecondaryAssignee_HumanAgent",
-        "RealtimeConversationGroupsResponseModel",
-        "CreateRealtimeConversationGroupRequestModel",
-        "RealtimeConversationGroupResponseModel",
-        "UpdateRealtimeConversationGroupRequestModel",
+        "ConversationGroupsResponseModel",
+        "CreateConversationGroupRequestModel",
+        "ConversationGroupResponseModel",
+        "UpdateConversationGroupRequestModel",
         "SetConversationGroupRequestModel",
         "CreateClientSecretRequest",
         "ClientSecretResponse",
@@ -14419,6 +14503,7 @@ _REBUILD_NAMES = frozenset(
         "AuthConnectionDependenciesMcpServersItem_Available",
         "AuthConnectionDependenciesMcpServersItem_Unknown",
         "DependentIntegrationConnectionIdentifier",
+        "DependentEnvironmentVariableIdentifier",
         "DependentAvailableToolIdentifier",
         "DependentUnknownToolIdentifier",
         "DependentAvailableMcpServerIdentifier",
@@ -14434,6 +14519,7 @@ _REBUILD_NAMES = frozenset(
         "UpdateBasicAuthRequest",
         "UpdateBearerAuthRequest",
         "UpdateOAuth2JwtRequest",
+        "UpdateMtlsAuthRequest",
         "WorkspaceServiceAccountResponseModel",
         "DefaultSharingGroupResponseModel",
         "ScimGroupResponseModel",
@@ -14508,7 +14594,7 @@ _REBUILD_NAMES = frozenset(
         "ConversationHistoryEvaluationCriteriaResultCommonModel",
         "DataCollectionResultCommonModel",
         "ScopedAnalysisResult",
-        "LiteralJsonSchemaProperty",
+        "DataCollectionJsonSchemaProperty",
         "AllowedValues",
         "ConversationConfigClientOverrideOutput",
         "ConversationInitiationSourceInfo",
@@ -14665,6 +14751,14 @@ _REBUILD_NAMES = frozenset(
         "McpToolCallClientEventFailureData",
         "AgentToolResponseFullPayloadClientEventData",
         "AgentResponseMetadataClientEventData",
+        "ReceptionConversation",
+        "ReceptionConversationUsage",
+        "ReceptionConversationAnalysis",
+        "ResellerChannelUsage",
+        "ResellerLlmTokenUsage",
+        "ReceptionTranscriptTurn",
+        "ReceptionConversationCallerMessage",
+        "ReceptionConversationKnowledgeGap",
         "ConversationInitiationClientDataRequestInput",
         "TelephonyCallConfigInput",
         "ConversationConfigClientOverrideInput",
@@ -14728,6 +14822,7 @@ _REBUILD_NAMES = frozenset(
         "SelfSubagent",
         "ObjectJsonSchemaPropertyOutput",
         "RequiredConstraints",
+        "LiteralJsonSchemaProperty",
         "ArrayJsonSchemaPropertyOutput",
         "AnyOfJsonSchemaPropertyOutput",
         "RequiredConstraint",
@@ -15845,7 +15940,7 @@ _REBUILD_NAMES = frozenset(
         "TicketEventThirdPartyAuthorResponse",
         "TicketEventAiAgentAuthorResponse",
         "TicketEventHumanAgentAuthorResponse",
-        "RealtimeConversationGroupSharingSummary",
+        "ConversationGroupSharingSummary",
         "OpenAiSessionConfigInput",
         "OpenAiSessionConfigInputToolsItem_Function",
         "OpenAiSessionConfigInputToolsItem_Mcp",
@@ -15983,8 +16078,6 @@ _REBUILD_NAMES = frozenset(
         "TimeRangeModel",
         "ColumnFilter",
         "MetronomeUsageColumnFilter",
-        "ResellerChannelUsage",
-        "ResellerLlmTokenUsage",
         "ResellerReceptionistUsage",
         "ReceptionIntakeQuestion",
         "ReceptionServiceVariant",
@@ -16276,7 +16369,7 @@ class _CompletionState(threading.local):
 
 
 _completion = _CompletionState()
-_unsettled = []
+_unsettled: typing.List[typing.Any] = []
 
 
 def _load(name):

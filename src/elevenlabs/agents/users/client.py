@@ -120,8 +120,8 @@ class UsersClient(BaseService):
         client.agents.users.list(
             agent_id="agent_id",
             branch_id="branch_id",
-            call_start_before_unix=1,
-            call_start_after_unix=10,
+            call_start_before_unix=3,
+            call_start_after_unix=7,
             search="search",
             page_size=30,
             sort_by="last_contact_unix_secs",
@@ -321,8 +321,8 @@ class AsyncUsersClient(UsersClient):
             await client.agents.users.list(
                 agent_id="agent_id",
                 branch_id="branch_id",
-                call_start_before_unix=1,
-                call_start_after_unix=10,
+                call_start_before_unix=3,
+                call_start_after_unix=7,
                 search="search",
                 page_size=30,
                 sort_by="last_contact_unix_secs",

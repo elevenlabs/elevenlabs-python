@@ -214,9 +214,7 @@ class Response:
         :return: A string representation of the Response object.
         :rtype: str
         """
-        return (
-            f"Response(status={self.status}, headers={self.headers}, body={self.body})"
-        )
+        return f"Response(status={self.status}, headers={self.headers}, body={str(self.body)})"
 
     @property
     def raw(self) -> RequestsResponse:

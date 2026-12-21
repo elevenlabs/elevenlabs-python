@@ -100,16 +100,16 @@ class ItemsClient(BaseService):
             environment=ElevenLabsEnvironment.PRODUCTION,
         )
         client.productions.orders.items.upsert(
-            order_id="prodorder_1yjnvg5xlm727mbbxwjo9h420z",
+            order_id="prodorder_74do761uszhgkfak3ibmtm2sb4",
             request={
                 "item": {
-                    "media_id": "prodmedia_e75b645t0dopq8w2dbfa16xgtl",
+                    "media_id": "prodmedia_1qrkhhppc0ii46w5xgt15ruu6z",
                     "source_language": "source_language",
                     "destination_languages": [
                         "destination_languages"
                     ],
                     "include_captions": True,
-                    "include_source_captions": False
+                    "include_source_captions": True
                 }
             },
         )
@@ -190,8 +190,8 @@ class ItemsClient(BaseService):
             environment=ElevenLabsEnvironment.PRODUCTION,
         )
         client.productions.orders.items.remove(
-            order_id="prodorder_4xt3egvw2g8mbcluxwmxxkxpu9",
-            item_id="proditem_sh2o0ihren6kh2cozmla7zbryt",
+            order_id="prodorder_oh628zaf0yiwyo7wsgb3uo5rsr",
+            item_id="proditem_349lybbnxainmfxeo8ngo1h5p3",
         )
         """
 
@@ -321,16 +321,16 @@ class AsyncItemsClient(ItemsClient):
 
         async def main() -> None:
             await client.productions.orders.items.upsert(
-                order_id="prodorder_1yjnvg5xlm727mbbxwjo9h420z",
+                order_id="prodorder_74do761uszhgkfak3ibmtm2sb4",
                 request={
                     "item": {
-                        "media_id": "prodmedia_e75b645t0dopq8w2dbfa16xgtl",
+                        "media_id": "prodmedia_1qrkhhppc0ii46w5xgt15ruu6z",
                         "source_language": "source_language",
                         "destination_languages": [
                             "destination_languages"
                         ],
                         "include_captions": True,
-                        "include_source_captions": False
+                        "include_source_captions": True
                     }
                 },
             )
@@ -382,8 +382,8 @@ class AsyncItemsClient(ItemsClient):
 
         async def main() -> None:
             await client.productions.orders.items.remove(
-                order_id="prodorder_4xt3egvw2g8mbcluxwmxxkxpu9",
-                item_id="proditem_sh2o0ihren6kh2cozmla7zbryt",
+                order_id="prodorder_oh628zaf0yiwyo7wsgb3uo5rsr",
+                item_id="proditem_349lybbnxainmfxeo8ngo1h5p3",
             )
 
 

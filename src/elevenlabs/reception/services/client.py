@@ -357,10 +357,10 @@ class ServicesClient(BaseService):
             intake_questions=[
                 {
                     "id": "intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-                    "label": "veniam cons"
+                    "label": "do tempor v"
                 }
             ],
-            name="veniam ",
+            name="incididunt",
             variants=[
                 {
                     "id": "variant_4801jx8k3m5n7p9q2r4s6t8v0w2y",
@@ -371,7 +371,7 @@ class ServicesClient(BaseService):
             add_ons=[
                 {
                     "id": "addon_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-                    "name": "dolor aut",
+                    "name": "consequ",
                     "add_duration_minutes": 10,
                     "add_price": 5
                 }
@@ -381,7 +381,7 @@ class ServicesClient(BaseService):
             promotions=[
                 {
                     "id": "promo_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-                    "name": "repre",
+                    "name": "occaecat",
                     "promotional_price": 35,
                     "start_date": "2026-12-01",
                     "end_date": "2026-12-31"
@@ -684,7 +684,7 @@ class ServicesClient(BaseService):
             intake_questions=[
                 {
                     "id": "intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-                    "label": "veniam cons"
+                    "label": "do tempor v"
                 }
             ],
             variants=[
@@ -697,7 +697,7 @@ class ServicesClient(BaseService):
             add_ons=[
                 {
                     "id": "addon_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-                    "name": "dolor aut",
+                    "name": "consequ",
                     "add_duration_minutes": 10,
                     "add_price": 5
                 }
@@ -707,7 +707,7 @@ class ServicesClient(BaseService):
             promotions=[
                 {
                     "id": "promo_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-                    "name": "repre",
+                    "name": "occaecat",
                     "promotional_price": 35,
                     "start_date": "2026-12-01",
                     "end_date": "2026-12-31"
@@ -1008,11 +1008,11 @@ class ServicesClient(BaseService):
         client.reception.services.confirm_update(
             service_id="service_4801jx8k3m5n7p9q2r4s6t8v0w2y",
             xi_workspace_id="xi-workspace-id",
-            reprice=False,
+            reprice=True,
             intake_questions=[
                 {
                     "id": "intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-                    "label": "veniam cons"
+                    "label": "do tempor v"
                 }
             ],
             variants=[
@@ -1025,7 +1025,7 @@ class ServicesClient(BaseService):
             add_ons=[
                 {
                     "id": "addon_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-                    "name": "dolor aut",
+                    "name": "consequ",
                     "add_duration_minutes": 10,
                     "add_price": 5
                 }
@@ -1035,7 +1035,7 @@ class ServicesClient(BaseService):
             promotions=[
                 {
                     "id": "promo_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-                    "name": "repre",
+                    "name": "occaecat",
                     "promotional_price": 35,
                     "start_date": "2026-12-01",
                     "end_date": "2026-12-31"
@@ -1653,10 +1653,10 @@ class AsyncServicesClient(ServicesClient):
                 intake_questions=[
                     {
                         "id": "intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-                        "label": "veniam cons"
+                        "label": "do tempor v"
                     }
                 ],
-                name="veniam ",
+                name="incididunt",
                 variants=[
                     {
                         "id": "variant_4801jx8k3m5n7p9q2r4s6t8v0w2y",
@@ -1667,7 +1667,7 @@ class AsyncServicesClient(ServicesClient):
                 add_ons=[
                     {
                         "id": "addon_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-                        "name": "dolor aut",
+                        "name": "consequ",
                         "add_duration_minutes": 10,
                         "add_price": 5
                     }
@@ -1677,7 +1677,7 @@ class AsyncServicesClient(ServicesClient):
                 promotions=[
                     {
                         "id": "promo_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-                        "name": "repre",
+                        "name": "occaecat",
                         "promotional_price": 35,
                         "start_date": "2026-12-01",
                         "end_date": "2026-12-31"
@@ -1932,7 +1932,7 @@ class AsyncServicesClient(ServicesClient):
                 intake_questions=[
                     {
                         "id": "intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-                        "label": "veniam cons"
+                        "label": "do tempor v"
                     }
                 ],
                 variants=[
@@ -1945,7 +1945,7 @@ class AsyncServicesClient(ServicesClient):
                 add_ons=[
                     {
                         "id": "addon_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-                        "name": "dolor aut",
+                        "name": "consequ",
                         "add_duration_minutes": 10,
                         "add_price": 5
                     }
@@ -1955,7 +1955,7 @@ class AsyncServicesClient(ServicesClient):
                 promotions=[
                     {
                         "id": "promo_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-                        "name": "repre",
+                        "name": "occaecat",
                         "promotional_price": 35,
                         "start_date": "2026-12-01",
                         "end_date": "2026-12-31"
@@ -2214,11 +2214,11 @@ class AsyncServicesClient(ServicesClient):
             await client.reception.services.confirm_update(
                 service_id="service_4801jx8k3m5n7p9q2r4s6t8v0w2y",
                 xi_workspace_id="xi-workspace-id",
-                reprice=False,
+                reprice=True,
                 intake_questions=[
                     {
                         "id": "intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-                        "label": "veniam cons"
+                        "label": "do tempor v"
                     }
                 ],
                 variants=[
@@ -2231,7 +2231,7 @@ class AsyncServicesClient(ServicesClient):
                 add_ons=[
                     {
                         "id": "addon_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-                        "name": "dolor aut",
+                        "name": "consequ",
                         "add_duration_minutes": 10,
                         "add_price": 5
                     }
@@ -2241,7 +2241,7 @@ class AsyncServicesClient(ServicesClient):
                 promotions=[
                     {
                         "id": "promo_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-                        "name": "repre",
+                        "name": "occaecat",
                         "promotional_price": 35,
                         "start_date": "2026-12-01",
                         "end_date": "2026-12-31"

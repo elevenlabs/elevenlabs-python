@@ -115,11 +115,11 @@ class TopicsClient(BaseService):
         )
         client.agents.conversations.topics.get(
             agent_id="agent_id",
-            page_size=97,
+            page_size=87,
             sort_by="conversations",
             sort_direction="asc",
-            from_unix_secs=7,
-            to_unix_secs=6,
+            from_unix_secs=3,
+            to_unix_secs=3,
             include_evaluation_criteria=True,
             cursor="cursor",
         )
@@ -307,11 +307,11 @@ class AsyncTopicsClient(TopicsClient):
         async def main() -> None:
             await client.agents.conversations.topics.get(
                 agent_id="agent_id",
-                page_size=97,
+                page_size=87,
                 sort_by="conversations",
                 sort_direction="asc",
-                from_unix_secs=7,
-                to_unix_secs=6,
+                from_unix_secs=3,
+                to_unix_secs=3,
                 include_evaluation_criteria=True,
                 cursor="cursor",
             )

@@ -278,7 +278,7 @@ class AnalysisItemsClient(BaseService):
         )
         client.agents.analysis_items.list(
             search="search",
-            page_size=81,
+            page_size=10,
             kind="evaluation",
             analysis_item_ids=[
                 "analysis_item_ids"
@@ -682,7 +682,7 @@ class AnalysisItemsClient(BaseService):
         )
         client.agents.analysis_items.delete(
             analysis_item_id="analysis_item_id",
-            force=True,
+            force=False,
         )
         """
 
@@ -1098,7 +1098,7 @@ class AsyncAnalysisItemsClient(AnalysisItemsClient):
         async def main() -> None:
             await client.agents.analysis_items.list(
                 search="search",
-                page_size=81,
+                page_size=10,
                 kind="evaluation",
                 analysis_item_ids=[
                     "analysis_item_ids"
@@ -1380,7 +1380,7 @@ class AsyncAnalysisItemsClient(AnalysisItemsClient):
         async def main() -> None:
             await client.agents.analysis_items.delete(
                 analysis_item_id="analysis_item_id",
-                force=True,
+                force=False,
             )
 
 

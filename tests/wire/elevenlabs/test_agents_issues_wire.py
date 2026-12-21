@@ -832,6 +832,7 @@ def test_update_sends_real_wire_request(transport):
             "status": "open",
             "assignee_user_id": "test-value",
             "priority": "low",
+            "labels": ["test-value"],
         },
     )
 
@@ -845,6 +846,7 @@ def test_update_sends_real_wire_request(transport):
         "status": "open",
         "assignee_user_id": "test-value",
         "priority": "low",
+        "labels": ["test-value"],
     }
     assert result is not None
 

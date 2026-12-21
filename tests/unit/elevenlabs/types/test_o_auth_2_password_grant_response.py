@@ -48,6 +48,7 @@ def test_fully_populated_round_trip():
                 }
             ],
             "integration_connections": [{"id": "test-value", "name": "test-value"}],
+            "environment_variables": [{"id": "test-value", "label": "test-value"}],
         },
         "status": "active",
         "status_detail": "test-value",

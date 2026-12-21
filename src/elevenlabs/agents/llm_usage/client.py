@@ -210,9 +210,9 @@ class LlmUsageClient(BaseService):
             environment=ElevenLabsEnvironment.PRODUCTION,
         )
         client.agents.llm_usage.calculate(
-            prompt_length=9,
-            number_of_pages=4,
-            rag_enabled=False,
+            prompt_length=6,
+            number_of_pages=9,
+            rag_enabled=True,
         )
         """
 
@@ -467,9 +467,9 @@ class AsyncLlmUsageClient(LlmUsageClient):
 
         async def main() -> None:
             await client.agents.llm_usage.calculate(
-                prompt_length=9,
-                number_of_pages=4,
-                rag_enabled=False,
+                prompt_length=6,
+                number_of_pages=9,
+                rag_enabled=True,
             )
 
 

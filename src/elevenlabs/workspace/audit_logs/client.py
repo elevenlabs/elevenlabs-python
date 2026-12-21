@@ -112,8 +112,8 @@ class AuditLogsClient(BaseService):
         client.workspace.audit_logs.list(
             limit=50,
             cursor="cursor",
-            time_from_unix_ms=2,
-            time_to_unix_ms=5,
+            time_from_unix_ms=9,
+            time_to_unix_ms=10,
             actor_uid="actor_uid",
             class_name="Account Change",
             activity_name="Account Security Change",
@@ -295,8 +295,8 @@ class AsyncAuditLogsClient(AuditLogsClient):
             await client.workspace.audit_logs.list(
                 limit=50,
                 cursor="cursor",
-                time_from_unix_ms=2,
-                time_to_unix_ms=5,
+                time_from_unix_ms=9,
+                time_to_unix_ms=10,
                 actor_uid="actor_uid",
                 class_name="Account Change",
                 activity_name="Account Security Change",

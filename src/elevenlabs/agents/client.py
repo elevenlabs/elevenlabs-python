@@ -1747,7 +1747,7 @@ class AgentsClient(BaseService):
             page_size=30,
             search="search",
             archived=True,
-            show_only_owned_agents=True,
+            show_only_owned_agents=False,
             created_by_user_id="created_by_user_id",
             tags=[
                 "tags"
@@ -2277,8 +2277,8 @@ class AgentsClient(BaseService):
             "X-Fern-Runtime": f"python/{_platform.python_version()}",
             "X-Fern-Platform": f"{_platform.system().lower()}/{_platform.release()}",
             "X-Fern-SDK-Name": "elevenlabs",
-            "X-Fern-SDK-Version": "3.0.906",
-            "User-Agent": "elevenlabs/3.0.906",
+            "X-Fern-SDK-Version": "3.0.908",
+            "User-Agent": "elevenlabs/3.0.908",
         }
         headers = merge_handshake_headers(
             identity_headers, global_headers, client_headers, static_headers
@@ -3581,7 +3581,7 @@ class AsyncAgentsClient(AgentsClient):
                 page_size=30,
                 search="search",
                 archived=True,
-                show_only_owned_agents=True,
+                show_only_owned_agents=False,
                 created_by_user_id="created_by_user_id",
                 tags=[
                     "tags"
@@ -3956,8 +3956,8 @@ class AsyncAgentsClient(AgentsClient):
             "X-Fern-Runtime": f"python/{_platform.python_version()}",
             "X-Fern-Platform": f"{_platform.system().lower()}/{_platform.release()}",
             "X-Fern-SDK-Name": "elevenlabs",
-            "X-Fern-SDK-Version": "3.0.906",
-            "User-Agent": "elevenlabs/3.0.906",
+            "X-Fern-SDK-Version": "3.0.908",
+            "User-Agent": "elevenlabs/3.0.908",
         }
         headers = merge_handshake_headers(
             identity_headers, global_headers, client_headers, static_headers

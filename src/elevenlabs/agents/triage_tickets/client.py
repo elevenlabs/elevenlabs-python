@@ -821,7 +821,7 @@ class TriageTicketsClient(BaseService):
         request_options: Optional[RequestOptions] = None,
     ) -> AgentIssueResponseModel:
         """
-        Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+        Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
 
         Parameters
         ----------
@@ -1135,7 +1135,7 @@ class TriageTicketsClient(BaseService):
         client.agents.triage_tickets.add_turn_comment(
             agentqa_ticket_id="agentqa_ticket_id",
             request=AddTurnCommentRequestModel(
-                turn_index=8,
+                turn_index=5,
                 comment="comment"
             ),
         )
@@ -1880,7 +1880,7 @@ class AsyncTriageTicketsClient(TriageTicketsClient):
         request_options: Optional[RequestOptions] = None,
     ) -> Awaitable[AgentIssueResponseModel]:
         """
-        Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+        Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
 
         Parameters
         ----------
@@ -2116,7 +2116,7 @@ class AsyncTriageTicketsClient(TriageTicketsClient):
             await client.agents.triage_tickets.add_turn_comment(
                 agentqa_ticket_id="agentqa_ticket_id",
                 request=AddTurnCommentRequestModel(
-                    turn_index=8,
+                    turn_index=5,
                     comment="comment"
                 ),
             )

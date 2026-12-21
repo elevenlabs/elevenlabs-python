@@ -700,7 +700,7 @@ class PronunciationDictionariesClient(BaseService):
             page_size=30,
             sort="creation_time_unix",
             sort_direction="sort_direction",
-            include_archived=True,
+            include_archived=False,
         )
         """
 
@@ -1334,7 +1334,7 @@ class AsyncPronunciationDictionariesClient(PronunciationDictionariesClient):
                 page_size=30,
                 sort="creation_time_unix",
                 sort_direction="sort_direction",
-                include_archived=True,
+                include_archived=False,
             )
 
 

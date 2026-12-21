@@ -117,7 +117,7 @@ class MediaClient(BaseService):
             environment=ElevenLabsEnvironment.PRODUCTION,
         )
         client.productions.orders.media.register(
-            order_id="prodorder_lhzk7fj17br7z8jh3g5e8j249p",
+            order_id="prodorder_21rpaf06haiuchf2q7kjg3drgw",
             declared_language="declared_language",
         )
         """
@@ -210,8 +210,8 @@ class MediaClient(BaseService):
             environment=ElevenLabsEnvironment.PRODUCTION,
         )
         client.productions.orders.media.get(
-            order_id="prodorder_amncisgk6c1dtw8bnuc48f630g",
-            media_id="prodmedia_4hprtlwlnemnuiip38fw6oaxf9",
+            order_id="prodorder_64ur21d241nromcbrf6v2vlat0",
+            media_id="prodmedia_f4g1ydldpxgqfyhv6x2dgcj76l",
         )
         """
 
@@ -375,7 +375,7 @@ class AsyncMediaClient(MediaClient):
 
         async def main() -> None:
             await client.productions.orders.media.register(
-                order_id="prodorder_lhzk7fj17br7z8jh3g5e8j249p",
+                order_id="prodorder_21rpaf06haiuchf2q7kjg3drgw",
                 declared_language="declared_language",
             )
 
@@ -440,8 +440,8 @@ class AsyncMediaClient(MediaClient):
 
         async def main() -> None:
             await client.productions.orders.media.get(
-                order_id="prodorder_amncisgk6c1dtw8bnuc48f630g",
-                media_id="prodmedia_4hprtlwlnemnuiip38fw6oaxf9",
+                order_id="prodorder_64ur21d241nromcbrf6v2vlat0",
+                media_id="prodmedia_f4g1ydldpxgqfyhv6x2dgcj76l",
             )
 
 

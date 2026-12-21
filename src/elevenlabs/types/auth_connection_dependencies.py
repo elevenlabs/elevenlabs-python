@@ -11,6 +11,9 @@ from .utils.base_model import BaseModel
 from .dependent_integration_connection_identifier import (
     DependentIntegrationConnectionIdentifier,
 )
+from .dependent_environment_variable_identifier import (
+    DependentEnvironmentVariableIdentifier,
+)
 from .dependent_available_tool_identifier import DependentAvailableToolIdentifier
 from .dependent_unknown_tool_identifier import DependentUnknownToolIdentifier
 from .dependent_available_mcp_server_identifier import (
@@ -88,6 +91,8 @@ class AuthConnectionDependencies(BaseModel):
     :type mcp_servers: List[AuthConnectionDependenciesMcpServersItem], optional
     :param integration_connections: integration_connections, defaults to None
     :type integration_connections: List[DependentIntegrationConnectionIdentifier], optional
+    :param environment_variables: environment_variables, defaults to None
+    :type environment_variables: List[DependentEnvironmentVariableIdentifier], optional
     """
 
     tools: Optional[List[AuthConnectionDependenciesToolsItem]] = Field(default=None)
@@ -97,3 +102,6 @@ class AuthConnectionDependencies(BaseModel):
     integration_connections: Optional[
         List[DependentIntegrationConnectionIdentifier]
     ] = Field(default=None)
+    environment_variables: Optional[List[DependentEnvironmentVariableIdentifier]] = (
+        Field(default=None)
+    )

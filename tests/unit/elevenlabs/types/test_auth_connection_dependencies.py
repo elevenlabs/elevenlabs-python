@@ -37,6 +37,7 @@ def test_fully_populated_round_trip():
             }
         ],
         "integration_connections": [{"id": "test-value", "name": "test-value"}],
+        "environment_variables": [{"id": "test-value", "label": "test-value"}],
     }
     instance = AuthConnectionDependencies.model_validate_original(wire)
     assert _decode_bytes(instance.model_dump_original()) == wire

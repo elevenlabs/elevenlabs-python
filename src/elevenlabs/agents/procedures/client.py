@@ -284,7 +284,7 @@ class ProceduresClient(BaseService):
         agent_id: str,
         branch_id: str,
         *,
-        request: CreateProcedureRequestModel = None,
+        request: Optional[CreateProcedureRequestModel] = None,
         request_options: Optional[RequestOptions] = None,
     ) -> CreateProcedureResponseModel:
         """
@@ -747,7 +747,7 @@ class RawProceduresClient:
         agent_id: str,
         branch_id: str,
         *,
-        request: CreateProcedureRequestModel = None,
+        request: Optional[CreateProcedureRequestModel] = None,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[CreateProcedureResponseModel]:
         data = ProceduresClient.create(
@@ -936,7 +936,7 @@ class AsyncProceduresClient(ProceduresClient):
         agent_id: str,
         branch_id: str,
         *,
-        request: CreateProcedureRequestModel = None,
+        request: Optional[CreateProcedureRequestModel] = None,
         request_options: Optional[RequestOptions] = None,
     ) -> Awaitable[CreateProcedureResponseModel]:
         """
@@ -1282,7 +1282,7 @@ class AsyncRawProceduresClient:
         agent_id: str,
         branch_id: str,
         *,
-        request: CreateProcedureRequestModel = None,
+        request: Optional[CreateProcedureRequestModel] = None,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[CreateProcedureResponseModel]:
         data = await AsyncProceduresClient.create(

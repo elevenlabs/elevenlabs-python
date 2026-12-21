@@ -4,6 +4,7 @@ from ....types import (
     UpdateAuthConnectionsRequestBody_BasicAuth,
     UpdateAuthConnectionsRequestBody_BearerAuth,
     UpdateAuthConnectionsRequestBody_Oauth2Jwt,
+    UpdateAuthConnectionsRequestBody_Mtls,
 )
 
 __all__ = [
@@ -12,4 +13,5 @@ __all__ = [
     "UpdateAuthConnectionsRequestBody_BasicAuth",
     "UpdateAuthConnectionsRequestBody_BearerAuth",
     "UpdateAuthConnectionsRequestBody_Oauth2Jwt",
+    "UpdateAuthConnectionsRequestBody_Mtls",
 ]

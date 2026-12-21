@@ -31,6 +31,7 @@ from .update_auth_connections_request_body import (
     UpdateAuthConnectionsRequestBody_BasicAuth,
     UpdateAuthConnectionsRequestBody_BearerAuth,
     UpdateAuthConnectionsRequestBody_Oauth2Jwt,
+    UpdateAuthConnectionsRequestBody_Mtls,
 )
 from .update_auth_connections_response import (
     UpdateAuthConnectionsResponse,
@@ -79,6 +80,7 @@ __all__ = [
     "UpdateAuthConnectionsRequestBody_BasicAuth",
     "UpdateAuthConnectionsRequestBody_BearerAuth",
     "UpdateAuthConnectionsRequestBody_Oauth2Jwt",
+    "UpdateAuthConnectionsRequestBody_Mtls",
     "UpdateAuthConnectionsResponse",
     "UpdateAuthConnectionsResponse_Oauth2ClientCredentials",
     "UpdateAuthConnectionsResponse_RefreshTokenAuth",

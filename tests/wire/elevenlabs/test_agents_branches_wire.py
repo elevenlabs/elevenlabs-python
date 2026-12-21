@@ -12,7 +12,7 @@ BASE_URL = "https://wire-test.example.com"
 # Every request-shape test in this module, asserted against the collected count below. pytest
 # silently skips a file or function whose name does not match its collection globs, so a green
 # run proves nothing on its own -- this makes a dropped test fail the suite instead.
-EXPECTED_REQUEST_TESTS = 8
+EXPECTED_REQUEST_TESTS = 9
 
 
 class CapturedRequest:
@@ -1029,5 +1029,27 @@ def test_rebase_sends_real_wire_request(transport):
         ],
         "branch_tip_id": "test-value",
         "source_tip_id": "test-value",
+    }
+    assert result is not None
+
+
+def test_revert_sends_real_wire_request(transport):
+    stub = transport(200, {}, "application/json")
+    service = BaseElevenLabs(base_url=BASE_URL).agents.branches
+
+    result = service.revert(
+        agent_id="test-value",
+        branch_id="test-value",
+        version_id="test-value",
+        expected_tip_version_id="test-value",
+    )
+
+    assert len(stub.captured) == 1
+    captured = stub.captured[0]
+    assert captured.method == "POST"
+    assert captured.path == "/v1/convai/agents/test-value/branches/test-value/revert"
+    assert captured.json_body == {
+        "version_id": "test-value",
+        "expected_tip_version_id": "test-value",
     }
     assert result is not None

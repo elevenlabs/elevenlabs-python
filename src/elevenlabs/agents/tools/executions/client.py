@@ -111,11 +111,11 @@ class ExecutionsClient(BaseService):
             tool_id="tool_id",
             cursor="cursor",
             page_size=30,
-            is_error=True,
+            is_error=False,
             agent_id="agent_id",
             branch_id="branch_id",
-            start_time=6.87,
-            end_time=9.37,
+            start_time=9.96,
+            end_time=9.97,
         )
         """
 
@@ -294,11 +294,11 @@ class AsyncExecutionsClient(ExecutionsClient):
                 tool_id="tool_id",
                 cursor="cursor",
                 page_size=30,
-                is_error=True,
+                is_error=False,
                 agent_id="agent_id",
                 branch_id="branch_id",
-                start_time=6.87,
-                end_time=9.37,
+                start_time=9.96,
+                end_time=9.97,
             )
 
 

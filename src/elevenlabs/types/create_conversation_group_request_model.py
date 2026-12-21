@@ -6,8 +6,8 @@ from typing import Union
 from .utils.base_model import BaseModel
 
 
-class CreateRealtimeConversationGroupRequestModel(BaseModel):
-    """CreateRealtimeConversationGroupRequestModel
+class CreateConversationGroupRequestModel(BaseModel):
+    """CreateConversationGroupRequestModel
 
     :param title: Name of the conversation group. Names are unique per workspace, ignoring case and extra whitespace, and at most 64 characters.
     :type title: str

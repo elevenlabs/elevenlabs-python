@@ -265,12 +265,12 @@ class MessagesClient(BaseService):
                 "triggered_procedure_ids"
             ],
             call_successful="success",
-            call_start_before_unix=10,
-            call_start_after_unix=7,
-            call_duration_min_secs=7,
+            call_start_before_unix=7,
+            call_start_after_unix=4,
+            call_duration_min_secs=5,
             call_duration_max_secs=10,
-            rating_max=3,
-            rating_min=2,
+            rating_max=4,
+            rating_min=5,
             has_feedback_comment=True,
             user_id="user_id",
             evaluation_params=[
@@ -300,7 +300,7 @@ class MessagesClient(BaseService):
             tool_ids_errored=[
                 "tool_ids_errored"
             ],
-            include_invalid_tool_calls=True,
+            include_invalid_tool_calls=False,
             main_languages=[
                 "main_languages"
             ],
@@ -953,12 +953,12 @@ class AsyncMessagesClient(MessagesClient):
                     "triggered_procedure_ids"
                 ],
                 call_successful="success",
-                call_start_before_unix=10,
-                call_start_after_unix=7,
-                call_duration_min_secs=7,
+                call_start_before_unix=7,
+                call_start_after_unix=4,
+                call_duration_min_secs=5,
                 call_duration_max_secs=10,
-                rating_max=3,
-                rating_min=2,
+                rating_max=4,
+                rating_min=5,
                 has_feedback_comment=True,
                 user_id="user_id",
                 evaluation_params=[
@@ -988,7 +988,7 @@ class AsyncMessagesClient(MessagesClient):
                 tool_ids_errored=[
                     "tool_ids_errored"
                 ],
-                include_invalid_tool_calls=True,
+                include_invalid_tool_calls=False,
                 main_languages=[
                     "main_languages"
                 ],

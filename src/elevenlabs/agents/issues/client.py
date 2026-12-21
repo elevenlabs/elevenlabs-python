@@ -818,7 +818,7 @@ class IssuesClient(BaseService):
         request_options: Optional[RequestOptions] = None,
     ) -> AgentIssueResponseModel:
         """
-        Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+        Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
 
         Parameters
         ----------
@@ -1129,7 +1129,7 @@ class IssuesClient(BaseService):
         client.agents.issues.add_turn_comment(
             issue_id="issue_id",
             request=AddTurnCommentRequestModel(
-                turn_index=8,
+                turn_index=5,
                 comment="comment"
             ),
         )
@@ -1849,7 +1849,7 @@ class AsyncIssuesClient(IssuesClient):
         request_options: Optional[RequestOptions] = None,
     ) -> Awaitable[AgentIssueResponseModel]:
         """
-        Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+        Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
 
         Parameters
         ----------
@@ -2080,7 +2080,7 @@ class AsyncIssuesClient(IssuesClient):
             await client.agents.issues.add_turn_comment(
                 issue_id="issue_id",
                 request=AddTurnCommentRequestModel(
-                    turn_index=8,
+                    turn_index=5,
                     comment="comment"
                 ),
             )

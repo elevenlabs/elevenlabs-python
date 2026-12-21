@@ -89,7 +89,7 @@ class SingleUseClient(BaseService):
         )
         client.tokens.single_use.create(
             token_type="realtime_scribe",
-            max_session_duration_seconds=6,
+            max_session_duration_seconds=4,
         )
         """
 
@@ -222,7 +222,7 @@ class AsyncSingleUseClient(SingleUseClient):
         async def main() -> None:
             await client.tokens.single_use.create(
                 token_type="realtime_scribe",
-                max_session_duration_seconds=6,
+                max_session_duration_seconds=4,
             )
 
 

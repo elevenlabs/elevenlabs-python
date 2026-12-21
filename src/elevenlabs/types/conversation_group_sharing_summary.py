@@ -6,12 +6,12 @@ from typing import Any
 from typing import Union
 from .utils.base_model import BaseModel
 
-RealtimeConversationGroupSharingSummaryEveryoneRole = typing.Union[
+ConversationGroupSharingSummaryEveryoneRole = typing.Union[
     typing.Literal["admin", "editor", "commenter", "viewer"], typing.Any
 ]
 
 
-class RealtimeConversationGroupSharingSummary(BaseModel):
+class ConversationGroupSharingSummary(BaseModel):
     """How widely a group is shared, besides its owner and workspace admins (who always have access).
 
     :param people_count: Distinct people besides the owner with access, whether shared directly or through a workspace group they belong to.
@@ -19,7 +19,7 @@ class RealtimeConversationGroupSharingSummary(BaseModel):
     :param shared_with_everyone: Whether every workspace member has access to the group., defaults to None
     :type shared_with_everyone: bool, optional
     :param everyone_role: The preset role every workspace member has, when shared with everyone. None for a workspace custom role., defaults to None
-    :type everyone_role: RealtimeConversationGroupSharingSummaryEveryoneRole, optional
+    :type everyone_role: ConversationGroupSharingSummaryEveryoneRole, optional
     """
 
     people_count: int = Field(
@@ -29,9 +29,7 @@ class RealtimeConversationGroupSharingSummary(BaseModel):
         default=None,
         description="Whether every workspace member has access to the group.",
     )
-    everyone_role: Optional[RealtimeConversationGroupSharingSummaryEveryoneRole] = (
-        Field(
-            default=None,
-            description="The preset role every workspace member has, when shared with everyone. None for a workspace custom role.",
-        )
+    everyone_role: Optional[ConversationGroupSharingSummaryEveryoneRole] = Field(
+        default=None,
+        description="The preset role every workspace member has, when shared with everyone. None for a workspace custom role.",
     )

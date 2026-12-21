@@ -202,6 +202,7 @@ class ChaptersClient(BaseService):
         project_id: str,
         chapter_id: str,
         *,
+        regenerate_outdated: Union[bool, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> ConvertChapterResponseModel:
         """
@@ -214,6 +215,9 @@ class ChaptersClient(BaseService):
 
         chapter_id : str
             The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
+
+        regenerate_outdated : typing.Optional[bool]
+            Whether to also regenerate the converted paragraphs whose audio no longer matches the current settings.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -234,11 +238,15 @@ class ChaptersClient(BaseService):
         client.studio.projects.chapters.convert(
             project_id="21m00Tcm4TlvDq8ikWAM",
             chapter_id="21m00Tcm4TlvDq8ikWAM",
+            regenerate_outdated=False,
         )
         """
 
         Validator(str).validate(project_id, "project_id")
         Validator(str).validate(chapter_id, "chapter_id")
+        Validator(bool).is_optional().is_nullable().validate(
+            regenerate_outdated, "regenerate_outdated"
+        )
 
         resolved_config = self._get_resolved_config(
             self._convert_config, request_options
@@ -253,6 +261,7 @@ class ChaptersClient(BaseService):
             .add_header("xi-api-key", self._global_headers.get("xi-api-key"))
             .add_path("project_id", project_id)
             .add_path("chapter_id", chapter_id)
+            .add_query("regenerate_outdated", regenerate_outdated)
             .serialize()
             .set_method("POST")
         )
@@ -686,10 +695,21 @@ class RawChaptersClient:
         project_id: str,
         chapter_id: str,
         *,
+        regenerate_outdated: Union[bool, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[ConvertChapterResponseModel]:
         data = ChaptersClient.convert(
-            self._client, project_id, chapter_id, request_options=request_options
+            self._client,
+            project_id,
+            chapter_id,
+            **dict[str, Any](
+                {
+                    k: v
+                    for k, v in {"regenerate_outdated": regenerate_outdated}.items()
+                    if v is not SENTINEL
+                }
+            ),
+            request_options=request_options,
         )
         return HttpResponse(data=data, response=self._client._last_response)
 
@@ -803,6 +823,7 @@ class AsyncChaptersClient(ChaptersClient):
         project_id: str,
         chapter_id: str,
         *,
+        regenerate_outdated: Union[bool, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> Awaitable[ConvertChapterResponseModel]:
         """
@@ -815,6 +836,9 @@ class AsyncChaptersClient(ChaptersClient):
 
         chapter_id : str
             The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
+
+        regenerate_outdated : typing.Optional[bool]
+            Whether to also regenerate the converted paragraphs whose audio no longer matches the current settings.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -840,13 +864,23 @@ class AsyncChaptersClient(ChaptersClient):
             await client.studio.projects.chapters.convert(
                 project_id="21m00Tcm4TlvDq8ikWAM",
                 chapter_id="21m00Tcm4TlvDq8ikWAM",
+                regenerate_outdated=False,
             )
 
 
         asyncio.run(main())
         """
         return to_async(super().convert)(
-            project_id, chapter_id, request_options=request_options
+            project_id,
+            chapter_id,
+            **dict[str, Any](
+                {
+                    k: v
+                    for k, v in {"regenerate_outdated": regenerate_outdated}.items()
+                    if v is not SENTINEL
+                }
+            ),
+            request_options=request_options,
         )
 
     def list(  # type: ignore[override]
@@ -1135,10 +1169,21 @@ class AsyncRawChaptersClient:
         project_id: str,
         chapter_id: str,
         *,
+        regenerate_outdated: Union[bool, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[ConvertChapterResponseModel]:
         data = await AsyncChaptersClient.convert(
-            self._client, project_id, chapter_id, request_options=request_options
+            self._client,
+            project_id,
+            chapter_id,
+            **dict[str, Any](
+                {
+                    k: v
+                    for k, v in {"regenerate_outdated": regenerate_outdated}.items()
+                    if v is not SENTINEL
+                }
+            ),
+            request_options=request_options,
         )
         return HttpResponse(data=data, response=self._client._last_response)
 

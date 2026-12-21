@@ -479,7 +479,7 @@ class KnowledgeBaseClient(BaseService):
             items=[
                 {
                     "document_id": "document_id",
-                    "create_if_missing": False,
+                    "create_if_missing": True,
                     "model": "e5_mistral_7b_instruct"
                 }
             ],
@@ -964,7 +964,7 @@ class AsyncKnowledgeBaseClient(KnowledgeBaseClient):
                 items=[
                     {
                         "document_id": "document_id",
-                        "create_if_missing": False,
+                        "create_if_missing": True,
                         "model": "e5_mistral_7b_instruct"
                     }
                 ],

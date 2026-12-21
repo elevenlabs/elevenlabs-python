@@ -215,7 +215,7 @@ class CallsClient(BaseService):
         )
         response = client.agents.outbound_campaigns.calls.export(
             campaign_id="campaign_id",
-            limit=8,
+            limit=1,
         )
         for chunk in response:
             print(chunk)
@@ -460,7 +460,7 @@ class AsyncCallsClient(CallsClient):
         async def main() -> None:
             async for chunk in client.agents.outbound_campaigns.calls.export(
                 campaign_id="campaign_id",
-                limit=8,
+                limit=1,
             ):
                 print(chunk)
 

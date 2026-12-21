@@ -124,8 +124,8 @@ class UsageClient(BaseService):
             environment=ElevenLabsEnvironment.PRODUCTION,
         )
         client.workspace.usage.get_usage_by_product_over_time(
-            start_time=2442110220521052,
-            end_time=8355647036742726,
+            start_time=2538330230766999,
+            end_time=678136241572428,
             time_zone="UTC",
         )
         """
@@ -231,9 +231,9 @@ class UsageClient(BaseService):
             environment=ElevenLabsEnvironment.PRODUCTION,
         )
         client.workspace.usage.get_usage(
-            start_time=2222855354068138,
-            end_time=3484943973083065,
-            interval_seconds=3248431291382400,
+            start_time=4117043667601248,
+            end_time=6359919052243265,
+            interval_seconds=2175822763776000,
         )
         """
 
@@ -438,8 +438,8 @@ class AsyncUsageClient(UsageClient):
 
         async def main() -> None:
             await client.workspace.usage.get_usage_by_product_over_time(
-                start_time=2442110220521052,
-                end_time=8355647036742726,
+                start_time=2538330230766999,
+                end_time=678136241572428,
                 time_zone="UTC",
             )
 
@@ -517,9 +517,9 @@ class AsyncUsageClient(UsageClient):
 
         async def main() -> None:
             await client.workspace.usage.get_usage(
-                start_time=2222855354068138,
-                end_time=3484943973083065,
-                interval_seconds=3248431291382400,
+                start_time=4117043667601248,
+                end_time=6359919052243265,
+                interval_seconds=2175822763776000,
             )
 
 

@@ -108,7 +108,7 @@ class UsageClient(BaseService):
         )
         client.reception.workspaces.usage.list(
             start_unix=2,
-            end_unix=2,
+            end_unix=3,
             cursor="cursor",
             page_size=50,
         )
@@ -191,8 +191,8 @@ class UsageClient(BaseService):
         )
         client.reception.workspaces.usage.get(
             workspace_id="3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93",
-            start_unix=2,
-            end_unix=7,
+            start_unix=3,
+            end_unix=9,
         )
         """
 
@@ -349,7 +349,7 @@ class AsyncUsageClient(UsageClient):
         async def main() -> None:
             await client.reception.workspaces.usage.list(
                 start_unix=2,
-                end_unix=2,
+                end_unix=3,
                 cursor="cursor",
                 page_size=50,
             )
@@ -415,8 +415,8 @@ class AsyncUsageClient(UsageClient):
         async def main() -> None:
             await client.reception.workspaces.usage.get(
                 workspace_id="3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93",
-                start_unix=2,
-                end_unix=7,
+                start_unix=3,
+                end_unix=9,
             )
 
 

@@ -981,7 +981,7 @@ class DocumentsClient(BaseService):
         )
         client.agents.knowledge_base.documents.delete(
             documentation_id="21m00Tcm4TlvDq8ikWAM",
-            force=True,
+            force=False,
         )
         """
 
@@ -2560,7 +2560,7 @@ class AsyncDocumentsClient(DocumentsClient):
         async def main() -> None:
             await client.agents.knowledge_base.documents.delete(
                 documentation_id="21m00Tcm4TlvDq8ikWAM",
-                force=True,
+                force=False,
             )
 
 
