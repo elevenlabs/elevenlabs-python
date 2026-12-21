@@ -179,7 +179,9 @@ class RealtimeConnection:
         except ValueError:
             self._server_error = is_error
             return
-        self._server_error = is_error or event in _ERROR_EVENTS or event is RealtimeEvents.ERROR
+        self._server_error = event is not RealtimeEvents.INPUT_ERROR and (
+            is_error or event in _ERROR_EVENTS or event is RealtimeEvents.ERROR
+        )
 
         resume = self._resume
         if resume is not None and resume.enabled:
@@ -372,9 +374,8 @@ class RealtimeConnection:
                 if piece is _resume.COMMIT:
                     message = self._commit_message()
                 else:
-                    message = self._audio_message(
-                        base64.b64encode(typing.cast(bytes, piece)).decode("ascii")
-                    )
+                    b64 = base64.b64encode(typing.cast(bytes, piece)).decode("ascii")
+                    message = self._audio_message(b64, cursor.previous_text)
                 await websocket.send(json.dumps(message))
                 await asyncio.sleep(_resume.REPLAY_PACING_SECONDS)
         except ConnectionClosed:
@@ -458,13 +459,14 @@ class RealtimeConnection:
             raise RuntimeError("WebSocket is not connected")
 
         audio_base_64 = data.get("audio_base_64", "")
-        message = self._audio_message(audio_base_64, data.get("previous_text"))
+        previous_text = data.get("previous_text")
+        message = self._audio_message(audio_base_64, previous_text)
         resume = self._resume
         if resume is None or not resume.enabled:
             await self.websocket.send(json.dumps(message))
             return
         try:
-            resume.audio.add_audio(base64.b64decode(audio_base_64), time.monotonic())
+            resume.audio.add_audio(base64.b64decode(audio_base_64), time.monotonic(), previous_text)
         except (binascii.Error, TypeError, ValueError):
             pass
         await self._send_live(resume, message)

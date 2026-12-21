@@ -32,12 +32,13 @@ def audio_layout(audio_format: str, sample_rate: int) -> typing.Tuple[int, int]:
 
 
 class _Audio:
-    __slots__ = ("start", "data", "sent_at")
+    __slots__ = ("start", "data", "sent_at", "previous_text")
 
-    def __init__(self, start: int, data: bytes, sent_at: float):
+    def __init__(self, start: int, data: bytes, sent_at: float, previous_text: typing.Optional[str]):
         self.start = start
         self.data = data
         self.sent_at = sent_at
+        self.previous_text = previous_text if start == 0 else None
 
     @property
     def end(self) -> int:
@@ -56,11 +57,12 @@ OVERFLOW = object()
 
 
 class ReplayCursor:
-    __slots__ = ("index", "offset")
+    __slots__ = ("index", "offset", "previous_text")
 
     def __init__(self, index: int, offset: int):
         self.index = index
         self.offset = offset
+        self.previous_text: typing.Optional[str] = None
 
 
 class SentAudio:
@@ -89,10 +91,10 @@ class SentAudio:
         self._entries.clear()
         self.end = 0
 
-    def add_audio(self, data: bytes, now: float) -> None:
+    def add_audio(self, data: bytes, now: float, previous_text: typing.Optional[str] = None) -> None:
         if not data:
             return
-        self._entries.append(_Audio(self.end, data, now))
+        self._entries.append(_Audio(self.end, data, now, previous_text))
         self.end += len(data)
         limit = int(MAX_BUFFERED_SECONDS * self.sample_rate) * self.bytes_per_sample
         while self._entries and self.end - self.start > limit:
@@ -110,7 +112,7 @@ class SentAudio:
         self.reset()
         for entry in kept:
             if isinstance(entry, _Audio):
-                self.add_audio(entry.data, now)
+                self.add_audio(entry.data, now, entry.previous_text)
             else:
                 self.add_commit()
 
@@ -155,9 +157,11 @@ class SentAudio:
         k = cursor.index - self._dropped
         if k >= len(self._entries):
             return None
-        if isinstance(self._entries[k], _Commit):
+        first = self._entries[k]
+        if isinstance(first, _Commit):
             cursor.index, cursor.offset = cursor.index + 1, 0
             return COMMIT
+        cursor.previous_text = first.previous_text if cursor.offset == 0 else None
         piece = bytearray()
         while k < len(self._entries) and len(piece) < limit:
             entry = self._entries[k]

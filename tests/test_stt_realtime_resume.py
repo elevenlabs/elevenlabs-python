@@ -225,6 +225,29 @@ async def test_resumes_and_resends_audio_from_the_resume_position():
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("position, expected_text", [(0, "Earlier speech"), (3200, None)])
+async def test_replays_previous_text_only_at_the_start_of_the_session(position, expected_text, monkeypatch):
+    leg1, leg2 = FakeLeg(), FakeLeg()
+    connection, connect, patcher = await open_connection([leg1, leg2])
+    try:
+        leg1.push(started())
+        first, second = pcm(3200, 1), pcm(3200, 2)
+        monkeypatch.setattr(resume_module, "REPLAY_PIECE_BYTES", len(first))
+        await connection.send({"audio_base_64": b64(first), "previous_text": "Earlier speech"})
+        await connection.send({"audio_base_64": b64(second)})
+        leg1.drop()
+        await until(lambda: connect.await_count == 2)
+        leg2.push(resumed(position))
+        await until(lambda: connection._resume.live)
+
+        assert leg2.audio() == (first + second)[position:]
+        assert [message.get("previous_text") for message in leg2.sent] == [expected_text, None]
+    finally:
+        await connection.close()
+        patcher.stop()
+
+
+@pytest.mark.asyncio
 async def test_missed_commit_is_redecoded_once_after_the_server_rewinds():
     leg1, leg2 = FakeLeg(), FakeLeg()
     connection, connect, patcher = await open_connection([leg1, leg2])
@@ -404,7 +427,14 @@ async def test_refused_credentials_stop_resuming_at_once():
 @pytest.mark.asyncio
 @pytest.mark.parametrize(
     "ending",
-    ["client_close", "server_error", "normal_server_close", "resumed_elsewhere", "other_reason"],
+    [
+        "client_close",
+        "server_error",
+        "server_error_then_drop",
+        "normal_server_close",
+        "resumed_elsewhere",
+        "other_reason",
+    ],
 )
 async def test_final_closes_are_not_resumed(ending):
     leg1 = FakeLeg()
@@ -415,9 +445,9 @@ async def test_final_closes_are_not_resumed(ending):
         await until(lambda: connection._resume.resumable)
         if ending == "client_close":
             await connection.close()
-        elif ending == "server_error":
+        elif ending in ("server_error", "server_error_then_drop"):
             leg1.push({"message_type": "quota_exceeded", "error": "quota"})
-            leg1.drop(code=1008)
+            leg1.drop(code=1008 if ending == "server_error" else 1006)
         elif ending == "normal_server_close":
             await leg1.close(1000, "")
         elif ending == "resumed_elsewhere":
@@ -595,6 +625,28 @@ async def test_a_new_commit_restores_the_attempt_budget(monkeypatch):
         await until(lambda: connect.await_count == 3)
         leg3.push(resumed(0, token="tok_1"))
         await until(lambda: events.names().count("session_resumed") == 2)
+    finally:
+        await connection.close()
+        patcher.stop()
+
+
+@pytest.mark.asyncio
+async def test_input_error_immediately_before_a_drop_allows_resume():
+    leg1, leg2 = FakeLeg(), FakeLeg()
+    connection, connect, patcher = await open_connection([leg1, leg2])
+    try:
+        events = Recorder(connection)
+        leg1.push(started())
+        leg1.push({"message_type": "input_error", "error": "bad chunk"})
+        leg1.drop(code=1006)
+        leg2.push(resumed(0))
+        await until(lambda: "session_resumed" in events.names() or "close" in events.names())
+
+        assert events.names() == ["session_started", "error", "reconnecting", "session_resumed"]
+        headers = headers_of(connect.call_args_list[1])
+        assert headers["xi-session-id"] == SESSION_ID
+        assert headers["xi-resume-token"] == "tok_1"
+        assert headers["xi-resume-last-segment-index"] == "-1"
     finally:
         await connection.close()
         patcher.stop()
