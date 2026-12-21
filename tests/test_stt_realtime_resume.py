@@ -999,6 +999,10 @@ def follow_ups(text):
     return [{"message_type": kind, "text": text} for kind in FOLLOW_UPS]
 
 
+def tagged_follow_ups(text, tag):
+    return [{**message, "tag": tag} for message in follow_ups(text)]
+
+
 @pytest.mark.asyncio
 async def test_follow_ups_can_arrive_after_the_next_commit():
     leg = FakeLeg()
@@ -1045,6 +1049,13 @@ async def test_follow_ups_can_arrive_after_the_next_commit():
             follow_ups("hello") * 2,
             follow_ups("hello") * 2,
             id="identical-text",
+        ),
+        pytest.param(
+            [committed(0, "hello"), *tagged_follow_ups("hello", 0), committed(1, "hello")],
+            committed(0, "hello"),
+            tagged_follow_ups("hello", 1) + tagged_follow_ups("hello", 0),
+            tagged_follow_ups("hello", 0) + tagged_follow_ups("hello", 1),
+            id="identical-text-late-follow-up",
         ),
     ],
 )

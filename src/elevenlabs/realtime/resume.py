@@ -212,8 +212,8 @@ class SessionResume:
         self.token: typing.Optional[str] = None
         self.last_segment_index = -1
         self._delivered: typing.Dict[typing.Tuple[int, str], None] = {}
-        self._duplicate_commits: typing.Deque[typing.Tuple[str, typing.Set[str]]] = collections.deque(maxlen=32)
-        self._delivered_details: typing.Deque[typing.Tuple[str, str]] = collections.deque(maxlen=256)
+        self._delivered_commits: typing.Deque[typing.Tuple[str, typing.Set[str]]] = collections.deque(maxlen=256)
+        self._repeated_commits: typing.Deque[typing.Tuple[str, typing.Set[str]]] = collections.deque(maxlen=32)
         self.uncommitted_bytes = 0
         self.awaiting_first_commit = False
         self.drop_position = 0
@@ -243,8 +243,8 @@ class SessionResume:
         self.token = None
         self.last_segment_index = -1
         self._delivered.clear()
-        self._duplicate_commits.clear()
-        self._delivered_details.clear()
+        self._delivered_commits.clear()
+        self._repeated_commits.clear()
         self.audio.restart_from(self.drop_position, now)
         self.drop_position = 0
 
@@ -265,14 +265,15 @@ class SessionResume:
 
     def is_new_commit(self, message: typing.Dict[str, typing.Any]) -> bool:
         index = message.get("segment_index")
-        if not isinstance(index, int):
-            return True
-        if index <= self.last_segment_index:
-            text = message.get("text")
+        text = message.get("text")
+        if isinstance(index, int) and index <= self.last_segment_index:
             if isinstance(text, str):
-                self._duplicate_commits.append((text, set()))
+                self._repeated_commits.append((text, set()))
             return False
-        self.last_segment_index = index
+        if isinstance(text, str):
+            self._delivered_commits.append((text, set()))
+        if isinstance(index, int):
+            self.last_segment_index = index
         return True
 
     def first_delivery(self, index: typing.Optional[int], message_type: str) -> bool:
@@ -289,14 +290,14 @@ class SessionResume:
     def should_deliver_detail(self, message_type: str, text: typing.Optional[str]) -> bool:
         if not isinstance(text, str):
             return True
-        key = (message_type, text)
-        # Details can arrive several commits late and carry no segment index.
-        if self._duplicate_commits and key in self._delivered_details:
-            for duplicate_text, dropped in self._duplicate_commits:
-                if text == duplicate_text and message_type not in dropped:
-                    dropped.add(message_type)
-                    return False
-        self._delivered_details.append(key)
+        # Follow-ups carry no segment index and can arrive after later commits, so they are
+        # matched by text: to a delivered commit still waiting for one of that type first,
+        # otherwise to a commit the server sent again, whose follow-up is then a repeat.
+        for commits, deliver in ((self._delivered_commits, True), (self._repeated_commits, False)):
+            for commit_text, received in commits:
+                if commit_text == text and message_type not in received:
+                    received.add(message_type)
+                    return deliver
         return True
 
     def has_enough_audio_to_commit(self) -> bool:
