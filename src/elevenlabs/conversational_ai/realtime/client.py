@@ -5,9 +5,9 @@ import typing
 from ...core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ...core.request_options import RequestOptions
 from ...types.client_secret_response import ClientSecretResponse
+from ...types.conversation_group_response_model import ConversationGroupResponseModel
+from ...types.conversation_groups_response_model import ConversationGroupsResponseModel
 from ...types.create_client_secret_request import CreateClientSecretRequest
-from ...types.realtime_conversation_group_response_model import RealtimeConversationGroupResponseModel
-from ...types.realtime_conversation_groups_response_model import RealtimeConversationGroupsResponseModel
 from .raw_client import AsyncRawRealtimeClient, RawRealtimeClient
 
 # this is used as the default value for optional parameters
@@ -36,7 +36,7 @@ class RealtimeClient:
         search: typing.Optional[str] = None,
         cursor: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> RealtimeConversationGroupsResponseModel:
+    ) -> ConversationGroupsResponseModel:
         """
         List the realtime conversation groups the current user can view.
 
@@ -56,7 +56,7 @@ class RealtimeClient:
 
         Returns
         -------
-        RealtimeConversationGroupsResponseModel
+        ConversationGroupsResponseModel
             Successful Response
 
         Examples
@@ -83,7 +83,7 @@ class RealtimeClient:
         title: str,
         description: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> RealtimeConversationGroupResponseModel:
+    ) -> ConversationGroupResponseModel:
         """
         Create a realtime conversation group owned by the current user.
 
@@ -100,7 +100,7 @@ class RealtimeClient:
 
         Returns
         -------
-        RealtimeConversationGroupResponseModel
+        ConversationGroupResponseModel
             Successful Response
 
         Examples
@@ -121,7 +121,7 @@ class RealtimeClient:
 
     def get_conversation_group(
         self, conversation_group_id: str, *, request_options: typing.Optional[RequestOptions] = None
-    ) -> RealtimeConversationGroupResponseModel:
+    ) -> ConversationGroupResponseModel:
         """
         Get a realtime conversation group by id.
 
@@ -135,7 +135,7 @@ class RealtimeClient:
 
         Returns
         -------
-        RealtimeConversationGroupResponseModel
+        ConversationGroupResponseModel
             Successful Response
 
         Examples
@@ -192,7 +192,7 @@ class RealtimeClient:
         title: typing.Optional[str] = OMIT,
         description: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> RealtimeConversationGroupResponseModel:
+    ) -> ConversationGroupResponseModel:
         """
         Rename or re-describe a realtime conversation group.
 
@@ -212,7 +212,7 @@ class RealtimeClient:
 
         Returns
         -------
-        RealtimeConversationGroupResponseModel
+        ConversationGroupResponseModel
             Successful Response
 
         Examples
@@ -365,7 +365,7 @@ class AsyncRealtimeClient:
         search: typing.Optional[str] = None,
         cursor: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> RealtimeConversationGroupsResponseModel:
+    ) -> ConversationGroupsResponseModel:
         """
         List the realtime conversation groups the current user can view.
 
@@ -385,7 +385,7 @@ class AsyncRealtimeClient:
 
         Returns
         -------
-        RealtimeConversationGroupsResponseModel
+        ConversationGroupsResponseModel
             Successful Response
 
         Examples
@@ -420,7 +420,7 @@ class AsyncRealtimeClient:
         title: str,
         description: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> RealtimeConversationGroupResponseModel:
+    ) -> ConversationGroupResponseModel:
         """
         Create a realtime conversation group owned by the current user.
 
@@ -437,7 +437,7 @@ class AsyncRealtimeClient:
 
         Returns
         -------
-        RealtimeConversationGroupResponseModel
+        ConversationGroupResponseModel
             Successful Response
 
         Examples
@@ -466,7 +466,7 @@ class AsyncRealtimeClient:
 
     async def get_conversation_group(
         self, conversation_group_id: str, *, request_options: typing.Optional[RequestOptions] = None
-    ) -> RealtimeConversationGroupResponseModel:
+    ) -> ConversationGroupResponseModel:
         """
         Get a realtime conversation group by id.
 
@@ -480,7 +480,7 @@ class AsyncRealtimeClient:
 
         Returns
         -------
-        RealtimeConversationGroupResponseModel
+        ConversationGroupResponseModel
             Successful Response
 
         Examples
@@ -557,7 +557,7 @@ class AsyncRealtimeClient:
         title: typing.Optional[str] = OMIT,
         description: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> RealtimeConversationGroupResponseModel:
+    ) -> ConversationGroupResponseModel:
         """
         Rename or re-describe a realtime conversation group.
 
@@ -577,7 +577,7 @@ class AsyncRealtimeClient:
 
         Returns
         -------
-        RealtimeConversationGroupResponseModel
+        ConversationGroupResponseModel
             Successful Response
 
         Examples

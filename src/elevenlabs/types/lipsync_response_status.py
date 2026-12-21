@@ -3,5 +3,5 @@
 import typing
 
 LipsyncResponseStatus = typing.Union[
-    typing.Literal["preparing", "queued", "processing", "completed", "failed"], typing.Any
+    typing.Literal["preparing", "queued", "processing", "completed", "failed", "rejected"], typing.Any
 ]

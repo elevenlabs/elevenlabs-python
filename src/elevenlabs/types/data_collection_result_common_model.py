@@ -5,14 +5,14 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.unchecked_base_model import UncheckedBaseModel
-from .literal_json_schema_property import LiteralJsonSchemaProperty
+from .data_collection_json_schema_property import DataCollectionJsonSchemaProperty
 
 
 class DataCollectionResultCommonModel(UncheckedBaseModel):
     data_collection_id: str
     name: typing.Optional[str] = None
     value: typing.Optional[typing.Any] = None
-    json_schema: typing.Optional[LiteralJsonSchemaProperty] = None
+    json_schema: typing.Optional[DataCollectionJsonSchemaProperty] = None
     rationale: str
 
     if IS_PYDANTIC_V2:

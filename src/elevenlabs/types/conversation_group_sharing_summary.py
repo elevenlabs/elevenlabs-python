@@ -5,12 +5,10 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.unchecked_base_model import UncheckedBaseModel
-from .realtime_conversation_group_sharing_summary_everyone_role import (
-    RealtimeConversationGroupSharingSummaryEveryoneRole,
-)
+from .conversation_group_sharing_summary_everyone_role import ConversationGroupSharingSummaryEveryoneRole
 
 
-class RealtimeConversationGroupSharingSummary(UncheckedBaseModel):
+class ConversationGroupSharingSummary(UncheckedBaseModel):
     """
     How widely a group is shared, besides its owner and workspace admins (who always have access).
     """
@@ -25,7 +23,7 @@ class RealtimeConversationGroupSharingSummary(UncheckedBaseModel):
     Whether every workspace member has access to the group.
     """
 
-    everyone_role: typing.Optional[RealtimeConversationGroupSharingSummaryEveryoneRole] = pydantic.Field(default=None)
+    everyone_role: typing.Optional[ConversationGroupSharingSummaryEveryoneRole] = pydantic.Field(default=None)
     """
     The preset role every workspace member has, when shared with everyone. None for a workspace custom role.
     """

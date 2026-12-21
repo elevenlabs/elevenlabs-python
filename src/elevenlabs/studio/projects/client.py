@@ -480,7 +480,11 @@ class ProjectsClient:
         return _response.data
 
     def convert(
-        self, project_id: str, *, request_options: typing.Optional[RequestOptions] = None
+        self,
+        project_id: str,
+        *,
+        regenerate_outdated: typing.Optional[bool] = None,
+        request_options: typing.Optional[RequestOptions] = None,
     ) -> ConvertProjectResponseModel:
         """
         Starts conversion of a Studio project and all of its chapters.
@@ -489,6 +493,9 @@ class ProjectsClient:
         ----------
         project_id : str
             The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+
+        regenerate_outdated : typing.Optional[bool]
+            Whether to also regenerate the converted paragraphs whose audio no longer matches the current settings.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -507,9 +514,12 @@ class ProjectsClient:
         )
         client.studio.projects.convert(
             project_id="21m00Tcm4TlvDq8ikWAM",
+            regenerate_outdated=True,
         )
         """
-        _response = self._raw_client.convert(project_id, request_options=request_options)
+        _response = self._raw_client.convert(
+            project_id, regenerate_outdated=regenerate_outdated, request_options=request_options
+        )
         return _response.data
 
     def get_muted_tracks(
@@ -1068,7 +1078,11 @@ class AsyncProjectsClient:
         return _response.data
 
     async def convert(
-        self, project_id: str, *, request_options: typing.Optional[RequestOptions] = None
+        self,
+        project_id: str,
+        *,
+        regenerate_outdated: typing.Optional[bool] = None,
+        request_options: typing.Optional[RequestOptions] = None,
     ) -> ConvertProjectResponseModel:
         """
         Starts conversion of a Studio project and all of its chapters.
@@ -1077,6 +1091,9 @@ class AsyncProjectsClient:
         ----------
         project_id : str
             The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+
+        regenerate_outdated : typing.Optional[bool]
+            Whether to also regenerate the converted paragraphs whose audio no longer matches the current settings.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1100,12 +1117,15 @@ class AsyncProjectsClient:
         async def main() -> None:
             await client.studio.projects.convert(
                 project_id="21m00Tcm4TlvDq8ikWAM",
+                regenerate_outdated=True,
             )
 
 
         asyncio.run(main())
         """
-        _response = await self._raw_client.convert(project_id, request_options=request_options)
+        _response = await self._raw_client.convert(
+            project_id, regenerate_outdated=regenerate_outdated, request_options=request_options
+        )
         return _response.data
 
     async def get_muted_tracks(
