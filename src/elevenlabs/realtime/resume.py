@@ -6,7 +6,8 @@ RESUME_WINDOW_SECONDS = 600.0
 MAX_RECONNECT_ATTEMPTS = 15
 HANDSHAKE_TIMEOUT_SECONDS = 20.0
 REPLAY_PIECE_BYTES = 8192
-REPLAY_PACING_SECONDS = 0.01
+REPLAY_SPEED = 8.0
+MIN_COMMIT_AUDIO_SECONDS = 0.3
 
 # How long after its audio was sent a commit can still arrive (VAD silence, decoding,
 # the server's checkpoint write). Audio sent earlier than this before the latest
@@ -113,16 +114,15 @@ class SentAudio:
     def add_commit(self) -> None:
         self._entries.append(_Commit(self.end))
 
-    def mark(self) -> int:
-        return self._dropped + len(self._entries)
-
     def restart_from(self, mark: int, now: float) -> None:
         """Starts a new timeline at 0 holding only what was added after `mark`."""
-        kept = [entry for i, entry in enumerate(self._entries, self._dropped) if i >= mark]
+        self.forget_before(mark)
+        kept = list(self._entries)
         self.reset()
         for entry in kept:
             if isinstance(entry, _Audio):
-                self.add_audio(entry.data, now, entry.previous_text)
+                offset = max(0, mark - entry.start)
+                self.add_audio(entry.data[offset:], now, entry.previous_text if not offset else None)
             else:
                 self.add_commit()
 
@@ -211,7 +211,9 @@ class SessionResume:
         self.session_id: typing.Optional[str] = None
         self.token: typing.Optional[str] = None
         self.last_segment_index = -1
-        self.drop_mark = 0
+        self.commit_index: typing.Optional[int] = None
+        self._delivered: typing.Dict[typing.Tuple[int, str], None] = {}
+        self.drop_position = 0
         self.streak_started: typing.Optional[float] = None
         self.attempts = 0
         self.resumed_at: typing.Optional[float] = None
@@ -237,7 +239,10 @@ class SessionResume:
         self.session_id = None
         self.token = None
         self.last_segment_index = -1
-        self.audio.restart_from(self.drop_mark, now)
+        self.commit_index = None
+        self._delivered.clear()
+        self.audio.restart_from(self.drop_position, now)
+        self.drop_position = 0
 
     def go_live(self) -> None:
         self.live = True
@@ -257,10 +262,23 @@ class SessionResume:
     def is_new_commit(self, message: typing.Dict[str, typing.Any]) -> bool:
         index = message.get("segment_index")
         if not isinstance(index, int):
+            self.commit_index = None
             return True
+        self.commit_index = index
         if index <= self.last_segment_index:
             return False
         self.last_segment_index = index
+        return True
+
+    def first_delivery(self, index: typing.Optional[int], message_type: str) -> bool:
+        if not isinstance(index, int):
+            return True
+        key = (index, message_type)
+        if key in self._delivered:
+            return False
+        self._delivered[key] = None
+        if len(self._delivered) > 256:
+            del self._delivered[next(iter(self._delivered))]
         return True
 
     def position(self, seconds: float) -> int:

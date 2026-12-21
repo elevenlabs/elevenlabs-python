@@ -87,7 +87,13 @@ class _RealtimeSharedOptions(typing.TypedDict, total=False):
         filter_background_audio: Reduce false activations from nearby conversations and ambient noise. Cannot be combined with diarize.
         enable_logging: When False, zero retention mode is used for the request. Only available to enterprise customers.
         token: A single-use token used to authenticate the session instead of an API key. Useful when connecting from a client where an API key should not be exposed. Takes precedence over any configured api_key, which is not sent when a token is supplied.
-        session_resume: If True, the session survives a dropped connection (optional, defaults to False). When the socket closes abnormally the connection reconnects, the server continues the same session, and the audio it had not committed yet is resent, so no committed transcript is lost or delivered twice. Emits RECONNECTING before each attempt, then SESSION_RESUMED, or SESSION_STATE_RESET when the session could not be continued and a new one starts on the new socket; audio sent while disconnected goes to the new session, audio not yet committed before the drop does not. Gives up after 10 minutes or 15 attempts and closes as without resume. Sessions the server does not offer resume for (for example with enable_logging False or a single-use token) behave as if it were off.
+        session_resume: If True, reconnect after an abnormal close and resend uncommitted audio so no committed
+            transcript is lost or delivered twice. Defaults to False. Emits RECONNECTING before each attempt,
+            then SESSION_RESUMED, or SESSION_STATE_RESET when a new session starts on the new socket.
+            The new session receives audio sent while disconnected. It does not receive uncommitted audio
+            from before the drop. After 10 minutes or 15 attempts, the connection emits ERROR and CLOSE.
+            Sessions using enable_logging=False, filter_background_audio=True, or a single-use token cannot
+            be resumed and behave as if the option were off.
     """
     model_id: Required[str]
     commit_strategy: CommitStrategy
@@ -410,7 +416,7 @@ class ScribeRealtime:
 
             loop = asyncio.get_event_loop()
 
-            while True:
+            while await connection._wait_until_live():
                 # Read from ffmpeg stdout in a non-blocking way
                 chunk = await loop.run_in_executor(
                     None,
@@ -418,7 +424,7 @@ class ScribeRealtime:
                     chunk_size
                 )
 
-                if not chunk:
+                if not chunk or not await connection._wait_until_live():
                     # Stream ended
                     break
 

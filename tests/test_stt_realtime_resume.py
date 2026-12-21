@@ -3,11 +3,12 @@
 import asyncio
 import base64
 import json
-from unittest.mock import AsyncMock, patch
+from unittest.mock import AsyncMock, Mock, patch
 from urllib.parse import parse_qsl, urlparse
 
 import pytest
 from websockets.exceptions import ConnectionClosedError, ConnectionClosedOK
+from websockets.protocol import State
 
 from elevenlabs.realtime import resume as resume_module
 from elevenlabs.realtime.connection import RealtimeEvents
@@ -147,16 +148,20 @@ class Recorder:
 @pytest.fixture(autouse=True)
 def fast_resume(monkeypatch):
     monkeypatch.setattr(resume_module, "reconnect_delay", lambda attempt: 0.0)
-    monkeypatch.setattr(resume_module, "REPLAY_PACING_SECONDS", 0.0)
+    speed = resume_module.REPLAY_SPEED
+    monkeypatch.setattr(resume_module, "REPLAY_SPEED", 1e9)
+    return speed
 
 
-async def open_connection(legs, session_resume=True, commit_strategy=CommitStrategy.MANUAL):
+async def open_connection(
+    legs, session_resume=True, commit_strategy=CommitStrategy.MANUAL, audio_format=AudioFormat.PCM_16000
+):
     connect = AsyncMock(side_effect=legs)
     patcher = patch("elevenlabs.realtime.scribe.websocket_connect", connect)
     patcher.start()
     options = {
         "model_id": "scribe_v2_realtime",
-        "audio_format": AudioFormat.PCM_16000,
+        "audio_format": audio_format,
         "sample_rate": RATE,
         "commit_strategy": commit_strategy,
     }
@@ -324,7 +329,7 @@ async def test_missed_commit_is_redecoded_once_after_the_server_rewinds():
     try:
         events = Recorder(connection)
         leg1.push(started())
-        a, b, c = pcm(4000, 1), pcm(4000, 2), pcm(800, 3)
+        a, b, c = pcm(4000, 1), pcm(4800, 2), pcm(800, 3)
         await connection.send({"audio_base_64": b64(a)})
         await connection.commit()
         leg1.push(committed(0, "first"))
@@ -339,7 +344,7 @@ async def test_missed_commit_is_redecoded_once_after_the_server_rewinds():
         leg2.push(resumed(len(a), last={"segment_index": 0, "text": "first"}))
         await until(lambda: connection._resume.live)
 
-        assert leg2.kinds() == ["audio", "commit", "audio"]
+        assert leg2.kinds() == ["audio", "audio", "commit", "audio"]
         assert leg2.audio() == b + c
         leg2.push(committed(1, "second"))
         leg2.push(committed(1, "second"))
@@ -539,11 +544,16 @@ async def test_resume_off_leaves_the_url_and_drops_unchanged():
     try:
         events = Recorder(connection)
         assert "enable_session_resume" not in connect.call_args.args[0]
+        details = []
+        connection.on("diarized_transcript", details.append)
         leg1.push(started())
+        for _ in range(2):
+            leg1.push({"message_type": "diarized_transcript", "segment_index": 0})
         leg1.drop()
         await until(lambda: "close" in events.names())
         assert connect.await_count == 1
         assert events.names() == ["session_started", "error", "close"]
+        assert len(details) == 2
     finally:
         patcher.stop()
 
@@ -558,7 +568,7 @@ async def test_resume_position_outside_the_buffer_starts_a_new_session():
         await connection.send({"audio_base_64": b64(pcm(1600, 1))})
         leg1.drop()
         await until(lambda: connect.await_count == 2)
-        outage = pcm(800, 7)
+        outage = pcm(4800, 7)
         await connection.send({"audio_base_64": b64(outage)})
         await connection.commit()
 
@@ -571,7 +581,7 @@ async def test_resume_position_outside_the_buffer_starts_a_new_session():
         leg3.push(started(token="tok_new", session_id="sess_new"))
         await until(lambda: connection._resume.live)
         assert leg3.audio() == outage
-        assert leg3.kinds() == ["audio", "commit"]
+        assert leg3.kinds() == ["audio", "audio", "commit"]
         assert events.names() == [
             "session_started",
             "reconnecting",
@@ -619,13 +629,13 @@ async def test_reset_sends_the_audio_from_the_outage_to_the_new_session():
         await connection.send({"audio_base_64": b64(pcm(1600, 1))})
         leg1.drop()
         await until(lambda: connect.await_count == 2)
-        outage = pcm(1600, 7)
+        outage = pcm(4800, 7)
         await connection.send({"audio_base_64": b64(outage)})
         await connection.commit()
         leg2.push({"message_type": "session_state_reset", "previous_session_id": SESSION_ID, "reason": "expired"})
         await until(lambda: connection._resume.live)
         assert leg2.audio() == outage
-        assert leg2.kinds() == ["audio", "commit"]
+        assert leg2.kinds() == ["audio", "audio", "commit"]
         assert "session_state_reset" in events.names()
     finally:
         await connection.close()
@@ -784,3 +794,280 @@ def test_replay_reports_audio_dropped_under_its_cursor(monkeypatch):
     cursor = audio.cursor_at(0)
     audio.add_audio(pcm(160, 2), now=0.0)
     assert audio.take(cursor, 1000, now=0.0) is resume_module.OVERFLOW
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "audio_format, bytes_per_second", [(AudioFormat.PCM_16000, 32000), (AudioFormat.ULAW_8000, 8000)]
+)
+async def test_replay_paces_each_piece_on_the_session_timeline(
+    audio_format, bytes_per_second, fast_resume, monkeypatch
+):
+    monkeypatch.setattr(resume_module, "REPLAY_SPEED", fast_resume)
+    first, second = FakeLeg(), FakeLeg()
+    connection, connect, patcher = await open_connection([first, second], audio_format=audio_format)
+    try:
+        first.push(started())
+        await connection.send({"audio_base_64": b64(pcm(5000, 1))})
+        await connection.commit()
+        first.drop()
+        await until(lambda: connect.await_count == 2)
+        delays = []
+
+        async def during_sleep(delay):
+            delays.append(delay)
+            if len(delays) == 1:
+                await connection.send({"audio_base_64": b64(pcm(400, 2))})
+
+        with patch("elevenlabs.realtime.connection.asyncio", wraps=asyncio) as scheduler:
+            scheduler.sleep = during_sleep
+            second.push(resumed(0))
+            await until(lambda: connection._resume.live)
+        assert delays == pytest.approx([size / bytes_per_second / 8 for size in (8192, 1808, 800)])
+        assert second.kinds() == ["audio", "audio", "commit", "audio"]
+        assert second.audio() == pcm(5000, 1) + pcm(400, 2)
+    finally:
+        await connection.close()
+        patcher.stop()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("reset", [False, True])
+async def test_replay_skips_short_commits_and_carries_their_audio(reset):
+    first, second = FakeLeg(), FakeLeg()
+    connection, connect, patcher = await open_connection([first, second])
+    try:
+        first.push(started())
+        if reset:
+            first.drop()
+            await until(lambda: connect.await_count == 2)
+        else:
+            await connection.send({"audio_base_64": b64(pcm(4800, 1))})
+        for samples in (4799, 1, 1600, 3200):
+            await connection.send({"audio_base_64": b64(pcm(samples, 2))})
+            await connection.commit()
+        if reset:
+            second.push(started(session_id="sess_2"))
+        else:
+            first.drop()
+            await until(lambda: connect.await_count == 2)
+            second.push(resumed(9600))
+        await until(lambda: connection._resume.live)
+        assert second.audio() == pcm(9600, 2)
+        assert second.kinds() == ["audio", "audio", "audio", "commit", "audio", "audio", "commit"]
+        await connection.commit()
+        assert second.kinds()[-2:] == ["commit", "commit"]
+    finally:
+        await connection.close()
+        patcher.stop()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("outcome", ["resume", "reset", "close", "give_up"])
+async def test_url_stream_waits_for_live_or_stops(outcome, monkeypatch):
+    monkeypatch.setattr(resume_module, "MAX_RECONNECT_ATTEMPTS", 1)
+    first, second = FakeLeg(), FakeLeg()
+    connection, connect, patcher = await open_connection([first, second])
+    stream = None
+    try:
+        first.push(started())
+        first.drop()
+        await until(lambda: connect.await_count == 2)
+        held = pcm(400, 1)
+        if outcome != "reset":
+            await connection.send({"audio_base_64": b64(held)})
+        process = connection.ffmpeg_process = Mock()
+        process.stdout.read.side_effect = [pcm(500, 2), b""]
+        scribe = ScribeRealtime(api_key="test-key")
+        stream = asyncio.create_task(scribe._stream_ffmpeg_to_websocket(connection))
+        await asyncio.sleep(0.02)
+        process.stdout.read.assert_not_called()
+
+        if outcome == "close":
+            await connection.close()
+        elif outcome == "give_up":
+            second.drop()
+        elif outcome == "reset":
+            second.push({"message_type": "session_state_reset", "reason": "expired"})
+            await until(lambda: connection._resume.live)
+            process.stdout.read.assert_not_called()
+            second.push(started(session_id="sess_2"))
+        else:
+            release = asyncio.Event()
+
+            async def blocked_send(raw):
+                await release.wait()
+                await FakeLeg.send(second, raw)
+
+            second.send = blocked_send
+            second.push(resumed(0))
+            await until(lambda: connection._replay_task is not None)
+            process.stdout.read.assert_not_called()
+            release.set()
+        await asyncio.wait_for(stream, 1)
+        if outcome in ("close", "give_up"):
+            process.stdout.read.assert_not_called()
+        else:
+            expected = held if outcome == "resume" else b""
+            assert second.audio() == expected + pcm(500, 2)
+    finally:
+        await connection.close()
+        if stream:
+            await asyncio.wait_for(stream, 1)
+        patcher.stop()
+
+
+@pytest.mark.asyncio
+async def test_per_commit_messages_follow_duplicate_indices_and_reset_with_the_session():
+    first, second, third = FakeLeg(), FakeLeg(), FakeLeg()
+    connection, connect, patcher = await open_connection([first, second, third])
+    try:
+        received = []
+        kinds = [
+            "committed_transcript_with_timestamps",
+            "committed_transcript_entities",
+            "edited_transcript",
+            "redacted_transcript",
+        ]
+        for kind in [*kinds, "diarized_transcript"]:
+            connection.on(kind, lambda data: received.append(data["text"]))
+
+        first.push(started())
+        first.push(committed(0))
+        for kind in kinds:
+            first.push({"message_type": kind, "text": kind})
+        first.push(committed(1))
+        first.push({"message_type": "diarized_transcript", "segment_index": 0, "text": "original"})
+        first.drop()
+        second.push(resumed(0))
+        second.push(committed(0))
+        for kind in kinds:
+            second.push({"message_type": kind, "text": "duplicate"})
+        second.push({"message_type": "diarized_transcript", "segment_index": 0, "text": "duplicate"})
+        second.push({"message_type": "diarized_transcript", "segment_index": 1, "text": "next"})
+        second.push(committed(1))
+        for kind in kinds:
+            second.push({"message_type": kind, "text": "second " + kind})
+        second.drop()
+        third.push(started(session_id="sess_2"))
+        third.push(committed(0))
+        third.push({"message_type": "edited_transcript", "text": "new"})
+        await until(lambda: "new" in received)
+        assert received == [*kinds, "original", "next", *("second " + k for k in kinds), "new"]
+    finally:
+        await connection.close()
+        patcher.stop()
+
+
+@pytest.mark.asyncio
+async def test_per_commit_delivery_history_evicts_the_oldest_key():
+    leg = FakeLeg()
+    connection, _, patcher = await open_connection([leg])
+    try:
+        received = []
+        connection.on("diarized_transcript", lambda data: received.append(data["segment_index"]))
+        leg.push(started())
+        for index in [*range(257), 1, 0]:
+            leg.push({"message_type": "diarized_transcript", "segment_index": index})
+        await until(lambda: received and received[-1] == 0 and len(received) > 1)
+        assert received == [*range(257), 0]
+    finally:
+        await connection.close()
+        patcher.stop()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("failure", ["budget", "window", "refused", "server_error"])
+async def test_giving_up_reports_one_resume_error_before_close(failure, monkeypatch):
+    from websockets.datastructures import Headers
+    from websockets.exceptions import InvalidStatus
+    from websockets.http11 import Response
+
+    first = FakeLeg()
+    next_leg = OSError("unavailable")
+    monkeypatch.setattr(resume_module, "MAX_RECONNECT_ATTEMPTS", 1)
+    if failure == "window":
+        monkeypatch.setattr(resume_module, "MAX_RECONNECT_ATTEMPTS", 2)
+        monkeypatch.setattr(resume_module, "reconnect_delay", lambda attempt: 0 if attempt == 1 else 601)
+    elif failure == "refused":
+        next_leg = InvalidStatus(Response(401, "Unauthorized", Headers()))
+    elif failure == "server_error":
+        next_leg = FakeLeg()
+        next_leg.push({"message_type": "auth_error", "error": "denied"})
+    connection, _, patcher = await open_connection([first, next_leg])
+    try:
+        events = Recorder(connection)
+        first.push(started())
+        if failure == "server_error":
+            first.drop()
+        else:
+            await first.close(1001)
+        await until(lambda: "close" in events.names())
+        assert events.names() == ["session_started", "reconnecting", "error", "close"]
+        assert "could not resume" in events.events[-2][1]["error"].lower()
+        if failure == "server_error":
+            assert events.events[-2][1]["error"].endswith(": denied")
+    finally:
+        patcher.stop()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("during_outage", [False, True])
+async def test_reset_after_a_dropped_replay_keeps_only_the_unsent_suffix(during_outage):
+    first, second, third = FakeLeg(), FakeLeg(), FakeLeg()
+    connection, connect, patcher = await open_connection([first, second, third])
+    try:
+        first.push(started())
+        await connection.send({"audio_base_64": b64(pcm(1600, 1))})
+        if during_outage:
+            first.drop()
+            await until(lambda: connect.await_count == 2)
+        await connection.send({"audio_base_64": b64(pcm(4096, 2) + pcm(5000, 3))})
+        await connection.commit()
+        if not during_outage:
+            first.drop()
+            await until(lambda: connect.await_count == 2)
+
+        async def drop_after_one_piece(raw):
+            await FakeLeg.send(second, raw)
+            second.drop()
+
+        second.send = drop_after_one_piece
+        second.push(resumed(3200))
+        await until(lambda: connect.await_count == 3)
+        third.push(started(session_id="sess_3"))
+        await until(lambda: connection._resume.live)
+        assert second.audio() == pcm(4096, 2)
+        assert third.audio() == pcm(5000, 3)
+        assert third.kinds()[-1] == "commit"
+    finally:
+        await connection.close()
+        patcher.stop()
+
+
+@pytest.mark.asyncio
+async def test_tokenless_replay_rejects_audio_while_the_socket_is_closing():
+    first, second = FakeLeg(), FakeLeg()
+    connection, connect, patcher = await open_connection([first, second])
+    try:
+        first.push(started())
+        first.drop()
+        await until(lambda: connect.await_count == 2)
+        await connection.send({"audio_base_64": b64(pcm(100, 1))})
+        sending = asyncio.Event()
+
+        async def blocked_send(raw):
+            sending.set()
+            await asyncio.Event().wait()
+
+        second.send = blocked_send
+        second.push(started(token=None, session_id="sess_2"))
+        await asyncio.wait_for(sending.wait(), 1)
+        second.state = State.CLOSING
+        with pytest.raises(RuntimeError, match="WebSocket is not connected"):
+            await connection.send({"audio_base_64": b64(pcm(100, 2))})
+        with pytest.raises(RuntimeError, match="WebSocket is not connected"):
+            await connection.commit()
+    finally:
+        await connection.close()
+        patcher.stop()
