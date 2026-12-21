@@ -378,7 +378,7 @@ class RealtimeConnection:
                     message = self._commit_message()
                 else:
                     b64 = base64.b64encode(typing.cast(bytes, piece)).decode("ascii")
-                    message = self._audio_message(b64, cursor.previous_text)
+                    message = self._audio_message(b64, None if context is not None else cursor.previous_text)
                 await websocket.send(json.dumps(message))
                 await asyncio.sleep(_resume.REPLAY_PACING_SECONDS)
         except ConnectionClosed:
