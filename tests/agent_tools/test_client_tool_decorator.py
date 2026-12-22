@@ -99,6 +99,49 @@ def test_typed_dicts_lists_and_nesting() -> None:
     assert prefs["properties"]["channel"]["enum"] == ["email", "sms"]
 
 
+def test_typed_dict_keys_keep_the_total_of_the_class_that_declares_them() -> None:
+    class AddressBase(TypedDict):
+        street: str
+        city: str
+
+    class FullAddress(AddressBase, total=False):
+        """A postal address with an optional unit.
+
+        Attributes:
+            street: Street and house number
+            city: City
+            unit: Flat or unit number
+        """
+
+        unit: str
+
+    class Extras(TypedDict, total=False):
+        gift_wrap: bool
+
+    class Order(Extras):
+        """A product to ship.
+
+        Attributes:
+            gift_wrap: Wrap it as a gift
+            sku: The product SKU
+        """
+
+        sku: str
+
+    @client_tool
+    def ship(address: FullAddress, order: Order) -> None:
+        """Ship an order.
+
+        Args:
+            address: Where to ship it
+            order: What to ship
+        """
+
+    props = ship.tool.to_json()["parameters"]["properties"]
+    assert props["address"]["required"] == ["street", "city"]
+    assert props["order"]["required"] == ["sku"]
+
+
 def test_name_description_and_constant() -> None:
     @client_tool(name="beep", description="Play a sound on the device")
     def play(
