@@ -162,6 +162,44 @@ async def print_models() -> None:
 asyncio.run(print_models())
 ```
 
+## Realtime Speech to Text
+
+Stream audio to Scribe and receive transcripts while you send it.
+
+```python
+import base64
+
+from elevenlabs import AudioFormat, ElevenLabs, RealtimeEvents
+
+elevenlabs = ElevenLabs(api_key="MY_API_KEY")
+
+async def transcribe(chunks) -> None:
+    connection = await elevenlabs.speech_to_text.realtime.connect({
+        "model_id": "scribe_v2_realtime",
+        "audio_format": AudioFormat.PCM_16000,
+        "sample_rate": 16000,
+    })
+    connection.on(RealtimeEvents.COMMITTED_TRANSCRIPT, lambda data: print(data["text"]))
+    for chunk in chunks:
+        await connection.send({"audio_base_64": base64.b64encode(chunk).decode()})
+    await connection.commit()
+    await connection.close()
+```
+
+### Session Resume
+
+Pass `"session_resume": True` to keep a session going when its connection drops. After an abnormal close the connection reconnects on its own, the server continues the same session, and the SDK resends the audio the server had not committed yet. Each committed transcript is delivered once, including one the server committed while the connection was down. You can keep calling `send()` and `commit()` while it reconnects. The SDK resends audio at up to 8 times real time, then sends any audio you queued in the meantime, so resume expects audio sent at no more than a few times real time, as live audio is.
+
+With manual commits, the first commit after a resume or reset needs at least 0.3 seconds of audio, including replayed audio. If you call `commit()` too early, the SDK keeps the audio for your next `commit()`.
+
+- `RealtimeEvents.RECONNECTING`: before each attempt, with `session_id`, `attempt`, `delay_seconds`, and the `code` and `reason` of the dropped connection.
+- `RealtimeEvents.SESSION_RESUMED`: the server continued the session, with `session_id`, `audio_position_seconds` and `last_committed_transcript`.
+- `RealtimeEvents.SESSION_STATE_RESET`: the session could not be continued, with `previous_session_id` and `reason`. `SESSION_STARTED` follows for the new session, which receives the audio sent while disconnected. Audio from before the drop that was not committed yet is not transcribed.
+
+The connection stops after 10 minutes or 15 attempts and then emits `ERROR` and `CLOSE` as it does without the option. It does not reconnect after `close()`, after the server ends the session with an error, or when the server ends the session on purpose. A reconnect the server turns away with `rate_limited` or `resource_exhausted` is retried.
+
+Resume needs API key authentication. Sessions opened with a single-use `token`, `enable_logging=False`, or `filter_background_audio=True` cannot be resumed and behave as if the option were off.
+
 ## ElevenAgents
 
 Build interactive AI agents with real-time audio capabilities using ElevenAgents.

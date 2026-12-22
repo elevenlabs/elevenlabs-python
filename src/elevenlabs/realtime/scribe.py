@@ -17,6 +17,7 @@ except ImportError:
 
 from ..url_utils import build_ws_url
 from .connection import RealtimeConnection
+from .resume import SessionResume, audio_layout
 
 
 class AudioFormat(str, Enum):
@@ -86,6 +87,13 @@ class _RealtimeSharedOptions(typing.TypedDict, total=False):
         filter_background_audio: Reduce false activations from nearby conversations and ambient noise. Cannot be combined with diarize.
         enable_logging: When False, zero retention mode is used for the request. Only available to enterprise customers.
         token: A single-use token used to authenticate the session instead of an API key. Useful when connecting from a client where an API key should not be exposed. Takes precedence over any configured api_key, which is not sent when a token is supplied.
+        session_resume: If True, reconnect after an abnormal close and resend uncommitted audio so no committed
+            transcript is lost or delivered twice. Defaults to False. Emits RECONNECTING before each attempt,
+            then SESSION_RESUMED, or SESSION_STATE_RESET when a new session starts on the new socket.
+            The new session receives audio sent while disconnected. It does not receive uncommitted audio
+            from before the drop. After 10 minutes or 15 attempts, the connection emits ERROR and CLOSE.
+            Sessions using enable_logging=False, filter_background_audio=True, or a single-use token cannot
+            be resumed and behave as if the option were off.
     """
     model_id: Required[str]
     commit_strategy: CommitStrategy
@@ -108,6 +116,7 @@ class _RealtimeSharedOptions(typing.TypedDict, total=False):
     filter_background_audio: bool
     enable_logging: bool
     token: str
+    session_resume: bool
 
 
 class RealtimeAudioOptions(_RealtimeSharedOptions, total=False):
@@ -251,6 +260,7 @@ class ScribeRealtime:
             "filter_background_audio": options.get("filter_background_audio"),
             "enable_logging": options.get("enable_logging"),
             "token": options.get("token"),
+            "enable_session_resume": True if options.get("session_resume") else None,
         }
 
     def _connection_headers(
@@ -269,6 +279,25 @@ class ScribeRealtime:
                 "An api_key or a single-use token is required for realtime transcription"
             )
         return {"xi-api-key": self.api_key}
+
+    @staticmethod
+    def _session_resume(
+        options: typing.Union[RealtimeAudioOptions, RealtimeUrlOptions],
+        ws_url: str,
+        headers: typing.Dict[str, str],
+        audio_format: str,
+        sample_rate: int,
+    ) -> typing.Optional[SessionResume]:
+        if not options.get("session_resume"):
+            return None
+        rate, bytes_per_sample = audio_layout(audio_format, sample_rate)
+        return SessionResume(
+            lambda resume_headers: websocket_connect(
+                ws_url, additional_headers={**headers, **resume_headers}
+            ),
+            rate,
+            bytes_per_sample,
+        )
 
     async def _connect_audio(self, options: RealtimeAudioOptions) -> RealtimeConnection:
         """Connect with manual audio chunk sending"""
@@ -297,7 +326,10 @@ class ScribeRealtime:
         connection = RealtimeConnection(
             websocket=websocket,
             current_sample_rate=sample_rate,
-            ffmpeg_process=None
+            ffmpeg_process=None,
+            session_resume=self._session_resume(
+                options, ws_url, headers, audio_format.value, sample_rate
+            ),
         )
 
         # Start message handler
@@ -358,7 +390,10 @@ class ScribeRealtime:
         connection = RealtimeConnection(
             websocket=websocket,
             current_sample_rate=sample_rate,
-            ffmpeg_process=ffmpeg_process
+            ffmpeg_process=ffmpeg_process,
+            session_resume=self._session_resume(
+                options, ws_url, headers, audio_format.value, sample_rate
+            ),
         )
 
         # Start message handler
@@ -381,7 +416,7 @@ class ScribeRealtime:
 
             loop = asyncio.get_event_loop()
 
-            while True:
+            while await connection._wait_until_live():
                 # Read from ffmpeg stdout in a non-blocking way
                 chunk = await loop.run_in_executor(
                     None,
@@ -389,7 +424,7 @@ class ScribeRealtime:
                     chunk_size
                 )
 
-                if not chunk:
+                if not chunk or not await connection._wait_until_live():
                     # Stream ended
                     break
 
@@ -440,6 +475,7 @@ class ScribeRealtime:
         filter_background_audio: typing.Optional[bool] = None,
         enable_logging: typing.Optional[bool] = None,
         token: typing.Optional[str] = None,
+        enable_session_resume: typing.Optional[bool] = None,
     ) -> str:
         """Build the WebSocket URL with query parameters"""
         params = [
@@ -502,6 +538,8 @@ class ScribeRealtime:
             params.append(("enable_logging", str(enable_logging).lower()))
         if token is not None:
             params.append(("token", token))
+        if enable_session_resume is not None:
+            params.append(("enable_session_resume", str(enable_session_resume).lower()))
 
         return build_ws_url(self.base_url, ["v1", "speech-to-text", "realtime"], params)
 
