@@ -1,3 +1,4 @@
+import asyncio
 import json
 import time
 from unittest.mock import AsyncMock, MagicMock
@@ -105,7 +106,12 @@ async def test_async_unhandled_client_tool_call_invokes_callback():
         await conversation._handle_message(client_tool_call_message("registered_tool"), ws)
         assert unhandled.await_count == 1
 
-        assert wait_for(lambda: ws.send.await_count == 2), "Agent did not receive both client_tool_results"
+        # Results are sent on this loop, so yield to it instead of blocking.
+        for _ in range(500):
+            if ws.send.await_count == 2:
+                break
+            await asyncio.sleep(0.01)
+        assert ws.send.await_count == 2, "Agent did not receive both client_tool_results"
         results = sorted((json.loads(call[0][0]) for call in ws.send.await_args_list), key=lambda r: r["is_error"])
         assert [r["is_error"] for r in results] == [False, True]
     finally:
