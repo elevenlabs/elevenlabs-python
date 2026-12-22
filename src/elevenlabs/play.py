@@ -102,4 +102,9 @@ def stream(audio_stream: Iterator[bytes]) -> bytes:
         mpv_process.stdin.close()
     mpv_process.wait()
 
+    if mpv_process.returncode != 0:
+        raise ValueError(
+            f"mpv exited with status {mpv_process.returncode} and did not play the audio."
+        )
+
     return audio

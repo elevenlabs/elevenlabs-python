@@ -78,3 +78,29 @@ def test_save_writes_bytes_unchanged(tmp_path):
     play_module.save(b"audio bytes", str(target))
 
     assert target.read_bytes() == b"audio bytes"
+
+
+def test_stream_raises_when_mpv_fails(monkeypatch):
+    class FailedProcess:
+        returncode = 1
+
+        class Stdin:
+            def write(self, chunk):
+                return len(chunk)
+
+            def flush(self):
+                pass
+
+            def close(self):
+                pass
+
+        stdin = Stdin()
+
+        def wait(self):
+            return self.returncode
+
+    monkeypatch.setattr(play_module, "is_installed", lambda name: name == "mpv")
+    monkeypatch.setattr(play_module.subprocess, "Popen", lambda *args, **kwargs: FailedProcess())
+
+    with pytest.raises(ValueError, match="mpv exited with status 1"):
+        play_module.stream(iter([b"chunk"]))
