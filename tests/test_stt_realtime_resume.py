@@ -380,7 +380,9 @@ async def test_with_diarize_a_drop_before_a_commits_speakers_resumes_before_that
     try:
         events = Recorder(connection)
         speakers = []
+        texts = []
         connection.on(RealtimeEvents.DIARIZED_TRANSCRIPT, lambda data: speakers.append(data["segment_index"]))
+        connection.on(RealtimeEvents.DIARIZED_TRANSCRIPT, lambda data: texts.append(data["text"]))
         leg1.push(started())
         assert ("diarize", "true") in parse_qsl(urlparse(connect.call_args_list[0].args[0]).query)
         a, b, c = pcm(4000, 1), pcm(4800, 2), pcm(800, 3)
@@ -402,12 +404,14 @@ async def test_with_diarize_a_drop_before_a_commits_speakers_resumes_before_that
 
         assert leg2.kinds() == ["audio", "commit", "audio"]
         assert leg2.audio() == b + c
-        leg2.push(committed(1, "second"))
-        leg2.push(diarized(1, "second"))
+        # The second pass over commit 1's audio can decode it differently.
+        leg2.push(committed(1, "second again"))
+        leg2.push(diarized(1, "second again"))
         leg2.push(committed(2, "third"))
         leg2.push(diarized(2, "third"))
         await until(lambda: speakers == [0, 1, 2])
         assert events.commits() == [(0, "first"), (1, "second"), (2, "third")]
+        assert texts == ["first", "second again", "third"]
 
         leg2.drop()
         await until(lambda: connect.await_count == 3)
