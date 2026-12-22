@@ -32,6 +32,7 @@ class RawSipTrunkClient:
         to_number: str,
         conversation_initiation_client_data: typing.Optional[ConversationInitiationClientDataRequestInput] = OMIT,
         telephony_call_config: typing.Optional[TelephonyCallConfigInput] = OMIT,
+        async_: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[SipTrunkOutboundCallResponse]:
         """
@@ -48,6 +49,9 @@ class RawSipTrunkClient:
         conversation_initiation_client_data : typing.Optional[ConversationInitiationClientDataRequestInput]
 
         telephony_call_config : typing.Optional[TelephonyCallConfigInput]
+
+        async_ : typing.Optional[bool]
+            Return as soon as the call is dispatched, without waiting for it to be answered. The response then carries the `conversation_id` and `sip_call_id`; busy, no-answer and errors are reported on the conversation and through the `call_initiation_failure` webhook.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -72,6 +76,7 @@ class RawSipTrunkClient:
                 "telephony_call_config": convert_and_respect_annotation_metadata(
                     object_=telephony_call_config, annotation=TelephonyCallConfigInput, direction="write"
                 ),
+                "async": async_,
             },
             headers={
                 "content-type": "application/json",
@@ -122,6 +127,7 @@ class AsyncRawSipTrunkClient:
         to_number: str,
         conversation_initiation_client_data: typing.Optional[ConversationInitiationClientDataRequestInput] = OMIT,
         telephony_call_config: typing.Optional[TelephonyCallConfigInput] = OMIT,
+        async_: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[SipTrunkOutboundCallResponse]:
         """
@@ -138,6 +144,9 @@ class AsyncRawSipTrunkClient:
         conversation_initiation_client_data : typing.Optional[ConversationInitiationClientDataRequestInput]
 
         telephony_call_config : typing.Optional[TelephonyCallConfigInput]
+
+        async_ : typing.Optional[bool]
+            Return as soon as the call is dispatched, without waiting for it to be answered. The response then carries the `conversation_id` and `sip_call_id`; busy, no-answer and errors are reported on the conversation and through the `call_initiation_failure` webhook.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -162,6 +171,7 @@ class AsyncRawSipTrunkClient:
                 "telephony_call_config": convert_and_respect_annotation_metadata(
                     object_=telephony_call_config, annotation=TelephonyCallConfigInput, direction="write"
                 ),
+                "async": async_,
             },
             headers={
                 "content-type": "application/json",

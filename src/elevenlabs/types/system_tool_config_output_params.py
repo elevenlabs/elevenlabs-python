@@ -6,13 +6,16 @@ import typing
 
 import pydantic
 import typing_extensions
-from ..core.pydantic_utilities import IS_PYDANTIC_V2
+from ..core.pydantic_utilities import IS_PYDANTIC_V2, update_forward_refs
 from ..core.unchecked_base_model import UncheckedBaseModel, UnionMetadata
 from .agent_transfer_output import AgentTransferOutput
+from .end_procedure_completion_behavior import EndProcedureCompletionBehavior
 from .end_procedure_tool_config_procedures_value import EndProcedureToolConfigProceduresValue
 from .phone_number_transfer import PhoneNumberTransfer
 from .search_strategy import SearchStrategy
 from .start_procedure_tool_config_procedures_value import StartProcedureToolConfigProceduresValue
+from .state_update_output import StateUpdateOutput
+from .transfer_rule_output import TransferRuleOutput
 
 
 class SystemToolConfigOutputParams_EndCall(UncheckedBaseModel):
@@ -31,6 +34,7 @@ class SystemToolConfigOutputParams_EndCall(UncheckedBaseModel):
 class SystemToolConfigOutputParams_EndProcedure(UncheckedBaseModel):
     system_tool_type: typing.Literal["end_procedure"] = "end_procedure"
     procedures: typing.Optional[typing.Dict[str, EndProcedureToolConfigProceduresValue]] = None
+    completion_behavior: typing.Optional[EndProcedureCompletionBehavior] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
@@ -143,7 +147,22 @@ class SystemToolConfigOutputParams_TransferToAgent(UncheckedBaseModel):
 class SystemToolConfigOutputParams_TransferToNumber(UncheckedBaseModel):
     system_tool_type: typing.Literal["transfer_to_number"] = "transfer_to_number"
     transfers: typing.List[PhoneNumberTransfer]
+    transfer_rules: typing.Optional[typing.List[TransferRuleOutput]] = None
     enable_client_message: typing.Optional[bool] = None
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
+class SystemToolConfigOutputParams_UpdateState(UncheckedBaseModel):
+    system_tool_type: typing.Literal["update_state"] = "update_state"
+    updates: typing.List[StateUpdateOutput]
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
@@ -158,6 +177,7 @@ class SystemToolConfigOutputParams_TransferToNumber(UncheckedBaseModel):
 class SystemToolConfigOutputParams_VoicemailDetection(UncheckedBaseModel):
     system_tool_type: typing.Literal["voicemail_detection"] = "voicemail_detection"
     voicemail_message: typing.Optional[str] = None
+    follow_up_tool_id: typing.Optional[str] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
@@ -181,7 +201,9 @@ SystemToolConfigOutputParams = typing_extensions.Annotated[
         SystemToolConfigOutputParams_StartProcedure,
         SystemToolConfigOutputParams_TransferToAgent,
         SystemToolConfigOutputParams_TransferToNumber,
+        SystemToolConfigOutputParams_UpdateState,
         SystemToolConfigOutputParams_VoicemailDetection,
     ],
     UnionMetadata(discriminant="system_tool_type"),
 ]
+update_forward_refs(SystemToolConfigOutputParams_UpdateState)

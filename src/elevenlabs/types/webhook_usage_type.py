@@ -12,6 +12,7 @@ WebhookUsageType = typing.Union[
         "ConvAI Alerting",
         "Flows",
         "Dubbing",
+        "Support Tickets",
     ],
     typing.Any,
 ]

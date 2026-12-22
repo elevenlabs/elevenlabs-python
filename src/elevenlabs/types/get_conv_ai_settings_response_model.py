@@ -8,6 +8,7 @@ from ..core.unchecked_base_model import UncheckedBaseModel
 from .conv_ai_webhooks import ConvAiWebhooks
 from .conversation_initiation_client_data_webhook import ConversationInitiationClientDataWebhook
 from .livekit_stack_type import LivekitStackType
+from .workspace_user_memory_settings import WorkspaceUserMemorySettings
 
 
 class GetConvAiSettingsResponseModel(UncheckedBaseModel):
@@ -25,6 +26,10 @@ class GetConvAiSettingsResponseModel(UncheckedBaseModel):
     """
 
     default_livekit_stack: typing.Optional[LivekitStackType] = None
+    user_memory: typing.Optional[WorkspaceUserMemorySettings] = pydantic.Field(default=None)
+    """
+    User memory policy applied to the memory of every agent in the workspace with user memories on.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

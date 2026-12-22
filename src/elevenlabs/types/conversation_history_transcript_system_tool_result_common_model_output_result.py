@@ -8,9 +8,11 @@ import pydantic
 import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.unchecked_base_model import UncheckedBaseModel, UnionMetadata
+from .end_procedure_completion_behavior import EndProcedureCompletionBehavior
 from .end_procedure_tool_error_status import EndProcedureToolErrorStatus
 from .knowledge_base_rag_chunk_model import KnowledgeBaseRagChunkModel
 from .knowledge_base_rag_tool_status import KnowledgeBaseRagToolStatus
+from .knowledge_base_tool_result_model_entries_item import KnowledgeBaseToolResultModelEntriesItem
 from .knowledge_base_tool_status import KnowledgeBaseToolStatus
 from .start_procedure_tool_error_status import StartProcedureToolErrorStatus
 from .transfer_to_agent_tool_result_success_model_output_branch_info import (
@@ -68,6 +70,7 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult_EndPr
     status: typing.Optional[typing.Literal["success"]] = None
     procedure_id: str
     procedure_name: str
+    completion_behavior: typing.Optional[EndProcedureCompletionBehavior] = None
     message: typing.Optional[str] = None
 
     if IS_PYDANTIC_V2:
@@ -102,6 +105,7 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult_Knowl
     status: typing.Optional[KnowledgeBaseToolStatus] = None
     chunk_count: typing.Optional[int] = None
     message: typing.Optional[str] = None
+    entries: typing.Optional[typing.List[KnowledgeBaseToolResultModelEntriesItem]] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
@@ -294,6 +298,7 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult_Trans
     status: typing.Optional[typing.Literal["error"]] = None
     error: str
     details: typing.Optional[str] = None
+    conference_transfer_sip_call_id: typing.Optional[str] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
@@ -333,6 +338,7 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult_Trans
     transfer_number: str
     reason: typing.Optional[str] = None
     note: typing.Optional[str] = None
+    conference_transfer_sip_call_id: typing.Optional[str] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
@@ -356,6 +362,36 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult_Trans
     conference_name: str
     post_dial_digits: typing.Optional[str] = None
     note: typing.Optional[str] = None
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
+class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult_UpdateStateError(UncheckedBaseModel):
+    result_type: typing.Literal["update_state_error"] = "update_state_error"
+    status: typing.Literal["error"] = "error"
+    error: str
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
+class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult_UpdateStateSuccess(UncheckedBaseModel):
+    result_type: typing.Literal["update_state_success"] = "update_state_success"
+    status: typing.Literal["success"] = "success"
+    updates: typing.Dict[str, typing.Any]
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
@@ -407,6 +443,8 @@ ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult = typing_ex
         ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult_TransferToNumberExotelSuccess,
         ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult_TransferToNumberSipSuccess,
         ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult_TransferToNumberTwilioSuccess,
+        ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult_UpdateStateError,
+        ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult_UpdateStateSuccess,
         ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult_VoicemailDetectionSuccess,
     ],
     UnionMetadata(discriminant="result_type"),

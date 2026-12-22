@@ -8,6 +8,7 @@ from ...types.conv_ai_webhooks import ConvAiWebhooks
 from ...types.conversation_initiation_client_data_webhook import ConversationInitiationClientDataWebhook
 from ...types.get_conv_ai_settings_response_model import GetConvAiSettingsResponseModel
 from ...types.livekit_stack_type import LivekitStackType
+from ...types.workspace_user_memory_settings import WorkspaceUserMemorySettings
 from .raw_client import AsyncRawSettingsClient, RawSettingsClient
 
 # this is used as the default value for optional parameters
@@ -64,6 +65,7 @@ class SettingsClient:
         rag_retention_period_days: typing.Optional[int] = OMIT,
         conversation_embedding_retention_days: typing.Optional[int] = OMIT,
         default_livekit_stack: typing.Optional[LivekitStackType] = OMIT,
+        user_memory: typing.Optional[WorkspaceUserMemorySettings] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> GetConvAiSettingsResponseModel:
         """
@@ -84,6 +86,9 @@ class SettingsClient:
             Days to retain conversation embeddings. None means use the system default (30 days).
 
         default_livekit_stack : typing.Optional[LivekitStackType]
+
+        user_memory : typing.Optional[WorkspaceUserMemorySettings]
+            User memory policy applied to the memory of every agent in the workspace with user memories on.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -109,6 +114,7 @@ class SettingsClient:
             rag_retention_period_days=rag_retention_period_days,
             conversation_embedding_retention_days=conversation_embedding_retention_days,
             default_livekit_stack=default_livekit_stack,
+            user_memory=user_memory,
             request_options=request_options,
         )
         return _response.data
@@ -172,6 +178,7 @@ class AsyncSettingsClient:
         rag_retention_period_days: typing.Optional[int] = OMIT,
         conversation_embedding_retention_days: typing.Optional[int] = OMIT,
         default_livekit_stack: typing.Optional[LivekitStackType] = OMIT,
+        user_memory: typing.Optional[WorkspaceUserMemorySettings] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> GetConvAiSettingsResponseModel:
         """
@@ -192,6 +199,9 @@ class AsyncSettingsClient:
             Days to retain conversation embeddings. None means use the system default (30 days).
 
         default_livekit_stack : typing.Optional[LivekitStackType]
+
+        user_memory : typing.Optional[WorkspaceUserMemorySettings]
+            User memory policy applied to the memory of every agent in the workspace with user memories on.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -225,6 +235,7 @@ class AsyncSettingsClient:
             rag_retention_period_days=rag_retention_period_days,
             conversation_embedding_retention_days=conversation_embedding_retention_days,
             default_livekit_stack=default_livekit_stack,
+            user_memory=user_memory,
             request_options=request_options,
         )
         return _response.data

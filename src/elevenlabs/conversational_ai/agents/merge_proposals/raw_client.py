@@ -124,11 +124,12 @@ class RawMergeProposalsClient:
         title: str,
         description: typing.Optional[str] = OMIT,
         requested_reviewer_user_ids: typing.Optional[typing.Sequence[str]] = OMIT,
+        issue_id: typing.Optional[str] = OMIT,
         triage_ticket_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[CreateAgentMergeProposalResponseModel]:
         """
-        Record a request to merge a source branch into a target branch. Anyone with edit access can open one; merging it later is gated on write access to the target branch, so this is how a change reaches a protected branch the author cannot merge into themselves.
+        Create a request to merge a source branch into a target branch. Callers with only propose access can open a proposal from a branch they own into its parent. Merging requires write access to the target branch.
 
         Parameters
         ----------
@@ -150,8 +151,11 @@ class RawMergeProposalsClient:
         requested_reviewer_user_ids : typing.Optional[typing.Sequence[str]]
             User IDs to request a review from.
 
+        issue_id : typing.Optional[str]
+            Issue of this agent that the merge_proposal resolves. Merging it resolves the issue if still open.
+
         triage_ticket_id : typing.Optional[str]
-            Triage ticket of this agent that the merge_proposal resolves. Merging it resolves the ticket if still open.
+            Deprecated: use `issue_id`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -170,6 +174,7 @@ class RawMergeProposalsClient:
                 "title": title,
                 "description": description,
                 "requested_reviewer_user_ids": requested_reviewer_user_ids,
+                "issue_id": issue_id,
                 "triage_ticket_id": triage_ticket_id,
             },
             headers={
@@ -525,7 +530,7 @@ class RawMergeProposalsClient:
             Whether to archive the source branch after merging.
 
         force : typing.Optional[bool]
-            Force source branch changes onto the target, overriding timestamp-based conflict resolution.
+            Keep the source branch's value for every conflict.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -681,11 +686,12 @@ class AsyncRawMergeProposalsClient:
         title: str,
         description: typing.Optional[str] = OMIT,
         requested_reviewer_user_ids: typing.Optional[typing.Sequence[str]] = OMIT,
+        issue_id: typing.Optional[str] = OMIT,
         triage_ticket_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[CreateAgentMergeProposalResponseModel]:
         """
-        Record a request to merge a source branch into a target branch. Anyone with edit access can open one; merging it later is gated on write access to the target branch, so this is how a change reaches a protected branch the author cannot merge into themselves.
+        Create a request to merge a source branch into a target branch. Callers with only propose access can open a proposal from a branch they own into its parent. Merging requires write access to the target branch.
 
         Parameters
         ----------
@@ -707,8 +713,11 @@ class AsyncRawMergeProposalsClient:
         requested_reviewer_user_ids : typing.Optional[typing.Sequence[str]]
             User IDs to request a review from.
 
+        issue_id : typing.Optional[str]
+            Issue of this agent that the merge_proposal resolves. Merging it resolves the issue if still open.
+
         triage_ticket_id : typing.Optional[str]
-            Triage ticket of this agent that the merge_proposal resolves. Merging it resolves the ticket if still open.
+            Deprecated: use `issue_id`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -727,6 +736,7 @@ class AsyncRawMergeProposalsClient:
                 "title": title,
                 "description": description,
                 "requested_reviewer_user_ids": requested_reviewer_user_ids,
+                "issue_id": issue_id,
                 "triage_ticket_id": triage_ticket_id,
             },
             headers={
@@ -1082,7 +1092,7 @@ class AsyncRawMergeProposalsClient:
             Whether to archive the source branch after merging.
 
         force : typing.Optional[bool]
-            Force source branch changes onto the target, overriding timestamp-based conflict resolution.
+            Keep the source branch's value for every conflict.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.

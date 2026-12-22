@@ -15,6 +15,7 @@ from ....errors.conflict_error import ConflictError
 from ....errors.not_found_error import NotFoundError
 from ....errors.unprocessable_entity_error import UnprocessableEntityError
 from ....types.dynamic_variable_assignment import DynamicVariableAssignment
+from ....types.large_result_handling import LargeResultHandling
 from ....types.mcp_server_response_model import McpServerResponseModel
 from ....types.mcp_tool_config_override_output import McpToolConfigOverrideOutput
 from ....types.pre_tool_speech_mode import PreToolSpeechMode
@@ -57,6 +58,7 @@ class RawToolConfigsClient:
         tool_call_sound: typing.Optional[McpToolConfigOverrideCreateRequestModelToolCallSound] = OMIT,
         tool_call_sound_behavior: typing.Optional[ToolCallSoundBehavior] = OMIT,
         execution_mode: typing.Optional[ToolExecutionMode] = OMIT,
+        large_result_handling: typing.Optional[LargeResultHandling] = OMIT,
         response_timeout_secs: typing.Optional[int] = OMIT,
         assignments: typing.Optional[typing.Sequence[DynamicVariableAssignment]] = OMIT,
         input_overrides: typing.Optional[
@@ -100,6 +102,9 @@ class RawToolConfigsClient:
         execution_mode : typing.Optional[ToolExecutionMode]
             If set, overrides the server's execution_mode setting for this tool
 
+        large_result_handling : typing.Optional[LargeResultHandling]
+            If set, replaces the server's whole large_result_handling setting for this tool.
+
         response_timeout_secs : typing.Optional[int]
             If set, overrides the server's response timeout for this MCP tool.
 
@@ -138,6 +143,9 @@ class RawToolConfigsClient:
                 ),
                 "tool_call_sound_behavior": tool_call_sound_behavior,
                 "execution_mode": execution_mode,
+                "large_result_handling": convert_and_respect_annotation_metadata(
+                    object_=large_result_handling, annotation=LargeResultHandling, direction="write"
+                ),
                 "response_timeout_secs": response_timeout_secs,
                 "assignments": convert_and_respect_annotation_metadata(
                     object_=assignments, annotation=typing.Sequence[DynamicVariableAssignment], direction="write"
@@ -339,6 +347,7 @@ class RawToolConfigsClient:
         tool_call_sound: typing.Optional[McpToolConfigOverrideUpdateRequestModelToolCallSound] = OMIT,
         tool_call_sound_behavior: typing.Optional[ToolCallSoundBehavior] = OMIT,
         execution_mode: typing.Optional[ToolExecutionMode] = OMIT,
+        large_result_handling: typing.Optional[LargeResultHandling] = OMIT,
         response_timeout_secs: typing.Optional[int] = OMIT,
         assignments: typing.Optional[typing.Sequence[DynamicVariableAssignment]] = OMIT,
         input_overrides: typing.Optional[
@@ -382,6 +391,9 @@ class RawToolConfigsClient:
         execution_mode : typing.Optional[ToolExecutionMode]
             If set, overrides the server's execution_mode setting for this tool
 
+        large_result_handling : typing.Optional[LargeResultHandling]
+            If set, replaces the server's whole large_result_handling setting for this tool.
+
         response_timeout_secs : typing.Optional[int]
             If set, overrides the server's response timeout for this MCP tool.
 
@@ -420,6 +432,9 @@ class RawToolConfigsClient:
                 ),
                 "tool_call_sound_behavior": tool_call_sound_behavior,
                 "execution_mode": execution_mode,
+                "large_result_handling": convert_and_respect_annotation_metadata(
+                    object_=large_result_handling, annotation=LargeResultHandling, direction="write"
+                ),
                 "response_timeout_secs": response_timeout_secs,
                 "assignments": convert_and_respect_annotation_metadata(
                     object_=assignments, annotation=typing.Sequence[DynamicVariableAssignment], direction="write"
@@ -500,6 +515,7 @@ class AsyncRawToolConfigsClient:
         tool_call_sound: typing.Optional[McpToolConfigOverrideCreateRequestModelToolCallSound] = OMIT,
         tool_call_sound_behavior: typing.Optional[ToolCallSoundBehavior] = OMIT,
         execution_mode: typing.Optional[ToolExecutionMode] = OMIT,
+        large_result_handling: typing.Optional[LargeResultHandling] = OMIT,
         response_timeout_secs: typing.Optional[int] = OMIT,
         assignments: typing.Optional[typing.Sequence[DynamicVariableAssignment]] = OMIT,
         input_overrides: typing.Optional[
@@ -543,6 +559,9 @@ class AsyncRawToolConfigsClient:
         execution_mode : typing.Optional[ToolExecutionMode]
             If set, overrides the server's execution_mode setting for this tool
 
+        large_result_handling : typing.Optional[LargeResultHandling]
+            If set, replaces the server's whole large_result_handling setting for this tool.
+
         response_timeout_secs : typing.Optional[int]
             If set, overrides the server's response timeout for this MCP tool.
 
@@ -581,6 +600,9 @@ class AsyncRawToolConfigsClient:
                 ),
                 "tool_call_sound_behavior": tool_call_sound_behavior,
                 "execution_mode": execution_mode,
+                "large_result_handling": convert_and_respect_annotation_metadata(
+                    object_=large_result_handling, annotation=LargeResultHandling, direction="write"
+                ),
                 "response_timeout_secs": response_timeout_secs,
                 "assignments": convert_and_respect_annotation_metadata(
                     object_=assignments, annotation=typing.Sequence[DynamicVariableAssignment], direction="write"
@@ -782,6 +804,7 @@ class AsyncRawToolConfigsClient:
         tool_call_sound: typing.Optional[McpToolConfigOverrideUpdateRequestModelToolCallSound] = OMIT,
         tool_call_sound_behavior: typing.Optional[ToolCallSoundBehavior] = OMIT,
         execution_mode: typing.Optional[ToolExecutionMode] = OMIT,
+        large_result_handling: typing.Optional[LargeResultHandling] = OMIT,
         response_timeout_secs: typing.Optional[int] = OMIT,
         assignments: typing.Optional[typing.Sequence[DynamicVariableAssignment]] = OMIT,
         input_overrides: typing.Optional[
@@ -825,6 +848,9 @@ class AsyncRawToolConfigsClient:
         execution_mode : typing.Optional[ToolExecutionMode]
             If set, overrides the server's execution_mode setting for this tool
 
+        large_result_handling : typing.Optional[LargeResultHandling]
+            If set, replaces the server's whole large_result_handling setting for this tool.
+
         response_timeout_secs : typing.Optional[int]
             If set, overrides the server's response timeout for this MCP tool.
 
@@ -863,6 +889,9 @@ class AsyncRawToolConfigsClient:
                 ),
                 "tool_call_sound_behavior": tool_call_sound_behavior,
                 "execution_mode": execution_mode,
+                "large_result_handling": convert_and_respect_annotation_metadata(
+                    object_=large_result_handling, annotation=LargeResultHandling, direction="write"
+                ),
                 "response_timeout_secs": response_timeout_secs,
                 "assignments": convert_and_respect_annotation_metadata(
                     object_=assignments, annotation=typing.Sequence[DynamicVariableAssignment], direction="write"

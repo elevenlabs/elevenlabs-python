@@ -16,6 +16,7 @@ class OpenAiSessionConfigOutputToolsItem_Function(UncheckedBaseModel):
     name: str
     description: typing.Optional[str] = None
     parameters: typing.Optional[typing.Dict[str, typing.Any]] = None
+    response_timeout_secs: typing.Optional[int] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

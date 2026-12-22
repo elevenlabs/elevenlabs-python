@@ -9,14 +9,22 @@ if typing.TYPE_CHECKING:
     from .types import (
         SpeechToSpeechConvertRequestOutputFormat,
         SpeechToSpeechRequestFileFormat,
+        SpeechToSpeechRequestTargetAccent,
+        SpeechToSpeechRequestVoiceChangerMode,
         SpeechToSpeechStreamRequestFileFormat,
         SpeechToSpeechStreamRequestOutputFormat,
+        SpeechToSpeechStreamRequestTargetAccent,
+        SpeechToSpeechStreamRequestVoiceChangerMode,
     )
 _dynamic_imports: typing.Dict[str, str] = {
     "SpeechToSpeechConvertRequestOutputFormat": ".types",
     "SpeechToSpeechRequestFileFormat": ".types",
+    "SpeechToSpeechRequestTargetAccent": ".types",
+    "SpeechToSpeechRequestVoiceChangerMode": ".types",
     "SpeechToSpeechStreamRequestFileFormat": ".types",
     "SpeechToSpeechStreamRequestOutputFormat": ".types",
+    "SpeechToSpeechStreamRequestTargetAccent": ".types",
+    "SpeechToSpeechStreamRequestVoiceChangerMode": ".types",
 }
 
 
@@ -44,6 +52,10 @@ def __dir__():
 __all__ = [
     "SpeechToSpeechConvertRequestOutputFormat",
     "SpeechToSpeechRequestFileFormat",
+    "SpeechToSpeechRequestTargetAccent",
+    "SpeechToSpeechRequestVoiceChangerMode",
     "SpeechToSpeechStreamRequestFileFormat",
     "SpeechToSpeechStreamRequestOutputFormat",
+    "SpeechToSpeechStreamRequestTargetAccent",
+    "SpeechToSpeechStreamRequestVoiceChangerMode",
 ]

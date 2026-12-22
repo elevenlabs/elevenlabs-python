@@ -11,6 +11,7 @@ from ..core.unchecked_base_model import UncheckedBaseModel, UnionMetadata
 from .api_integration_webhook_overrides import ApiIntegrationWebhookOverrides
 from .dynamic_variable_assignment import DynamicVariableAssignment
 from .dynamic_variables_config import DynamicVariablesConfig
+from .large_result_handling import LargeResultHandling
 from .pre_tool_speech_mode import PreToolSpeechMode
 from .system_tool_config_input_params import SystemToolConfigInputParams
 from .tool_call_sound_behavior import ToolCallSoundBehavior
@@ -38,6 +39,7 @@ class PromptAgentApiModelWorkflowOverrideInputToolsItem_ApiIntegrationWebhook(Un
     tool_call_sound: typing.Optional[ToolCallSoundType] = None
     tool_call_sound_behavior: typing.Optional[ToolCallSoundBehavior] = None
     tool_error_handling_mode: typing.Optional[ToolErrorHandlingMode] = None
+    large_result_handling: typing.Optional[LargeResultHandling] = None
     dynamic_variables: typing.Optional[DynamicVariablesConfig] = None
     execution_mode: typing.Optional[ToolExecutionMode] = None
     tool_version: typing.Optional[str] = None
@@ -72,6 +74,7 @@ class PromptAgentApiModelWorkflowOverrideInputToolsItem_Client(UncheckedBaseMode
     tool_call_sound: typing.Optional[ToolCallSoundType] = None
     tool_call_sound_behavior: typing.Optional[ToolCallSoundBehavior] = None
     tool_error_handling_mode: typing.Optional[ToolErrorHandlingMode] = None
+    large_result_handling: typing.Optional[LargeResultHandling] = None
     parameters: typing.Optional["ObjectJsonSchemaPropertyInput"] = None
     expects_response: typing.Optional[bool] = None
     dynamic_variables: typing.Optional[DynamicVariablesConfig] = None
@@ -85,19 +88,6 @@ class PromptAgentApiModelWorkflowOverrideInputToolsItem_Client(UncheckedBaseMode
             frozen = True
             smart_union = True
             extra = pydantic.Extra.allow
-
-
-class PromptAgentApiModelWorkflowOverrideInputToolsItem_Mcp(UncheckedBaseModel):
-    value: typing.Any
-    type: typing.Literal["mcp"] = "mcp"
-
-    if IS_PYDANTIC_V2:
-        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(frozen=True)  # type: ignore # Pydantic v2
-    else:
-
-        class Config:
-            frozen = True
-            smart_union = True
 
 
 class PromptAgentApiModelWorkflowOverrideInputToolsItem_Smb(UncheckedBaseModel):
@@ -130,6 +120,7 @@ class PromptAgentApiModelWorkflowOverrideInputToolsItem_System(UncheckedBaseMode
     tool_call_sound: typing.Optional[ToolCallSoundType] = None
     tool_call_sound_behavior: typing.Optional[ToolCallSoundBehavior] = None
     tool_error_handling_mode: typing.Optional[ToolErrorHandlingMode] = None
+    large_result_handling: typing.Optional[LargeResultHandling] = None
     params: SystemToolConfigInputParams
 
     if IS_PYDANTIC_V2:
@@ -159,6 +150,7 @@ class PromptAgentApiModelWorkflowOverrideInputToolsItem_Webhook(UncheckedBaseMod
     tool_call_sound: typing.Optional[ToolCallSoundType] = None
     tool_call_sound_behavior: typing.Optional[ToolCallSoundBehavior] = None
     tool_error_handling_mode: typing.Optional[ToolErrorHandlingMode] = None
+    large_result_handling: typing.Optional[LargeResultHandling] = None
     dynamic_variables: typing.Optional[DynamicVariablesConfig] = None
     execution_mode: typing.Optional[ToolExecutionMode] = None
     api_schema: WebhookToolApiSchemaConfigInput
@@ -179,23 +171,27 @@ PromptAgentApiModelWorkflowOverrideInputToolsItem = typing_extensions.Annotated[
     typing.Union[
         PromptAgentApiModelWorkflowOverrideInputToolsItem_ApiIntegrationWebhook,
         PromptAgentApiModelWorkflowOverrideInputToolsItem_Client,
-        PromptAgentApiModelWorkflowOverrideInputToolsItem_Mcp,
         PromptAgentApiModelWorkflowOverrideInputToolsItem_Smb,
         PromptAgentApiModelWorkflowOverrideInputToolsItem_System,
         PromptAgentApiModelWorkflowOverrideInputToolsItem_Webhook,
     ],
     UnionMetadata(discriminant="type"),
 ]
+from .any_of_json_schema_property_input import AnyOfJsonSchemaPropertyInput  # noqa: E402, I001
 from .array_json_schema_property_input import ArrayJsonSchemaPropertyInput  # noqa: E402, I001
 from .array_json_schema_property_input_items import ArrayJsonSchemaPropertyInputItems  # noqa: E402, I001
 from .object_json_schema_property_input import ObjectJsonSchemaPropertyInput  # noqa: E402, I001
+from .object_json_schema_property_input_additional_properties import ObjectJsonSchemaPropertyInputAdditionalProperties  # noqa: E402, I001
 from .object_json_schema_property_input_properties_value import ObjectJsonSchemaPropertyInputPropertiesValue  # noqa: E402, I001
 
 update_forward_refs(
     PromptAgentApiModelWorkflowOverrideInputToolsItem_Client,
+    AnyOfJsonSchemaPropertyInput=AnyOfJsonSchemaPropertyInput,
     ArrayJsonSchemaPropertyInput=ArrayJsonSchemaPropertyInput,
     ArrayJsonSchemaPropertyInputItems=ArrayJsonSchemaPropertyInputItems,
     ObjectJsonSchemaPropertyInput=ObjectJsonSchemaPropertyInput,
+    ObjectJsonSchemaPropertyInputAdditionalProperties=ObjectJsonSchemaPropertyInputAdditionalProperties,
     ObjectJsonSchemaPropertyInputPropertiesValue=ObjectJsonSchemaPropertyInputPropertiesValue,
 )
+update_forward_refs(PromptAgentApiModelWorkflowOverrideInputToolsItem_System)
 update_forward_refs(PromptAgentApiModelWorkflowOverrideInputToolsItem_Webhook)

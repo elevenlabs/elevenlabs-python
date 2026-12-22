@@ -15,6 +15,7 @@ from ....errors.unprocessable_entity_error import UnprocessableEntityError
 from ....types.agent_branch_response import AgentBranchResponse
 from ....types.agent_workflow_request_model import AgentWorkflowRequestModel
 from ....types.branch_protection_status import BranchProtectionStatus
+from ....types.conflict_resolution import ConflictResolution
 from ....types.create_agent_branch_response_model import CreateAgentBranchResponseModel
 from ....types.list_response_agent_branch_summary import ListResponseAgentBranchSummary
 from ....types.merge_preview_response_model import MergePreviewResponseModel
@@ -34,6 +35,7 @@ class RawBranchesClient:
         *,
         include_archived: typing.Optional[bool] = None,
         limit: typing.Optional[int] = None,
+        page: typing.Optional[int] = None,
         include_commit_status: typing.Optional[bool] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[ListResponseAgentBranchSummary]:
@@ -51,8 +53,11 @@ class RawBranchesClient:
         limit : typing.Optional[int]
             How many results at most should be returned
 
+        page : typing.Optional[int]
+            Page number, starting at 1. Each page holds up to `limit` branches, and `meta.total` in the response is the number of branches across all pages.
+
         include_commit_status : typing.Optional[bool]
-            Whether to compute how far each branch has diverged from main (commits_ahead/commits_behind). This walks the version DAG of every branch, so it is slow on agents with long histories and is off by default, leaving those fields null.
+            Whether to compute how far each branch has diverged from its base branch: the branch it was created from, or the branch it is kept in sync with while `auto_rebase` is on (commits_ahead/commits_behind). This walks the version DAG of every branch, so it is slow on agents with long histories and is off by default, leaving those fields null.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -68,6 +73,7 @@ class RawBranchesClient:
             params={
                 "include_archived": include_archived,
                 "limit": limit,
+                "page": page,
                 "include_commit_status": include_commit_status,
             },
             request_options=request_options,
@@ -269,10 +275,11 @@ class RawBranchesClient:
         is_archived: typing.Optional[bool] = OMIT,
         protection_status: typing.Optional[BranchProtectionStatus] = OMIT,
         auto_rebase: typing.Optional[bool] = OMIT,
+        sync_branch_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[AgentBranchResponse]:
         """
-        Update agent branch properties such as name, description, archiving status, protection level, and auto-rebase onto main
+        Update agent branch properties such as name, description, archiving status, protection level, auto-rebase, and the branch it is kept in sync with
 
         Parameters
         ----------
@@ -295,7 +302,10 @@ class RawBranchesClient:
             The protection level for the branch
 
         auto_rebase : typing.Optional[bool]
-            When true, rebase this branch onto main automatically after each new main version. Cannot be enabled on the main branch.
+            When true, rebase this branch automatically after each new version of the branch it is kept in sync with (`sync_branch_id`, main by default). Cannot be enabled on the main branch, or while this branch is more protected than a non-main branch it is kept in sync with.
+
+        sync_branch_id : typing.Optional[str]
+            ID of the branch to keep this branch in sync with: while `auto_rebase` is on, its new versions are pulled in automatically and commit counts compare against it. Pass the main branch's ID to sync with main again. Must be the main branch or the active branch this branch was created from (`parent_branch_id`). At most 10 branches can be kept in sync with one another in a row. Cannot be set on the main branch.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -314,6 +324,7 @@ class RawBranchesClient:
                 "is_archived": is_archived,
                 "protection_status": protection_status,
                 "auto_rebase": auto_rebase,
+                "sync_branch_id": sync_branch_id,
             },
             headers={
                 "content-type": "application/json",
@@ -362,7 +373,7 @@ class RawBranchesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[MergePreviewResponseModel]:
         """
-        Returns the result of merging the source branch into the target branch without performing the merge. Useful for showing an accurate diff before confirming.
+        Returns the result of merging the source branch into the target branch without performing the merge. When `conflicts` is not empty, the merge itself is rejected unless `conflict_resolutions` settles every conflict or `force` is set; until then the returned configuration shows one side of each conflict only as a placeholder.
 
         Parameters
         ----------
@@ -376,7 +387,7 @@ class RawBranchesClient:
             The ID of the target branch to merge into.
 
         force : typing.Optional[bool]
-            When true, source branch changes always win conflicts regardless of timestamps
+            When true, the preview keeps the source branch's value for every conflict, as a merge with `force` does. Without it, a merge with conflicts needs `conflict_resolutions`.
 
         include_procedure_generated_workflow_elements : typing.Optional[bool]
             Whether to include the workflow nodes and edges generated from structured procedures. When false, the workflow contains only authored elements.
@@ -437,10 +448,13 @@ class RawBranchesClient:
         target_branch_id: str,
         archive_source_branch: typing.Optional[bool] = OMIT,
         force: typing.Optional[bool] = OMIT,
+        conflict_resolutions: typing.Optional[typing.Sequence[ConflictResolution]] = OMIT,
+        source_tip_id: typing.Optional[str] = OMIT,
+        target_tip_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[typing.Any]:
         """
-        Merge a branch into a target branch
+        Merge a branch into a target branch. If both branches changed the same field, the merge returns 409 unless `conflict_resolutions` settles every conflict the merge preview reports, or `force` is set.
 
         Parameters
         ----------
@@ -457,7 +471,16 @@ class RawBranchesClient:
             Whether to archive the source branch after merging
 
         force : typing.Optional[bool]
-            Force source branch changes onto the target, overriding timestamp-based conflict resolution
+            Keep the source branch's value for every conflict instead of sending `conflict_resolutions`
+
+        conflict_resolutions : typing.Optional[typing.Sequence[ConflictResolution]]
+            Side to keep, or custom text where the conflict accepts it, for each conflict the preview reported. A merge or rebase with conflicts is rejected unless there is one for every conflict, sent with both tip ids. On a merge it can't be combined with `force`, which lets the source win every conflict instead.
+
+        source_tip_id : typing.Optional[str]
+            Source branch tip version the conflicts were resolved against (`source_tip_version_id` of the preview). The request fails with 409 if the branch moved since.
+
+        target_tip_id : typing.Optional[str]
+            Target branch tip version the conflicts were resolved against (`target_tip_version_id` of the preview). The request fails with 409 if the branch moved since.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -476,6 +499,11 @@ class RawBranchesClient:
             json={
                 "archive_source_branch": archive_source_branch,
                 "force": force,
+                "conflict_resolutions": convert_and_respect_annotation_metadata(
+                    object_=conflict_resolutions, annotation=typing.Sequence[ConflictResolution], direction="write"
+                ),
+                "source_tip_id": source_tip_id,
+                "target_tip_id": target_tip_id,
             },
             headers={
                 "content-type": "application/json",
@@ -525,7 +553,7 @@ class RawBranchesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[MergePreviewResponseModel]:
         """
-        Returns the result of pulling changes from a source branch (defaults to main) into the given branch without performing it, preserving the given branch's own changes. Useful for showing an accurate diff before confirming.
+        Returns the result of pulling changes from a source branch (defaults to main) into the given branch without performing it. When `conflicts` is not empty, the rebase itself is rejected unless `conflict_resolutions` settles every conflict; until then the returned configuration keeps the given branch's side of each conflict.
 
         Parameters
         ----------
@@ -594,10 +622,13 @@ class RawBranchesClient:
         branch_id: str,
         *,
         source_branch_id: typing.Optional[str] = None,
+        conflict_resolutions: typing.Optional[typing.Sequence[ConflictResolution]] = OMIT,
+        branch_tip_id: typing.Optional[str] = OMIT,
+        source_tip_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[typing.Any]:
         """
-        Pull changes from a source branch (defaults to main) into this branch as a new version, preserving this branch's own changes on conflicts.
+        Pull changes from a source branch (defaults to main) into this branch as a new version. If both branches changed the same field, the rebase returns 409 unless `conflict_resolutions` settles every conflict the rebase preview reports. Callers with only propose access can pull into their own branch from its parent branch (their default source).
 
         Parameters
         ----------
@@ -609,6 +640,15 @@ class RawBranchesClient:
 
         source_branch_id : typing.Optional[str]
             The ID of the branch to pull changes from. Defaults to the agent's main branch.
+
+        conflict_resolutions : typing.Optional[typing.Sequence[ConflictResolution]]
+            Side to keep, or custom text where the conflict accepts it, for each conflict the preview reported. A merge or rebase with conflicts is rejected unless there is one for every conflict, sent with both tip ids. On a merge it can't be combined with `force`, which lets the source win every conflict instead.
+
+        branch_tip_id : typing.Optional[str]
+            Tip version of the branch being rebased (`source_tip_version_id` of the rebase preview) the conflicts were resolved against. The request fails with 409 if it moved since.
+
+        source_tip_id : typing.Optional[str]
+            Tip version of the branch the changes are pulled from (`source_branch_id`, the main branch by default; `target_tip_version_id` of the rebase preview) the conflicts were resolved against. The request fails with 409 if it moved since.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -624,7 +664,92 @@ class RawBranchesClient:
             params={
                 "source_branch_id": source_branch_id,
             },
-            json={},
+            json={
+                "conflict_resolutions": convert_and_respect_annotation_metadata(
+                    object_=conflict_resolutions, annotation=typing.Sequence[ConflictResolution], direction="write"
+                ),
+                "branch_tip_id": branch_tip_id,
+                "source_tip_id": source_tip_id,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if _response is None or not _response.text.strip():
+                return HttpResponse(response=_response, data=None)
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    typing.Any,
+                    construct_type(
+                        type_=typing.Any,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def revert(
+        self,
+        agent_id: str,
+        branch_id: str,
+        *,
+        version_id: str,
+        expected_tip_version_id: str,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[typing.Any]:
+        """
+        Commit a new version on the branch with the content of an earlier version of the agent. The request fails with 409 if the branch tip is no longer `expected_tip_version_id`.
+
+        Parameters
+        ----------
+        agent_id : str
+            The id of an agent. This is returned on agent creation.
+
+        branch_id : str
+            Unique identifier for the branch.
+
+        version_id : str
+            Version of the agent whose content the branch goes back to.
+
+        expected_tip_version_id : str
+            Tip version of the branch the caller last saw. If the branch has a different tip when the revert runs, nothing changes and the request fails with 409 `branch_tip_changed`: load the branch again and retry.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[typing.Any]
+            Successful Response
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"v1/convai/agents/{jsonable_encoder(agent_id)}/branches/{jsonable_encoder(branch_id)}/revert",
+            method="POST",
+            json={
+                "version_id": version_id,
+                "expected_tip_version_id": expected_tip_version_id,
+            },
             headers={
                 "content-type": "application/json",
             },
@@ -674,6 +799,7 @@ class AsyncRawBranchesClient:
         *,
         include_archived: typing.Optional[bool] = None,
         limit: typing.Optional[int] = None,
+        page: typing.Optional[int] = None,
         include_commit_status: typing.Optional[bool] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[ListResponseAgentBranchSummary]:
@@ -691,8 +817,11 @@ class AsyncRawBranchesClient:
         limit : typing.Optional[int]
             How many results at most should be returned
 
+        page : typing.Optional[int]
+            Page number, starting at 1. Each page holds up to `limit` branches, and `meta.total` in the response is the number of branches across all pages.
+
         include_commit_status : typing.Optional[bool]
-            Whether to compute how far each branch has diverged from main (commits_ahead/commits_behind). This walks the version DAG of every branch, so it is slow on agents with long histories and is off by default, leaving those fields null.
+            Whether to compute how far each branch has diverged from its base branch: the branch it was created from, or the branch it is kept in sync with while `auto_rebase` is on (commits_ahead/commits_behind). This walks the version DAG of every branch, so it is slow on agents with long histories and is off by default, leaving those fields null.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -708,6 +837,7 @@ class AsyncRawBranchesClient:
             params={
                 "include_archived": include_archived,
                 "limit": limit,
+                "page": page,
                 "include_commit_status": include_commit_status,
             },
             request_options=request_options,
@@ -909,10 +1039,11 @@ class AsyncRawBranchesClient:
         is_archived: typing.Optional[bool] = OMIT,
         protection_status: typing.Optional[BranchProtectionStatus] = OMIT,
         auto_rebase: typing.Optional[bool] = OMIT,
+        sync_branch_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[AgentBranchResponse]:
         """
-        Update agent branch properties such as name, description, archiving status, protection level, and auto-rebase onto main
+        Update agent branch properties such as name, description, archiving status, protection level, auto-rebase, and the branch it is kept in sync with
 
         Parameters
         ----------
@@ -935,7 +1066,10 @@ class AsyncRawBranchesClient:
             The protection level for the branch
 
         auto_rebase : typing.Optional[bool]
-            When true, rebase this branch onto main automatically after each new main version. Cannot be enabled on the main branch.
+            When true, rebase this branch automatically after each new version of the branch it is kept in sync with (`sync_branch_id`, main by default). Cannot be enabled on the main branch, or while this branch is more protected than a non-main branch it is kept in sync with.
+
+        sync_branch_id : typing.Optional[str]
+            ID of the branch to keep this branch in sync with: while `auto_rebase` is on, its new versions are pulled in automatically and commit counts compare against it. Pass the main branch's ID to sync with main again. Must be the main branch or the active branch this branch was created from (`parent_branch_id`). At most 10 branches can be kept in sync with one another in a row. Cannot be set on the main branch.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -954,6 +1088,7 @@ class AsyncRawBranchesClient:
                 "is_archived": is_archived,
                 "protection_status": protection_status,
                 "auto_rebase": auto_rebase,
+                "sync_branch_id": sync_branch_id,
             },
             headers={
                 "content-type": "application/json",
@@ -1002,7 +1137,7 @@ class AsyncRawBranchesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[MergePreviewResponseModel]:
         """
-        Returns the result of merging the source branch into the target branch without performing the merge. Useful for showing an accurate diff before confirming.
+        Returns the result of merging the source branch into the target branch without performing the merge. When `conflicts` is not empty, the merge itself is rejected unless `conflict_resolutions` settles every conflict or `force` is set; until then the returned configuration shows one side of each conflict only as a placeholder.
 
         Parameters
         ----------
@@ -1016,7 +1151,7 @@ class AsyncRawBranchesClient:
             The ID of the target branch to merge into.
 
         force : typing.Optional[bool]
-            When true, source branch changes always win conflicts regardless of timestamps
+            When true, the preview keeps the source branch's value for every conflict, as a merge with `force` does. Without it, a merge with conflicts needs `conflict_resolutions`.
 
         include_procedure_generated_workflow_elements : typing.Optional[bool]
             Whether to include the workflow nodes and edges generated from structured procedures. When false, the workflow contains only authored elements.
@@ -1077,10 +1212,13 @@ class AsyncRawBranchesClient:
         target_branch_id: str,
         archive_source_branch: typing.Optional[bool] = OMIT,
         force: typing.Optional[bool] = OMIT,
+        conflict_resolutions: typing.Optional[typing.Sequence[ConflictResolution]] = OMIT,
+        source_tip_id: typing.Optional[str] = OMIT,
+        target_tip_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[typing.Any]:
         """
-        Merge a branch into a target branch
+        Merge a branch into a target branch. If both branches changed the same field, the merge returns 409 unless `conflict_resolutions` settles every conflict the merge preview reports, or `force` is set.
 
         Parameters
         ----------
@@ -1097,7 +1235,16 @@ class AsyncRawBranchesClient:
             Whether to archive the source branch after merging
 
         force : typing.Optional[bool]
-            Force source branch changes onto the target, overriding timestamp-based conflict resolution
+            Keep the source branch's value for every conflict instead of sending `conflict_resolutions`
+
+        conflict_resolutions : typing.Optional[typing.Sequence[ConflictResolution]]
+            Side to keep, or custom text where the conflict accepts it, for each conflict the preview reported. A merge or rebase with conflicts is rejected unless there is one for every conflict, sent with both tip ids. On a merge it can't be combined with `force`, which lets the source win every conflict instead.
+
+        source_tip_id : typing.Optional[str]
+            Source branch tip version the conflicts were resolved against (`source_tip_version_id` of the preview). The request fails with 409 if the branch moved since.
+
+        target_tip_id : typing.Optional[str]
+            Target branch tip version the conflicts were resolved against (`target_tip_version_id` of the preview). The request fails with 409 if the branch moved since.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1116,6 +1263,11 @@ class AsyncRawBranchesClient:
             json={
                 "archive_source_branch": archive_source_branch,
                 "force": force,
+                "conflict_resolutions": convert_and_respect_annotation_metadata(
+                    object_=conflict_resolutions, annotation=typing.Sequence[ConflictResolution], direction="write"
+                ),
+                "source_tip_id": source_tip_id,
+                "target_tip_id": target_tip_id,
             },
             headers={
                 "content-type": "application/json",
@@ -1165,7 +1317,7 @@ class AsyncRawBranchesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[MergePreviewResponseModel]:
         """
-        Returns the result of pulling changes from a source branch (defaults to main) into the given branch without performing it, preserving the given branch's own changes. Useful for showing an accurate diff before confirming.
+        Returns the result of pulling changes from a source branch (defaults to main) into the given branch without performing it. When `conflicts` is not empty, the rebase itself is rejected unless `conflict_resolutions` settles every conflict; until then the returned configuration keeps the given branch's side of each conflict.
 
         Parameters
         ----------
@@ -1234,10 +1386,13 @@ class AsyncRawBranchesClient:
         branch_id: str,
         *,
         source_branch_id: typing.Optional[str] = None,
+        conflict_resolutions: typing.Optional[typing.Sequence[ConflictResolution]] = OMIT,
+        branch_tip_id: typing.Optional[str] = OMIT,
+        source_tip_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[typing.Any]:
         """
-        Pull changes from a source branch (defaults to main) into this branch as a new version, preserving this branch's own changes on conflicts.
+        Pull changes from a source branch (defaults to main) into this branch as a new version. If both branches changed the same field, the rebase returns 409 unless `conflict_resolutions` settles every conflict the rebase preview reports. Callers with only propose access can pull into their own branch from its parent branch (their default source).
 
         Parameters
         ----------
@@ -1249,6 +1404,15 @@ class AsyncRawBranchesClient:
 
         source_branch_id : typing.Optional[str]
             The ID of the branch to pull changes from. Defaults to the agent's main branch.
+
+        conflict_resolutions : typing.Optional[typing.Sequence[ConflictResolution]]
+            Side to keep, or custom text where the conflict accepts it, for each conflict the preview reported. A merge or rebase with conflicts is rejected unless there is one for every conflict, sent with both tip ids. On a merge it can't be combined with `force`, which lets the source win every conflict instead.
+
+        branch_tip_id : typing.Optional[str]
+            Tip version of the branch being rebased (`source_tip_version_id` of the rebase preview) the conflicts were resolved against. The request fails with 409 if it moved since.
+
+        source_tip_id : typing.Optional[str]
+            Tip version of the branch the changes are pulled from (`source_branch_id`, the main branch by default; `target_tip_version_id` of the rebase preview) the conflicts were resolved against. The request fails with 409 if it moved since.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1264,7 +1428,92 @@ class AsyncRawBranchesClient:
             params={
                 "source_branch_id": source_branch_id,
             },
-            json={},
+            json={
+                "conflict_resolutions": convert_and_respect_annotation_metadata(
+                    object_=conflict_resolutions, annotation=typing.Sequence[ConflictResolution], direction="write"
+                ),
+                "branch_tip_id": branch_tip_id,
+                "source_tip_id": source_tip_id,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if _response is None or not _response.text.strip():
+                return AsyncHttpResponse(response=_response, data=None)
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    typing.Any,
+                    construct_type(
+                        type_=typing.Any,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def revert(
+        self,
+        agent_id: str,
+        branch_id: str,
+        *,
+        version_id: str,
+        expected_tip_version_id: str,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[typing.Any]:
+        """
+        Commit a new version on the branch with the content of an earlier version of the agent. The request fails with 409 if the branch tip is no longer `expected_tip_version_id`.
+
+        Parameters
+        ----------
+        agent_id : str
+            The id of an agent. This is returned on agent creation.
+
+        branch_id : str
+            Unique identifier for the branch.
+
+        version_id : str
+            Version of the agent whose content the branch goes back to.
+
+        expected_tip_version_id : str
+            Tip version of the branch the caller last saw. If the branch has a different tip when the revert runs, nothing changes and the request fails with 409 `branch_tip_changed`: load the branch again and retry.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[typing.Any]
+            Successful Response
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"v1/convai/agents/{jsonable_encoder(agent_id)}/branches/{jsonable_encoder(branch_id)}/revert",
+            method="POST",
+            json={
+                "version_id": version_id,
+                "expected_tip_version_id": expected_tip_version_id,
+            },
             headers={
                 "content-type": "application/json",
             },

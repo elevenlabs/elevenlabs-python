@@ -14,6 +14,11 @@ from .workflow_say_node_model_input_message import WorkflowSayNodeModelInputMess
 
 
 class WorkflowSayNodeModelInput(UncheckedBaseModel):
+    label: str = pydantic.Field()
+    """
+    Human-readable label for the node used throughout the UI.
+    """
+
     position: typing.Optional[PositionInput] = pydantic.Field(default=None)
     """
     Position of the node in the workflow.
@@ -44,11 +49,6 @@ class WorkflowSayNodeModelInput(UncheckedBaseModel):
     additional_tool_ids: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
     """
     Accepted for consistency with subagent nodes but not used. A say node cannot call tools.
-    """
-
-    label: str = pydantic.Field()
-    """
-    Human-readable label for the node used throughout the UI.
     """
 
     message: WorkflowSayNodeModelInputMessage = pydantic.Field()

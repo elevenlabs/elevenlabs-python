@@ -2,4 +2,6 @@
 
 import typing
 
-VoiceDesignRequestModelModelId = typing.Union[typing.Literal["eleven_multilingual_ttv_v2", "eleven_ttv_v3"], typing.Any]
+VoiceDesignRequestModelModelId = typing.Union[
+    typing.Literal["eleven_multilingual_ttv_v2", "eleven_ttv_v3", "eleven_ttv_v4"], typing.Any
+]

@@ -36,8 +36,8 @@ class ProjectsClient:
         self._client_wrapper = client_wrapper
         self._pronunciation_dictionaries: typing.Optional[PronunciationDictionariesClient] = None
         self._content: typing.Optional[ContentClient] = None
-        self._snapshots: typing.Optional[SnapshotsClient] = None
         self._chapters: typing.Optional[ChaptersClient] = None
+        self._snapshots: typing.Optional[SnapshotsClient] = None
 
     @property
     def with_raw_response(self) -> RawProjectsClient:
@@ -480,7 +480,11 @@ class ProjectsClient:
         return _response.data
 
     def convert(
-        self, project_id: str, *, request_options: typing.Optional[RequestOptions] = None
+        self,
+        project_id: str,
+        *,
+        regenerate_outdated: typing.Optional[bool] = None,
+        request_options: typing.Optional[RequestOptions] = None,
     ) -> ConvertProjectResponseModel:
         """
         Starts conversion of a Studio project and all of its chapters.
@@ -489,6 +493,9 @@ class ProjectsClient:
         ----------
         project_id : str
             The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+
+        regenerate_outdated : typing.Optional[bool]
+            Whether to also regenerate the converted paragraphs whose audio no longer matches the current settings.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -507,9 +514,12 @@ class ProjectsClient:
         )
         client.studio.projects.convert(
             project_id="21m00Tcm4TlvDq8ikWAM",
+            regenerate_outdated=True,
         )
         """
-        _response = self._raw_client.convert(project_id, request_options=request_options)
+        _response = self._raw_client.convert(
+            project_id, regenerate_outdated=regenerate_outdated, request_options=request_options
+        )
         return _response.data
 
     def get_muted_tracks(
@@ -562,20 +572,20 @@ class ProjectsClient:
         return self._content
 
     @property
-    def snapshots(self):
-        if self._snapshots is None:
-            from .snapshots.client import SnapshotsClient  # noqa: E402
-
-            self._snapshots = SnapshotsClient(client_wrapper=self._client_wrapper)
-        return self._snapshots
-
-    @property
     def chapters(self):
         if self._chapters is None:
             from .chapters.client import ChaptersClient  # noqa: E402
 
             self._chapters = ChaptersClient(client_wrapper=self._client_wrapper)
         return self._chapters
+
+    @property
+    def snapshots(self):
+        if self._snapshots is None:
+            from .snapshots.client import SnapshotsClient  # noqa: E402
+
+            self._snapshots = SnapshotsClient(client_wrapper=self._client_wrapper)
+        return self._snapshots
 
 
 class AsyncProjectsClient:
@@ -584,8 +594,8 @@ class AsyncProjectsClient:
         self._client_wrapper = client_wrapper
         self._pronunciation_dictionaries: typing.Optional[AsyncPronunciationDictionariesClient] = None
         self._content: typing.Optional[AsyncContentClient] = None
-        self._snapshots: typing.Optional[AsyncSnapshotsClient] = None
         self._chapters: typing.Optional[AsyncChaptersClient] = None
+        self._snapshots: typing.Optional[AsyncSnapshotsClient] = None
 
     @property
     def with_raw_response(self) -> AsyncRawProjectsClient:
@@ -1068,7 +1078,11 @@ class AsyncProjectsClient:
         return _response.data
 
     async def convert(
-        self, project_id: str, *, request_options: typing.Optional[RequestOptions] = None
+        self,
+        project_id: str,
+        *,
+        regenerate_outdated: typing.Optional[bool] = None,
+        request_options: typing.Optional[RequestOptions] = None,
     ) -> ConvertProjectResponseModel:
         """
         Starts conversion of a Studio project and all of its chapters.
@@ -1077,6 +1091,9 @@ class AsyncProjectsClient:
         ----------
         project_id : str
             The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+
+        regenerate_outdated : typing.Optional[bool]
+            Whether to also regenerate the converted paragraphs whose audio no longer matches the current settings.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1100,12 +1117,15 @@ class AsyncProjectsClient:
         async def main() -> None:
             await client.studio.projects.convert(
                 project_id="21m00Tcm4TlvDq8ikWAM",
+                regenerate_outdated=True,
             )
 
 
         asyncio.run(main())
         """
-        _response = await self._raw_client.convert(project_id, request_options=request_options)
+        _response = await self._raw_client.convert(
+            project_id, regenerate_outdated=regenerate_outdated, request_options=request_options
+        )
         return _response.data
 
     async def get_muted_tracks(
@@ -1166,17 +1186,17 @@ class AsyncProjectsClient:
         return self._content
 
     @property
-    def snapshots(self):
-        if self._snapshots is None:
-            from .snapshots.client import AsyncSnapshotsClient  # noqa: E402
-
-            self._snapshots = AsyncSnapshotsClient(client_wrapper=self._client_wrapper)
-        return self._snapshots
-
-    @property
     def chapters(self):
         if self._chapters is None:
             from .chapters.client import AsyncChaptersClient  # noqa: E402
 
             self._chapters = AsyncChaptersClient(client_wrapper=self._client_wrapper)
         return self._chapters
+
+    @property
+    def snapshots(self):
+        if self._snapshots is None:
+            from .snapshots.client import AsyncSnapshotsClient  # noqa: E402
+
+            self._snapshots = AsyncSnapshotsClient(client_wrapper=self._client_wrapper)
+        return self._snapshots

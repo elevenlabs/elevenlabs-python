@@ -2,4 +2,4 @@
 
 import typing
 
-ExternalSyncProvider = typing.Literal["google_drive"]
+ExternalSyncProvider = typing.Union[typing.Literal["google_drive", "sharepoint"], typing.Any]

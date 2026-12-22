@@ -15,6 +15,7 @@ from .types.speech_to_text_convert_request_file_format import SpeechToTextConver
 from .types.speech_to_text_convert_request_multichannel_output_style import (
     SpeechToTextConvertRequestMultichannelOutputStyle,
 )
+from .types.speech_to_text_convert_request_numbers_format import SpeechToTextConvertRequestNumbersFormat
 from .types.speech_to_text_convert_request_timestamps_granularity import SpeechToTextConvertRequestTimestampsGranularity
 from .types.speech_to_text_convert_request_webhook_metadata import SpeechToTextConvertRequestWebhookMetadata
 from .types.speech_to_text_convert_response import SpeechToTextConvertResponse
@@ -50,6 +51,8 @@ class SpeechToTextClient:
         enable_logging: typing.Optional[bool] = None,
         file: typing.Optional[core.File] = OMIT,
         language_code: typing.Optional[str] = OMIT,
+        secondary_language_codes: typing.Optional[typing.List[str]] = OMIT,
+        numbers_format: typing.Optional[SpeechToTextConvertRequestNumbersFormat] = OMIT,
         transcript_edit: typing.Optional[str] = OMIT,
         tag_audio_events: typing.Optional[bool] = OMIT,
         num_speakers: typing.Optional[int] = OMIT,
@@ -71,6 +74,7 @@ class SpeechToTextClient:
         no_verbatim: typing.Optional[bool] = OMIT,
         use_speaker_library: typing.Optional[bool] = OMIT,
         detect_speaker_roles: typing.Optional[bool] = OMIT,
+        infer_speaker_names: typing.Optional[bool] = OMIT,
         entity_redaction: typing.Optional[SpeechToTextConvertRequestEntityRedaction] = OMIT,
         entity_redaction_mode: typing.Optional[str] = OMIT,
         keyterms: typing.Optional[typing.List[str]] = OMIT,
@@ -95,6 +99,12 @@ class SpeechToTextClient:
 
         language_code : typing.Optional[str]
             An ISO-639-1 or ISO-639-3 language_code corresponding to the language of the audio file. Can sometimes improve transcription performance if known beforehand. Defaults to null, in this case the language is predicted automatically.
+
+        secondary_language_codes : typing.Optional[typing.List[str]]
+            Additional ISO-639-1 or ISO-639-3 language codes that may be present in the audio, alongside language_code. Improves transcription accuracy for multilingual audio. Supported by scribe_v3.
+
+        numbers_format : typing.Optional[SpeechToTextConvertRequestNumbersFormat]
+            How numbers are formatted in the transcript: 'digits' (e.g. '42') or 'words' (e.g. 'forty-two'). Supported by scribe_v3.
 
         transcript_edit : typing.Optional[str]
             Natural-language instruction applied to the final transcript (max 2000 characters). The edited text is returned in 'edited_transcript' alongside the original transcript. Cannot be combined with entity_detection, entity_redaction or use_multi_channel. Usage of this parameter will incur an additional 30% surcharge on the base transcription cost, billed for at least 10 seconds of audio.
@@ -151,13 +161,16 @@ class SpeechToTextClient:
             Detect entities in the transcript. Can be 'all' to detect all entities, a single entity type or category string, or a list of entity types/categories. Categories include 'pii', 'phi', 'pci', 'other', 'offensive_language'. When enabled, detected entities will be returned in the 'entities' field with their text, type, and character positions.
 
         no_verbatim : typing.Optional[bool]
-            If true, the transcription will not have any filler words, false starts and non-speech sounds.
+            If true, the transcription will not have any filler words, false starts and non-speech sounds. Supported by scribe_v2, scribe_v2_medical and scribe_v3.
 
         use_speaker_library : typing.Optional[bool]
             Whether to use the speaker library for identifying known speakers during diarization. When enabled and diarize is true, detected speakers will be matched against registered speakers in the workspace's speaker library.
 
         detect_speaker_roles : typing.Optional[bool]
             Whether to detect speaker roles (agent vs customer). Requires diarize=true. Cannot be used with use_multi_channel=true. When enabled, speaker_id values will be 'agent' and 'customer' instead of 'speaker_0', 'speaker_1', etc. Usage incurs an additional 10% surcharge on base transcription cost.
+
+        infer_speaker_names : typing.Optional[bool]
+            Whether to infer the names of diarized speakers from the conversation (introductions, greetings, people addressed by name). Requires diarize=true. Cannot be used with detect_speaker_roles, use_speaker_library or entity_redaction. Not available in data residency environments. When enabled, speaker_names maps each named speaker_id to the inferred name, and additional_formats exports label named speakers by name.
 
         entity_redaction : typing.Optional[SpeechToTextConvertRequestEntityRedaction]
             Redact entities from the transcript text. Accepts the same format as entity_detection: 'all', a category ('pii', 'phi'), or specific entity types. Must be a subset of entity_detection. When redaction is enabled, the entities field will not be returned.
@@ -195,6 +208,8 @@ class SpeechToTextClient:
             enable_logging=enable_logging,
             file=file,
             language_code=language_code,
+            secondary_language_codes=secondary_language_codes,
+            numbers_format=numbers_format,
             transcript_edit=transcript_edit,
             tag_audio_events=tag_audio_events,
             num_speakers=num_speakers,
@@ -216,6 +231,7 @@ class SpeechToTextClient:
             no_verbatim=no_verbatim,
             use_speaker_library=use_speaker_library,
             detect_speaker_roles=detect_speaker_roles,
+            infer_speaker_names=infer_speaker_names,
             entity_redaction=entity_redaction,
             entity_redaction_mode=entity_redaction_mode,
             keyterms=keyterms,
@@ -257,6 +273,8 @@ class AsyncSpeechToTextClient:
         enable_logging: typing.Optional[bool] = None,
         file: typing.Optional[core.File] = OMIT,
         language_code: typing.Optional[str] = OMIT,
+        secondary_language_codes: typing.Optional[typing.List[str]] = OMIT,
+        numbers_format: typing.Optional[SpeechToTextConvertRequestNumbersFormat] = OMIT,
         transcript_edit: typing.Optional[str] = OMIT,
         tag_audio_events: typing.Optional[bool] = OMIT,
         num_speakers: typing.Optional[int] = OMIT,
@@ -278,6 +296,7 @@ class AsyncSpeechToTextClient:
         no_verbatim: typing.Optional[bool] = OMIT,
         use_speaker_library: typing.Optional[bool] = OMIT,
         detect_speaker_roles: typing.Optional[bool] = OMIT,
+        infer_speaker_names: typing.Optional[bool] = OMIT,
         entity_redaction: typing.Optional[SpeechToTextConvertRequestEntityRedaction] = OMIT,
         entity_redaction_mode: typing.Optional[str] = OMIT,
         keyterms: typing.Optional[typing.List[str]] = OMIT,
@@ -302,6 +321,12 @@ class AsyncSpeechToTextClient:
 
         language_code : typing.Optional[str]
             An ISO-639-1 or ISO-639-3 language_code corresponding to the language of the audio file. Can sometimes improve transcription performance if known beforehand. Defaults to null, in this case the language is predicted automatically.
+
+        secondary_language_codes : typing.Optional[typing.List[str]]
+            Additional ISO-639-1 or ISO-639-3 language codes that may be present in the audio, alongside language_code. Improves transcription accuracy for multilingual audio. Supported by scribe_v3.
+
+        numbers_format : typing.Optional[SpeechToTextConvertRequestNumbersFormat]
+            How numbers are formatted in the transcript: 'digits' (e.g. '42') or 'words' (e.g. 'forty-two'). Supported by scribe_v3.
 
         transcript_edit : typing.Optional[str]
             Natural-language instruction applied to the final transcript (max 2000 characters). The edited text is returned in 'edited_transcript' alongside the original transcript. Cannot be combined with entity_detection, entity_redaction or use_multi_channel. Usage of this parameter will incur an additional 30% surcharge on the base transcription cost, billed for at least 10 seconds of audio.
@@ -358,13 +383,16 @@ class AsyncSpeechToTextClient:
             Detect entities in the transcript. Can be 'all' to detect all entities, a single entity type or category string, or a list of entity types/categories. Categories include 'pii', 'phi', 'pci', 'other', 'offensive_language'. When enabled, detected entities will be returned in the 'entities' field with their text, type, and character positions.
 
         no_verbatim : typing.Optional[bool]
-            If true, the transcription will not have any filler words, false starts and non-speech sounds.
+            If true, the transcription will not have any filler words, false starts and non-speech sounds. Supported by scribe_v2, scribe_v2_medical and scribe_v3.
 
         use_speaker_library : typing.Optional[bool]
             Whether to use the speaker library for identifying known speakers during diarization. When enabled and diarize is true, detected speakers will be matched against registered speakers in the workspace's speaker library.
 
         detect_speaker_roles : typing.Optional[bool]
             Whether to detect speaker roles (agent vs customer). Requires diarize=true. Cannot be used with use_multi_channel=true. When enabled, speaker_id values will be 'agent' and 'customer' instead of 'speaker_0', 'speaker_1', etc. Usage incurs an additional 10% surcharge on base transcription cost.
+
+        infer_speaker_names : typing.Optional[bool]
+            Whether to infer the names of diarized speakers from the conversation (introductions, greetings, people addressed by name). Requires diarize=true. Cannot be used with detect_speaker_roles, use_speaker_library or entity_redaction. Not available in data residency environments. When enabled, speaker_names maps each named speaker_id to the inferred name, and additional_formats exports label named speakers by name.
 
         entity_redaction : typing.Optional[SpeechToTextConvertRequestEntityRedaction]
             Redact entities from the transcript text. Accepts the same format as entity_detection: 'all', a category ('pii', 'phi'), or specific entity types. Must be a subset of entity_detection. When redaction is enabled, the entities field will not be returned.
@@ -410,6 +438,8 @@ class AsyncSpeechToTextClient:
             enable_logging=enable_logging,
             file=file,
             language_code=language_code,
+            secondary_language_codes=secondary_language_codes,
+            numbers_format=numbers_format,
             transcript_edit=transcript_edit,
             tag_audio_events=tag_audio_events,
             num_speakers=num_speakers,
@@ -431,6 +461,7 @@ class AsyncSpeechToTextClient:
             no_verbatim=no_verbatim,
             use_speaker_library=use_speaker_library,
             detect_speaker_roles=detect_speaker_roles,
+            infer_speaker_names=infer_speaker_names,
             entity_redaction=entity_redaction,
             entity_redaction_mode=entity_redaction_mode,
             keyterms=keyterms,

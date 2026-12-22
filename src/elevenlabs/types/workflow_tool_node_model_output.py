@@ -10,6 +10,11 @@ from .workflow_tool_locator import WorkflowToolLocator
 
 
 class WorkflowToolNodeModelOutput(UncheckedBaseModel):
+    label: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Human-readable label for the node used throughout the UI.
+    """
+
     position: PositionOutput = pydantic.Field()
     """
     Position of the node in the workflow.

@@ -19,6 +19,9 @@ from .workflow_phone_number_node_model_output_custom_sip_headers_item import (
     WorkflowPhoneNumberNodeModelOutputCustomSipHeadersItem,
 )
 from .workflow_phone_number_node_model_output_post_dial_digits import WorkflowPhoneNumberNodeModelOutputPostDialDigits
+from .workflow_phone_number_node_model_output_provider_configs_item import (
+    WorkflowPhoneNumberNodeModelOutputProviderConfigsItem,
+)
 from .workflow_phone_number_node_model_output_transfer_destination import (
     WorkflowPhoneNumberNodeModelOutputTransferDestination,
 )
@@ -29,6 +32,7 @@ from .workflow_tool_locator import WorkflowToolLocator
 
 class AgentWorkflowResponseModelNodesValue_End(UncheckedBaseModel):
     type: typing.Literal["end"] = "end"
+    label: typing.Optional[str] = None
     position: PositionOutput
     edge_order: typing.List[str]
     outcome: WorkflowEndNodeOutcome
@@ -45,14 +49,15 @@ class AgentWorkflowResponseModelNodesValue_End(UncheckedBaseModel):
 
 class AgentWorkflowResponseModelNodesValue_OverrideAgent(UncheckedBaseModel):
     type: typing.Literal["override_agent"] = "override_agent"
+    label: typing.Optional[str] = None
     position: PositionOutput
     edge_order: typing.List[str]
     conversation_config: ConversationalConfigApiModelWorkflowOverrideOutput
     additional_prompt: str
     additional_knowledge_base: typing.List[KnowledgeBaseLocator]
     additional_tool_ids: typing.List[str]
-    label: str
     entry_behavior: EntryBehavior
+    allow_interruptions_on_entry: bool
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
@@ -72,8 +77,33 @@ class AgentWorkflowResponseModelNodesValue_PhoneNumber(UncheckedBaseModel):
     sip_refer_play_dialtone: bool
     uui: typing.Optional[UuiTransferConfig] = None
     post_dial_digits: typing.Optional[WorkflowPhoneNumberNodeModelOutputPostDialDigits] = None
+    label: typing.Optional[str] = None
     position: PositionOutput
     edge_order: typing.List[str]
+    provider_configs: typing.List[WorkflowPhoneNumberNodeModelOutputProviderConfigsItem]
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
+class AgentWorkflowResponseModelNodesValue_Say(UncheckedBaseModel):
+    type: typing.Literal["say"] = "say"
+    label: str
+    position: PositionOutput
+    edge_order: typing.List[str]
+    conversation_config: ConversationalConfigApiModelWorkflowOverrideOutput
+    additional_prompt: str
+    additional_knowledge_base: typing.List[KnowledgeBaseLocator]
+    additional_tool_ids: typing.List[str]
+    message: WorkflowSayNodeModelOutputMessage
+    wait_for_speech_completion: bool
+    wait_for_user_response: bool
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
@@ -87,6 +117,7 @@ class AgentWorkflowResponseModelNodesValue_PhoneNumber(UncheckedBaseModel):
 
 class AgentWorkflowResponseModelNodesValue_StandaloneAgent(UncheckedBaseModel):
     type: typing.Literal["standalone_agent"] = "standalone_agent"
+    label: typing.Optional[str] = None
     position: PositionOutput
     edge_order: typing.List[str]
     agent_id: typing.Optional[str] = None
@@ -110,6 +141,7 @@ class AgentWorkflowResponseModelNodesValue_StandaloneAgent(UncheckedBaseModel):
 
 class AgentWorkflowResponseModelNodesValue_Start(UncheckedBaseModel):
     type: typing.Literal["start"] = "start"
+    label: typing.Optional[str] = None
     position: PositionOutput
     edge_order: typing.List[str]
 
@@ -123,8 +155,26 @@ class AgentWorkflowResponseModelNodesValue_Start(UncheckedBaseModel):
             extra = pydantic.Extra.allow
 
 
+class AgentWorkflowResponseModelNodesValue_StartProcedure(UncheckedBaseModel):
+    type: typing.Literal["start_procedure"] = "start_procedure"
+    label: typing.Optional[str] = None
+    position: PositionOutput
+    edge_order: typing.List[str]
+    procedure_id: str
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
 class AgentWorkflowResponseModelNodesValue_Tool(UncheckedBaseModel):
     type: typing.Literal["tool"] = "tool"
+    label: typing.Optional[str] = None
     position: PositionOutput
     edge_order: typing.List[str]
     tools: typing.List[WorkflowToolLocator]
@@ -139,34 +189,11 @@ class AgentWorkflowResponseModelNodesValue_Tool(UncheckedBaseModel):
             extra = pydantic.Extra.allow
 
 
-class AgentWorkflowResponseModelNodesValue_Say(UncheckedBaseModel):
-    type: typing.Literal["say"] = "say"
-    position: PositionOutput
-    edge_order: typing.List[str]
-    conversation_config: ConversationalConfigApiModelWorkflowOverrideOutput
-    additional_prompt: str
-    additional_knowledge_base: typing.List[KnowledgeBaseLocator]
-    additional_tool_ids: typing.List[str]
-    label: str
-    message: WorkflowSayNodeModelOutputMessage
-    wait_for_speech_completion: bool
-    wait_for_user_response: bool
-
-    if IS_PYDANTIC_V2:
-        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
-    else:
-
-        class Config:
-            frozen = True
-            smart_union = True
-            extra = pydantic.Extra.allow
-
-
 class AgentWorkflowResponseModelNodesValue_UpdateState(UncheckedBaseModel):
     type: typing.Literal["update_state"] = "update_state"
+    label: str
     position: PositionOutput
     edge_order: typing.List[str]
-    label: str
     updates: typing.List[WorkflowStateUpdateOutput]
 
     if IS_PYDANTIC_V2:
@@ -184,10 +211,11 @@ AgentWorkflowResponseModelNodesValue = typing_extensions.Annotated[
         AgentWorkflowResponseModelNodesValue_End,
         AgentWorkflowResponseModelNodesValue_OverrideAgent,
         AgentWorkflowResponseModelNodesValue_PhoneNumber,
+        AgentWorkflowResponseModelNodesValue_Say,
         AgentWorkflowResponseModelNodesValue_StandaloneAgent,
         AgentWorkflowResponseModelNodesValue_Start,
+        AgentWorkflowResponseModelNodesValue_StartProcedure,
         AgentWorkflowResponseModelNodesValue_Tool,
-        AgentWorkflowResponseModelNodesValue_Say,
         AgentWorkflowResponseModelNodesValue_UpdateState,
     ],
     UnionMetadata(discriminant="type"),

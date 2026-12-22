@@ -6,9 +6,13 @@ import typing
 from importlib import import_module
 
 if typing.TYPE_CHECKING:
-    from .types import VoiceDesignRequestModelModelId
+    from .types import VoiceDesignRequestModelModelId, VoiceRemixRequestModelModelId
     from . import preview
-_dynamic_imports: typing.Dict[str, str] = {"VoiceDesignRequestModelModelId": ".types", "preview": ".preview"}
+_dynamic_imports: typing.Dict[str, str] = {
+    "VoiceDesignRequestModelModelId": ".types",
+    "VoiceRemixRequestModelModelId": ".types",
+    "preview": ".preview",
+}
 
 
 def __getattr__(attr_name: str) -> typing.Any:
@@ -32,4 +36,4 @@ def __dir__():
     return sorted(lazy_attrs)
 
 
-__all__ = ["VoiceDesignRequestModelModelId", "preview"]
+__all__ = ["VoiceDesignRequestModelModelId", "VoiceRemixRequestModelModelId", "preview"]

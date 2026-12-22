@@ -14,7 +14,7 @@ class DubbingRegenerateResponse(UncheckedBaseModel):
 
     regenerated_segment_ids: typing.List[str] = pydantic.Field()
     """
-    The segments this re-dub re-synthesizes: those with edits to apply.
+    The segments this re-dub re-synthesizes: those with edits to apply and those named in `segment_ids`.
     """
 
     regenerated_seconds: float = pydantic.Field()

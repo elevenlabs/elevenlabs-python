@@ -12,7 +12,7 @@ from .external_sync_provider import ExternalSyncProvider
 
 
 class KbExternalSyncJob(UncheckedBaseModel):
-    type: ExternalSyncProvider = "google_drive"
+    type: ExternalSyncProvider
     folder_id: str
     integration_connection_id: str
     triggered_by: ExternalSyncJobTrigger

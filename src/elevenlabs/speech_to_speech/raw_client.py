@@ -15,8 +15,12 @@ from ..core.unchecked_base_model import construct_type
 from ..errors.unprocessable_entity_error import UnprocessableEntityError
 from .types.speech_to_speech_convert_request_output_format import SpeechToSpeechConvertRequestOutputFormat
 from .types.speech_to_speech_request_file_format import SpeechToSpeechRequestFileFormat
+from .types.speech_to_speech_request_target_accent import SpeechToSpeechRequestTargetAccent
+from .types.speech_to_speech_request_voice_changer_mode import SpeechToSpeechRequestVoiceChangerMode
 from .types.speech_to_speech_stream_request_file_format import SpeechToSpeechStreamRequestFileFormat
 from .types.speech_to_speech_stream_request_output_format import SpeechToSpeechStreamRequestOutputFormat
+from .types.speech_to_speech_stream_request_target_accent import SpeechToSpeechStreamRequestTargetAccent
+from .types.speech_to_speech_stream_request_voice_changer_mode import SpeechToSpeechStreamRequestVoiceChangerMode
 from pydantic import ValidationError
 
 # this is used as the default value for optional parameters
@@ -41,6 +45,12 @@ class RawSpeechToSpeechClient:
         seed: typing.Optional[int] = OMIT,
         remove_background_noise: typing.Optional[bool] = OMIT,
         file_format: typing.Optional[SpeechToSpeechRequestFileFormat] = OMIT,
+        voice_changer_mode: typing.Optional[SpeechToSpeechRequestVoiceChangerMode] = OMIT,
+        pitch_shift_semitones: typing.Optional[float] = OMIT,
+        accent_strength: typing.Optional[float] = OMIT,
+        melody_strength: typing.Optional[float] = OMIT,
+        cadence_strength: typing.Optional[float] = OMIT,
+        target_accent: typing.Optional[SpeechToSpeechRequestTargetAccent] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> typing.Iterator[HttpResponse[typing.Iterator[bytes]]]:
         """
@@ -85,6 +95,24 @@ class RawSpeechToSpeechClient:
         file_format : typing.Optional[SpeechToSpeechRequestFileFormat]
             The format of input audio. Options are 'pcm_s16le_16' or 'other' For `pcm_s16le_16`, the input audio must be 16-bit PCM at a 16kHz sample rate, single channel (mono), and little-endian byte order. Latency will be lower than with passing an encoded waveform.
 
+        voice_changer_mode : typing.Optional[SpeechToSpeechRequestVoiceChangerMode]
+            Only usable with Voice Changer v2 models. "speech" matches the source register to the voice; "singing" keeps the sung key (octave lock) and renders with the singing model.
+
+        pitch_shift_semitones : typing.Optional[float]
+            Only usable with Voice Changer v2 models. Transposes the converted performance by this many semitones, on top of voice_changer_mode.
+
+        accent_strength : typing.Optional[float]
+            Only usable with Voice Changer v2 models. How far the output takes on an accent, from 0 (the speaker's accent, unchanged) to 1 (full): the target voice's own, or target_accent when set.
+
+        melody_strength : typing.Optional[float]
+            Only usable with Voice Changer v2 models, in speech. Where the melody comes from, from 0 (the speaker's contour, in the voice's register) to 1 (a melody in the voice's own intonation). Unset uses the model's default, the speaker's contour.
+
+        cadence_strength : typing.Optional[float]
+            Only usable with Voice Changer v2 models. How far the timing takes on the voice's own, from 0 (the speaker's timing) to 1 (the voice's speaking rate and pause length). Changes the output's duration. Speech only; singing keeps the song's timing.
+
+        target_accent : typing.Optional[SpeechToSpeechRequestTargetAccent]
+            Only usable with Voice Changer v2 models. An accent to apply instead of the target voice's own, at accent_strength: one of american, british, australian, canadian, indian, nigerian, scottish, south_african.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration. You can pass in configuration such as `chunk_size`, and more to customize the request and response.
 
@@ -107,6 +135,12 @@ class RawSpeechToSpeechClient:
                 "seed": seed,
                 "remove_background_noise": remove_background_noise,
                 "file_format": file_format,
+                "voice_changer_mode": voice_changer_mode,
+                "pitch_shift_semitones": pitch_shift_semitones,
+                "accent_strength": accent_strength,
+                "melody_strength": melody_strength,
+                "cadence_strength": cadence_strength,
+                "target_accent": target_accent,
             },
             files={
                 "audio": audio,
@@ -165,6 +199,12 @@ class RawSpeechToSpeechClient:
         seed: typing.Optional[int] = OMIT,
         remove_background_noise: typing.Optional[bool] = OMIT,
         file_format: typing.Optional[SpeechToSpeechStreamRequestFileFormat] = OMIT,
+        voice_changer_mode: typing.Optional[SpeechToSpeechStreamRequestVoiceChangerMode] = OMIT,
+        pitch_shift_semitones: typing.Optional[float] = OMIT,
+        accent_strength: typing.Optional[float] = OMIT,
+        melody_strength: typing.Optional[float] = OMIT,
+        cadence_strength: typing.Optional[float] = OMIT,
+        target_accent: typing.Optional[SpeechToSpeechStreamRequestTargetAccent] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> typing.Iterator[HttpResponse[typing.Iterator[bytes]]]:
         """
@@ -209,6 +249,24 @@ class RawSpeechToSpeechClient:
         file_format : typing.Optional[SpeechToSpeechStreamRequestFileFormat]
             The format of input audio. Options are 'pcm_s16le_16' or 'other' For `pcm_s16le_16`, the input audio must be 16-bit PCM at a 16kHz sample rate, single channel (mono), and little-endian byte order. Latency will be lower than with passing an encoded waveform.
 
+        voice_changer_mode : typing.Optional[SpeechToSpeechStreamRequestVoiceChangerMode]
+            Only usable with Voice Changer v2 models. "speech" matches the source register to the voice; "singing" keeps the sung key (octave lock) and renders with the singing model.
+
+        pitch_shift_semitones : typing.Optional[float]
+            Only usable with Voice Changer v2 models. Transposes the converted performance by this many semitones, on top of voice_changer_mode.
+
+        accent_strength : typing.Optional[float]
+            Only usable with Voice Changer v2 models. How far the output takes on an accent, from 0 (the speaker's accent, unchanged) to 1 (full): the target voice's own, or target_accent when set.
+
+        melody_strength : typing.Optional[float]
+            Only usable with Voice Changer v2 models, in speech. Where the melody comes from, from 0 (the speaker's contour, in the voice's register) to 1 (a melody in the voice's own intonation). Unset uses the model's default, the speaker's contour.
+
+        cadence_strength : typing.Optional[float]
+            Only usable with Voice Changer v2 models. How far the timing takes on the voice's own, from 0 (the speaker's timing) to 1 (the voice's speaking rate and pause length). Changes the output's duration. Speech only; singing keeps the song's timing.
+
+        target_accent : typing.Optional[SpeechToSpeechStreamRequestTargetAccent]
+            Only usable with Voice Changer v2 models. An accent to apply instead of the target voice's own, at accent_strength: one of american, british, australian, canadian, indian, nigerian, scottish, south_african.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration. You can pass in configuration such as `chunk_size`, and more to customize the request and response.
 
@@ -231,6 +289,12 @@ class RawSpeechToSpeechClient:
                 "seed": seed,
                 "remove_background_noise": remove_background_noise,
                 "file_format": file_format,
+                "voice_changer_mode": voice_changer_mode,
+                "pitch_shift_semitones": pitch_shift_semitones,
+                "accent_strength": accent_strength,
+                "melody_strength": melody_strength,
+                "cadence_strength": cadence_strength,
+                "target_accent": target_accent,
             },
             files={
                 "audio": audio,
@@ -294,6 +358,12 @@ class AsyncRawSpeechToSpeechClient:
         seed: typing.Optional[int] = OMIT,
         remove_background_noise: typing.Optional[bool] = OMIT,
         file_format: typing.Optional[SpeechToSpeechRequestFileFormat] = OMIT,
+        voice_changer_mode: typing.Optional[SpeechToSpeechRequestVoiceChangerMode] = OMIT,
+        pitch_shift_semitones: typing.Optional[float] = OMIT,
+        accent_strength: typing.Optional[float] = OMIT,
+        melody_strength: typing.Optional[float] = OMIT,
+        cadence_strength: typing.Optional[float] = OMIT,
+        target_accent: typing.Optional[SpeechToSpeechRequestTargetAccent] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> typing.AsyncIterator[AsyncHttpResponse[typing.AsyncIterator[bytes]]]:
         """
@@ -338,6 +408,24 @@ class AsyncRawSpeechToSpeechClient:
         file_format : typing.Optional[SpeechToSpeechRequestFileFormat]
             The format of input audio. Options are 'pcm_s16le_16' or 'other' For `pcm_s16le_16`, the input audio must be 16-bit PCM at a 16kHz sample rate, single channel (mono), and little-endian byte order. Latency will be lower than with passing an encoded waveform.
 
+        voice_changer_mode : typing.Optional[SpeechToSpeechRequestVoiceChangerMode]
+            Only usable with Voice Changer v2 models. "speech" matches the source register to the voice; "singing" keeps the sung key (octave lock) and renders with the singing model.
+
+        pitch_shift_semitones : typing.Optional[float]
+            Only usable with Voice Changer v2 models. Transposes the converted performance by this many semitones, on top of voice_changer_mode.
+
+        accent_strength : typing.Optional[float]
+            Only usable with Voice Changer v2 models. How far the output takes on an accent, from 0 (the speaker's accent, unchanged) to 1 (full): the target voice's own, or target_accent when set.
+
+        melody_strength : typing.Optional[float]
+            Only usable with Voice Changer v2 models, in speech. Where the melody comes from, from 0 (the speaker's contour, in the voice's register) to 1 (a melody in the voice's own intonation). Unset uses the model's default, the speaker's contour.
+
+        cadence_strength : typing.Optional[float]
+            Only usable with Voice Changer v2 models. How far the timing takes on the voice's own, from 0 (the speaker's timing) to 1 (the voice's speaking rate and pause length). Changes the output's duration. Speech only; singing keeps the song's timing.
+
+        target_accent : typing.Optional[SpeechToSpeechRequestTargetAccent]
+            Only usable with Voice Changer v2 models. An accent to apply instead of the target voice's own, at accent_strength: one of american, british, australian, canadian, indian, nigerian, scottish, south_african.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration. You can pass in configuration such as `chunk_size`, and more to customize the request and response.
 
@@ -360,6 +448,12 @@ class AsyncRawSpeechToSpeechClient:
                 "seed": seed,
                 "remove_background_noise": remove_background_noise,
                 "file_format": file_format,
+                "voice_changer_mode": voice_changer_mode,
+                "pitch_shift_semitones": pitch_shift_semitones,
+                "accent_strength": accent_strength,
+                "melody_strength": melody_strength,
+                "cadence_strength": cadence_strength,
+                "target_accent": target_accent,
             },
             files={
                 "audio": audio,
@@ -419,6 +513,12 @@ class AsyncRawSpeechToSpeechClient:
         seed: typing.Optional[int] = OMIT,
         remove_background_noise: typing.Optional[bool] = OMIT,
         file_format: typing.Optional[SpeechToSpeechStreamRequestFileFormat] = OMIT,
+        voice_changer_mode: typing.Optional[SpeechToSpeechStreamRequestVoiceChangerMode] = OMIT,
+        pitch_shift_semitones: typing.Optional[float] = OMIT,
+        accent_strength: typing.Optional[float] = OMIT,
+        melody_strength: typing.Optional[float] = OMIT,
+        cadence_strength: typing.Optional[float] = OMIT,
+        target_accent: typing.Optional[SpeechToSpeechStreamRequestTargetAccent] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> typing.AsyncIterator[AsyncHttpResponse[typing.AsyncIterator[bytes]]]:
         """
@@ -463,6 +563,24 @@ class AsyncRawSpeechToSpeechClient:
         file_format : typing.Optional[SpeechToSpeechStreamRequestFileFormat]
             The format of input audio. Options are 'pcm_s16le_16' or 'other' For `pcm_s16le_16`, the input audio must be 16-bit PCM at a 16kHz sample rate, single channel (mono), and little-endian byte order. Latency will be lower than with passing an encoded waveform.
 
+        voice_changer_mode : typing.Optional[SpeechToSpeechStreamRequestVoiceChangerMode]
+            Only usable with Voice Changer v2 models. "speech" matches the source register to the voice; "singing" keeps the sung key (octave lock) and renders with the singing model.
+
+        pitch_shift_semitones : typing.Optional[float]
+            Only usable with Voice Changer v2 models. Transposes the converted performance by this many semitones, on top of voice_changer_mode.
+
+        accent_strength : typing.Optional[float]
+            Only usable with Voice Changer v2 models. How far the output takes on an accent, from 0 (the speaker's accent, unchanged) to 1 (full): the target voice's own, or target_accent when set.
+
+        melody_strength : typing.Optional[float]
+            Only usable with Voice Changer v2 models, in speech. Where the melody comes from, from 0 (the speaker's contour, in the voice's register) to 1 (a melody in the voice's own intonation). Unset uses the model's default, the speaker's contour.
+
+        cadence_strength : typing.Optional[float]
+            Only usable with Voice Changer v2 models. How far the timing takes on the voice's own, from 0 (the speaker's timing) to 1 (the voice's speaking rate and pause length). Changes the output's duration. Speech only; singing keeps the song's timing.
+
+        target_accent : typing.Optional[SpeechToSpeechStreamRequestTargetAccent]
+            Only usable with Voice Changer v2 models. An accent to apply instead of the target voice's own, at accent_strength: one of american, british, australian, canadian, indian, nigerian, scottish, south_african.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration. You can pass in configuration such as `chunk_size`, and more to customize the request and response.
 
@@ -485,6 +603,12 @@ class AsyncRawSpeechToSpeechClient:
                 "seed": seed,
                 "remove_background_noise": remove_background_noise,
                 "file_format": file_format,
+                "voice_changer_mode": voice_changer_mode,
+                "pitch_shift_semitones": pitch_shift_semitones,
+                "accent_strength": accent_strength,
+                "melody_strength": melody_strength,
+                "cadence_strength": cadence_strength,
+                "target_accent": target_accent,
             },
             files={
                 "audio": audio,

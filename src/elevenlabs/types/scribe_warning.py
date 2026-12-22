@@ -9,6 +9,11 @@ from ..core.unchecked_base_model import UncheckedBaseModel
 
 class ScribeWarning(UncheckedBaseModel):
     message_type: typing.Optional[typing.Literal["warning"]] = None
+    channel_index: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Zero-based audio channel index, present on multichannel sessions.
+    """
+
     warning: str
 
     if IS_PYDANTIC_V2:

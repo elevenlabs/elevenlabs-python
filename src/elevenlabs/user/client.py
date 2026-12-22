@@ -30,12 +30,17 @@ class UserClient:
         """
         return self._raw_client
 
-    def get(self, *, request_options: typing.Optional[RequestOptions] = None) -> User:
+    def get(
+        self, *, include_picture: typing.Optional[bool] = None, request_options: typing.Optional[RequestOptions] = None
+    ) -> User:
         """
         Gets information about the user
 
         Parameters
         ----------
+        include_picture : typing.Optional[bool]
+            Whether to include `picture`, the photo from the user's sign-in provider.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -51,9 +56,11 @@ class UserClient:
         client = ElevenLabs(
             api_key="YOUR_API_KEY",
         )
-        client.user.get()
+        client.user.get(
+            include_picture=True,
+        )
         """
-        _response = self._raw_client.get(request_options=request_options)
+        _response = self._raw_client.get(include_picture=include_picture, request_options=request_options)
         return _response.data
 
     @property
@@ -82,12 +89,17 @@ class AsyncUserClient:
         """
         return self._raw_client
 
-    async def get(self, *, request_options: typing.Optional[RequestOptions] = None) -> User:
+    async def get(
+        self, *, include_picture: typing.Optional[bool] = None, request_options: typing.Optional[RequestOptions] = None
+    ) -> User:
         """
         Gets information about the user
 
         Parameters
         ----------
+        include_picture : typing.Optional[bool]
+            Whether to include `picture`, the photo from the user's sign-in provider.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -108,12 +120,14 @@ class AsyncUserClient:
 
 
         async def main() -> None:
-            await client.user.get()
+            await client.user.get(
+                include_picture=True,
+            )
 
 
         asyncio.run(main())
         """
-        _response = await self._raw_client.get(request_options=request_options)
+        _response = await self._raw_client.get(include_picture=include_picture, request_options=request_options)
         return _response.data
 
     @property

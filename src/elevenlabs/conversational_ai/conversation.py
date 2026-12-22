@@ -9,7 +9,7 @@ from abc import ABC, abstractmethod
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from enum import Enum
-from typing import Any, Awaitable, Callable, Dict, List, Literal, Optional, Tuple, Union
+from typing import TYPE_CHECKING, Any, Awaitable, Callable, Dict, List, Literal, Optional, Tuple, Union
 
 import websockets
 from ..base_client import BaseElevenLabs
@@ -18,9 +18,13 @@ from ..version import __version__
 from websockets.exceptions import ConnectionClosed, ConnectionClosedOK
 from websockets.sync.client import Connection, connect
 
+if TYPE_CHECKING:
+    from ..agent_tools.decorators import ClientToolFunction
+
 logger = logging.getLogger(__name__)
 
 _CALLBACK_END_SESSION_DEPRECATED = "callback_end_session is deprecated, use callback_disconnect instead."
+_SINGLE_USE = "This conversation has already been started or ended; create a new conversation to start another session."
 
 
 @dataclass(frozen=True)
@@ -290,6 +294,7 @@ class ClientTools:
                 if self._thread:
                     self._thread.join()
             self.thread_pool.shutdown(wait=False)
+            self.thread_pool = ThreadPoolExecutor()
 
     def register(
         self,
@@ -310,6 +315,20 @@ class ClientTools:
             if tool_name in self.tools:
                 raise ValueError(f"Tool '{tool_name}' is already registered")
             self.tools[tool_name] = (handler, is_async)
+
+    def register_tools(self, *tools: "ClientToolFunction") -> None:
+        """Register functions decorated with `@client_tool` (from `elevenlabs.agent_tools`), each under its tool name.
+
+        Args:
+            tools: The decorated functions. Each gets the params the agent sends as keyword arguments.
+        """
+        for tool in tools:
+            self.register(tool.name, tool.handler, is_async=tool.is_async)
+
+    def is_registered(self, tool_name: str) -> bool:
+        """Return whether a handler is registered for the given tool name."""
+        with self.lock:
+            return tool_name in self.tools
 
     async def handle(self, tool_name: str, parameters: dict) -> Any:
         """Execute a registered tool with the given parameters.
@@ -670,6 +689,8 @@ class BaseConversation:
             tool_name = tool_call.get("tool_name")
             parameters = {"tool_call_id": tool_call["tool_call_id"], **tool_call.get("parameters", {})}
             message_handler.handle_client_tool_call(tool_name, parameters)
+            if message_handler.callback_unhandled_client_tool_call and not self.client_tools.is_registered(tool_name):
+                message_handler.handle_unhandled_client_tool_call(tool_call)
         else:
             pass  # Ignore all other message types.
 
@@ -740,6 +761,8 @@ class BaseConversation:
             tool_name = tool_call.get("tool_name")
             parameters = {"tool_call_id": tool_call["tool_call_id"], **tool_call.get("parameters", {})}
             message_handler.handle_client_tool_call(tool_name, parameters)
+            if message_handler.callback_unhandled_client_tool_call and not self.client_tools.is_registered(tool_name):
+                await message_handler.handle_unhandled_client_tool_call(tool_call)
         else:
             pass  # Ignore all other message types.
 
@@ -754,6 +777,7 @@ class Conversation(BaseConversation):
     callback_audio_alignment: Optional[Callable[[AudioEventAlignment], None]]
     callback_end_session: Optional[Callable]
     callback_disconnect: Optional[Callable[[DisconnectionDetails], None]]
+    callback_unhandled_client_tool_call: Optional[Callable[[dict], None]]
 
     _thread: Optional[threading.Thread]
     _should_stop: threading.Event
@@ -777,6 +801,7 @@ class Conversation(BaseConversation):
         callback_audio_alignment: Optional[Callable[[AudioEventAlignment], None]] = None,
         callback_end_session: Optional[Callable] = None,
         callback_disconnect: Optional[Callable[[DisconnectionDetails], None]] = None,
+        callback_unhandled_client_tool_call: Optional[Callable[[dict], None]] = None,
         on_prem_config: Optional[OnPremInitiationData] = None,
         environment: Optional[str] = None,
     ):
@@ -803,6 +828,9 @@ class Conversation(BaseConversation):
             callback_audio_alignment: Callback for audio alignment data with character-level timing.
             callback_end_session: Deprecated, use callback_disconnect instead. Zero-argument callback for when the session ends.
             callback_disconnect: Callback with disconnection details, called once after callback_end_session.
+            callback_unhandled_client_tool_call: Callback for client tool calls whose tool name has no
+                handler registered in client_tools. Receives the client_tool_call payload (tool_name,
+                tool_call_id, parameters, expects_response). The agent still receives an error result.
             environment: The environment to use. Defaults to "production" on the server.
         """
 
@@ -829,21 +857,38 @@ class Conversation(BaseConversation):
             warnings.warn(_CALLBACK_END_SESSION_DEPRECATED, DeprecationWarning, stacklevel=2)
         self.callback_end_session = callback_end_session
         self.callback_disconnect = callback_disconnect
+        self.callback_unhandled_client_tool_call = callback_unhandled_client_tool_call
 
         self._thread = None
         self._ws: Optional[Connection] = None
         self._should_stop = threading.Event()
         self._end_session_lock = threading.Lock()
         self._audio_started = False
+        self._started = False
 
     def start_session(self):
         """Starts the conversation session.
 
         Will run in background thread until `end_session` is called.
+
+        Raises:
+            RuntimeError: If this conversation has already been started or ended.
         """
-        ws_url = self._get_signed_url() if self.requires_auth else self._get_wss_url()
-        self._thread = threading.Thread(target=self._run, args=(ws_url,))
-        self._thread.start()
+        with self._end_session_lock:
+            if self._started or self._should_stop.is_set():
+                raise RuntimeError(_SINGLE_USE)
+            self._started = True
+        try:
+            ws_url = self._get_signed_url() if self.requires_auth else self._get_wss_url()
+        except BaseException:
+            with self._end_session_lock:
+                self._started = False
+            raise
+        with self._end_session_lock:
+            if self._should_stop.is_set():
+                return
+            self._thread = threading.Thread(target=self._run, args=(ws_url,))
+            self._thread.start()
 
     def end_session(self):
         """Ends the conversation session and cleans up resources."""
@@ -878,9 +923,10 @@ class Conversation(BaseConversation):
 
         Returns the conversation ID, if available.
         """
-        if not self._thread:
+        if not self._started:
             raise RuntimeError("Session not started.")
-        self._thread.join()
+        if self._thread:
+            self._thread.join()
         return self._conversation_id
 
     def send_user_message(self, text: str):
@@ -1040,6 +1086,7 @@ class Conversation(BaseConversation):
                 self.callback_user_transcript = conversation.callback_user_transcript
                 self.callback_latency_measurement = conversation.callback_latency_measurement
                 self.callback_audio_alignment = conversation.callback_audio_alignment
+                self.callback_unhandled_client_tool_call = conversation.callback_unhandled_client_tool_call
 
             def handle_audio_output(self, audio):
                 if self.conversation.audio_interface is not None:
@@ -1084,6 +1131,9 @@ class Conversation(BaseConversation):
 
                 self.conversation.client_tools.execute_tool(tool_name, parameters, send_response)
 
+            def handle_unhandled_client_tool_call(self, tool_call):
+                self.conversation.callback_unhandled_client_tool_call(tool_call)
+
         handler = SyncMessageHandler(self, ws)
         self._handle_message_core(message, handler)
 
@@ -1098,6 +1148,7 @@ class AsyncConversation(BaseConversation):
     callback_audio_alignment: Optional[Callable[[AudioEventAlignment], Awaitable[None]]]
     callback_end_session: Optional[Callable[[], Awaitable[None]]]
     callback_disconnect: Optional[Callable[[DisconnectionDetails], Awaitable[None]]]
+    callback_unhandled_client_tool_call: Optional[Callable[[dict], Awaitable[None]]]
 
     _task: Optional[asyncio.Task]
     _should_stop: asyncio.Event
@@ -1121,6 +1172,7 @@ class AsyncConversation(BaseConversation):
         callback_audio_alignment: Optional[Callable[[AudioEventAlignment], Awaitable[None]]] = None,
         callback_end_session: Optional[Callable[[], Awaitable[None]]] = None,
         callback_disconnect: Optional[Callable[[DisconnectionDetails], Awaitable[None]]] = None,
+        callback_unhandled_client_tool_call: Optional[Callable[[dict], Awaitable[None]]] = None,
         on_prem_config: Optional[OnPremInitiationData] = None,
         environment: Optional[str] = None,
     ):
@@ -1147,6 +1199,9 @@ class AsyncConversation(BaseConversation):
             callback_audio_alignment: Async callback for audio alignment data with character-level timing.
             callback_end_session: Deprecated, use callback_disconnect instead. Async callback for when session ends.
             callback_disconnect: Async callback with disconnection details, called once after callback_end_session.
+            callback_unhandled_client_tool_call: Async callback for client tool calls whose tool name has no
+                handler registered in client_tools. Receives the client_tool_call payload (tool_name,
+                tool_call_id, parameters, expects_response). The agent still receives an error result.
             environment: The environment to use. Defaults to "production" on the server.
         """
 
@@ -1173,21 +1228,35 @@ class AsyncConversation(BaseConversation):
             warnings.warn(_CALLBACK_END_SESSION_DEPRECATED, DeprecationWarning, stacklevel=2)
         self.callback_end_session = callback_end_session
         self.callback_disconnect = callback_disconnect
+        self.callback_unhandled_client_tool_call = callback_unhandled_client_tool_call
 
         self._task = None
         self._ws = None
         self._should_stop = asyncio.Event()
         self._audio_started = False
+        self._started = False
 
     async def start_session(self):
         """Starts the conversation session.
 
         Will run in background task until `end_session` is called.
+
+        Raises:
+            RuntimeError: If this conversation has already been started or ended.
         """
-        if self.requires_auth:
-            ws_url = await asyncio.get_running_loop().run_in_executor(None, self._get_signed_url)
-        else:
-            ws_url = self._get_wss_url()
+        if self._started or self._should_stop.is_set():
+            raise RuntimeError(_SINGLE_USE)
+        self._started = True
+        try:
+            if self.requires_auth:
+                ws_url = await asyncio.get_running_loop().run_in_executor(None, self._get_signed_url)
+            else:
+                ws_url = self._get_wss_url()
+        except BaseException:
+            self._started = False
+            raise
+        if self._should_stop.is_set():
+            return
         self._task = asyncio.create_task(self._run(ws_url))
 
     async def end_session(self):
@@ -1222,9 +1291,10 @@ class AsyncConversation(BaseConversation):
 
         Returns the conversation ID, if available.
         """
-        if not self._task:
+        if not self._started:
             raise RuntimeError("Session not started.")
-        await self._task
+        if self._task:
+            await self._task
         return self._conversation_id
 
     async def send_user_message(self, text: str):
@@ -1386,6 +1456,7 @@ class AsyncConversation(BaseConversation):
                 self.callback_user_transcript = conversation.callback_user_transcript
                 self.callback_latency_measurement = conversation.callback_latency_measurement
                 self.callback_audio_alignment = conversation.callback_audio_alignment
+                self.callback_unhandled_client_tool_call = conversation.callback_unhandled_client_tool_call
 
             async def handle_audio_output(self, audio):
                 if self.conversation.audio_interface is not None:
@@ -1429,6 +1500,9 @@ class AsyncConversation(BaseConversation):
                         asyncio.create_task(self.ws.send(json.dumps(response)))
 
                 self.conversation.client_tools.execute_tool(tool_name, parameters, send_response)
+
+            async def handle_unhandled_client_tool_call(self, tool_call):
+                await self.conversation.callback_unhandled_client_tool_call(tool_call)
 
         handler = AsyncMessageHandler(self, ws)
 

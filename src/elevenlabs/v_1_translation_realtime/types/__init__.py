@@ -10,12 +10,14 @@ if typing.TYPE_CHECKING:
     from .send_translate_stream_message import SendTranslateStreamMessage
     from .text_to_dialogue_apply_text_normalization import TextToDialogueApplyTextNormalization
     from .text_to_dialogue_eagerness import TextToDialogueEagerness
+    from .text_to_dialogue_stt_model_id import TextToDialogueSttModelId
     from .text_to_dialogue_tts_model_id import TextToDialogueTtsModelId
 _dynamic_imports: typing.Dict[str, str] = {
     "ReceiveTranslateStreamMessage": ".receive_translate_stream_message",
     "SendTranslateStreamMessage": ".send_translate_stream_message",
     "TextToDialogueApplyTextNormalization": ".text_to_dialogue_apply_text_normalization",
     "TextToDialogueEagerness": ".text_to_dialogue_eagerness",
+    "TextToDialogueSttModelId": ".text_to_dialogue_stt_model_id",
     "TextToDialogueTtsModelId": ".text_to_dialogue_tts_model_id",
 }
 
@@ -46,5 +48,6 @@ __all__ = [
     "SendTranslateStreamMessage",
     "TextToDialogueApplyTextNormalization",
     "TextToDialogueEagerness",
+    "TextToDialogueSttModelId",
     "TextToDialogueTtsModelId",
 ]

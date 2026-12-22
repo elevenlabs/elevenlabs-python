@@ -17,6 +17,7 @@ from ....types.api_integration_o_auth_2_custom_app_response_scope_separator impo
 from ....types.auth_connection_dependencies import AuthConnectionDependencies
 from ....types.auth_connection_status import AuthConnectionStatus
 from ....types.o_auth_2_jwt_response_algorithm import OAuth2JwtResponseAlgorithm
+from ....types.o_auth_2_jwt_response_jwt_usage import OAuth2JwtResponseJwtUsage
 from ....types.o_auth_2_jwt_response_token_response_field import OAuth2JwtResponseTokenResponseField
 from ....types.private_key_jwt_response_algorithm import PrivateKeyJwtResponseAlgorithm
 
@@ -63,6 +64,34 @@ class AuthConnectionsUpdateResponse_RefreshTokenAuth(UncheckedBaseModel):
     token_url: str
     scopes: typing.Optional[typing.List[str]] = None
     extra_params: typing.Optional[typing.Dict[str, str]] = None
+    id: str
+    used_by: typing.Optional[AuthConnectionDependencies] = None
+    status: typing.Optional[AuthConnectionStatus] = None
+    status_detail: typing.Optional[str] = None
+    status_updated_at: typing.Optional[str] = None
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
+class AuthConnectionsUpdateResponse_Oauth2PasswordGrant(UncheckedBaseModel):
+    """
+    The type of auth connection config
+    """
+
+    auth_type: typing.Literal["oauth2_password_grant"] = "oauth2_password_grant"
+    name: str
+    provider: str
+    token_url: str
+    username: str
+    credential_id: str
+    scopes: typing.Optional[typing.List[str]] = None
     id: str
     used_by: typing.Optional[AuthConnectionDependencies] = None
     status: typing.Optional[AuthConnectionStatus] = None
@@ -143,9 +172,11 @@ class AuthConnectionsUpdateResponse_Oauth2Jwt(UncheckedBaseModel):
     subject: str
     expiration_seconds: typing.Optional[int] = None
     extra_params: typing.Optional[typing.Dict[str, str]] = None
+    extra_headers: typing.Optional[typing.Dict[str, str]] = None
     token_url: str
     scopes: typing.Optional[typing.List[str]] = None
     token_response_field: typing.Optional[OAuth2JwtResponseTokenResponseField] = None
+    jwt_usage: typing.Optional[OAuth2JwtResponseJwtUsage] = None
     id: str
     used_by: typing.Optional[AuthConnectionDependencies] = None
     status: typing.Optional[AuthConnectionStatus] = None
@@ -177,6 +208,7 @@ class AuthConnectionsUpdateResponse_PrivateKeyJwt(UncheckedBaseModel):
     subject: str
     expiration_seconds: typing.Optional[int] = None
     extra_params: typing.Optional[typing.Dict[str, str]] = None
+    extra_headers: typing.Optional[typing.Dict[str, str]] = None
     id: str
     used_by: typing.Optional[AuthConnectionDependencies] = None
     status: typing.Optional[AuthConnectionStatus] = None
@@ -380,6 +412,7 @@ AuthConnectionsUpdateResponse = typing_extensions.Annotated[
     typing.Union[
         AuthConnectionsUpdateResponse_Oauth2ClientCredentials,
         AuthConnectionsUpdateResponse_RefreshTokenAuth,
+        AuthConnectionsUpdateResponse_Oauth2PasswordGrant,
         AuthConnectionsUpdateResponse_BasicAuth,
         AuthConnectionsUpdateResponse_BearerAuth,
         AuthConnectionsUpdateResponse_Oauth2Jwt,

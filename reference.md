@@ -44,6 +44,9 @@ client.history.list(
     sort_direction="asc",
     search="search",
     source="TTS",
+    sources=[
+        "TTS"
+    ],
 )
 
 ```
@@ -125,6 +128,14 @@ client.history.list(
 <dd>
 
 **source:** `typing.Optional[HistoryListRequestSource]` — Source of the generated history item
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sources:** `typing.Optional[typing.Union[HistoryListRequestSourcesItem, typing.Sequence[HistoryListRequestSourcesItem]]]` — Sources of the generated history items, matching any of them. Cannot be combined with source.
     
 </dd>
 </dl>
@@ -1181,7 +1192,7 @@ Defaults to None.
 <dl>
 <dd>
 
-**previous_request_ids:** `typing.Optional[typing.List[str]]` — A list of request_id of the samples that were generated before this generation. Can be used to improve the speech's continuity when splitting up a large task into multiple requests. The results will be best when the same model is used across the generations. In case both previous_text and previous_request_ids is send, previous_text will be ignored. A maximum of 3 request_ids can be send.
+**previous_request_ids:** `typing.Optional[typing.List[str]]` — A list of request_id of the samples that were generated before this generation. Can be used to improve the speech's continuity when splitting up a large task into multiple requests. The results will be best when the same model is used across the generations. In case both previous_text and previous_request_ids is send, previous_text will be ignored. A maximum of 3 request_ids can be sent.
     
 </dd>
 </dl>
@@ -1189,7 +1200,7 @@ Defaults to None.
 <dl>
 <dd>
 
-**next_request_ids:** `typing.Optional[typing.List[str]]` — A list of request_id of the samples that come after this generation. next_request_ids is especially useful for maintaining the speech's continuity when regenerating a sample that has had some audio quality issues. For example, if you have generated 3 speech clips, and you want to improve clip 2, passing the request id of clip 3 as a next_request_id (and that of clip 1 as a previous_request_id) will help maintain natural flow in the combined speech. The results will be best when the same model is used across the generations. In case both next_text and next_request_ids is send, next_text will be ignored. A maximum of 3 request_ids can be send.
+**next_request_ids:** `typing.Optional[typing.List[str]]` — A list of request_id of the samples that come after this generation. next_request_ids is especially useful for maintaining the speech's continuity when regenerating a sample that has had some audio quality issues. For example, if you have generated 3 speech clips, and you want to improve clip 2, passing the request id of clip 3 as a next_request_id (and that of clip 1 as a previous_request_id) will help maintain natural flow in the combined speech. The results will be best when the same model is used across the generations. In case both next_text and next_request_ids is send, next_text will be ignored. A maximum of 3 request_ids can be sent.
     
 </dd>
 </dl>
@@ -1402,7 +1413,7 @@ Defaults to None.
 <dl>
 <dd>
 
-**previous_request_ids:** `typing.Optional[typing.List[str]]` — A list of request_id of the samples that were generated before this generation. Can be used to improve the speech's continuity when splitting up a large task into multiple requests. The results will be best when the same model is used across the generations. In case both previous_text and previous_request_ids is send, previous_text will be ignored. A maximum of 3 request_ids can be send.
+**previous_request_ids:** `typing.Optional[typing.List[str]]` — A list of request_id of the samples that were generated before this generation. Can be used to improve the speech's continuity when splitting up a large task into multiple requests. The results will be best when the same model is used across the generations. In case both previous_text and previous_request_ids is send, previous_text will be ignored. A maximum of 3 request_ids can be sent.
     
 </dd>
 </dl>
@@ -1410,7 +1421,7 @@ Defaults to None.
 <dl>
 <dd>
 
-**next_request_ids:** `typing.Optional[typing.List[str]]` — A list of request_id of the samples that come after this generation. next_request_ids is especially useful for maintaining the speech's continuity when regenerating a sample that has had some audio quality issues. For example, if you have generated 3 speech clips, and you want to improve clip 2, passing the request id of clip 3 as a next_request_id (and that of clip 1 as a previous_request_id) will help maintain natural flow in the combined speech. The results will be best when the same model is used across the generations. In case both next_text and next_request_ids is send, next_text will be ignored. A maximum of 3 request_ids can be send.
+**next_request_ids:** `typing.Optional[typing.List[str]]` — A list of request_id of the samples that come after this generation. next_request_ids is especially useful for maintaining the speech's continuity when regenerating a sample that has had some audio quality issues. For example, if you have generated 3 speech clips, and you want to improve clip 2, passing the request id of clip 3 as a next_request_id (and that of clip 1 as a previous_request_id) will help maintain natural flow in the combined speech. The results will be best when the same model is used across the generations. In case both next_text and next_request_ids is send, next_text will be ignored. A maximum of 3 request_ids can be sent.
     
 </dd>
 </dl>
@@ -1622,7 +1633,7 @@ Defaults to None.
 <dl>
 <dd>
 
-**previous_request_ids:** `typing.Optional[typing.List[str]]` — A list of request_id of the samples that were generated before this generation. Can be used to improve the speech's continuity when splitting up a large task into multiple requests. The results will be best when the same model is used across the generations. In case both previous_text and previous_request_ids is send, previous_text will be ignored. A maximum of 3 request_ids can be send.
+**previous_request_ids:** `typing.Optional[typing.List[str]]` — A list of request_id of the samples that were generated before this generation. Can be used to improve the speech's continuity when splitting up a large task into multiple requests. The results will be best when the same model is used across the generations. In case both previous_text and previous_request_ids is send, previous_text will be ignored. A maximum of 3 request_ids can be sent.
     
 </dd>
 </dl>
@@ -1630,7 +1641,7 @@ Defaults to None.
 <dl>
 <dd>
 
-**next_request_ids:** `typing.Optional[typing.List[str]]` — A list of request_id of the samples that come after this generation. next_request_ids is especially useful for maintaining the speech's continuity when regenerating a sample that has had some audio quality issues. For example, if you have generated 3 speech clips, and you want to improve clip 2, passing the request id of clip 3 as a next_request_id (and that of clip 1 as a previous_request_id) will help maintain natural flow in the combined speech. The results will be best when the same model is used across the generations. In case both next_text and next_request_ids is send, next_text will be ignored. A maximum of 3 request_ids can be send.
+**next_request_ids:** `typing.Optional[typing.List[str]]` — A list of request_id of the samples that come after this generation. next_request_ids is especially useful for maintaining the speech's continuity when regenerating a sample that has had some audio quality issues. For example, if you have generated 3 speech clips, and you want to improve clip 2, passing the request id of clip 3 as a next_request_id (and that of clip 1 as a previous_request_id) will help maintain natural flow in the combined speech. The results will be best when the same model is used across the generations. In case both next_text and next_request_ids is send, next_text will be ignored. A maximum of 3 request_ids can be sent.
     
 </dd>
 </dl>
@@ -1842,7 +1853,7 @@ Defaults to None.
 <dl>
 <dd>
 
-**previous_request_ids:** `typing.Optional[typing.List[str]]` — A list of request_id of the samples that were generated before this generation. Can be used to improve the speech's continuity when splitting up a large task into multiple requests. The results will be best when the same model is used across the generations. In case both previous_text and previous_request_ids is send, previous_text will be ignored. A maximum of 3 request_ids can be send.
+**previous_request_ids:** `typing.Optional[typing.List[str]]` — A list of request_id of the samples that were generated before this generation. Can be used to improve the speech's continuity when splitting up a large task into multiple requests. The results will be best when the same model is used across the generations. In case both previous_text and previous_request_ids is send, previous_text will be ignored. A maximum of 3 request_ids can be sent.
     
 </dd>
 </dl>
@@ -1850,7 +1861,7 @@ Defaults to None.
 <dl>
 <dd>
 
-**next_request_ids:** `typing.Optional[typing.List[str]]` — A list of request_id of the samples that come after this generation. next_request_ids is especially useful for maintaining the speech's continuity when regenerating a sample that has had some audio quality issues. For example, if you have generated 3 speech clips, and you want to improve clip 2, passing the request id of clip 3 as a next_request_id (and that of clip 1 as a previous_request_id) will help maintain natural flow in the combined speech. The results will be best when the same model is used across the generations. In case both next_text and next_request_ids is send, next_text will be ignored. A maximum of 3 request_ids can be send.
+**next_request_ids:** `typing.Optional[typing.List[str]]` — A list of request_id of the samples that come after this generation. next_request_ids is especially useful for maintaining the speech's continuity when regenerating a sample that has had some audio quality issues. For example, if you have generated 3 speech clips, and you want to improve clip 2, passing the request id of clip 3 as a next_request_id (and that of clip 1 as a previous_request_id) will help maintain natural flow in the combined speech. The results will be best when the same model is used across the generations. In case both next_text and next_request_ids is send, next_text will be ignored. A maximum of 3 request_ids can be sent.
     
 </dd>
 </dl>
@@ -2824,6 +2835,54 @@ Defaults to None.
 <dl>
 <dd>
 
+**voice_changer_mode:** `typing.Optional[SpeechToSpeechRequestVoiceChangerMode]` — Only usable with Voice Changer v2 models. "speech" matches the source register to the voice; "singing" keeps the sung key (octave lock) and renders with the singing model.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**pitch_shift_semitones:** `typing.Optional[float]` — Only usable with Voice Changer v2 models. Transposes the converted performance by this many semitones, on top of voice_changer_mode.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**accent_strength:** `typing.Optional[float]` — Only usable with Voice Changer v2 models. How far the output takes on an accent, from 0 (the speaker's accent, unchanged) to 1 (full): the target voice's own, or target_accent when set.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**melody_strength:** `typing.Optional[float]` — Only usable with Voice Changer v2 models, in speech. Where the melody comes from, from 0 (the speaker's contour, in the voice's register) to 1 (a melody in the voice's own intonation). Unset uses the model's default, the speaker's contour.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cadence_strength:** `typing.Optional[float]` — Only usable with Voice Changer v2 models. How far the timing takes on the voice's own, from 0 (the speaker's timing) to 1 (the voice's speaking rate and pause length). Changes the output's duration. Speech only; singing keeps the song's timing.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**target_accent:** `typing.Optional[SpeechToSpeechRequestTargetAccent]` — Only usable with Voice Changer v2 models. An accent to apply instead of the target voice's own, at accent_strength: one of american, british, australian, canadian, indian, nigerian, scottish, south_african.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
     
 </dd>
@@ -2980,6 +3039,54 @@ Defaults to None.
 <dl>
 <dd>
 
+**voice_changer_mode:** `typing.Optional[SpeechToSpeechStreamRequestVoiceChangerMode]` — Only usable with Voice Changer v2 models. "speech" matches the source register to the voice; "singing" keeps the sung key (octave lock) and renders with the singing model.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**pitch_shift_semitones:** `typing.Optional[float]` — Only usable with Voice Changer v2 models. Transposes the converted performance by this many semitones, on top of voice_changer_mode.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**accent_strength:** `typing.Optional[float]` — Only usable with Voice Changer v2 models. How far the output takes on an accent, from 0 (the speaker's accent, unchanged) to 1 (full): the target voice's own, or target_accent when set.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**melody_strength:** `typing.Optional[float]` — Only usable with Voice Changer v2 models, in speech. Where the melody comes from, from 0 (the speaker's contour, in the voice's register) to 1 (a melody in the voice's own intonation). Unset uses the model's default, the speaker's contour.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cadence_strength:** `typing.Optional[float]` — Only usable with Voice Changer v2 models. How far the timing takes on the voice's own, from 0 (the speaker's timing) to 1 (the voice's speaking rate and pause length). Changes the output's duration. Speech only; singing keeps the song's timing.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**target_accent:** `typing.Optional[SpeechToSpeechStreamRequestTargetAccent]` — Only usable with Voice Changer v2 models. An accent to apply instead of the target voice's own, at accent_strength: one of american, british, australian, canadian, indian, nigerian, scottish, south_african.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
     
 </dd>
@@ -3078,7 +3185,7 @@ client.text_to_voice.create_previews(
 <dl>
 <dd>
 
-**loudness:** `typing.Optional[float]` — Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS.
+**loudness:** `typing.Optional[float]` — Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS. Not supported with eleven_ttv_v4; describe the loudness in the voice description instead, such as 'a soft, whispery voice'.
     
 </dd>
 </dl>
@@ -3102,7 +3209,7 @@ client.text_to_voice.create_previews(
 <dl>
 <dd>
 
-**guidance_scale:** `typing.Optional[float]` — Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale.
+**guidance_scale:** `typing.Optional[float]` — Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale. With eleven_ttv_v4, values are limited to 2.5 to 7.5, and remixes don't use it.
     
 </dd>
 </dl>
@@ -3305,7 +3412,7 @@ client.text_to_voice.design(
 <dl>
 <dd>
 
-**model_id:** `typing.Optional[VoiceDesignRequestModelModelId]` — Model to use for the voice generation. Possible values: eleven_multilingual_ttv_v2, eleven_ttv_v3.
+**model_id:** `typing.Optional[VoiceDesignRequestModelModelId]` — Model to use for the voice generation. Possible values: eleven_multilingual_ttv_v2, eleven_ttv_v3, eleven_ttv_v4.
     
 </dd>
 </dl>
@@ -3329,7 +3436,7 @@ client.text_to_voice.design(
 <dl>
 <dd>
 
-**loudness:** `typing.Optional[float]` — Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS.
+**loudness:** `typing.Optional[float]` — Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS. Not supported with eleven_ttv_v4; describe the loudness in the voice description instead, such as 'a soft, whispery voice'.
     
 </dd>
 </dl>
@@ -3345,7 +3452,7 @@ client.text_to_voice.design(
 <dl>
 <dd>
 
-**guidance_scale:** `typing.Optional[float]` — Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale.
+**guidance_scale:** `typing.Optional[float]` — Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale. With eleven_ttv_v4, values are limited to 2.5 to 7.5, and remixes don't use it.
     
 </dd>
 </dl>
@@ -3393,7 +3500,7 @@ client.text_to_voice.design(
 <dl>
 <dd>
 
-**reference_audio_base_64:** `typing.Optional[str]` — Reference audio to use for the voice generation. The audio should be base64 encoded. Only supported when using the  eleven_ttv_v3 model.
+**reference_audio_base_64:** `typing.Optional[str]` — Reference audio to use for the voice generation. The audio should be base64 encoded. Not supported with eleven_multilingual_ttv_v2.
     
 </dd>
 </dl>
@@ -3401,7 +3508,7 @@ client.text_to_voice.design(
 <dl>
 <dd>
 
-**prompt_strength:** `typing.Optional[float]` — Controls the balance of prompt versus reference audio when generating voice samples. 0 means almost no prompt influence, 1 means almost no reference audio influence. Only supported when using the eleven_ttv_v3 model.
+**prompt_strength:** `typing.Optional[float]` — How strongly the prompt edits the voice, from 0 (subtle) to 1 (full edit). Higher values follow the prompt more closely but can sound less like the original voice. Defaults to 0.6 with eleven_ttv_v4.
     
 </dd>
 </dl>
@@ -3483,7 +3590,7 @@ client.text_to_voice.remix(
 <dl>
 <dd>
 
-**voice_description:** `str` — Description of the changes to make to the voice.
+**voice_description:** `str` — The change to make to the voice, such as 'Make this sound older.'
     
 </dd>
 </dl>
@@ -3515,7 +3622,7 @@ client.text_to_voice.remix(
 <dl>
 <dd>
 
-**loudness:** `typing.Optional[float]` — Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS.
+**loudness:** `typing.Optional[float]` — Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS. Not supported with eleven_ttv_v4; describe the loudness in the voice description instead, such as 'a soft, whispery voice'.
     
 </dd>
 </dl>
@@ -3531,7 +3638,7 @@ client.text_to_voice.remix(
 <dl>
 <dd>
 
-**guidance_scale:** `typing.Optional[float]` — Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale.
+**guidance_scale:** `typing.Optional[float]` — Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale. With eleven_ttv_v4, values are limited to 2.5 to 7.5, and remixes don't use it.
     
 </dd>
 </dl>
@@ -3563,7 +3670,15 @@ client.text_to_voice.remix(
 <dl>
 <dd>
 
-**prompt_strength:** `typing.Optional[float]` — Controls the balance of prompt versus reference audio when generating voice samples. 0 means almost no prompt influence, 1 means almost no reference audio influence. Only supported when using the eleven_ttv_v3 model.
+**prompt_strength:** `typing.Optional[float]` — How strongly the prompt edits the voice, from 0 (subtle) to 1 (full edit). Higher values follow the prompt more closely but can sound less like the original voice. Defaults to 0.6 with eleven_ttv_v4.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**model_id:** `typing.Optional[VoiceRemixRequestModelModelId]` — Model to use for the remix. Possible values: eleven_ttv_v3, eleven_ttv_v4.
     
 </dd>
 </dl>
@@ -3584,7 +3699,7 @@ client.text_to_voice.remix(
 </details>
 
 ## User
-<details><summary><code>client.user.<a href="src/elevenlabs/user/client.py">get</a>() -> User</code></summary>
+<details><summary><code>client.user.<a href="src/elevenlabs/user/client.py">get</a>(...) -> User</code></summary>
 <dl>
 <dd>
 
@@ -3618,7 +3733,9 @@ client = ElevenLabs(
     environment=ElevenLabsEnvironment.PRODUCTION,
 )
 
-client.user.get()
+client.user.get(
+    include_picture=True,
+)
 
 ```
 </dd>
@@ -3630,6 +3747,14 @@ client.user.get()
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**include_picture:** `typing.Optional[bool]` — Whether to include `picture`, the photo from the user's sign-in provider.
+    
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -4465,6 +4590,16 @@ client = ElevenLabs(
 )
 
 client.voices.find_similar_voices(
+    category="professional",
+    gender="gender",
+    age="age",
+    use_cases=[
+        "use_cases"
+    ],
+    min_notice_period_days=1,
+    include_custom_rates=True,
+    include_live_moderated=True,
+    owner_id="owner_id",
     audio_file="example_audio_file",
 )
 
@@ -4478,6 +4613,70 @@ client.voices.find_similar_voices(
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**category:** `typing.Optional[VoicesFindSimilarVoicesRequestCategory]` — Voice category used for filtering
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**gender:** `typing.Optional[str]` — Gender used for filtering
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**age:** `typing.Optional[str]` — Age used for filtering
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**use_cases:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — Use-case used for filtering
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**min_notice_period_days:** `typing.Optional[int]` — Filter voices with a minimum notice period of the given number of days.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**include_custom_rates:** `typing.Optional[bool]` — Include/exclude voices with custom rates
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**include_live_moderated:** `typing.Optional[bool]` — Include/exclude voices that are live moderated
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**owner_id:** `typing.Optional[str]` — Filter voices by public owner ID
+    
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -4983,6 +5182,710 @@ long - produces podcasts longer than 7 minutes.
     (e.g., spelling out numbers). With 'on', text normalization will always be applied, while
     with 'off', it will be skipped. 'apply_english' is the same as 'on' but will assume that text is in English.
     
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## AudioNative
+<details><summary><code>client.audio_native.<a href="src/elevenlabs/audio_native/client.py">create</a>(...) -> AudioNativeCreateProjectResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates Audio Native enabled project, optionally starts conversion and returns project ID and embeddable HTML snippet.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.audio_native.create(
+    file="example_file",
+    name="name",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**name:** `str` — Project name.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**image:** `typing.Optional[str]` — (Deprecated) Image URL used in the player. If not provided, default image set in the Player settings is used.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**author:** `typing.Optional[str]` — Author used in the player and inserted at the start of the uploaded article. If not provided, the default author set in the Player settings is used.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**title:** `typing.Optional[str]` — Title used in the player and inserted at the top of the uploaded article. If not provided, the default title set in the Player settings is used.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**small:** `typing.Optional[bool]` — (Deprecated) Whether to use small player or not. If not provided, default value set in the Player settings is used.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**text_color:** `typing.Optional[str]` — Text color used in the player. If not provided, default text color set in the Player settings is used.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**background_color:** `typing.Optional[str]` — Background color used in the player. If not provided, default background color set in the Player settings is used.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sessionization:** `typing.Optional[int]` — (Deprecated) Specifies for how many minutes to persist the session across page reloads. If not provided, default sessionization set in the Player settings is used.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**voice_id:** `typing.Optional[str]` — Voice ID used to voice the content. If not provided, default voice ID set in the Player settings is used.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**model_id:** `typing.Optional[str]` — TTS Model ID used in the player. If not provided, default model ID set in the Player settings is used.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**file:** `typing.Optional[core.File]` — Either txt or HTML input file containing the article content. HTML should be formatted as follows '&lt;html&gt;&lt;body&gt;&lt;div&gt;&lt;p&gt;Your content&lt;/p&gt;&lt;h3&gt;More of your content&lt;/h3&gt;&lt;p&gt;Some more of your content&lt;/p&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;'
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**auto_convert:** `typing.Optional[bool]` — Whether to auto convert the project to audio or not.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**apply_text_normalization:** `typing.Optional[AudioNativeCreateRequestApplyTextNormalization]` 
+
+
+    This parameter controls text normalization with four modes: 'auto', 'on', 'apply_english' and 'off'.
+    When set to 'auto', the system will automatically decide whether to apply text normalization
+    (e.g., spelling out numbers). With 'on', text normalization will always be applied, while
+    with 'off', it will be skipped. 'apply_english' is the same as 'on' but will assume that text is in English.
+    
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**pronunciation_dictionary_locators:** `typing.Optional[typing.List[str]]` — A list of pronunciation dictionary locators (pronunciation_dictionary_id, version_id) encoded as a list of JSON strings for pronunciation dictionaries to be applied to the text. A list of json encoded strings is required as adding projects may occur through formData as opposed to jsonBody. To specify multiple dictionaries use multiple --form lines in your curl, such as --form 'pronunciation_dictionary_locators="{\"pronunciation_dictionary_id\":\"Vmd4Zor6fplcA7WrINey\",\"version_id\":\"hRPaxjlTdR7wFMhV4w0b\"}"' --form 'pronunciation_dictionary_locators="{\"pronunciation_dictionary_id\":\"JzWtcGQMJ6bnlWwyMo7e\",\"version_id\":\"lbmwxiLu4q6txYxgdZqn\"}"'.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.audio_native.<a href="src/elevenlabs/audio_native/client.py">get_settings</a>(...) -> GetAudioNativeProjectSettingsResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get player settings for the specific project.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.audio_native.get_settings(
+    project_id="21m00Tcm4TlvDq8ikWAM",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**project_id:** `str` — The ID of the Studio project.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.audio_native.<a href="src/elevenlabs/audio_native/client.py">update</a>(...) -> AudioNativeEditContentResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Updates content for the specific AudioNative Project.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.audio_native.update(
+    project_id="21m00Tcm4TlvDq8ikWAM",
+    file="example_file",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**project_id:** `str` — The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**file:** `typing.Optional[core.File]` — Either txt or HTML input file containing the article content. HTML should be formatted as follows '&lt;html&gt;&lt;body&gt;&lt;div&gt;&lt;p&gt;Your content&lt;/p&gt;&lt;h5&gt;More of your content&lt;/h5&gt;&lt;p&gt;Some more of your content&lt;/p&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;'
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**auto_convert:** `typing.Optional[bool]` — Whether to auto convert the project to audio or not.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**auto_publish:** `typing.Optional[bool]` — Whether to auto publish the new project snapshot after it's converted.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.audio_native.<a href="src/elevenlabs/audio_native/client.py">update_content_from_url</a>(...) -> AudioNativeEditContentResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Finds an AudioNative project matching the provided URL, extracts content from the URL, updates the project content, and queues it for conversion and auto-publishing.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.audio_native.update_content_from_url(
+    url="https://elevenlabs.io/blog/the_first_ai_that_can_laugh/",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**url:** `str` — URL of the page to extract content from.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**author:** `typing.Optional[str]` — Author used in the player and inserted at the start of the uploaded article. If not provided, the default author set in the Player settings is used.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**title:** `typing.Optional[str]` — Title used in the player and inserted at the top of the uploaded article. If not provided, the default title set in the Player settings is used.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## lipsync
+<details><summary><code>client.lipsync.<a href="src/elevenlabs/lipsync/client.py">create</a>(...) -> LipsyncResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a lipsync job, which re-renders the speakers' lip movements in a video to match an audio track: the video's own audio, or separately supplied audio (`audio_file` or `audio_url`) that replaces it.
+
+Returns as soon as the job exists, before the media has been fetched. The job starts `preparing`, is `queued` until a lipsync worker picks it up, then `processing`; fetch it until it is `completed`, when `outputs.synced_video` holds the lipsynced video, `rejected` if the source can't be lipsynced, or `failed`.
+
+The video can be at most 60 minutes long. The lipsynced video keeps the source's resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs in progress at once, or 5 on an enterprise plan.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.lipsync.create(
+    video_file="example_video_file",
+    audio_file="example_audio_file",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**video_file:** `typing.Optional[core.File]` — The video to lipsync, of at most 3 GiB and 60 minutes. Provide this or `video_url`, not both.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**video_url:** `typing.Optional[str]` — Public HTTP(S) URL the video is fetched from server-side, subject to the same limits as `video_file`. Provide this or `video_file`, not both.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**audio_file:** `typing.Optional[core.File]` — Optional audio to lipsync the video to, replacing its own audio track: an audio file, or a video file whose audio track is used, of at most 3 GiB. It must not be longer than the video. Provide at most one of this or `audio_url`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**audio_url:** `typing.Optional[str]` — Public HTTP(S) URL of optional audio to lipsync the video to, fetched server-side, subject to the same limits as `audio_file`. Provide at most one of this or `audio_file`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**model_id:** `typing.Optional[typing.Literal]` — Identifier of the lipsync model to use.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**reference:** `typing.Optional[str]` — Optional free-form string (at most 500 characters) to identify the job on your end. Stored and echoed back verbatim; it does not affect the lipsync.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.lipsync.<a href="src/elevenlabs/lipsync/client.py">get</a>(...) -> LipsyncResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get a lipsync job's status. Once it is `completed`, `outputs.synced_video` holds a signed download URL for the lipsynced video; if it `failed` or was `rejected`, `error` says why.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.lipsync.get(
+    lipsync_id="lipsync_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**lipsync_id:** `str` — Identifier of the lipsync job to fetch.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.lipsync.<a href="src/elevenlabs/lipsync/client.py">delete</a>(...)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete a lipsync job and all of its media, including the lipsynced video. The job can no longer be fetched.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.lipsync.delete(
+    lipsync_id="lipsync_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**lipsync_id:** `str` — Identifier of the lipsync job to delete.
     
 </dd>
 </dl>
@@ -5598,8 +6501,8 @@ client.models.list()
 </dl>
 </details>
 
-## AudioNative
-<details><summary><code>client.audio_native.<a href="src/elevenlabs/audio_native/client.py">create</a>(...) -> AudioNativeCreateProjectResponseModel</code></summary>
+## ContentProvenance
+<details><summary><code>client.content_provenance.<a href="src/elevenlabs/content_provenance/client.py">watermark</a>(...) -> WatermarkCheck</code></summary>
 <dl>
 <dd>
 
@@ -5611,7 +6514,7 @@ client.models.list()
 <dl>
 <dd>
 
-Creates Audio Native enabled project, optionally starts conversion and returns project ID and embeddable HTML snippet.
+Check an audio file for an embedded ElevenLabs watermark. This endpoint is in beta and may change.
 </dd>
 </dl>
 </dd>
@@ -5633,264 +6536,7 @@ client = ElevenLabs(
     environment=ElevenLabsEnvironment.PRODUCTION,
 )
 
-client.audio_native.create(
-    file="example_file",
-    name="name",
-)
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**name:** `str` — Project name.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**image:** `typing.Optional[str]` — (Deprecated) Image URL used in the player. If not provided, default image set in the Player settings is used.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**author:** `typing.Optional[str]` — Author used in the player and inserted at the start of the uploaded article. If not provided, the default author set in the Player settings is used.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**title:** `typing.Optional[str]` — Title used in the player and inserted at the top of the uploaded article. If not provided, the default title set in the Player settings is used.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**small:** `typing.Optional[bool]` — (Deprecated) Whether to use small player or not. If not provided, default value set in the Player settings is used.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**text_color:** `typing.Optional[str]` — Text color used in the player. If not provided, default text color set in the Player settings is used.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**background_color:** `typing.Optional[str]` — Background color used in the player. If not provided, default background color set in the Player settings is used.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**sessionization:** `typing.Optional[int]` — (Deprecated) Specifies for how many minutes to persist the session across page reloads. If not provided, default sessionization set in the Player settings is used.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**voice_id:** `typing.Optional[str]` — Voice ID used to voice the content. If not provided, default voice ID set in the Player settings is used.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**model_id:** `typing.Optional[str]` — TTS Model ID used in the player. If not provided, default model ID set in the Player settings is used.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**file:** `typing.Optional[core.File]` — Either txt or HTML input file containing the article content. HTML should be formatted as follows '&lt;html&gt;&lt;body&gt;&lt;div&gt;&lt;p&gt;Your content&lt;/p&gt;&lt;h3&gt;More of your content&lt;/h3&gt;&lt;p&gt;Some more of your content&lt;/p&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;'
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**auto_convert:** `typing.Optional[bool]` — Whether to auto convert the project to audio or not.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**apply_text_normalization:** `typing.Optional[AudioNativeCreateRequestApplyTextNormalization]` 
-
-
-    This parameter controls text normalization with four modes: 'auto', 'on', 'apply_english' and 'off'.
-    When set to 'auto', the system will automatically decide whether to apply text normalization
-    (e.g., spelling out numbers). With 'on', text normalization will always be applied, while
-    with 'off', it will be skipped. 'apply_english' is the same as 'on' but will assume that text is in English.
-    
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**pronunciation_dictionary_locators:** `typing.Optional[typing.List[str]]` — A list of pronunciation dictionary locators (pronunciation_dictionary_id, version_id) encoded as a list of JSON strings for pronunciation dictionaries to be applied to the text. A list of json encoded strings is required as adding projects may occur through formData as opposed to jsonBody. To specify multiple dictionaries use multiple --form lines in your curl, such as --form 'pronunciation_dictionary_locators="{\"pronunciation_dictionary_id\":\"Vmd4Zor6fplcA7WrINey\",\"version_id\":\"hRPaxjlTdR7wFMhV4w0b\"}"' --form 'pronunciation_dictionary_locators="{\"pronunciation_dictionary_id\":\"JzWtcGQMJ6bnlWwyMo7e\",\"version_id\":\"lbmwxiLu4q6txYxgdZqn\"}"'.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.audio_native.<a href="src/elevenlabs/audio_native/client.py">get_settings</a>(...) -> GetAudioNativeProjectSettingsResponseModel</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Get player settings for the specific project.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from elevenlabs import ElevenLabs
-from elevenlabs.environment import ElevenLabsEnvironment
-
-client = ElevenLabs(
-    environment=ElevenLabsEnvironment.PRODUCTION,
-)
-
-client.audio_native.get_settings(
-    project_id="21m00Tcm4TlvDq8ikWAM",
-)
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**project_id:** `str` — The ID of the Studio project.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.audio_native.<a href="src/elevenlabs/audio_native/client.py">update</a>(...) -> AudioNativeEditContentResponseModel</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Updates content for the specific AudioNative Project.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from elevenlabs import ElevenLabs
-from elevenlabs.environment import ElevenLabsEnvironment
-
-client = ElevenLabs(
-    environment=ElevenLabsEnvironment.PRODUCTION,
-)
-
-client.audio_native.update(
-    project_id="21m00Tcm4TlvDq8ikWAM",
+client.content_provenance.watermark(
     file="example_file",
 )
 
@@ -5908,7 +6554,7 @@ client.audio_native.update(
 <dl>
 <dd>
 
-**project_id:** `str` — The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+**file:** `core.File` — Audio file to check for an embedded watermark.
     
 </dd>
 </dl>
@@ -5916,111 +6562,7 @@ client.audio_native.update(
 <dl>
 <dd>
 
-**file:** `typing.Optional[core.File]` — Either txt or HTML input file containing the article content. HTML should be formatted as follows '&lt;html&gt;&lt;body&gt;&lt;div&gt;&lt;p&gt;Your content&lt;/p&gt;&lt;h5&gt;More of your content&lt;/h5&gt;&lt;p&gt;Some more of your content&lt;/p&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;'
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**auto_convert:** `typing.Optional[bool]` — Whether to auto convert the project to audio or not.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**auto_publish:** `typing.Optional[bool]` — Whether to auto publish the new project snapshot after it's converted.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.audio_native.<a href="src/elevenlabs/audio_native/client.py">update_content_from_url</a>(...) -> AudioNativeEditContentResponseModel</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Finds an AudioNative project matching the provided URL, extracts content from the URL, updates the project content, and queues it for conversion and auto-publishing.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from elevenlabs import ElevenLabs
-from elevenlabs.environment import ElevenLabsEnvironment
-
-client = ElevenLabs(
-    environment=ElevenLabsEnvironment.PRODUCTION,
-)
-
-client.audio_native.update_content_from_url(
-    url="https://elevenlabs.io/blog/the_first_ai_that_can_laugh/",
-)
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**url:** `str` — URL of the page to extract content from.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**author:** `typing.Optional[str]` — Author used in the player and inserted at the start of the uploaded article. If not provided, the default author set in the Player settings is used.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**title:** `typing.Optional[str]` — Title used in the player and inserted at the top of the uploaded article. If not provided, the default title set in the Player settings is used.
+**version:** `typing.Optional[str]` — Watermark decoder version. Defaults to latest.
     
 </dd>
 </dl>
@@ -6053,7 +6595,7 @@ client.audio_native.update_content_from_url(
 <dl>
 <dd>
 
-(Deprecated) This endpoint is deprecated. Use /v1/workspace/analytics/query/usage-by-product-over-time instead, which exposes the bucket size as `interval_seconds` (an integer in seconds) rather than `aggregation_interval`. Returns the usage metrics for the current user or the entire workspace they are part of. The response provides a time axis based on the specified aggregation interval (default: day), with usage values for each interval along that axis. Usage is broken down by the selected breakdown type. For example, breakdown type "voice" will return the usage of each voice for each interval along the time axis.
+(Deprecated) This endpoint is deprecated. For self-serve workspaces, use /v1/workspace/analytics/query/usage-by-product-over-time instead, which exposes the bucket size as `interval_seconds` (an integer in seconds) rather than `aggregation_interval`. For enterprise workspaces, use v1/workspace/analytics/usage. Returns the usage metrics for the current user or the entire workspace they are part of. The response provides a time axis based on the specified aggregation interval (default: day), with usage values for each interval along that axis. Usage is broken down by the selected breakdown type. For example, breakdown type "voice" will return the usage of each voice for each interval along the time axis.
 </dd>
 </dl>
 </dd>
@@ -6869,7 +7411,7 @@ client.service_accounts.list()
 <dl>
 <dd>
 
-Create a new service account in the workspace. By default, a workspace can have up to 20 service accounts. Enterprise customers may request an increase to this limit, up to 100.
+Create a new service account in the workspace. By default, a workspace can have up to 20 service accounts. Enterprise customers may request an increase to this limit.
 </dd>
 </dl>
 </dd>
@@ -7260,140 +7802,7 @@ client.webhooks.update(
 <dl>
 <dd>
 
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-## Music
-<details><summary><code>client.music.<a href="src/elevenlabs/music/client.py">video_to_music</a>(...) -> typing.Iterator[bytes]</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Generate background music from one or more video files. Videos are combined in order. Optional description and style tags influence the generated music.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-client.music.video_to_music(...)
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**videos:** `typing.List[core.File]` 
-
-
-            One or more video files sent via FormData array (multipart/form-data). They will be combined into one codec in order.
-            A maximum of 10 videos is allowed, where the total size of the combined video is limited to 200MB.
-            In total, the video can be up to 600 seconds long. Note that combining multiple videos may increase the request duration significantly. If possible, combine the videos beforehand.
-            
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**output_format:** `typing.Optional[AllowedOutputFormats]` — Output format of the generated audio. Formatted as codec_sample_rate_bitrate. So an mp3 with 22.05kHz sample rate at 32kbs is represented as mp3_22050_32. MP3 with 192kbps bitrate requires you to be subscribed to Creator tier or above. PCM with 44.1kHz sample rate requires you to be subscribed to Pro tier or above. Note that the μ-law format (sometimes written mu-law, often approximated as u-law) is commonly used for Twilio audio inputs.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**enable_logging:** `typing.Optional[bool]` — When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**description:** `typing.Optional[str]` — Optional text description of the music you want. A maximum of 4100 characters is allowed.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**tags:** `typing.Optional[typing.List[str]]` — Optional list of style tags (e.g. ['upbeat', 'cinematic']). A maximum of 10 tags is allowed.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**model_id:** `typing.Optional[MusicModelId]` — The model to use for the generation.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**add_sfx:** `typing.Optional[bool]` — When true, incorporate SFX cues from the video.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**separate_tracks:** `typing.Optional[bool]` — When true, return a ZIP with separate music and SFX audio tracks instead of a single mixed file. Use this for more flexibility to layer the tracks.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**use_audio_as_reference:** `typing.Optional[bool]` — When true, analyze the video's audio track and use its genres, BPM, instrumentation, mood, and arc as reference characteristics for music generation.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**sign_with_c_2_pa:** `typing.Optional[bool]` — Whether to sign the generated song with C2PA. Applicable only for mp3 files.
+**log_redacted_fields:** `typing.Optional[typing.List[str]]` — Field names whose values the delivery log hides when it shows the request payload, matched at any depth, ignoring case and punctuation such as _ or -. Fields with secret-looking names, such as tokens and passwords, are always hidden. The stored log and redeliveries keep the original values. At most 50 names, each 1 to 128 characters, with no whitespace, dots or wildcards.
     
 </dd>
 </dl>
@@ -7413,7 +7822,7 @@ client.music.video_to_music(...)
 </dl>
 </details>
 
-<details><summary><code>client.music.<a href="src/elevenlabs/music/client.py">compose</a>(...) -> typing.Iterator[bytes]</code></summary>
+<details><summary><code>client.webhooks.<a href="src/elevenlabs/webhooks/client.py">test</a>(...) -> WebhookSendResultResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -7425,7 +7834,7 @@ client.music.video_to_music(...)
 <dl>
 <dd>
 
-Compose a song from a prompt or a composition plan.
+Sends a sample event of the given type to the webhook once and returns the endpoint's status code, response time, content type and response size. Test events are signed like real ones, are never retried, and share a limit of 10 per webhook per minute with redeliveries.
 </dd>
 </dl>
 </dd>
@@ -7447,7 +7856,10 @@ client = ElevenLabs(
     environment=ElevenLabsEnvironment.PRODUCTION,
 )
 
-client.music.compose()
+client.webhooks.test(
+    webhook_id="webhook_id",
+    webhook_type="project_conversion_status",
+)
 
 ```
 </dd>
@@ -7463,7 +7875,7 @@ client.music.compose()
 <dl>
 <dd>
 
-**output_format:** `typing.Optional[MusicComposeRequestOutputFormat]` — Output format of the generated audio. Formatted as codec_sample_rate_bitrate. Use "auto" (the default) to let the API pick the best format for the selected model: mp3_44100_128 for v1 models and mp3_48000_192 for v2 models. 
+**webhook_id:** `str` — The ID of the webhook.
     
 </dd>
 </dl>
@@ -7471,87 +7883,7 @@ client.music.compose()
 <dl>
 <dd>
 
-**enable_logging:** `typing.Optional[bool]` — When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**prompt:** `typing.Optional[str]` — A simple text prompt to generate a song from. Cannot be used in conjunction with `composition_plan`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**composition_plan:** `typing.Optional[BodyComposeMusicV1MusicPostCompositionPlan]` — A detailed composition plan to guide music generation. Cannot be used in conjunction with `prompt`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**music_length_ms:** `typing.Optional[int]` — The length of the song to generate in milliseconds. Used only in conjunction with `prompt`. Must be between 3000ms and 600000ms. Optional - if not provided, the model will choose a length based on the prompt.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**model_id:** `typing.Optional[MusicModelId]` — The model to use for the generation.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**seed:** `typing.Optional[int]` — Random seed to initialize the music generation process. Providing the same seed with the same parameters can help achieve more consistent results, but exact reproducibility is not guaranteed and outputs may change across system updates. Cannot be used in conjunction with prompt.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**force_instrumental:** `typing.Optional[bool]` — If true, guarantees that the generated song will be instrumental. If false, the song may or may not be instrumental depending on the `prompt`. Can only be used with `prompt`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**finetune_id:** `typing.Optional[str]` — The ID of the finetune to use for the generation
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**respect_sections_durations:** `typing.Optional[bool]` — Controls how strictly section durations in the `composition_plan` are enforced. Only used with `composition_plan` and only applies to `music_v1`; for `music_v2` and `music_v2_5` section durations are always enforced and this is ignored. When false for `music_v1`, the model may adjust individual section durations for better quality and latency, while preserving the total song duration from the plan.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**store_for_inpainting:** `typing.Optional[bool]` — Whether to store the generated song for inpainting.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**sign_with_c_2_pa:** `typing.Optional[bool]` — Whether to sign the generated song with C2PA. Applicable only for mp3 files.
+**webhook_type:** `WebhookTypes` — The event type to send a sample of.
     
 </dd>
 </dl>
@@ -7571,7 +7903,7 @@ client.music.compose()
 </dl>
 </details>
 
-<details><summary><code>client.music.<a href="src/elevenlabs/music/client.py">compose_detailed</a>(...) -> typing.Iterator[bytes]</code></summary>
+<details><summary><code>client.webhooks.<a href="src/elevenlabs/webhooks/client.py">redeliver</a>(...) -> WebhookSendResultResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -7583,7 +7915,7 @@ client.music.compose()
 <dl>
 <dd>
 
-Compose a song from a prompt or a composition plan.
+Sends a stored delivery again, once, with the same delivery ID, a new signature and an ElevenLabs-Webhook-Redelivery header. A retry that is already scheduled is still sent. Redelivering needs permission to manage webhooks and a web session, and the delivery's payload must be stored. Redeliveries and test events share a limit of 10 per webhook per minute.
 </dd>
 </dl>
 </dd>
@@ -7605,183 +7937,9 @@ client = ElevenLabs(
     environment=ElevenLabsEnvironment.PRODUCTION,
 )
 
-client.music.compose_detailed()
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**output_format:** `typing.Optional[MusicComposeDetailedRequestOutputFormat]` — Output format of the generated audio. Formatted as codec_sample_rate_bitrate. Use "auto" (the default) to let the API pick the best format for the selected model: mp3_44100_128 for v1 models and mp3_48000_192 for v2 models. 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**enable_logging:** `typing.Optional[bool]` — When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**prompt:** `typing.Optional[str]` — A simple text prompt to generate a song from. Cannot be used in conjunction with `composition_plan`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**composition_plan:** `typing.Optional[BodyComposeMusicWithADetailedResponseV1MusicDetailedPostCompositionPlan]` — A detailed composition plan to guide music generation. Cannot be used in conjunction with `prompt`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**music_length_ms:** `typing.Optional[int]` — The length of the song to generate in milliseconds. Used only in conjunction with `prompt`. Must be between 3000ms and 600000ms. Optional - if not provided, the model will choose a length based on the prompt.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**model_id:** `typing.Optional[MusicModelId]` — The model to use for the generation.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**seed:** `typing.Optional[int]` — Random seed to initialize the music generation process. Providing the same seed with the same parameters can help achieve more consistent results, but exact reproducibility is not guaranteed and outputs may change across system updates. Cannot be used in conjunction with prompt.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**force_instrumental:** `typing.Optional[bool]` — If true, guarantees that the generated song will be instrumental. If false, the song may or may not be instrumental depending on the `prompt`. Can only be used with `prompt`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**finetune_id:** `typing.Optional[str]` — The ID of the finetune to use for the generation
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**respect_sections_durations:** `typing.Optional[bool]` — Controls how strictly section durations in the `composition_plan` are enforced. Only used with `composition_plan` and only applies to `music_v1`; for `music_v2` and `music_v2_5` section durations are always enforced and this is ignored. When false for `music_v1`, the model may adjust individual section durations for better quality and latency, while preserving the total song duration from the plan.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**store_for_inpainting:** `typing.Optional[bool]` — Whether to store the generated song for inpainting.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**with_timestamps:** `typing.Optional[bool]` — Whether to return the timestamps of the words in the generated song.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**with_waveform_visual:** `typing.Optional[bool]` — Whether to return the visual waveform of the generated song.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**sign_with_c_2_pa:** `typing.Optional[bool]` — Whether to sign the generated song with C2PA. Applicable only for mp3 files.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.music.<a href="src/elevenlabs/music/client.py">compose_detailed_stream</a>(...) -> typing.Iterator[bytes]</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Stream a song and its detailed metadata using Server-Sent Events (SSE).
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from elevenlabs import ElevenLabs
-from elevenlabs.environment import ElevenLabsEnvironment
-
-client = ElevenLabs(
-    environment=ElevenLabsEnvironment.PRODUCTION,
-)
-
-client.music.compose_detailed_stream(
-    output_format="auto",
-    enable_logging=True,
+client.webhooks.redeliver(
+    webhook_id="webhook_id",
+    delivery_id="delivery_id",
 )
 
 ```
@@ -7798,7 +7956,7 @@ client.music.compose_detailed_stream(
 <dl>
 <dd>
 
-**output_format:** `typing.Optional[MusicComposeDetailedStreamRequestOutputFormat]` — Output format of the generated audio. Formatted as codec_sample_rate_bitrate. Use "auto" (the default) to let the API pick the best format for the selected model: mp3_44100_128 for v1 models and mp3_48000_192 for v2 models. 
+**webhook_id:** `str` — The ID of the webhook.
     
 </dd>
 </dl>
@@ -7806,419 +7964,7 @@ client.music.compose_detailed_stream(
 <dl>
 <dd>
 
-**enable_logging:** `typing.Optional[bool]` — When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**prompt:** `typing.Optional[str]` — A simple text prompt to generate a song from. Cannot be used in conjunction with `composition_plan`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**composition_plan:** `typing.Optional[BodyStreamComposedMusicWithADetailedResponseV1MusicDetailedStreamPostCompositionPlan]` — A detailed composition plan to guide music generation. Cannot be used in conjunction with `prompt`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**music_length_ms:** `typing.Optional[int]` — The length of the song to generate in milliseconds. Used only in conjunction with `prompt`. Must be between 3000ms and 600000ms. Optional - if not provided, the model will choose a length based on the prompt.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**model_id:** `typing.Optional[MusicModelId]` — The model to use for the generation.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**seed:** `typing.Optional[int]` — Random seed to initialize the music generation process. Providing the same seed with the same parameters can help achieve more consistent results, but exact reproducibility is not guaranteed and outputs may change across system updates. Cannot be used in conjunction with prompt.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**force_instrumental:** `typing.Optional[bool]` — If true, guarantees that the generated song will be instrumental. If false, the song may or may not be instrumental depending on the `prompt`. Can only be used with `prompt`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**finetune_id:** `typing.Optional[str]` — The ID of the finetune to use for the generation
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**store_for_inpainting:** `typing.Optional[bool]` — Whether to store the generated song for inpainting.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**with_timestamps:** `typing.Optional[bool]` — Whether to return the timestamps of the words in the generated song.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**with_waveform_visual:** `typing.Optional[bool]` — Whether to return the visual waveform of the generated song.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.music.<a href="src/elevenlabs/music/client.py">stream</a>(...) -> typing.Iterator[bytes]</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Stream a composed song from a prompt or a composition plan.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from elevenlabs import ElevenLabs
-from elevenlabs.environment import ElevenLabsEnvironment
-
-client = ElevenLabs(
-    environment=ElevenLabsEnvironment.PRODUCTION,
-)
-
-client.music.stream()
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**output_format:** `typing.Optional[MusicStreamRequestOutputFormat]` — Output format of the generated audio. Formatted as codec_sample_rate_bitrate. Use "auto" (the default) to let the API pick the best format for the selected model: mp3_44100_128 for v1 models and mp3_48000_192 for v2 models. 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**enable_logging:** `typing.Optional[bool]` — When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**prompt:** `typing.Optional[str]` — A simple text prompt to generate a song from. Cannot be used in conjunction with `composition_plan`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**composition_plan:** `typing.Optional[BodyStreamComposedMusicV1MusicStreamPostCompositionPlan]` — A detailed composition plan to guide music generation. Cannot be used in conjunction with `prompt`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**music_length_ms:** `typing.Optional[int]` — The length of the song to generate in milliseconds. Used only in conjunction with `prompt`. Must be between 3000ms and 600000ms. Optional - if not provided, the model will choose a length based on the prompt.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**model_id:** `typing.Optional[MusicModelId]` — The model to use for the generation.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**seed:** `typing.Optional[int]` — Random seed to initialize the music generation process. Providing the same seed with the same parameters can help achieve more consistent results, but exact reproducibility is not guaranteed and outputs may change across system updates. Cannot be used in conjunction with prompt.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**force_instrumental:** `typing.Optional[bool]` — If true, guarantees that the generated song will be instrumental. If false, the song may or may not be instrumental depending on the `prompt`. Can only be used with `prompt`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**finetune_id:** `typing.Optional[str]` — The ID of the finetune to use for the generation
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**store_for_inpainting:** `typing.Optional[bool]` — Whether to store the generated song for inpainting.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.music.<a href="src/elevenlabs/music/client.py">upload</a>(...) -> MusicUploadResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Upload a music file to be later used for inpainting. Price for uploading is the same as the one for song generation. All uploaded content gets inspected for copyright infringement. If copyrighted content is detected, half of the request cost is still charged.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from elevenlabs import ElevenLabs
-from elevenlabs.environment import ElevenLabsEnvironment
-
-client = ElevenLabs(
-    environment=ElevenLabsEnvironment.PRODUCTION,
-)
-
-client.music.upload(
-    file="example_file",
-)
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**file:** `core.File` — The audio file to upload.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**extract_composition_plan:** `typing.Optional[MusicUploadRequestExtractCompositionPlan]` — Whether to generate and return the composition plan for the uploaded song. Pass a model id (`music_v1`, `music_v2` or `music_v2_5`) to control which composition plan format is returned. Passing `true`/`false` is deprecated; `true` defaults to the `music_v1` plan format. Enabling this will increase the latency.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**with_timestamps:** `typing.Optional[bool]` — Whether to transcribe the uploaded song and return word-level timestamps. If True, the response will include words_timestamps but will increase the latency.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**with_waveform_visual:** `typing.Optional[bool]` — Whether to return the visual waveform of the uploaded song.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.music.<a href="src/elevenlabs/music/client.py">separate_stems</a>(...) -> typing.Iterator[bytes]</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Separate an audio file into individual stems. This endpoint might have high latency, depending on the length of the audio file.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-client.music.separate_stems(...)
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**file:** `core.File` — The audio file to separate into stems.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**output_format:** `typing.Optional[AllowedOutputFormats]` — Output format of the generated audio. Formatted as codec_sample_rate_bitrate. So an mp3 with 22.05kHz sample rate at 32kbs is represented as mp3_22050_32. MP3 with 192kbps bitrate requires you to be subscribed to Creator tier or above. PCM with 44.1kHz sample rate requires you to be subscribed to Pro tier or above. Note that the μ-law format (sometimes written mu-law, often approximated as u-law) is commonly used for Twilio audio inputs.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**enable_logging:** `typing.Optional[bool]` — When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**stem_variation_id:** `typing.Optional[MusicSeparateStemsRequestStemVariationId]` — The id of the stem variation to use.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**sign_with_c_2_pa:** `typing.Optional[bool]` — Whether to sign the generated song with C2PA. Applicable only for mp3 files.
+**delivery_id:** `str` — The ID of the delivery to send again.
     
 </dd>
 </dl>
@@ -8327,6 +8073,22 @@ client.speech_to_text.convert(
 <dd>
 
 **language_code:** `typing.Optional[str]` — An ISO-639-1 or ISO-639-3 language_code corresponding to the language of the audio file. Can sometimes improve transcription performance if known beforehand. Defaults to null, in this case the language is predicted automatically.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**secondary_language_codes:** `typing.Optional[typing.List[str]]` — Additional ISO-639-1 or ISO-639-3 language codes that may be present in the audio, alongside language_code. Improves transcription accuracy for multilingual audio. Supported by scribe_v3.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**numbers_format:** `typing.Optional[SpeechToTextConvertRequestNumbersFormat]` — How numbers are formatted in the transcript: 'digits' (e.g. '42') or 'words' (e.g. 'forty-two'). Supported by scribe_v3.
     
 </dd>
 </dl>
@@ -8478,7 +8240,7 @@ client.speech_to_text.convert(
 <dl>
 <dd>
 
-**no_verbatim:** `typing.Optional[bool]` — If true, the transcription will not have any filler words, false starts and non-speech sounds.
+**no_verbatim:** `typing.Optional[bool]` — If true, the transcription will not have any filler words, false starts and non-speech sounds. Supported by scribe_v2, scribe_v2_medical and scribe_v3.
     
 </dd>
 </dl>
@@ -8495,6 +8257,14 @@ client.speech_to_text.convert(
 <dd>
 
 **detect_speaker_roles:** `typing.Optional[bool]` — Whether to detect speaker roles (agent vs customer). Requires diarize=true. Cannot be used with use_multi_channel=true. When enabled, speaker_id values will be 'agent' and 'customer' instead of 'speaker_0', 'speaker_1', etc. Usage incurs an additional 10% surcharge on base transcription cost.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**infer_speaker_names:** `typing.Optional[bool]` — Whether to infer the names of diarized speakers from the conversation (introductions, greetings, people addressed by name). Requires diarize=true. Cannot be used with detect_speaker_roles, use_speaker_library or entity_redaction. Not available in data residency environments. When enabled, speaker_names maps each named speaker_id to the inferred name, and additional_formats exports label named speakers by name.
     
 </dd>
 </dl>
@@ -9900,7 +9670,7 @@ client.environment_variables.get(
 <dl>
 <dd>
 
-Delete an environment variable and its values in all environments. WARNING: Agents are not checked. A variable that an agent still uses (custom LLM, webhooks or cloud storage export, on any branch or version) is deleted anyway, and that agent's conversations then fail. The delete is only rejected while tools, MCP servers or the workspace conversation initiation webhook use the variable.
+Delete an environment variable and its values in all environments. The delete is rejected while the latest version of an unarchived agent branch, a tool, an MCP server or the workspace conversation initiation webhook uses the variable. Archived branches and earlier versions are not checked.
 </dd>
 </dl>
 </dd>
@@ -10229,6 +9999,1020 @@ client.environments.delete(
 <dd>
 
 **environment:** `str` — Name of the environment to delete, e.g. 'staging'.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Music
+<details><summary><code>client.music.<a href="src/elevenlabs/music/client.py">video_to_music</a>(...) -> typing.Iterator[bytes]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Generate background music from one or more video files. Videos are combined in order. Optional description and style tags influence the generated music.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.music.video_to_music(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**videos:** `typing.List[core.File]` 
+
+
+            One or more video files sent via FormData array (multipart/form-data). They will be combined into one codec in order.
+            A maximum of 10 videos is allowed, where the total size of the combined video is limited to 200MB.
+            In total, the video can be up to 600 seconds long. Note that combining multiple videos may increase the request duration significantly. If possible, combine the videos beforehand.
+            
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**output_format:** `typing.Optional[AllowedOutputFormats]` — Output format of the generated audio. Formatted as codec_sample_rate_bitrate. So an mp3 with 22.05kHz sample rate at 32kbs is represented as mp3_22050_32. MP3 with 192kbps bitrate requires you to be subscribed to Creator tier or above. PCM with 44.1kHz sample rate requires you to be subscribed to Pro tier or above. Note that the μ-law format (sometimes written mu-law, often approximated as u-law) is commonly used for Twilio audio inputs.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**enable_logging:** `typing.Optional[bool]` — When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**description:** `typing.Optional[str]` — Optional text description of the music you want. A maximum of 4100 characters is allowed.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**tags:** `typing.Optional[typing.List[str]]` — Optional list of style tags (e.g. ['upbeat', 'cinematic']). A maximum of 10 tags is allowed.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**model_id:** `typing.Optional[MusicModelId]` — The model to use for the generation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**add_sfx:** `typing.Optional[bool]` — When true, incorporate SFX cues from the video.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**separate_tracks:** `typing.Optional[bool]` — When true, return a ZIP with separate music and SFX audio tracks instead of a single mixed file. Use this for more flexibility to layer the tracks.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**use_audio_as_reference:** `typing.Optional[bool]` — When true, analyze the video's audio track and use its genres, BPM, instrumentation, mood, and arc as reference characteristics for music generation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**finetune_id:** `typing.Optional[str]` — The ID of the finetune to use for the generation
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**finetune_strength:** `typing.Optional[float]` — How strongly the finetune influences the generation, where 1 is the strongest..
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sign_with_c_2_pa:** `typing.Optional[bool]` — Whether to sign the generated song with C2PA. Applicable only for mp3 files.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.music.<a href="src/elevenlabs/music/client.py">compose</a>(...) -> typing.Iterator[bytes]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Compose a song from a prompt or a composition plan.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.music.compose()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**output_format:** `typing.Optional[MusicComposeRequestOutputFormat]` — Output format of the generated audio. Formatted as codec_sample_rate_bitrate. Use "auto" (the default) to let the API pick the best format for the selected model: mp3_44100_128 for v1 models and mp3_48000_192 for v2 models. 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**enable_logging:** `typing.Optional[bool]` — When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**prompt:** `typing.Optional[str]` — A simple text prompt to generate a song from. Cannot be used in conjunction with `composition_plan`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**composition_plan:** `typing.Optional[BodyComposeMusicV1MusicPostCompositionPlan]` — A detailed composition plan to guide music generation. Cannot be used in conjunction with `prompt`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**music_length_ms:** `typing.Optional[int]` — The length of the song to generate in milliseconds. Used only in conjunction with `prompt`. Must be between 3000ms and 600000ms. Optional - if not provided, the model will choose a length based on the prompt.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**model_id:** `typing.Optional[MusicModelId]` — The model to use for the generation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**seed:** `typing.Optional[int]` — Random seed to initialize the music generation process. Providing the same seed with the same parameters can help achieve more consistent results, but exact reproducibility is not guaranteed and outputs may change across system updates. Cannot be used in conjunction with prompt.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**force_instrumental:** `typing.Optional[bool]` — If true, guarantees that the generated song will be instrumental. If false, the song may or may not be instrumental depending on the `prompt`. Can only be used with `prompt`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**finetune_id:** `typing.Optional[str]` — The ID of the finetune to use for the generation
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**finetune_strength:** `typing.Optional[float]` — How strongly the finetune influences the generation. Defaults to 1.0 (full strength). Lower values soften the influence of the finetune, leaving more room for prompt-level steering. Only meaningful when `finetune_id` is also provided.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**respect_sections_durations:** `typing.Optional[bool]` — Controls how strictly section durations in the `composition_plan` are enforced. Only used with `composition_plan` and only applies to `music_v1`; for `music_v2` and `music_v2_5` section durations are always enforced and this is ignored. When false for `music_v1`, the model may adjust individual section durations for better quality and latency, while preserving the total song duration from the plan.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**store_for_inpainting:** `typing.Optional[bool]` — Whether to store the generated song for inpainting.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sign_with_c_2_pa:** `typing.Optional[bool]` — Whether to sign the generated song with C2PA. Applicable only for mp3 files.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.music.<a href="src/elevenlabs/music/client.py">compose_detailed</a>(...) -> typing.Iterator[bytes]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Compose a song from a prompt or a composition plan.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.music.compose_detailed()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**output_format:** `typing.Optional[MusicComposeDetailedRequestOutputFormat]` — Output format of the generated audio. Formatted as codec_sample_rate_bitrate. Use "auto" (the default) to let the API pick the best format for the selected model: mp3_44100_128 for v1 models and mp3_48000_192 for v2 models. 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**enable_logging:** `typing.Optional[bool]` — When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**prompt:** `typing.Optional[str]` — A simple text prompt to generate a song from. Cannot be used in conjunction with `composition_plan`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**composition_plan:** `typing.Optional[BodyComposeMusicWithADetailedResponseV1MusicDetailedPostCompositionPlan]` — A detailed composition plan to guide music generation. Cannot be used in conjunction with `prompt`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**music_length_ms:** `typing.Optional[int]` — The length of the song to generate in milliseconds. Used only in conjunction with `prompt`. Must be between 3000ms and 600000ms. Optional - if not provided, the model will choose a length based on the prompt.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**model_id:** `typing.Optional[MusicModelId]` — The model to use for the generation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**seed:** `typing.Optional[int]` — Random seed to initialize the music generation process. Providing the same seed with the same parameters can help achieve more consistent results, but exact reproducibility is not guaranteed and outputs may change across system updates. Cannot be used in conjunction with prompt.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**force_instrumental:** `typing.Optional[bool]` — If true, guarantees that the generated song will be instrumental. If false, the song may or may not be instrumental depending on the `prompt`. Can only be used with `prompt`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**finetune_id:** `typing.Optional[str]` — The ID of the finetune to use for the generation
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**finetune_strength:** `typing.Optional[float]` — How strongly the finetune influences the generation. Defaults to 1.0 (full strength). Lower values soften the influence of the finetune, leaving more room for prompt-level steering. Only meaningful when `finetune_id` is also provided.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**respect_sections_durations:** `typing.Optional[bool]` — Controls how strictly section durations in the `composition_plan` are enforced. Only used with `composition_plan` and only applies to `music_v1`; for `music_v2` and `music_v2_5` section durations are always enforced and this is ignored. When false for `music_v1`, the model may adjust individual section durations for better quality and latency, while preserving the total song duration from the plan.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**store_for_inpainting:** `typing.Optional[bool]` — Whether to store the generated song for inpainting.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**with_timestamps:** `typing.Optional[bool]` — Whether to return the timestamps of the words in the generated song.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**with_waveform_visual:** `typing.Optional[bool]` — Whether to return the visual waveform of the generated song.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sign_with_c_2_pa:** `typing.Optional[bool]` — Whether to sign the generated song with C2PA. Applicable only for mp3 files.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.music.<a href="src/elevenlabs/music/client.py">compose_detailed_stream</a>(...) -> typing.Iterator[bytes]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Stream a song and its detailed metadata using Server-Sent Events (SSE).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.music.compose_detailed_stream(
+    output_format="auto",
+    enable_logging=True,
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**output_format:** `typing.Optional[MusicComposeDetailedStreamRequestOutputFormat]` — Output format of the generated audio. Formatted as codec_sample_rate_bitrate. Use "auto" (the default) to let the API pick the best format for the selected model: mp3_44100_128 for v1 models and mp3_48000_192 for v2 models. 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**enable_logging:** `typing.Optional[bool]` — When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**prompt:** `typing.Optional[str]` — A simple text prompt to generate a song from. Cannot be used in conjunction with `composition_plan`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**composition_plan:** `typing.Optional[BodyStreamComposedMusicWithADetailedResponseV1MusicDetailedStreamPostCompositionPlan]` — A detailed composition plan to guide music generation. Cannot be used in conjunction with `prompt`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**music_length_ms:** `typing.Optional[int]` — The length of the song to generate in milliseconds. Used only in conjunction with `prompt`. Must be between 3000ms and 600000ms. Optional - if not provided, the model will choose a length based on the prompt.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**model_id:** `typing.Optional[MusicModelId]` — The model to use for the generation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**seed:** `typing.Optional[int]` — Random seed to initialize the music generation process. Providing the same seed with the same parameters can help achieve more consistent results, but exact reproducibility is not guaranteed and outputs may change across system updates. Cannot be used in conjunction with prompt.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**force_instrumental:** `typing.Optional[bool]` — If true, guarantees that the generated song will be instrumental. If false, the song may or may not be instrumental depending on the `prompt`. Can only be used with `prompt`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**finetune_id:** `typing.Optional[str]` — The ID of the finetune to use for the generation
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**finetune_strength:** `typing.Optional[float]` — How strongly the finetune influences the generation. Defaults to 1.0 (full strength). Lower values soften the influence of the finetune, leaving more room for prompt-level steering. Only meaningful when `finetune_id` is also provided.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**store_for_inpainting:** `typing.Optional[bool]` — Whether to store the generated song for inpainting.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**with_timestamps:** `typing.Optional[bool]` — Whether to return the timestamps of the words in the generated song.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**with_waveform_visual:** `typing.Optional[bool]` — Whether to return the visual waveform of the generated song.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.music.<a href="src/elevenlabs/music/client.py">stream</a>(...) -> typing.Iterator[bytes]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Stream a composed song from a prompt or a composition plan.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.music.stream()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**output_format:** `typing.Optional[MusicStreamRequestOutputFormat]` — Output format of the generated audio. Formatted as codec_sample_rate_bitrate. Use "auto" (the default) to let the API pick the best format for the selected model: mp3_44100_128 for v1 models and mp3_48000_192 for v2 models. 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**enable_logging:** `typing.Optional[bool]` — When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**prompt:** `typing.Optional[str]` — A simple text prompt to generate a song from. Cannot be used in conjunction with `composition_plan`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**composition_plan:** `typing.Optional[BodyStreamComposedMusicV1MusicStreamPostCompositionPlan]` — A detailed composition plan to guide music generation. Cannot be used in conjunction with `prompt`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**music_length_ms:** `typing.Optional[int]` — The length of the song to generate in milliseconds. Used only in conjunction with `prompt`. Must be between 3000ms and 600000ms. Optional - if not provided, the model will choose a length based on the prompt.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**model_id:** `typing.Optional[MusicModelId]` — The model to use for the generation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**seed:** `typing.Optional[int]` — Random seed to initialize the music generation process. Providing the same seed with the same parameters can help achieve more consistent results, but exact reproducibility is not guaranteed and outputs may change across system updates. Cannot be used in conjunction with prompt.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**force_instrumental:** `typing.Optional[bool]` — If true, guarantees that the generated song will be instrumental. If false, the song may or may not be instrumental depending on the `prompt`. Can only be used with `prompt`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**finetune_id:** `typing.Optional[str]` — The ID of the finetune to use for the generation
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**finetune_strength:** `typing.Optional[float]` — How strongly the finetune influences the generation. Defaults to 1.0 (full strength). Lower values soften the influence of the finetune, leaving more room for prompt-level steering. Only meaningful when `finetune_id` is also provided.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**store_for_inpainting:** `typing.Optional[bool]` — Whether to store the generated song for inpainting.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.music.<a href="src/elevenlabs/music/client.py">upload</a>(...) -> MusicUploadResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Upload a music file to be later used for inpainting. Price for uploading is the same as the one for song generation. All uploaded content gets inspected for copyright infringement. If copyrighted content is detected, half of the request cost is still charged.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.music.upload(
+    file="example_file",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**file:** `core.File` — The audio file to upload.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**extract_composition_plan:** `typing.Optional[MusicUploadRequestExtractCompositionPlan]` — Whether to generate and return the composition plan for the uploaded song. Pass a model id (`music_v1`, `music_v2` or `music_v2_5`) to control which composition plan format is returned. Passing `true`/`false` is deprecated; `true` defaults to the `music_v1` plan format. Enabling this will increase the latency.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**with_timestamps:** `typing.Optional[bool]` — Whether to transcribe the uploaded song and return word-level timestamps. If True, the response will include words_timestamps but will increase the latency.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**with_waveform_visual:** `typing.Optional[bool]` — Whether to return the visual waveform of the uploaded song.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.music.<a href="src/elevenlabs/music/client.py">separate_stems</a>(...) -> typing.Iterator[bytes]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Separate an audio file into individual stems. This endpoint might have high latency, depending on the length of the audio file.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.music.separate_stems(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**file:** `core.File` — The audio file to separate into stems.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**output_format:** `typing.Optional[AllowedOutputFormats]` — Output format of the generated audio. Formatted as codec_sample_rate_bitrate. So an mp3 with 22.05kHz sample rate at 32kbs is represented as mp3_22050_32. MP3 with 192kbps bitrate requires you to be subscribed to Creator tier or above. PCM with 44.1kHz sample rate requires you to be subscribed to Pro tier or above. Note that the μ-law format (sometimes written mu-law, often approximated as u-law) is commonly used for Twilio audio inputs.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**enable_logging:** `typing.Optional[bool]` — When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**stem_variation_id:** `typing.Optional[MusicSeparateStemsRequestStemVariationId]` — The id of the stem variation to use.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sign_with_c_2_pa:** `typing.Optional[bool]` — Whether to sign the generated song with C2PA. Applicable only for mp3 files.
     
 </dd>
 </dl>
@@ -10863,6 +11647,8 @@ client.conversational_ai.conversations.list(
     dynamic_variable_params=[
         "dynamic_variable_params"
     ],
+    data_collection_filter="data_collection_filter",
+    dynamic_variable_filter="dynamic_variable_filter",
     data_collection_ids=[
         "data_collection_ids"
     ],
@@ -10878,9 +11664,24 @@ client.conversational_ai.conversations.list(
     tool_names_errored=[
         "tool_names_errored"
     ],
+    tool_ids=[
+        "tool_ids"
+    ],
+    tool_ids_successful=[
+        "tool_ids_successful"
+    ],
+    tool_ids_errored=[
+        "tool_ids_errored"
+    ],
     include_invalid_tool_calls=True,
     main_languages=[
         "main_languages"
+    ],
+    phone_number_ids=[
+        "phone_number_ids"
+    ],
+    whatsapp_phone_number_ids=[
+        "whatsapp_phone_number_ids"
     ],
     page_size=1,
     summary_mode="exclude",
@@ -11063,6 +11864,22 @@ client.conversational_ai.conversations.list(
 <dl>
 <dd>
 
+**data_collection_filter:** `typing.Optional[str]` — A single data collection filter, for callers that can only send one scalar value per query param. Same format as data_collection_params (id:op:value); combined with it when both are given.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**dynamic_variable_filter:** `typing.Optional[str]` — A single dynamic variable filter, for callers that can only send one scalar value per query param. Same format as dynamic_variable_params (name:op:value); combined with it when both are given.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **data_collection_ids:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — Data collection field IDs to include in each conversation summary. Repeat param. When omitted, data_collection_results is not returned.
     
 </dd>
@@ -11103,6 +11920,30 @@ client.conversational_ai.conversations.list(
 <dl>
 <dd>
 
+**tool_ids:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — Filter conversations by IDs of tools used during the call. Use '__system_<tool_name>' for system tools. Unlike tool_names, distinguishes between tools that share a name.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**tool_ids_successful:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — Filter conversations by IDs of tools that had successful calls.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**tool_ids_errored:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — Filter conversations by IDs of tools that had errored calls.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **include_invalid_tool_calls:** `typing.Optional[bool]` — Also match tool calls that never ran.
     
 </dd>
@@ -11112,6 +11953,22 @@ client.conversational_ai.conversations.list(
 <dd>
 
 **main_languages:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — Filter conversations by detected main language (language code).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**phone_number_ids:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — Filter conversations by agent phone number IDs.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**whatsapp_phone_number_ids:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — Filter conversations by agent WhatsApp number IDs.
     
 </dd>
 </dl>
@@ -11248,6 +12105,105 @@ client.conversational_ai.conversations.list(
 <dd>
 
 **sort_direction:** `typing.Optional[SortDirection]` — The direction to sort conversations by call start time. Defaults to descending (newest first).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.conversations.<a href="src/elevenlabs/conversational_ai/conversations/client.py">create</a>(...) -> CreateAgentConversationResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a text conversation with an agent. This does not run the agent, and the agent sends no first message. This endpoint is in alpha and may change.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs, AgentMessagesPersistedAgent
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.conversations.create(
+    agent=AgentMessagesPersistedAgent(
+        type="persisted",
+        agent_id="agent_id",
+    ),
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**agent:** `AgentMessagesPersistedAgent` — The agent that runs the turns.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**environment:** `typing.Optional[str]` — The environment to use for resolving environment variables (e.g. 'production', 'staging'). Defaults to the branch's environment, then 'production'.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**user_id:** `typing.Optional[str]` — ID of the end user participating in this conversation (for agent owner's user identification)
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**dynamic_variables:** `typing.Optional[typing.Dict[str, typing.Any]]` 
     
 </dd>
 </dl>
@@ -11653,6 +12609,441 @@ client.conversational_ai.conversations.get_sip_messages(
 <dd>
 
 **cursor:** `typing.Optional[str]` — Used for fetching next page. Cursor is returned in the response.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.conversations.<a href="src/elevenlabs/conversational_ai/conversations/client.py">send_message</a>(...) -> ConversationTurn</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Send input to a conversation, and wait until the agent finishes or waits on client tool results. With `background` set to true, the endpoint returns 202 when the server admits the turn. Then stream the turn's events with `Last-Event-ID` set to the `stream_cursor`. This endpoint is in alpha and may change.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.conversations.send_message(
+    conversation_id="conversation_id",
+    input=[
+        {
+            "type": "client_tool_result",
+            "tool_call_id": "tool_call_id",
+            "result": "result",
+            "is_error": True
+        }
+    ],
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**conversation_id:** `str` — The Conversation ID
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**input:** `typing.List[SendConversationMessageRequestInputItem]` — Either one `user_message`, which starts a new turn, or `client_tool_result` items, which answer the `required_actions` of the waiting turn and continue it. Calls that they leave out stay pending. Client tools wait with no timeout. While calls are pending, a `user_message` is rejected. A `user_message` can come with `contextual_update` items, at most one per `context_id`. `client_tool_result` items that answer every pending call can come with `end` updates.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**background:** `typing.Optional[bool]` — If true, return a 202 handle after the turn is admitted instead of waiting for generation to finish.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.conversations.<a href="src/elevenlabs/conversational_ai/conversations/client.py">send_message_stream</a>(...) -> typing.Iterator[bytes]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Send input to a conversation, and stream the events of the request as server-sent events. The last event is `stream_ended`, which has the outcome of the turn. This endpoint is in alpha and may change.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.conversations.send_message_stream(
+    conversation_id="conversation_id",
+    input=[
+        {
+            "type": "client_tool_result",
+            "tool_call_id": "tool_call_id",
+            "result": "result",
+            "is_error": True
+        }
+    ],
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**conversation_id:** `str` — The Conversation ID
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**input:** `typing.List[SendConversationMessageStreamRequestInputItem]` — Either one `user_message`, which starts a new turn, or `client_tool_result` items, which answer the `required_actions` of the waiting turn and continue it. Calls that they leave out stay pending. Client tools wait with no timeout. While calls are pending, a `user_message` is rejected. A `user_message` can come with `contextual_update` items, at most one per `context_id`. `client_tool_result` items that answer every pending call can come with `end` updates.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.conversations.<a href="src/elevenlabs/conversational_ai/conversations/client.py">get_turn</a>(...) -> ConversationTurn</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the status and output of a turn. The status comes from the stored transcript, so a turn that failed after the agent started can show as completed. Only the `stream_ended` event has the real outcome. This endpoint is in alpha and may change.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.conversations.get_turn(
+    conversation_id="conversation_id",
+    turn_id="turn_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**conversation_id:** `str` — The Conversation ID
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**turn_id:** `str` — The Turn ID
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.conversations.<a href="src/elevenlabs/conversational_ai/conversations/client.py">stop_turn</a>(...) -> ConversationTurn</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Stop the latest turn of a conversation, and wait until it ends. The turn then has the `interrupted` status, or its own status if it ended before the stop. If the turn does not end in time, the endpoint returns 202 and `in_progress`. This endpoint is in alpha and may change.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs, StopConversationTurnRequest
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.conversations.stop_turn(
+    conversation_id="conversation_id",
+    request=StopConversationTurnRequest(),
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**conversation_id:** `str` — The Conversation ID
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `typing.Optional[StopConversationTurnRequest]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.conversations.<a href="src/elevenlabs/conversational_ai/conversations/client.py">stream_turn_events</a>(...) -> typing.Iterator[bytes]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Stream the events of a turn as server-sent events. Send `Last-Event-ID` to resume after an event. The server keeps events for about an hour. This endpoint is in alpha and may change.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.conversations.stream_turn_events(
+    conversation_id="conversation_id",
+    turn_id="turn_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**conversation_id:** `str` — The Conversation ID
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**turn_id:** `str` — The Turn ID
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**last_event_id:** `typing.Optional[str]` 
     
 </dd>
 </dl>
@@ -14001,8 +15392,8 @@ client.conversational_ai.users.list(
 </dl>
 </details>
 
-## ConversationalAi TriageTickets
-<details><summary><code>client.conversational_ai.triage_tickets.<a href="src/elevenlabs/conversational_ai/triage_tickets/client.py">list</a>(...) -> GetAgentConversationTicketsPageResponseModel</code></summary>
+## ConversationalAi Issues
+<details><summary><code>client.conversational_ai.issues.<a href="src/elevenlabs/conversational_ai/issues/client.py">list</a>(...) -> GetAgentIssuesPageResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -14014,7 +15405,1100 @@ client.conversational_ai.users.list(
 <dl>
 <dd>
 
-List an agent's conversation triage tickets, ordered by most recently created first unless sorted by priority. These are tickets about the agent's own performance on a conversation (for triage with Architect), not tickets an agent opens for end users.
+List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not issues an agent opens for end users.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.issues.list(
+    agent_id="agent_id",
+    page_size=1,
+    conversation_id="conversation_id",
+    status="open",
+    sources=[
+        "qa"
+    ],
+    priorities=[
+        "low"
+    ],
+    sort_by="created_at",
+    owner_user_id="owner_user_id",
+    assignee_user_id="assignee_user_id",
+    label="label",
+    merged_into_issue_id="merged_into_issue_id",
+    merged_into_ticket_id="merged_into_ticket_id",
+    search="search",
+    cursor="cursor",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**agent_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**page_size:** `typing.Optional[int]` — How many agent issues to return. Can not exceed 100.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**conversation_id:** `typing.Optional[str]` — Filter agent issues by conversation id.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**status:** `typing.Optional[AgentIssueStatus]` — Filter agent issues by status.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sources:** `typing.Optional[typing.Union[AgentIssueSource, typing.Sequence[AgentIssueSource]]]` — Filter agent issues by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**priorities:** `typing.Optional[typing.Union[AgentIssuePriority, typing.Sequence[AgentIssuePriority]]]` — Filter agent issues by priority. Repeat the parameter to filter by multiple priorities.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sort_by:** `typing.Optional[AgentIssueSortBy]` — Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**owner_user_id:** `typing.Optional[str]` — Filter agent issues by creator. Use 'agent' for agent-raised issues.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**assignee_user_id:** `typing.Optional[str]` — Filter agent issues by assignee. Use 'unassigned' for issues with no assignee.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**label:** `typing.Optional[str]` — Filter agent issues by an exact label.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**merged_into_issue_id:** `typing.Optional[str]` — Filter agent issues merged into this issue.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**merged_into_ticket_id:** `typing.Optional[str]` — Deprecated: use `merged_into_issue_id`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**search:** `typing.Optional[str]` — Case-insensitive free-text search across the agent issue's title, description, comments, and turn comments.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `typing.Optional[str]` — Used for fetching next page. Cursor is returned in the response.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.issues.<a href="src/elevenlabs/conversational_ai/issues/client.py">create_manual</a>(...) -> AgentIssueResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Manually raise a follow-up issue against an agent, not tied to any conversation (for example a task like 'add the KB about X'). Without a title, one is derived from the comment. Requires viewer access to the agent.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs, CreateManualIssueRequestModel
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.issues.create_manual(
+    agent_id="agent_id",
+    request=CreateManualIssueRequestModel(
+        qa_comment="qa_comment",
+    ),
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**agent_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `CreateManualIssueRequestModel` — Manual agent issue to create.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.issues.<a href="src/elevenlabs/conversational_ai/issues/client.py">list_for_workspace</a>(...) -> GetAgentIssuesPageResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List agent issues across every agent in the workspace, ordered by most recently created first. Use this to build a workspace-wide view (for example, issues assigned to the caller). Supports the same filters, sorting and search as the per-agent endpoint. Issues for agents the caller cannot access are omitted.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.issues.list_for_workspace(
+    page_size=1,
+    agent_id="agent_id",
+    conversation_id="conversation_id",
+    status="open",
+    sources=[
+        "qa"
+    ],
+    priorities=[
+        "low"
+    ],
+    sort_by="created_at",
+    owner_user_id="owner_user_id",
+    assignee_user_id="assignee_user_id",
+    label="label",
+    merged_into_issue_id="merged_into_issue_id",
+    merged_into_ticket_id="merged_into_ticket_id",
+    search="search",
+    cursor="cursor",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**page_size:** `typing.Optional[int]` — How many agent issues to return. Can not exceed 100.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**agent_id:** `typing.Optional[str]` — Only issues for this agent.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**conversation_id:** `typing.Optional[str]` — Filter agent issues by conversation id.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**status:** `typing.Optional[AgentIssueStatus]` — Filter agent issues by status.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sources:** `typing.Optional[typing.Union[AgentIssueSource, typing.Sequence[AgentIssueSource]]]` — Filter agent issues by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**priorities:** `typing.Optional[typing.Union[AgentIssuePriority, typing.Sequence[AgentIssuePriority]]]` — Filter agent issues by priority. Repeat the parameter to filter by multiple priorities.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sort_by:** `typing.Optional[AgentIssueSortBy]` — Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**owner_user_id:** `typing.Optional[str]` — Filter agent issues by creator. Use 'agent' for agent-raised issues.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**assignee_user_id:** `typing.Optional[str]` — Filter agent issues by assignee. Use 'unassigned' for issues with no assignee.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**label:** `typing.Optional[str]` — Filter agent issues by an exact label.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**merged_into_issue_id:** `typing.Optional[str]` — Filter agent issues merged into this issue.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**merged_into_ticket_id:** `typing.Optional[str]` — Deprecated: use `merged_into_issue_id`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**search:** `typing.Optional[str]` — Case-insensitive free-text search across the agent issue's title, description, comments, and turn comments.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `typing.Optional[str]` — Used for fetching next page. Cursor is returned in the response.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.issues.<a href="src/elevenlabs/conversational_ai/issues/client.py">create</a>(...) -> AgentIssueResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Raise an issue about an agent's performance on a conversation, to work on with Architect. Provide an overall comment and/or turn-level comments describing what went wrong.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs, CreateAgentIssueRequestModel
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.issues.create(
+    request=CreateAgentIssueRequestModel(
+        conversation_id="conversation_id",
+    ),
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `CreateAgentIssueRequestModel` — Agent issue to create.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.issues.<a href="src/elevenlabs/conversational_ai/issues/client.py">list_assignable_users</a>(...) -> typing.List[AssignableUserResponseModel]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+All non-service-account workspace members, each flagged with whether they currently have at least viewer access to the agent. Members without access are included (not filtered out) so the UI can offer them as an assignee and prompt to grant access first.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.issues.list_assignable_users(
+    agent_id="agent_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**agent_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.issues.<a href="src/elevenlabs/conversational_ai/issues/client.py">get</a>(...) -> AgentIssueResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get an agent issue by ID.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.issues.get(
+    issue_id="issue_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**issue_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.issues.<a href="src/elevenlabs/conversational_ai/issues/client.py">delete</a>(...)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete an agent issue. Restricted to the issue creator or a workspace admin.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.issues.delete(
+    issue_id="issue_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**issue_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.issues.<a href="src/elevenlabs/conversational_ai/issues/client.py">update</a>(...) -> AgentIssueResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs, PatchAgentIssueRequestModel
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.issues.update(
+    issue_id="issue_id",
+    request=PatchAgentIssueRequestModel(),
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**issue_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `PatchAgentIssueRequestModel` — Fields to update. Omit a field to leave it unchanged.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.issues.<a href="src/elevenlabs/conversational_ai/issues/client.py">add_comment</a>(...) -> AgentIssueResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Append a comment discussing how to resolve the agent issue. Requires viewer access to the issue's agent.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs, AddIssueCommentRequestModel
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.issues.add_comment(
+    issue_id="issue_id",
+    request=AddIssueCommentRequestModel(
+        comment="comment",
+    ),
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**issue_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `AddIssueCommentRequestModel` — Comment to append.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.issues.<a href="src/elevenlabs/conversational_ai/issues/client.py">merge</a>(...) -> AgentIssueResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Merge other open issues of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this issue, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the issue's agent.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs, MergeAgentIssuesRequestModel
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.issues.merge(
+    issue_id="issue_id",
+    request=MergeAgentIssuesRequestModel(
+        source_issue_ids=[
+            "source_issue_ids"
+        ],
+    ),
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**issue_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `MergeAgentIssuesRequestModel` — Agent issues to merge into this one.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.issues.<a href="src/elevenlabs/conversational_ai/issues/client.py">add_turn_comment</a>(...) -> AgentIssueResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Append a turn-level comment to an agent issue. Requires viewer access to the issue's agent.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs, AddTurnCommentRequestModel
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.issues.add_turn_comment(
+    issue_id="issue_id",
+    request=AddTurnCommentRequestModel(
+        turn_index=1,
+        comment="comment",
+    ),
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**issue_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `AddTurnCommentRequestModel` — Turn-level comment to append.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## ConversationalAi TriageTickets
+<details><summary><code>client.conversational_ai.triage_tickets.<a href="src/elevenlabs/conversational_ai/triage_tickets/client.py">list</a>(...) -> GetAgentIssuesPageResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not issues an agent opens for end users.
 </dd>
 </dl>
 </dd>
@@ -14050,8 +16534,8 @@ client.conversational_ai.triage_tickets.list(
     sort_by="created_at",
     owner_user_id="owner_user_id",
     assignee_user_id="assignee_user_id",
-    issue_type="knowledge_gap",
     label="label",
+    merged_into_issue_id="merged_into_issue_id",
     merged_into_ticket_id="merged_into_ticket_id",
     search="search",
     cursor="cursor",
@@ -14079,7 +16563,7 @@ client.conversational_ai.triage_tickets.list(
 <dl>
 <dd>
 
-**page_size:** `typing.Optional[int]` — How many agent conversation tickets to return. Can not exceed 100.
+**page_size:** `typing.Optional[int]` — How many agent issues to return. Can not exceed 100.
     
 </dd>
 </dl>
@@ -14087,7 +16571,7 @@ client.conversational_ai.triage_tickets.list(
 <dl>
 <dd>
 
-**conversation_id:** `typing.Optional[str]` — Filter tickets by conversation id.
+**conversation_id:** `typing.Optional[str]` — Filter agent issues by conversation id.
     
 </dd>
 </dl>
@@ -14095,7 +16579,7 @@ client.conversational_ai.triage_tickets.list(
 <dl>
 <dd>
 
-**status:** `typing.Optional[AgentConversationTicketStatus]` — Filter tickets by status.
+**status:** `typing.Optional[AgentIssueStatus]` — Filter agent issues by status.
     
 </dd>
 </dl>
@@ -14103,7 +16587,7 @@ client.conversational_ai.triage_tickets.list(
 <dl>
 <dd>
 
-**sources:** `typing.Optional[typing.Union[AgentConversationTicketSource, typing.Sequence[AgentConversationTicketSource]]]` — Filter tickets by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.
+**sources:** `typing.Optional[typing.Union[AgentIssueSource, typing.Sequence[AgentIssueSource]]]` — Filter agent issues by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.
     
 </dd>
 </dl>
@@ -14111,7 +16595,7 @@ client.conversational_ai.triage_tickets.list(
 <dl>
 <dd>
 
-**priorities:** `typing.Optional[typing.Union[AgentConversationTicketPriority, typing.Sequence[AgentConversationTicketPriority]]]` — Filter tickets by priority. Repeat the parameter to filter by multiple priorities.
+**priorities:** `typing.Optional[typing.Union[AgentIssuePriority, typing.Sequence[AgentIssuePriority]]]` — Filter agent issues by priority. Repeat the parameter to filter by multiple priorities.
     
 </dd>
 </dl>
@@ -14119,7 +16603,7 @@ client.conversational_ai.triage_tickets.list(
 <dl>
 <dd>
 
-**sort_by:** `typing.Optional[AgentConversationTicketSortBy]` — Order by most recently created, or by priority (most urgent first, then most recently created).
+**sort_by:** `typing.Optional[AgentIssueSortBy]` — Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).
     
 </dd>
 </dl>
@@ -14127,7 +16611,7 @@ client.conversational_ai.triage_tickets.list(
 <dl>
 <dd>
 
-**owner_user_id:** `typing.Optional[str]` — Filter tickets by creator. Use 'agent' for agent-raised tickets.
+**owner_user_id:** `typing.Optional[str]` — Filter agent issues by creator. Use 'agent' for agent-raised issues.
     
 </dd>
 </dl>
@@ -14135,7 +16619,7 @@ client.conversational_ai.triage_tickets.list(
 <dl>
 <dd>
 
-**assignee_user_id:** `typing.Optional[str]` — Filter tickets by assignee. Use 'unassigned' for tickets with no assignee.
+**assignee_user_id:** `typing.Optional[str]` — Filter agent issues by assignee. Use 'unassigned' for issues with no assignee.
     
 </dd>
 </dl>
@@ -14143,7 +16627,7 @@ client.conversational_ai.triage_tickets.list(
 <dl>
 <dd>
 
-**issue_type:** `typing.Optional[AgentConversationTicketIssueType]` — Filter clusters by issue type.
+**label:** `typing.Optional[str]` — Filter agent issues by an exact label.
     
 </dd>
 </dl>
@@ -14151,7 +16635,7 @@ client.conversational_ai.triage_tickets.list(
 <dl>
 <dd>
 
-**label:** `typing.Optional[str]` — Filter tickets by an exact label.
+**merged_into_issue_id:** `typing.Optional[str]` — Filter agent issues merged into this issue.
     
 </dd>
 </dl>
@@ -14159,7 +16643,7 @@ client.conversational_ai.triage_tickets.list(
 <dl>
 <dd>
 
-**merged_into_ticket_id:** `typing.Optional[str]` — Filter tickets merged into this ticket.
+**merged_into_ticket_id:** `typing.Optional[str]` — Deprecated: use `merged_into_issue_id`.
     
 </dd>
 </dl>
@@ -14167,7 +16651,7 @@ client.conversational_ai.triage_tickets.list(
 <dl>
 <dd>
 
-**search:** `typing.Optional[str]` — Case-insensitive free-text search across the ticket's title, description, comments, and turn comments.
+**search:** `typing.Optional[str]` — Case-insensitive free-text search across the agent issue's title, description, comments, and turn comments.
     
 </dd>
 </dl>
@@ -14195,7 +16679,7 @@ client.conversational_ai.triage_tickets.list(
 </dl>
 </details>
 
-<details><summary><code>client.conversational_ai.triage_tickets.<a href="src/elevenlabs/conversational_ai/triage_tickets/client.py">create_manual</a>(...) -> AgentConversationTicketResponseModel</code></summary>
+<details><summary><code>client.conversational_ai.triage_tickets.<a href="src/elevenlabs/conversational_ai/triage_tickets/client.py">create_manual</a>(...) -> AgentIssueResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -14207,7 +16691,7 @@ client.conversational_ai.triage_tickets.list(
 <dl>
 <dd>
 
-Manually raise a follow-up ticket against an agent, not tied to any conversation (for example a task like 'add the KB about X'). Without a title, one is derived from the comment. Requires viewer access to the agent.
+Manually raise a follow-up issue against an agent, not tied to any conversation (for example a task like 'add the KB about X'). Without a title, one is derived from the comment. Requires viewer access to the agent.
 </dd>
 </dl>
 </dd>
@@ -14222,7 +16706,7 @@ Manually raise a follow-up ticket against an agent, not tied to any conversation
 <dd>
 
 ```python
-from elevenlabs import ElevenLabs
+from elevenlabs import ElevenLabs, CreateManualIssueRequestModel
 from elevenlabs.environment import ElevenLabsEnvironment
 
 client = ElevenLabs(
@@ -14231,7 +16715,9 @@ client = ElevenLabs(
 
 client.conversational_ai.triage_tickets.create_manual(
     agent_id="agent_id",
-    qa_comment="qa_comment",
+    request=CreateManualIssueRequestModel(
+        qa_comment="qa_comment",
+    ),
 )
 
 ```
@@ -14256,23 +16742,7 @@ client.conversational_ai.triage_tickets.create_manual(
 <dl>
 <dd>
 
-**qa_comment:** `str` — What the ticket is about, e.g. a follow-up task for the agent.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**title:** `typing.Optional[str]` — One-line headline shown in the triage list. Defaults to one derived from qa_comment.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**priority:** `typing.Optional[AgentConversationTicketPriority]` — How urgently the ticket needs attention.
+**request:** `CreateManualIssueRequestModel` — Manual agent issue to create.
     
 </dd>
 </dl>
@@ -14292,7 +16762,7 @@ client.conversational_ai.triage_tickets.create_manual(
 </dl>
 </details>
 
-<details><summary><code>client.conversational_ai.triage_tickets.<a href="src/elevenlabs/conversational_ai/triage_tickets/client.py">list_for_workspace</a>(...) -> GetAgentConversationTicketsPageResponseModel</code></summary>
+<details><summary><code>client.conversational_ai.triage_tickets.<a href="src/elevenlabs/conversational_ai/triage_tickets/client.py">list_for_workspace</a>(...) -> GetAgentIssuesPageResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -14304,7 +16774,7 @@ client.conversational_ai.triage_tickets.create_manual(
 <dl>
 <dd>
 
-List conversation triage tickets across every agent in the workspace, ordered by most recently created first. Use this to build a workspace-wide view (for example, tickets assigned to the caller). Supports the same filters, sorting and search as the per-agent endpoint. Tickets for agents the caller cannot access are omitted.
+List agent issues across every agent in the workspace, ordered by most recently created first. Use this to build a workspace-wide view (for example, issues assigned to the caller). Supports the same filters, sorting and search as the per-agent endpoint. Issues for agents the caller cannot access are omitted.
 </dd>
 </dl>
 </dd>
@@ -14329,6 +16799,7 @@ client = ElevenLabs(
 client.conversational_ai.triage_tickets.list_for_workspace(
     page_size=1,
     agent_id="agent_id",
+    conversation_id="conversation_id",
     status="open",
     sources=[
         "qa"
@@ -14339,8 +16810,8 @@ client.conversational_ai.triage_tickets.list_for_workspace(
     sort_by="created_at",
     owner_user_id="owner_user_id",
     assignee_user_id="assignee_user_id",
-    issue_type="knowledge_gap",
     label="label",
+    merged_into_issue_id="merged_into_issue_id",
     merged_into_ticket_id="merged_into_ticket_id",
     search="search",
     cursor="cursor",
@@ -14360,7 +16831,7 @@ client.conversational_ai.triage_tickets.list_for_workspace(
 <dl>
 <dd>
 
-**page_size:** `typing.Optional[int]` — How many agent conversation tickets to return. Can not exceed 100.
+**page_size:** `typing.Optional[int]` — How many agent issues to return. Can not exceed 100.
     
 </dd>
 </dl>
@@ -14368,7 +16839,7 @@ client.conversational_ai.triage_tickets.list_for_workspace(
 <dl>
 <dd>
 
-**agent_id:** `typing.Optional[str]` — Only tickets for this agent.
+**agent_id:** `typing.Optional[str]` — Only issues for this agent.
     
 </dd>
 </dl>
@@ -14376,7 +16847,7 @@ client.conversational_ai.triage_tickets.list_for_workspace(
 <dl>
 <dd>
 
-**status:** `typing.Optional[AgentConversationTicketStatus]` — Filter tickets by status.
+**conversation_id:** `typing.Optional[str]` — Filter agent issues by conversation id.
     
 </dd>
 </dl>
@@ -14384,7 +16855,7 @@ client.conversational_ai.triage_tickets.list_for_workspace(
 <dl>
 <dd>
 
-**sources:** `typing.Optional[typing.Union[AgentConversationTicketSource, typing.Sequence[AgentConversationTicketSource]]]` — Filter tickets by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.
+**status:** `typing.Optional[AgentIssueStatus]` — Filter agent issues by status.
     
 </dd>
 </dl>
@@ -14392,7 +16863,7 @@ client.conversational_ai.triage_tickets.list_for_workspace(
 <dl>
 <dd>
 
-**priorities:** `typing.Optional[typing.Union[AgentConversationTicketPriority, typing.Sequence[AgentConversationTicketPriority]]]` — Filter tickets by priority. Repeat the parameter to filter by multiple priorities.
+**sources:** `typing.Optional[typing.Union[AgentIssueSource, typing.Sequence[AgentIssueSource]]]` — Filter agent issues by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.
     
 </dd>
 </dl>
@@ -14400,7 +16871,7 @@ client.conversational_ai.triage_tickets.list_for_workspace(
 <dl>
 <dd>
 
-**sort_by:** `typing.Optional[AgentConversationTicketSortBy]` — Order by most recently created, or by priority (most urgent first, then most recently created).
+**priorities:** `typing.Optional[typing.Union[AgentIssuePriority, typing.Sequence[AgentIssuePriority]]]` — Filter agent issues by priority. Repeat the parameter to filter by multiple priorities.
     
 </dd>
 </dl>
@@ -14408,7 +16879,7 @@ client.conversational_ai.triage_tickets.list_for_workspace(
 <dl>
 <dd>
 
-**owner_user_id:** `typing.Optional[str]` — Filter tickets by creator. Use 'agent' for agent-raised tickets.
+**sort_by:** `typing.Optional[AgentIssueSortBy]` — Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).
     
 </dd>
 </dl>
@@ -14416,7 +16887,7 @@ client.conversational_ai.triage_tickets.list_for_workspace(
 <dl>
 <dd>
 
-**assignee_user_id:** `typing.Optional[str]` — Filter tickets by assignee. Use 'unassigned' for tickets with no assignee.
+**owner_user_id:** `typing.Optional[str]` — Filter agent issues by creator. Use 'agent' for agent-raised issues.
     
 </dd>
 </dl>
@@ -14424,7 +16895,7 @@ client.conversational_ai.triage_tickets.list_for_workspace(
 <dl>
 <dd>
 
-**issue_type:** `typing.Optional[AgentConversationTicketIssueType]` — Filter clusters by issue type.
+**assignee_user_id:** `typing.Optional[str]` — Filter agent issues by assignee. Use 'unassigned' for issues with no assignee.
     
 </dd>
 </dl>
@@ -14432,7 +16903,7 @@ client.conversational_ai.triage_tickets.list_for_workspace(
 <dl>
 <dd>
 
-**label:** `typing.Optional[str]` — Filter tickets by an exact label.
+**label:** `typing.Optional[str]` — Filter agent issues by an exact label.
     
 </dd>
 </dl>
@@ -14440,7 +16911,7 @@ client.conversational_ai.triage_tickets.list_for_workspace(
 <dl>
 <dd>
 
-**merged_into_ticket_id:** `typing.Optional[str]` — Filter tickets merged into this ticket.
+**merged_into_issue_id:** `typing.Optional[str]` — Filter agent issues merged into this issue.
     
 </dd>
 </dl>
@@ -14448,7 +16919,15 @@ client.conversational_ai.triage_tickets.list_for_workspace(
 <dl>
 <dd>
 
-**search:** `typing.Optional[str]` — Case-insensitive free-text search across the ticket's title, description, comments, and turn comments.
+**merged_into_ticket_id:** `typing.Optional[str]` — Deprecated: use `merged_into_issue_id`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**search:** `typing.Optional[str]` — Case-insensitive free-text search across the agent issue's title, description, comments, and turn comments.
     
 </dd>
 </dl>
@@ -14476,7 +16955,7 @@ client.conversational_ai.triage_tickets.list_for_workspace(
 </dl>
 </details>
 
-<details><summary><code>client.conversational_ai.triage_tickets.<a href="src/elevenlabs/conversational_ai/triage_tickets/client.py">create</a>(...) -> AgentConversationTicketResponseModel</code></summary>
+<details><summary><code>client.conversational_ai.triage_tickets.<a href="src/elevenlabs/conversational_ai/triage_tickets/client.py">create</a>(...) -> AgentIssueResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -14488,7 +16967,7 @@ client.conversational_ai.triage_tickets.list_for_workspace(
 <dl>
 <dd>
 
-Raise a ticket about an agent's performance on a conversation, for triage with Architect. Provide an overall comment and/or turn-level comments describing what went wrong.
+Raise an issue about an agent's performance on a conversation, to work on with Architect. Provide an overall comment and/or turn-level comments describing what went wrong.
 </dd>
 </dl>
 </dd>
@@ -14503,7 +16982,7 @@ Raise a ticket about an agent's performance on a conversation, for triage with A
 <dd>
 
 ```python
-from elevenlabs import ElevenLabs
+from elevenlabs import ElevenLabs, CreateAgentIssueRequestModel
 from elevenlabs.environment import ElevenLabsEnvironment
 
 client = ElevenLabs(
@@ -14511,7 +16990,9 @@ client = ElevenLabs(
 )
 
 client.conversational_ai.triage_tickets.create(
-    conversation_id="conversation_id",
+    request=CreateAgentIssueRequestModel(
+        conversation_id="conversation_id",
+    ),
 )
 
 ```
@@ -14528,39 +17009,7 @@ client.conversational_ai.triage_tickets.create(
 <dl>
 <dd>
 
-**conversation_id:** `str` — Conversation this ticket is about.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**title:** `typing.Optional[str]` — One-line headline shown in the triage list. Defaults to one derived from the comments, falling back to the conversation's summary title. Ignored when the comment is added to the conversation's open ticket.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**qa_comment:** `typing.Optional[str]` — The issue this ticket is about, covering the whole conversation rather than a single turn.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**turn_comments:** `typing.Optional[typing.List[TurnCommentRequestModel]]` — Optional turn-level comments on what went wrong.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**priority:** `typing.Optional[AgentConversationTicketPriority]` — How urgently the ticket needs attention. If the conversation already has an open ticket, it is raised to this priority when lower.
+**request:** `CreateAgentIssueRequestModel` — Agent issue to create.
     
 </dd>
 </dl>
@@ -14652,7 +17101,7 @@ client.conversational_ai.triage_tickets.list_assignable_users(
 </dl>
 </details>
 
-<details><summary><code>client.conversational_ai.triage_tickets.<a href="src/elevenlabs/conversational_ai/triage_tickets/client.py">get</a>(...) -> AgentConversationTicketResponseModel</code></summary>
+<details><summary><code>client.conversational_ai.triage_tickets.<a href="src/elevenlabs/conversational_ai/triage_tickets/client.py">get</a>(...) -> AgentIssueResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -14664,7 +17113,7 @@ client.conversational_ai.triage_tickets.list_assignable_users(
 <dl>
 <dd>
 
-Get an agent conversation ticket by ID.
+Get an agent issue by ID.
 </dd>
 </dl>
 </dd>
@@ -14736,7 +17185,7 @@ client.conversational_ai.triage_tickets.get(
 <dl>
 <dd>
 
-Delete an agent conversation ticket. Restricted to the ticket creator or a workspace admin.
+Delete an agent issue. Restricted to the issue creator or a workspace admin.
 </dd>
 </dl>
 </dd>
@@ -14796,7 +17245,7 @@ client.conversational_ai.triage_tickets.delete(
 </dl>
 </details>
 
-<details><summary><code>client.conversational_ai.triage_tickets.<a href="src/elevenlabs/conversational_ai/triage_tickets/client.py">update</a>(...) -> AgentConversationTicketResponseModel</code></summary>
+<details><summary><code>client.conversational_ai.triage_tickets.<a href="src/elevenlabs/conversational_ai/triage_tickets/client.py">update</a>(...) -> AgentIssueResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -14808,7 +17257,7 @@ client.conversational_ai.triage_tickets.delete(
 <dl>
 <dd>
 
-Update a ticket's title, comment, status, priority, and/or assignee. Requires viewer access to the ticket's agent.
+Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
 </dd>
 </dl>
 </dd>
@@ -14823,7 +17272,7 @@ Update a ticket's title, comment, status, priority, and/or assignee. Requires vi
 <dd>
 
 ```python
-from elevenlabs import ElevenLabs
+from elevenlabs import ElevenLabs, PatchAgentIssueRequestModel
 from elevenlabs.environment import ElevenLabsEnvironment
 
 client = ElevenLabs(
@@ -14832,6 +17281,7 @@ client = ElevenLabs(
 
 client.conversational_ai.triage_tickets.update(
     agentqa_ticket_id="agentqa_ticket_id",
+    request=PatchAgentIssueRequestModel(),
 )
 
 ```
@@ -14856,39 +17306,7 @@ client.conversational_ai.triage_tickets.update(
 <dl>
 <dd>
 
-**title:** `typing.Optional[str]` — If provided, updates the ticket title. Omit to leave unchanged.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**qa_comment:** `typing.Optional[str]` — If provided, updates the ticket description. Omit to leave unchanged.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**status:** `typing.Optional[AgentConversationTicketStatus]` — If provided, updates the ticket status. Omit to leave unchanged.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**assignee_user_id:** `typing.Optional[str]` — If provided, updates who is responsible for resolving this ticket. Must be a workspace member with at least viewer access to the agent. Pass null to unassign. Omit to leave unchanged.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**priority:** `typing.Optional[AgentConversationTicketPriority]` — If provided, updates how urgently the ticket needs attention. Pass null to clear it. Omit to leave unchanged.
+**request:** `PatchAgentIssueRequestModel` — Fields to update. Omit a field to leave it unchanged.
     
 </dd>
 </dl>
@@ -14908,7 +17326,7 @@ client.conversational_ai.triage_tickets.update(
 </dl>
 </details>
 
-<details><summary><code>client.conversational_ai.triage_tickets.<a href="src/elevenlabs/conversational_ai/triage_tickets/client.py">add_comment</a>(...) -> AgentConversationTicketResponseModel</code></summary>
+<details><summary><code>client.conversational_ai.triage_tickets.<a href="src/elevenlabs/conversational_ai/triage_tickets/client.py">add_comment</a>(...) -> AgentIssueResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -14920,7 +17338,7 @@ client.conversational_ai.triage_tickets.update(
 <dl>
 <dd>
 
-Append a comment discussing how to resolve the ticket. Requires viewer access to the ticket's agent.
+Append a comment discussing how to resolve the agent issue. Requires viewer access to the issue's agent.
 </dd>
 </dl>
 </dd>
@@ -14935,7 +17353,7 @@ Append a comment discussing how to resolve the ticket. Requires viewer access to
 <dd>
 
 ```python
-from elevenlabs import ElevenLabs
+from elevenlabs import ElevenLabs, AddIssueCommentRequestModel
 from elevenlabs.environment import ElevenLabsEnvironment
 
 client = ElevenLabs(
@@ -14944,7 +17362,9 @@ client = ElevenLabs(
 
 client.conversational_ai.triage_tickets.add_comment(
     agentqa_ticket_id="agentqa_ticket_id",
-    comment="comment",
+    request=AddIssueCommentRequestModel(
+        comment="comment",
+    ),
 )
 
 ```
@@ -14969,7 +17389,7 @@ client.conversational_ai.triage_tickets.add_comment(
 <dl>
 <dd>
 
-**comment:** `str` — A comment discussing how to resolve the ticket.
+**request:** `AddIssueCommentRequestModel` — Comment to append.
     
 </dd>
 </dl>
@@ -14989,7 +17409,7 @@ client.conversational_ai.triage_tickets.add_comment(
 </dl>
 </details>
 
-<details><summary><code>client.conversational_ai.triage_tickets.<a href="src/elevenlabs/conversational_ai/triage_tickets/client.py">merge</a>(...) -> AgentConversationTicketResponseModel</code></summary>
+<details><summary><code>client.conversational_ai.triage_tickets.<a href="src/elevenlabs/conversational_ai/triage_tickets/client.py">merge</a>(...) -> AgentIssueResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -15001,7 +17421,7 @@ client.conversational_ai.triage_tickets.add_comment(
 <dl>
 <dd>
 
-Merge other open tickets of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this ticket, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the ticket's agent.
+Merge other open issues of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this issue, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the issue's agent.
 </dd>
 </dl>
 </dd>
@@ -15016,7 +17436,7 @@ Merge other open tickets of the same agent into this pending, in-progress, or re
 <dd>
 
 ```python
-from elevenlabs import ElevenLabs
+from elevenlabs import ElevenLabs, MergeAgentIssuesRequestModel
 from elevenlabs.environment import ElevenLabsEnvironment
 
 client = ElevenLabs(
@@ -15025,9 +17445,11 @@ client = ElevenLabs(
 
 client.conversational_ai.triage_tickets.merge(
     agentqa_ticket_id="agentqa_ticket_id",
-    source_ticket_ids=[
-        "source_ticket_ids"
-    ],
+    request=MergeAgentIssuesRequestModel(
+        source_issue_ids=[
+            "source_issue_ids"
+        ],
+    ),
 )
 
 ```
@@ -15052,7 +17474,7 @@ client.conversational_ai.triage_tickets.merge(
 <dl>
 <dd>
 
-**source_ticket_ids:** `typing.List[str]` — Open tickets of the same agent to fold into this one. They are kept with status 'merged', pointing at this ticket.
+**request:** `MergeAgentIssuesRequestModel` — Agent issues to merge into this one.
     
 </dd>
 </dl>
@@ -15072,7 +17494,7 @@ client.conversational_ai.triage_tickets.merge(
 </dl>
 </details>
 
-<details><summary><code>client.conversational_ai.triage_tickets.<a href="src/elevenlabs/conversational_ai/triage_tickets/client.py">add_turn_comment</a>(...) -> AgentConversationTicketResponseModel</code></summary>
+<details><summary><code>client.conversational_ai.triage_tickets.<a href="src/elevenlabs/conversational_ai/triage_tickets/client.py">add_turn_comment</a>(...) -> AgentIssueResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -15084,7 +17506,7 @@ client.conversational_ai.triage_tickets.merge(
 <dl>
 <dd>
 
-Append a turn-level comment to a ticket. Requires viewer access to the ticket's agent.
+Append a turn-level comment to an agent issue. Requires viewer access to the issue's agent.
 </dd>
 </dl>
 </dd>
@@ -15099,7 +17521,7 @@ Append a turn-level comment to a ticket. Requires viewer access to the ticket's 
 <dd>
 
 ```python
-from elevenlabs import ElevenLabs
+from elevenlabs import ElevenLabs, AddTurnCommentRequestModel
 from elevenlabs.environment import ElevenLabsEnvironment
 
 client = ElevenLabs(
@@ -15108,8 +17530,10 @@ client = ElevenLabs(
 
 client.conversational_ai.triage_tickets.add_turn_comment(
     agentqa_ticket_id="agentqa_ticket_id",
-    turn_index=1,
-    comment="comment",
+    request=AddTurnCommentRequestModel(
+        turn_index=1,
+        comment="comment",
+    ),
 )
 
 ```
@@ -15134,15 +17558,7 @@ client.conversational_ai.triage_tickets.add_turn_comment(
 <dl>
 <dd>
 
-**turn_index:** `int` — Zero-based index of the transcript turn this comment refers to.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**comment:** `str` — What went wrong at this turn.
+**request:** `AddTurnCommentRequestModel` — Turn-level comment to append.
     
 </dd>
 </dl>
@@ -16883,6 +19299,7 @@ client.conversational_ai.tools.get_dependent_agents(
     tool_id="tool_id",
     cursor="cursor",
     page_size=1,
+    include_branches=True,
 )
 
 ```
@@ -16916,6 +19333,14 @@ client.conversational_ai.tools.get_dependent_agents(
 <dd>
 
 **page_size:** `typing.Optional[int]` — How many documents to return at maximum. Can not exceed 100, defaults to 30.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**include_branches:** `typing.Optional[bool]` — Whether to also return the branches that reference this tool. Set this to false for a faster response if you only need the agents.
     
 </dd>
 </dl>
@@ -17798,6 +20223,14 @@ client.conversational_ai.settings.update()
 <dl>
 <dd>
 
+**user_memory:** `typing.Optional[WorkspaceUserMemorySettings]` — User memory policy applied to the memory of every agent in the workspace with user memories on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
     
 </dd>
@@ -17849,6 +20282,7 @@ client.conversational_ai.secrets.list(
     page_size=1,
     dependency_limit=1,
     search="search",
+    include_dependencies=True,
     cursor="cursor",
 )
 
@@ -17883,6 +20317,14 @@ client.conversational_ai.secrets.list(
 <dd>
 
 **search:** `typing.Optional[str]` — If specified, returns only secrets whose names start with this string.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**include_dependencies:** `typing.Optional[bool]` — Whether to return the resources that use each secret. If false, used_by is empty and the list returns much faster for workspaces with many secrets.
     
 </dd>
 </dl>
@@ -18887,7 +21329,7 @@ client.conversational_ai.batch_calls.retry(
 <dl>
 <dd>
 
-Download all recipients and conversation results for a terminal batch call as CSV.
+Download all recipients and conversation results for a batch call as CSV, including calls that are still in progress.
 </dd>
 </dl>
 </dd>
@@ -19043,6 +21485,14 @@ client.conversational_ai.sip_trunk.outbound_call(
 <dd>
 
 **telephony_call_config:** `typing.Optional[TelephonyCallConfigInput]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**async:** `typing.Optional[bool]` — Return as soon as the call is dispatched, without waiting for it to be answered. The response then carries the `conversation_id` and `sip_call_id`; busy, no-answer and errors are reported on the conversation and through the `call_initiation_failure` webhook.
     
 </dd>
 </dl>
@@ -19468,6 +21918,14 @@ client.conversational_ai.mcp_servers.update(
 <dl>
 <dd>
 
+**large_result_handling:** `typing.Optional[LargeResultHandling]` — If set, changes how the agent receives large results from the tools of this MCP server.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **response_timeout_secs:** `typing.Optional[int]` — The maximum time in seconds to wait for each MCP tool call to complete.
     
 </dd>
@@ -19849,8 +22307,1115 @@ client.conversational_ai.whatsapp_accounts.list(
 </dl>
 </details>
 
+## ConversationalAi OutboundCampaigns
+<details><summary><code>client.conversational_ai.outbound_campaigns.<a href="src/elevenlabs/conversational_ai/outbound_campaigns/client.py">list</a>(...) -> CampaignPageResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List the workspace's outbound campaigns, newest first.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.outbound_campaigns.list(
+    page_size=1,
+    status=[
+        "draft"
+    ],
+    agent_id="agent_id",
+    channel="phone",
+    mode="voice",
+    search="search",
+    cursor="cursor",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**page_size:** `typing.Optional[int]` — How many items to return at most.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**status:** `typing.Optional[typing.Union[CampaignStatus, typing.Sequence[CampaignStatus]]]` — Only campaigns in one of these statuses.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**agent_id:** `typing.Optional[str]` — Only campaigns run by this agent.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**channel:** `typing.Optional[OutboundChannel]` — Only campaigns on this channel.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**mode:** `typing.Optional[OutboundCampaignsListRequestMode]` — Only voice or only message campaigns.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**search:** `typing.Optional[str]` — Only campaigns whose name contains this text, or whose ID is exactly this text.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `typing.Optional[str]` — Used for fetching next page. Cursor is returned in the response.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.outbound_campaigns.<a href="src/elevenlabs/conversational_ai/outbound_campaigns/client.py">pause_all</a>() -> PauseAllCampaignsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Pause every running outbound campaign in the workspace. Paused campaigns place no new calls until resumed.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.outbound_campaigns.pause_all()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.outbound_campaigns.<a href="src/elevenlabs/conversational_ai/outbound_campaigns/client.py">stop_all</a>() -> StopAllCampaignsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Stop every outbound campaign in the workspace that hasn't finished. Returns `202` while calls already placed are still finishing.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.outbound_campaigns.stop_all()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.outbound_campaigns.<a href="src/elevenlabs/conversational_ai/outbound_campaigns/client.py">create</a>(...) -> SubmitCampaignResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create an outbound campaign that calls or messages each recipient with the agent, within the policy's calling windows, retrying and following up as it allows. Returns `201` for a new campaign. A repeated request, matched by `idempotency_key` or else by its body, returns the existing campaign with `created` false.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs, SubmitCampaignRecipient
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.outbound_campaigns.create(
+    call_name="call_name",
+    agent_id="agent_id",
+    recipients=[
+        SubmitCampaignRecipient()
+    ],
+    channel_config={
+        "channel": "phone",
+        "agent_phone_number_id": "agent_phone_number_id"
+    },
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**call_name:** `str` — The campaign's name.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**agent_id:** `str` — The agent that places the calls.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**recipients:** `typing.List[SubmitCampaignRecipient]` — Who to call. Each recipient becomes a lead of the campaign.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**channel_config:** `SubmitCampaignRequestChannelConfig` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**scheduled_time_unix:** `typing.Optional[int]` — When to start calling; omit to start now. Calls still wait for the next calling window.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**timezone:** `typing.Optional[str]` — IANA timezone to read the calling windows in, overriding the policy's.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**branch_id:** `typing.Optional[str]` — The agent branch to call with.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**environment:** `typing.Optional[str]` — The environment to resolve the agent's environment variables in.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**target_concurrency_limit:** `typing.Optional[int]` — The most calls to place at once.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**idempotency_key:** `typing.Optional[str]` — Makes the request safe to retry: a repeat with the same key returns the campaign it created.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**policy:** `typing.Optional[PolicyConfigInput]` — Policy to snapshot onto the campaign. When set, it wins over the workspace default and any per-agent override; when omitted, the workspace configuration must exist and supplies the policy.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**variant:** `typing.Optional[CampaignVariant]` — `simple` runs one attempt per recipient with always-on calling windows and nothing collected, and cannot be combined with `policy`. `advanced` uses `policy` or the workspace configuration, and is the default for voice campaigns.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.outbound_campaigns.<a href="src/elevenlabs/conversational_ai/outbound_campaigns/client.py">get</a>(...) -> CampaignResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get an outbound campaign and its lead counts.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.outbound_campaigns.get(
+    campaign_id="campaign_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**campaign_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.outbound_campaigns.<a href="src/elevenlabs/conversational_ai/outbound_campaigns/client.py">get_progress</a>(...) -> CampaignProgressResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get where an outbound campaign's leads and calls stand, and when its next call is due.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.outbound_campaigns.get_progress(
+    campaign_id="campaign_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**campaign_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.outbound_campaigns.<a href="src/elevenlabs/conversational_ai/outbound_campaigns/client.py">get_follow_up_requests</a>(...) -> CampaignFollowUpRequestsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Count the callbacks and redirects contacts asked for during an outbound campaign's calls.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.outbound_campaigns.get_follow_up_requests(
+    campaign_id="campaign_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**campaign_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.outbound_campaigns.<a href="src/elevenlabs/conversational_ai/outbound_campaigns/client.py">pause</a>(...) -> CampaignResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Pause an outbound campaign. It places no new calls until resumed; calls already placed carry on.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.outbound_campaigns.pause(
+    campaign_id="campaign_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**campaign_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.outbound_campaigns.<a href="src/elevenlabs/conversational_ai/outbound_campaigns/client.py">resume</a>(...) -> CampaignResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Resume a paused outbound campaign, including calls an attention item held back.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.outbound_campaigns.resume(
+    campaign_id="campaign_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**campaign_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.outbound_campaigns.<a href="src/elevenlabs/conversational_ai/outbound_campaigns/client.py">stop</a>(...) -> CampaignResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Stop an outbound campaign for good: queued calls are cancelled and no lead is called again. Returns `202` with the campaign `stopping` while calls already placed are still finishing.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.outbound_campaigns.stop(
+    campaign_id="campaign_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**campaign_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## ConversationalAi UserMemory
+<details><summary><code>client.conversational_ai.user_memory.<a href="src/elevenlabs/conversational_ai/user_memory/client.py">erase</a>(...) -> EraseUserMemoryResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Erase what this agent remembers about an end user: it stops drawing on their earlier conversations, and what it learned from them is deleted. With `opt_out`, it also stops remembering them in future ones. Other agents' memories of the user are kept. The conversations themselves are not deleted; use the Delete Conversation endpoint for that.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.user_memory.erase(
+    agent_id="agent_3701k3ttaq12ewp8b7qv5rfyszkz",
+    user_id="ausr_01k6m3w9xq4f2c8t7n5b0r1d2e",
+    opt_out=True,
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**agent_id:** `str` — The id of an agent.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**user_id:** `str` — ID of the end user whose memory the agent is to erase. Find it from the `user_id` your conversation initiation data sent with Find Agents User By Identity.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**opt_out:** `typing.Optional[bool]` — True turns the agent's memory off for this user in future conversations, false turns it back on. Left out, the user's current setting is kept.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.user_memory.<a href="src/elevenlabs/conversational_ai/user_memory/client.py">export</a>(...) -> ExportUserMemoryResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get a copy of everything this agent remembers about an end user, to answer their request to access or take their data; each agent remembers its users separately. Conversations are not included; use the Get Conversation Details endpoint for those. Someone who reached you under identities that were never linked is a separate user for each.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.user_memory.export(
+    agent_id="agent_3701k3ttaq12ewp8b7qv5rfyszkz",
+    user_id="ausr_01k6m3w9xq4f2c8t7n5b0r1d2e",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**agent_id:** `str` — The id of an agent.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**user_id:** `str` — ID of the end user whose memory the agent is to export. Find it from the `user_id` your conversation initiation data sent with Find Agents User By Identity.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## ConversationalAi AgentsUsers
+<details><summary><code>client.conversational_ai.agents_users.<a href="src/elevenlabs/conversational_ai/agents_users/client.py">find_by_identity</a>(...) -> FindAgentsUserByIdentityResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The end user an active identity belongs to in the caller's workspace, e.g. the `user_id` your conversation initiation data sent for them. Use the returned `user_id` with Erase User Memory or Export User Memory. Never creates a user or identity.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.agents_users.find_by_identity(
+    namespace="external",
+    value="jane@example.com",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**value:** `str` — Value of the identity.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**namespace:** `typing.Optional[str]` — Namespace of the identity, e.g. `external` for the `user_id` a conversation initiation webhook or API request gave, or `email`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## ConversationalAi Realtime
-<details><summary><code>client.conversational_ai.realtime.<a href="src/elevenlabs/conversational_ai/realtime/client.py">list_conversation_groups</a>(...) -> RealtimeConversationGroupsResponseModel</code></summary>
+<details><summary><code>client.conversational_ai.realtime.<a href="src/elevenlabs/conversational_ai/realtime/client.py">list_conversation_groups</a>(...) -> ConversationGroupsResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -19940,7 +23505,7 @@ client.conversational_ai.realtime.list_conversation_groups(
 </dl>
 </details>
 
-<details><summary><code>client.conversational_ai.realtime.<a href="src/elevenlabs/conversational_ai/realtime/client.py">create_conversation_group</a>(...) -> RealtimeConversationGroupResponseModel</code></summary>
+<details><summary><code>client.conversational_ai.realtime.<a href="src/elevenlabs/conversational_ai/realtime/client.py">create_conversation_group</a>(...) -> ConversationGroupResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -20020,7 +23585,7 @@ client.conversational_ai.realtime.create_conversation_group(
 </dl>
 </details>
 
-<details><summary><code>client.conversational_ai.realtime.<a href="src/elevenlabs/conversational_ai/realtime/client.py">get_conversation_group</a>(...) -> RealtimeConversationGroupResponseModel</code></summary>
+<details><summary><code>client.conversational_ai.realtime.<a href="src/elevenlabs/conversational_ai/realtime/client.py">get_conversation_group</a>(...) -> ConversationGroupResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -20164,7 +23729,7 @@ client.conversational_ai.realtime.delete_conversation_group(
 </dl>
 </details>
 
-<details><summary><code>client.conversational_ai.realtime.<a href="src/elevenlabs/conversational_ai/realtime/client.py">update_conversation_group</a>(...) -> RealtimeConversationGroupResponseModel</code></summary>
+<details><summary><code>client.conversational_ai.realtime.<a href="src/elevenlabs/conversational_ai/realtime/client.py">update_conversation_group</a>(...) -> ConversationGroupResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -20533,6 +24098,97 @@ client.conversational_ai.agents.summaries.get(
 <dd>
 
 **agent_ids:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — List of agent IDs to fetch summaries for
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## ConversationalAi Agents Subagents
+<details><summary><code>client.conversational_ai.agents.subagents.<a href="src/elevenlabs/conversational_ai/agents/subagents/client.py">get_dependents</a>(...) -> GetAgentSubagentDependentsResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get a list of agents that use this agent as a subagent.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.agents.subagents.get_dependents(
+    agent_id="agent_3701k3ttaq12ewp8b7qv5rfyszkz",
+    page_size=1,
+    cursor="cursor",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**agent_id:** `str` — The id of an agent. This is returned on agent creation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**page_size:** `typing.Optional[int]` — How many Agents to return at maximum. Can not exceed 100, defaults to 30.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `typing.Optional[str]` — Used for fetching next page. Cursor is returned in the response.
     
 </dd>
 </dl>
@@ -21078,6 +24734,7 @@ client.conversational_ai.agents.branches.list(
     agent_id="agent_3701k3ttaq12ewp8b7qv5rfyszkz",
     include_archived=True,
     limit=1,
+    page=1,
     include_commit_status=True,
 )
 
@@ -21119,7 +24776,15 @@ client.conversational_ai.agents.branches.list(
 <dl>
 <dd>
 
-**include_commit_status:** `typing.Optional[bool]` — Whether to compute how far each branch has diverged from main (commits_ahead/commits_behind). This walks the version DAG of every branch, so it is slow on agents with long histories and is off by default, leaving those fields null.
+**page:** `typing.Optional[int]` — Page number, starting at 1. Each page holds up to `limit` branches, and `meta.total` in the response is the number of branches across all pages.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**include_commit_status:** `typing.Optional[bool]` — Whether to compute how far each branch has diverged from its base branch: the branch it was created from, or the branch it is kept in sync with while `auto_rebase` is on (commits_ahead/commits_behind). This walks the version DAG of every branch, so it is slow on agents with long histories and is off by default, leaving those fields null.
     
 </dd>
 </dl>
@@ -21363,7 +25028,7 @@ client.conversational_ai.agents.branches.get(
 <dl>
 <dd>
 
-Update agent branch properties such as name, description, archiving status, protection level, and auto-rebase onto main
+Update agent branch properties such as name, description, archiving status, protection level, auto-rebase, and the branch it is kept in sync with
 </dd>
 </dl>
 </dd>
@@ -21452,7 +25117,15 @@ client.conversational_ai.agents.branches.update(
 <dl>
 <dd>
 
-**auto_rebase:** `typing.Optional[bool]` — When true, rebase this branch onto main automatically after each new main version. Cannot be enabled on the main branch.
+**auto_rebase:** `typing.Optional[bool]` — When true, rebase this branch automatically after each new version of the branch it is kept in sync with (`sync_branch_id`, main by default). Cannot be enabled on the main branch, or while this branch is more protected than a non-main branch it is kept in sync with.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sync_branch_id:** `typing.Optional[str]` — ID of the branch to keep this branch in sync with: while `auto_rebase` is on, its new versions are pulled in automatically and commit counts compare against it. Pass the main branch's ID to sync with main again. Must be the main branch or the active branch this branch was created from (`parent_branch_id`). At most 10 branches can be kept in sync with one another in a row. Cannot be set on the main branch.
     
 </dd>
 </dl>
@@ -21484,7 +25157,7 @@ client.conversational_ai.agents.branches.update(
 <dl>
 <dd>
 
-Returns the result of merging the source branch into the target branch without performing the merge. Useful for showing an accurate diff before confirming.
+Returns the result of merging the source branch into the target branch without performing the merge. When `conflicts` is not empty, the merge itself is rejected unless `conflict_resolutions` settles every conflict or `force` is set; until then the returned configuration shows one side of each conflict only as a placeholder.
 </dd>
 </dl>
 </dd>
@@ -21552,7 +25225,7 @@ client.conversational_ai.agents.branches.preview_merge(
 <dl>
 <dd>
 
-**force:** `typing.Optional[bool]` — When true, source branch changes always win conflicts regardless of timestamps
+**force:** `typing.Optional[bool]` — When true, the preview keeps the source branch's value for every conflict, as a merge with `force` does. Without it, a merge with conflicts needs `conflict_resolutions`.
     
 </dd>
 </dl>
@@ -21592,7 +25265,7 @@ client.conversational_ai.agents.branches.preview_merge(
 <dl>
 <dd>
 
-Merge a branch into a target branch
+Merge a branch into a target branch. If both branches changed the same field, the merge returns 409 unless `conflict_resolutions` settles every conflict the merge preview reports, or `force` is set.
 </dd>
 </dl>
 </dd>
@@ -21666,7 +25339,31 @@ client.conversational_ai.agents.branches.merge(
 <dl>
 <dd>
 
-**force:** `typing.Optional[bool]` — Force source branch changes onto the target, overriding timestamp-based conflict resolution
+**force:** `typing.Optional[bool]` — Keep the source branch's value for every conflict instead of sending `conflict_resolutions`
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**conflict_resolutions:** `typing.Optional[typing.List[ConflictResolution]]` — Side to keep, or custom text where the conflict accepts it, for each conflict the preview reported. A merge or rebase with conflicts is rejected unless there is one for every conflict, sent with both tip ids. On a merge it can't be combined with `force`, which lets the source win every conflict instead.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**source_tip_id:** `typing.Optional[str]` — Source branch tip version the conflicts were resolved against (`source_tip_version_id` of the preview). The request fails with 409 if the branch moved since.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**target_tip_id:** `typing.Optional[str]` — Target branch tip version the conflicts were resolved against (`target_tip_version_id` of the preview). The request fails with 409 if the branch moved since.
     
 </dd>
 </dl>
@@ -21698,7 +25395,7 @@ client.conversational_ai.agents.branches.merge(
 <dl>
 <dd>
 
-Returns the result of pulling changes from a source branch (defaults to main) into the given branch without performing it, preserving the given branch's own changes. Useful for showing an accurate diff before confirming.
+Returns the result of pulling changes from a source branch (defaults to main) into the given branch without performing it. When `conflicts` is not empty, the rebase itself is rejected unless `conflict_resolutions` settles every conflict; until then the returned configuration keeps the given branch's side of each conflict.
 </dd>
 </dl>
 </dd>
@@ -21797,7 +25494,7 @@ client.conversational_ai.agents.branches.preview_rebase(
 <dl>
 <dd>
 
-Pull changes from a source branch (defaults to main) into this branch as a new version, preserving this branch's own changes on conflicts.
+Pull changes from a source branch (defaults to main) into this branch as a new version. If both branches changed the same field, the rebase returns 409 unless `conflict_resolutions` settles every conflict the rebase preview reports. Callers with only propose access can pull into their own branch from its parent branch (their default source).
 </dd>
 </dl>
 </dd>
@@ -21856,6 +25553,129 @@ client.conversational_ai.agents.branches.rebase(
 <dd>
 
 **source_branch_id:** `typing.Optional[str]` — The ID of the branch to pull changes from. Defaults to the agent's main branch.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**conflict_resolutions:** `typing.Optional[typing.List[ConflictResolution]]` — Side to keep, or custom text where the conflict accepts it, for each conflict the preview reported. A merge or rebase with conflicts is rejected unless there is one for every conflict, sent with both tip ids. On a merge it can't be combined with `force`, which lets the source win every conflict instead.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**branch_tip_id:** `typing.Optional[str]` — Tip version of the branch being rebased (`source_tip_version_id` of the rebase preview) the conflicts were resolved against. The request fails with 409 if it moved since.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**source_tip_id:** `typing.Optional[str]` — Tip version of the branch the changes are pulled from (`source_branch_id`, the main branch by default; `target_tip_version_id` of the rebase preview) the conflicts were resolved against. The request fails with 409 if it moved since.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.agents.branches.<a href="src/elevenlabs/conversational_ai/agents/branches/client.py">revert</a>(...) -> typing.Any</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Commit a new version on the branch with the content of an earlier version of the agent. The request fails with 409 if the branch tip is no longer `expected_tip_version_id`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.agents.branches.revert(
+    agent_id="agent_3701k3ttaq12ewp8b7qv5rfyszkz",
+    branch_id="agtbrch_8901k4t9z5defmb8vh3e9361y7nj",
+    version_id="agtvrsn_0901k4aafjxxfxt93gd841r7tv5t",
+    expected_tip_version_id="agtvrsn_0901k4aafjxxfxt93gd841r7tv5t",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**agent_id:** `str` — The id of an agent. This is returned on agent creation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**branch_id:** `str` — Unique identifier for the branch.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**version_id:** `str` — Version of the agent whose content the branch goes back to.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**expected_tip_version_id:** `str` — Tip version of the branch the caller last saw. If the branch has a different tip when the revert runs, nothing changes and the request fails with 409 `branch_tip_changed`: load the branch again and retry.
     
 </dd>
 </dl>
@@ -22609,7 +26429,7 @@ client.conversational_ai.agents.merge_proposals.list(
 <dl>
 <dd>
 
-Record a request to merge a source branch into a target branch. Anyone with edit access can open one; merging it later is gated on write access to the target branch, so this is how a change reaches a protected branch the author cannot merge into themselves.
+Create a request to merge a source branch into a target branch. Callers with only propose access can open a proposal from a branch they own into its parent. Merging requires write access to the target branch.
 </dd>
 </dl>
 </dd>
@@ -22700,7 +26520,15 @@ client.conversational_ai.agents.merge_proposals.create(
 <dl>
 <dd>
 
-**triage_ticket_id:** `typing.Optional[str]` — Triage ticket of this agent that the merge_proposal resolves. Merging it resolves the ticket if still open.
+**issue_id:** `typing.Optional[str]` — Issue of this agent that the merge_proposal resolves. Merging it resolves the issue if still open.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**triage_ticket_id:** `typing.Optional[str]` — Deprecated: use `issue_id`.
     
 </dd>
 </dl>
@@ -23179,7 +27007,7 @@ client.conversational_ai.agents.merge_proposals.merge(
 <dl>
 <dd>
 
-**force:** `typing.Optional[bool]` — Force source branch changes onto the target, overriding timestamp-based conflict resolution.
+**force:** `typing.Optional[bool]` — Keep the source branch's value for every conflict.
     
 </dd>
 </dl>
@@ -23581,7 +27409,7 @@ client.conversational_ai.agents.procedures.get(
 <dl>
 <dd>
 
-Remove a procedure from the agent's draft working set. Removing a folder cascades to its entire subtree, rejected if any procedure outside the subtree hands off into it.
+Remove a procedure from the agent's draft working set. Removing a folder cascades to its entire subtree. Rejected if a procedure that stays on the branch still references a removed one.
 </dd>
 </dl>
 </dd>
@@ -23640,6 +27468,104 @@ client.conversational_ai.agents.procedures.remove(
 <dd>
 
 **procedure_id:** `str` — The procedure ID
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.agents.procedures.<a href="src/elevenlabs/conversational_ai/agents/procedures/client.py">update_visibility</a>(...) -> ProcedureDraftResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update or clear the visibility of a procedure draft. This is the condition that controls if a procedure is visible to the agent in its procedure menu.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.agents.procedures.update_visibility(
+    agent_id="agent_3701k3ttaq12ewp8b7qv5rfyszkz",
+    branch_id="agtbranch_0901k4aafjxxfxt93gd841r7tv5t",
+    procedure_id="agtprc_6qbpwdq8n01bxhk44bgjy6f10ck3",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**agent_id:** `str` — Agent ID to get the procedure draft from
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**branch_id:** `str` — Branch ID to get the procedure draft from
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**procedure_id:** `str` — The procedure ID
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**visibility:** `typing.Optional[ProcedureVisibilityInput]` — The condition that controls if the procedure is visible to the agent in its procedure menu. Null clears it, so the procedure is always visible.
     
 </dd>
 </dl>
@@ -24295,6 +28221,250 @@ client.conversational_ai.conversations.audio.get(
 </dl>
 </details>
 
+## ConversationalAi Conversations Files
+<details><summary><code>client.conversational_ai.conversations.files.<a href="src/elevenlabs/conversational_ai/conversations/files/client.py">get</a>(...) -> typing.Iterator[bytes]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Download a file the user attached to a conversation, including while the conversation is still active.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.conversations.files.get(
+    conversation_id="conversation_id",
+    file_id="file_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**conversation_id:** `str` — The id of the conversation you're taking the action on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**file_id:** `str` — The file ID returned when it was uploaded.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.conversations.files.<a href="src/elevenlabs/conversational_ai/conversations/files/client.py">delete</a>(...) -> ConvAiFileUploadResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Remove a file upload from a conversation. Only possible if the file hasn't already been used in the conversation.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.conversations.files.delete(
+    conversation_id="conversation_id",
+    file_id="file_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**conversation_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**file_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.conversations.files.<a href="src/elevenlabs/conversational_ai/conversations/files/client.py">create</a>(...) -> ConvAiFileUploadResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Upload an image, PDF, or text file for a conversation. Returns a unique file ID that can be used to reference the file in the conversation.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.conversations.files.create(
+    conversation_id="conversation_id",
+    file="example_file",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**conversation_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**file:** `core.File` — Image, PDF, or text file to upload
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## ConversationalAi Conversations Feedback
 <details><summary><code>client.conversational_ai.conversations.feedback.<a href="src/elevenlabs/conversational_ai/conversations/feedback/client.py">create</a>(...) -> typing.Any</code></summary>
 <dl>
@@ -24451,9 +28621,24 @@ client.conversational_ai.conversations.messages.text_search(
     tool_names_errored=[
         "tool_names_errored"
     ],
+    tool_ids=[
+        "tool_ids"
+    ],
+    tool_ids_successful=[
+        "tool_ids_successful"
+    ],
+    tool_ids_errored=[
+        "tool_ids_errored"
+    ],
     include_invalid_tool_calls=True,
     main_languages=[
         "main_languages"
+    ],
+    phone_number_ids=[
+        "phone_number_ids"
+    ],
+    whatsapp_phone_number_ids=[
+        "whatsapp_phone_number_ids"
     ],
     exclude_statuses=[
         "initiated"
@@ -24649,6 +28834,30 @@ client.conversational_ai.conversations.messages.text_search(
 <dl>
 <dd>
 
+**tool_ids:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — Filter conversations by IDs of tools used during the call. Use '__system_<tool_name>' for system tools. Unlike tool_names, distinguishes between tools that share a name.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**tool_ids_successful:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — Filter conversations by IDs of tools that had successful calls.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**tool_ids_errored:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — Filter conversations by IDs of tools that had errored calls.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **include_invalid_tool_calls:** `typing.Optional[bool]` — Also match tool calls that never ran.
     
 </dd>
@@ -24658,6 +28867,22 @@ client.conversational_ai.conversations.messages.text_search(
 <dd>
 
 **main_languages:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — Filter conversations by detected main language (language code).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**phone_number_ids:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — Filter conversations by agent phone number IDs.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**whatsapp_phone_number_ids:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — Filter conversations by agent WhatsApp number IDs.
     
 </dd>
 </dl>
@@ -25439,169 +29664,6 @@ client.conversational_ai.conversations.tags.update(
 </dl>
 </details>
 
-## ConversationalAi Conversations Files
-<details><summary><code>client.conversational_ai.conversations.files.<a href="src/elevenlabs/conversational_ai/conversations/files/client.py">create</a>(...) -> ConvAiFileUploadResponseModel</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Upload an image, PDF, or text file for a conversation. Returns a unique file ID that can be used to reference the file in the conversation.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from elevenlabs import ElevenLabs
-from elevenlabs.environment import ElevenLabsEnvironment
-
-client = ElevenLabs(
-    environment=ElevenLabsEnvironment.PRODUCTION,
-)
-
-client.conversational_ai.conversations.files.create(
-    conversation_id="conversation_id",
-    file="example_file",
-)
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**conversation_id:** `str` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**file:** `core.File` — Image, PDF, or text file to upload
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.conversational_ai.conversations.files.<a href="src/elevenlabs/conversational_ai/conversations/files/client.py">delete</a>(...) -> ConvAiFileUploadResponseModel</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Remove a file upload from a conversation. Only possible if the file hasn't already been used in the conversation.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from elevenlabs import ElevenLabs
-from elevenlabs.environment import ElevenLabsEnvironment
-
-client = ElevenLabs(
-    environment=ElevenLabsEnvironment.PRODUCTION,
-)
-
-client.conversational_ai.conversations.files.delete(
-    conversation_id="conversation_id",
-    file_id="file_id",
-)
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**conversation_id:** `str` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**file_id:** `str` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
 ## ConversationalAi Conversations Topics
 <details><summary><code>client.conversational_ai.conversations.topics.<a href="src/elevenlabs/conversational_ai/conversations/topics/client.py">get</a>(...) -> GetAgentTopicsResponseModel</code></summary>
 <dl>
@@ -25881,6 +29943,22 @@ client.conversational_ai.conversations.analysis.run_evaluation(
 <dd>
 
 **scope:** `typing.Optional[AnalysisScope]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**evaluated_agent_id:** `typing.Optional[str]` — ID of the agent whose evaluation result to rerun, for conversations that transferred between agents. If omitted, a conversation-scoped evaluation reruns for the agent that started the conversation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**evaluated_branch_id:** `typing.Optional[str]` — Branch of `evaluated_agent_id` whose evaluation result to rerun, for conversations that visited the agent on more than one branch. If omitted, the result reruns for every branch of that agent.
     
 </dd>
 </dl>
@@ -26708,6 +30786,158 @@ client.conversational_ai.knowledge_base.documents.update(
 </dl>
 </details>
 
+<details><summary><code>client.conversational_ai.knowledge_base.documents.<a href="src/elevenlabs/conversational_ai/knowledge_base/documents/client.py">get_chunking_override</a>(...) -> GetDocumentChunkingOverrideResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the stored and effective RAG chunking overrides for a document or folder.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.knowledge_base.documents.get_chunking_override(
+    documentation_id="21m00Tcm4TlvDq8ikWAM",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**documentation_id:** `str` — The id of a document from the knowledge base. This is returned on document addition.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.knowledge_base.documents.<a href="src/elevenlabs/conversational_ai/knowledge_base/documents/client.py">update_chunking_override</a>(...) -> UpdateDocumentChunkingOverrideResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Set or clear the RAG chunking override for a document or folder.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.knowledge_base.documents.update_chunking_override(
+    documentation_id="21m00Tcm4TlvDq8ikWAM",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**documentation_id:** `str` — The id of a document from the knowledge base. This is returned on document addition.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**chunking_override:** `typing.Optional[ChunkingOverrideRequestModel]` — RAG chunking override for a document or folder. Null clears the override so ancestors and embedding model defaults apply.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.conversational_ai.knowledge_base.documents.<a href="src/elevenlabs/conversational_ai/knowledge_base/documents/client.py">get_agents</a>(...) -> GetKnowledgeBaseDependentAgentsResponseModel</code></summary>
 <dl>
 <dd>
@@ -27516,7 +31746,7 @@ client.conversational_ai.knowledge_base.crawl_jobs.create(
 <dl>
 <dd>
 
-**auto_discover:** `typing.Optional[bool]` — Automatically discover and add new pages linked from already-crawled pages during auto-sync. Requires enable_auto_sync=true.
+**auto_discover:** `typing.Optional[bool]` — Automatically discover and add new pages during auto-sync: pages linked from already-crawled pages for website crawls, or new sitemap entries matching `pattern` and `exclude_patterns` for sitemap crawls. Requires enable_auto_sync=true.
     
 </dd>
 </dl>
@@ -28677,6 +32907,14 @@ client.conversational_ai.mcp_servers.tool_configs.create(
 <dl>
 <dd>
 
+**large_result_handling:** `typing.Optional[LargeResultHandling]` — If set, replaces the server's whole large_result_handling setting for this tool.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **response_timeout_secs:** `typing.Optional[int]` — If set, overrides the server's response timeout for this MCP tool.
     
 </dd>
@@ -29017,6 +33255,14 @@ client.conversational_ai.mcp_servers.tool_configs.update(
 <dl>
 <dd>
 
+**large_result_handling:** `typing.Optional[LargeResultHandling]` — If set, replaces the server's whole large_result_handling setting for this tool.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **response_timeout_secs:** `typing.Optional[int]` — If set, overrides the server's response timeout for this MCP tool.
     
 </dd>
@@ -29042,6 +33288,976 @@ client.conversational_ai.mcp_servers.tool_configs.update(
 <dd>
 
 **response_mocks:** `typing.Optional[typing.List[ToolResponseMockConfigInput]]` — Mock responses with optional parameter conditions. Evaluated top-to-bottom; first match wins.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## ConversationalAi OutboundCampaigns Config
+<details><summary><code>client.conversational_ai.outbound_campaigns.config.<a href="src/elevenlabs/conversational_ai/outbound_campaigns/config/client.py">get</a>() -> WorkspaceConfigResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the workspace's outbound campaign configuration: the default policy new campaigns take, and per-agent overrides.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.outbound_campaigns.config.get()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.outbound_campaigns.config.<a href="src/elevenlabs/conversational_ai/outbound_campaigns/config/client.py">update</a>(...) -> WorkspaceConfigResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create or replace the workspace's outbound campaign configuration. Send the `version` you last read as `expected_version`, or omit it to create the first configuration. A configuration changed since you read it is not replaced. Campaigns keep the policy they started with.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs, CampaignConfigInput
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.outbound_campaigns.config.update(
+    config=CampaignConfigInput(),
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**config:** `CampaignConfigInput` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**expected_version:** `typing.Optional[int]` — The `version` of the configuration being replaced. Omit it only to create the first configuration.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## ConversationalAi OutboundCampaigns Leads
+<details><summary><code>client.conversational_ai.outbound_campaigns.leads.<a href="src/elevenlabs/conversational_ai/outbound_campaigns/leads/client.py">list</a>(...) -> CampaignLeadsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List the leads of an outbound campaign, one per recipient.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.outbound_campaigns.leads.list(
+    campaign_id="campaign_id",
+    page_size=1,
+    search="search",
+    status="in_progress",
+    disposition=[
+        "campaign_ended"
+    ],
+    cursor="cursor",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**campaign_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**page_size:** `typing.Optional[int]` — How many items to return at most.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**search:** `typing.Optional[str]` — Only leads whose ID, user ID or phone number contains this text.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**status:** `typing.Optional[LeadsListRequestStatus]` — `in_progress` for leads still being called, `finished` for leads that won't be called again.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**disposition:** `typing.Optional[typing.Union[TerminalDisposition, typing.Sequence[TerminalDisposition]]]` — Only leads that finished in one of these ways.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `typing.Optional[str]` — Used for fetching next page. Cursor is returned in the response.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.outbound_campaigns.leads.<a href="src/elevenlabs/conversational_ai/outbound_campaigns/leads/client.py">create</a>(...) -> AddLeadsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Add recipients to an outbound campaign that isn't a draft, stopping, stopped or failed. Recipients whose `id` the campaign already has are skipped, and a `completed` campaign becomes `active` again.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs, SubmitCampaignRecipient
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.outbound_campaigns.leads.create(
+    campaign_id="campaign_id",
+    recipients=[
+        SubmitCampaignRecipient()
+    ],
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**campaign_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**recipients:** `typing.List[SubmitCampaignRecipient]` — Who to add. A recipient whose `id` the campaign already has is skipped, so retrying a request with ids is safe. Recipients without an `id` are always added.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.outbound_campaigns.leads.<a href="src/elevenlabs/conversational_ai/outbound_campaigns/leads/client.py">get</a>(...) -> LeadDetailResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get one lead of an outbound campaign.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.outbound_campaigns.leads.get(
+    campaign_id="campaign_id",
+    lead_id="lead_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**campaign_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**lead_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.outbound_campaigns.leads.<a href="src/elevenlabs/conversational_ai/outbound_campaigns/leads/client.py">delete</a>(...) -> SuppressLeadResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Remove a lead from an outbound campaign so it is never called again. Returns `202` when a call already placed may still go through.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.outbound_campaigns.leads.delete(
+    campaign_id="campaign_id",
+    lead_id="lead_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**campaign_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**lead_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## ConversationalAi OutboundCampaigns Calls
+<details><summary><code>client.conversational_ai.outbound_campaigns.calls.<a href="src/elevenlabs/conversational_ai/outbound_campaigns/calls/client.py">list</a>(...) -> CampaignCallsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List the calls of an outbound campaign, newest first: first contacts, retries, callbacks and redirects, whether queued, under way or done.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.outbound_campaigns.calls.list(
+    campaign_id="campaign_id",
+    page_size=1,
+    lead_id="lead_id",
+    status="queued",
+    call_result=[
+        "answered"
+    ],
+    stage="queued",
+    cursor="cursor",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**campaign_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**page_size:** `typing.Optional[int]` — How many items to return at most.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**lead_id:** `typing.Optional[str]` — Only this lead's calls.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**status:** `typing.Optional[CallStatus]` — Only calls in this status.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**call_result:** `typing.Optional[typing.Union[CallResult, typing.Sequence[CallResult]]]` — Only calls that ended in one of these results.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**stage:** `typing.Optional[CallsListRequestStage]` — Only messages at this delivery stage. Message campaigns only.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `typing.Optional[str]` — Used for fetching next page. Cursor is returned in the response.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.outbound_campaigns.calls.<a href="src/elevenlabs/conversational_ai/outbound_campaigns/calls/client.py">export</a>(...) -> typing.Iterator[bytes]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Download every call of a campaign, with its lead and conversation results, as CSV.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.outbound_campaigns.calls.export(
+    campaign_id="campaign_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**campaign_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `typing.Optional[int]` — Only export the first N calls; used to preview the columns. Omit to export every call.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## ConversationalAi OutboundCampaigns Attention
+<details><summary><code>client.conversational_ai.outbound_campaigns.attention.<a href="src/elevenlabs/conversational_ai/outbound_campaigns/attention/client.py">list</a>(...) -> AttentionPageResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List problems in the workspace's outbound campaigns that need you to act, such as an agent or phone number that can no longer be used, newest first. A campaign with an open item holds back the calls it affects.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.outbound_campaigns.attention.list(
+    campaign_id="campaign_id",
+    include_resolved=True,
+    page_size=1,
+    cursor="cursor",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**campaign_id:** `typing.Optional[str]` — Only this campaign's items.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**include_resolved:** `typing.Optional[bool]` — Include items that are already resolved.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**page_size:** `typing.Optional[int]` — How many items to return at most.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `typing.Optional[str]` — Used for fetching next page. Cursor is returned in the response.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.outbound_campaigns.attention.<a href="src/elevenlabs/conversational_ai/outbound_campaigns/attention/client.py">retry</a>(...) -> AttentionView</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Place the calls a retryable attention item holds back, once its cause is fixed. Resumes the campaign.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.outbound_campaigns.attention.retry(
+    attention_id="attention_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**attention_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.outbound_campaigns.attention.<a href="src/elevenlabs/conversational_ai/outbound_campaigns/attention/client.py">resolve</a>(...) -> AttentionView</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Close an attention item that can't be retried, recording how it was handled.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.outbound_campaigns.attention.resolve(
+    attention_id="attention_id",
+    resolution="resolution",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**attention_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**resolution:** `str` — How the item was handled.
     
 </dd>
 </dl>
@@ -29998,6 +35214,1625 @@ client.conversational_ai.tools.executions.get(
 </dl>
 </details>
 
+## ConversationalAi UserMemory Facts
+<details><summary><code>client.conversational_ai.user_memory.facts.<a href="src/elevenlabs/conversational_ai/user_memory/facts/client.py">delete</a>(...)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete one thing this agent remembers about an end user, e.g. because it is wrong. Earlier and later values of the same fact are kept and listed separately in Export User Memory. The agent still reads the user's recent conversations verbatim, so it can come across it there until those conversations are erased with Erase User Memory or deleted with Delete Conversation.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.user_memory.facts.delete(
+    agent_id="agent_3701k3ttaq12ewp8b7qv5rfyszkz",
+    fact_id="umfa_01k6m3w9xq4f2c8t7n5b0r1d2e",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**agent_id:** `str` — The id of an agent.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**fact_id:** `str` — ID of the fact, as listed by Export User Memory.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## ConversationalAi UserMemory Entities
+<details><summary><code>client.conversational_ai.user_memory.entities.<a href="src/elevenlabs/conversational_ai/user_memory/entities/client.py">delete</a>(...)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete a person, place or thing this agent remembers from an end user's conversations, together with everything it remembers about it. The agent may learn about it again from later conversations. It still reads the user's recent conversations verbatim, so it can come across it there until those conversations are erased with Erase User Memory or deleted with Delete Conversation.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.user_memory.entities.delete(
+    agent_id="agent_3701k3ttaq12ewp8b7qv5rfyszkz",
+    entity_id="umen_01k6m3w9xq4f2c8t7n5b0r1d2e",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**agent_id:** `str` — The id of an agent.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**entity_id:** `str` — ID of the entity, as listed by Export User Memory.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## CustomerSupport Requesters
+<details><summary><code>client.customer_support.requesters.<a href="src/elevenlabs/customer_support/requesters/client.py">list</a>(...) -> PaginatedResultTicketRequesterResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List active Agents Users for the workspace as support requesters. Requires support read permission.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.customer_support.requesters.list(
+    ids=[
+        "ids"
+    ],
+    page_size=1,
+    cursor="cursor",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**ids:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — Only return requesters with these IDs.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**page_size:** `typing.Optional[int]` — Number of requesters to return.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `typing.Optional[str]` — Used for fetching next page. Cursor is returned in the response.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customer_support.requesters.<a href="src/elevenlabs/customer_support/requesters/client.py">sync_slack</a>(...) -> SyncSlackRequestersResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Import the members of a connected Slack workspace as support requesters. Requires support write permission.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.customer_support.requesters.sync_slack(
+    integration_connection_id="integration_connection_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**integration_connection_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## CustomerSupport Tags
+<details><summary><code>client.customer_support.tags.<a href="src/elevenlabs/customer_support/tags/client.py">list</a>(...) -> PaginatedResultTicketTagResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List active ticket tags for the workspace, newest first. Requires support read permission.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.customer_support.tags.list(
+    ids=[
+        "ids"
+    ],
+    include_archived=True,
+    page_size=1,
+    cursor="cursor",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**ids:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — Only return ticket tags with these IDs.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**include_archived:** `typing.Optional[bool]` — Whether to include archived ticket tags.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**page_size:** `typing.Optional[int]` — Number of ticket tags to return.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `typing.Optional[str]` — Used for fetching next page. Cursor is returned in the response.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customer_support.tags.<a href="src/elevenlabs/customer_support/tags/client.py">create</a>(...) -> TicketTagResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a ticket tag for the workspace. Requires support write permission.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.customer_support.tags.create(
+    name="name",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**name:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customer_support.tags.<a href="src/elevenlabs/customer_support/tags/client.py">update</a>(...) -> TicketTagResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update a ticket tag. Requires support write permission.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.customer_support.tags.update(
+    tag_id="tag_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**tag_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**archived:** `typing.Optional[bool]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## CustomerSupport SlaPolicies
+<details><summary><code>client.customer_support.sla_policies.<a href="src/elevenlabs/customer_support/sla_policies/client.py">list</a>(...) -> PaginatedResultTicketSlaPolicyResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List ticket SLA policies for the workspace, newest first.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.customer_support.sla_policies.list(
+    include_archived=True,
+    page_size=1,
+    cursor="cursor",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**include_archived:** `typing.Optional[bool]` — Whether to include archived SLA policies.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**page_size:** `typing.Optional[int]` — Number of ticket SLA policies to return.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `typing.Optional[str]` — Used for fetching next page. Cursor is returned in the response.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customer_support.sla_policies.<a href="src/elevenlabs/customer_support/sla_policies/client.py">create</a>(...) -> TicketSlaPolicyResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a ticket SLA policy for the workspace. Requires support write permission.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs, TicketSlaPolicyTargetInput
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.customer_support.sla_policies.create(
+    name="name",
+    targets=[
+        TicketSlaPolicyTargetInput(
+            metric="first_response",
+            duration_secs=1,
+        )
+    ],
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**name:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**targets:** `typing.List[TicketSlaPolicyTargetInput]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**description:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customer_support.sla_policies.<a href="src/elevenlabs/customer_support/sla_policies/client.py">get</a>(...) -> TicketSlaPolicyResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get a ticket SLA policy for the workspace.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.customer_support.sla_policies.get(
+    policy_id="policy_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**policy_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customer_support.sla_policies.<a href="src/elevenlabs/customer_support/sla_policies/client.py">update</a>(...) -> TicketSlaPolicyResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update a ticket SLA policy, including archiving or restoring it. Requires support write permission.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.customer_support.sla_policies.update(
+    policy_id="policy_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**policy_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**description:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**targets:** `typing.Optional[typing.List[TicketSlaPolicyTargetInput]]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**archived:** `typing.Optional[bool]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## CustomerSupport Tickets
+<details><summary><code>client.customer_support.tickets.<a href="src/elevenlabs/customer_support/tickets/client.py">list</a>(...) -> PaginatedResultTicketListItemResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List tickets
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.customer_support.tickets.list(
+    page_size=1,
+    cursor="cursor",
+    search="search",
+    status=[
+        "open"
+    ],
+    priority=[
+        "low"
+    ],
+    sla_status=[
+        "overdue"
+    ],
+    deadline_status=[
+        "overdue"
+    ],
+    requester_user_id=[
+        "requester_user_id"
+    ],
+    assignee_id=[
+        "assignee_id"
+    ],
+    tag_ids=[
+        "tag_ids"
+    ],
+    unassigned=True,
+    sort_by="updated_at",
+    sort_direction="asc",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**page_size:** `typing.Optional[int]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `typing.Optional[str]` — Used for fetching next page. Cursor is returned in the response.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**search:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**status:** `typing.Optional[typing.Union[TicketStatus, typing.Sequence[TicketStatus]]]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**priority:** `typing.Optional[typing.Union[TicketPriority, typing.Sequence[TicketPriority]]]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sla_status:** `typing.Optional[typing.Union[TicketSlaStatus, typing.Sequence[TicketSlaStatus]]]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**deadline_status:** `typing.Optional[typing.Union[TicketDeadlineStatus, typing.Sequence[TicketDeadlineStatus]]]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requester_user_id:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**assignee_id:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**tag_ids:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — Only return tickets with any of these tag IDs.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**unassigned:** `typing.Optional[bool]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sort_by:** `typing.Optional[TicketSortBy]` — The field to sort the results by
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sort_direction:** `typing.Optional[SortDirection]` — The direction to sort the results
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customer_support.tickets.<a href="src/elevenlabs/customer_support/tickets/client.py">create</a>(...) -> GetTicketResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create ticket
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.customer_support.tickets.create(
+    author={
+        "type": "human_agent"
+    },
+    subject="subject",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**author:** `CreateTicketRequestAuthor` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**subject:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requester:** `typing.Optional[CreateTicketRequestRequester]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**description:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**priority:** `typing.Optional[TicketPriority]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**deadline_at_unix_secs:** `typing.Optional[int]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**tag_ids:** `typing.Optional[typing.List[str]]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**assignee:** `typing.Optional[CreateTicketRequestAssignee]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**secondary_assignee:** `typing.Optional[CreateTicketRequestSecondaryAssignee]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**subscribers:** `typing.Optional[typing.List[TicketSubscriberRequest]]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customer_support.tickets.<a href="src/elevenlabs/customer_support/tickets/client.py">create_message</a>(...) -> CreateTicketMessageResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create ticket message
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.customer_support.tickets.create_message(
+    ticket_id="ticket_id",
+    author={
+        "type": "human_agent"
+    },
+    body="body",
+    visibility="public",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**ticket_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**author:** `CreateTicketMessageRequestAuthor` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**body:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**visibility:** `TicketEventVisibility` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**status:** `typing.Optional[TicketStatus]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customer_support.tickets.<a href="src/elevenlabs/customer_support/tickets/client.py">get</a>(...) -> GetTicketResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get ticket
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.customer_support.tickets.get(
+    ticket_id="ticket_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**ticket_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customer_support.tickets.<a href="src/elevenlabs/customer_support/tickets/client.py">update</a>(...) -> GetTicketResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update ticket
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.customer_support.tickets.update(
+    ticket_id="ticket_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**ticket_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**archived:** `typing.Optional[typing.Literal]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**subject:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**status:** `typing.Optional[TicketStatus]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**priority:** `typing.Optional[TicketPriority]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**deadline_at_unix_secs:** `typing.Optional[int]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**tag_ids:** `typing.Optional[typing.List[str]]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**assignee:** `typing.Optional[UpdateTicketRequestAssignee]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**secondary_assignee:** `typing.Optional[UpdateTicketRequestSecondaryAssignee]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**subscribers:** `typing.Optional[typing.List[TicketSubscriberRequest]]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Dubbing Project
 <details><summary><code>client.dubbing.project.<a href="src/elevenlabs/dubbing/project/client.py">list</a>(...) -> DubbingProjectListResponse</code></summary>
 <dl>
@@ -30189,7 +37024,7 @@ client.dubbing.project.create(
 <dl>
 <dd>
 
-**model_id:** `typing.Optional[ProjectCreateRequestModelId]` — Dubbing model (`dubbing_v1` or `dubbing_v2`) every language target of this project is dubbed with. Defaults to `dubbing_v2`. Fixed at create time — the source is prepared for this model, so neither the project nor an individual target can change it later.
+**model_id:** `typing.Optional[ProjectCreateRequestModelId]` — Dubbing model (`dubbing_v1`, `dubbing_v2` or `dubbing_v2.5`) every language target of this project is dubbed with. Defaults to `dubbing_v2.5`. Fixed at create time — the source is prepared for this model, so neither the project nor an individual target can change it later.
     
 </dd>
 </dl>
@@ -30214,6 +37049,14 @@ client.dubbing.project.create(
 <dd>
 
 **target_language:** `typing.Optional[str]` — Optional shortcut: also create a language target in this BCP-47 language, queued to start once the project is ready — equivalent to creating the project and then creating one language target. Must be one of the [languages the dubbing model supports](https://elevenlabs.io/docs/help-center/product/dubbing/which-languages-are-supported-in-dubbing), and a region-qualified tag must be one of the supported dialects. This is the first language target, so it consumes the project's minimum charge rather than adding to it. Its ID is returned in `language_ids`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**priority:** `typing.Optional[int]` — Queue priority of this project, from 0 (lowest, the default) to 9 (highest). When your workspace has more dubbing work waiting than its concurrency limit allows, waiting work from higher-priority projects on the same model starts first; work of equal priority starts in the order it was submitted. It only reorders your own waiting work (shared by all workspaces under one consolidated billing account), and does not affect work already running, cost, or your place relative to other accounts.
     
 </dd>
 </dl>
@@ -31348,7 +38191,7 @@ client.dubbing.project.language.create(
 <dl>
 <dd>
 
-**voice_settings:** `typing.Optional[VoiceSettings]` — Voice settings applied to every speaker in this language. Omit to use the defaults.
+**voice_settings:** `typing.Optional[DubbingVoiceSettings]` — Voice settings applied to every speaker in this language. Omit to use the defaults.
     
 </dd>
 </dl>
@@ -32272,7 +39115,7 @@ client.dubbing.project.language.transcript.update_segments(
 <dl>
 <dd>
 
-Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions (charged like a generation, less the free-regeneration allowance). Accepted asynchronously: the target returns to `processing` and sends a `dubbing_language_completed` event to the project's `webhook_ids` when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply — nothing is dispatched and nothing is charged.
+Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions plus any segments named in `segment_ids` (charged like a generation, less the free-regeneration allowance). Name unedited segments in `segment_ids` to get a fresh take of them. Accepted asynchronously: the target returns to `processing` and sends a `dubbing_language_completed` event to the project's `webhook_ids` when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply and no `segment_ids` are given — nothing is dispatched and nothing is charged.
 </dd>
 </dl>
 </dd>
@@ -32297,6 +39140,9 @@ client = ElevenLabs(
 client.dubbing.project.language.transcript.regenerate(
     project_id="proj_1601kwkyxp0hfzvtmyxwqxx6mcy3",
     language_id="lang_1001kwkyxp0je6ktn4knsfrasx5s",
+    segment_ids=[
+        "0199a3f0-3e4f-7abc-8def-0123456789cd"
+    ],
 )
 
 ```
@@ -32322,6 +39168,14 @@ client.dubbing.project.language.transcript.regenerate(
 <dd>
 
 **language_id:** `str` — Identifier of the language target.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**segment_ids:** `typing.Optional[typing.List[str]]` — Segments to re-dub even though they have not been edited, for a fresh take. Billed like edited segments. Edited segments are re-dubbed either way.
     
 </dd>
 </dl>
@@ -36061,6 +42915,10080 @@ client.pronunciation_dictionaries.rules.remove(
 </dl>
 </details>
 
+## Reception Services
+<details><summary><code>client.reception.services.<a href="src/elevenlabs/reception/services/client.py">list</a>(...) -> typing.List[ReceptionService]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get all services for the current workspace with optional filters
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.services.list(
+    staff_id="staff_id",
+    asset_id="asset_id",
+    is_active=True,
+    kind="classic",
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**staff_id:** `typing.Optional[str]` — Only services this staff member performs.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**asset_id:** `typing.Optional[str]` — Only services that book this asset.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**is_active:** `typing.Optional[bool]` — Only active (`true`) or inactive (`false`) services.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**kind:** `typing.Optional[ReceptionServiceKind]` — Only services of this kind.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.services.<a href="src/elevenlabs/reception/services/client.py">create</a>(...) -> ReceptionService</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a new service
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.services.create(
+    xi_workspace_id="xi-workspace-id",
+    name="name",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `StrippedStr` — Service name shown to customers and the receptionist.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**pricing_mode:** `typing.Optional[PricingMode]` — 'fixed' (default): the item has a known price the agent can quote, and customers can book or order it directly. 'quote': the price depends on the job (renovation, catering, custom work), so no price or slot is offered; the agent collects the intake_questions and files a quote request instead. Takes effect only while quotes are enabled for the business. Group services cannot use 'quote'.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**intake_questions:** `typing.Optional[typing.List[ReceptionIntakeQuestion]]` — Questions the agent asks before booking or ordering this item. Required for a useful `pricing_mode='quote'` item -- without them a quote request arrives with nothing to price -- but also valid on fixed-price items that need extra detail (current hair color before a dye job, allergies before a treatment).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**groups:** `typing.Optional[typing.List[ReceptionGroupMembership]]` — Group memberships for this item. Each entry carries the group label and the item's 0-based rank within that group.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**ungrouped_rank:** `typing.Optional[int]` — Display position among items with no group; `null` sorts last. Change it with the reorder endpoint.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**description:** `typing.Optional[StrippedStr]` — Details about the service for customers and the receptionist; empty string means none.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**variants:** `typing.Optional[typing.List[ReceptionServiceVariant]]` — Bookable options for this service. Always non-empty; `variants[0]` is the default option shown when callers don't pick a specific variant. Each entry has its own duration and (optional) price, and uniqueness is keyed by duration.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**kind:** `typing.Optional[ReceptionServiceKind]` — Classic = staff-delivered; rental = asset-based; group = multi-participant session.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**buffer_minutes:** `typing.Optional[int]` — Turnover/cleanup time reserved after each booking. Applies to every service kind; default 0 means no buffer.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**service_location:** `typing.Optional[ServiceLocationType]` — Where the service is delivered. `business` = client visits the business location (default); `customer` = staff travels to the client. Only meaningful for `kind='classic'`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**add_ons:** `typing.Optional[typing.List[ReceptionAddOn]]` — Optional extras that can be added to a booking of this service.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**max_participants:** `typing.Optional[int]` — Capacity for `kind='group'`: how many seats a single session can sell across all registrations. Must be null for classic and rental services (those are always exclusive to one client per booking).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**capacity:** `typing.Optional[int]` — Not used to limit bookings; set `max_participants` on group services instead.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**is_active:** `typing.Optional[bool]` — Whether the service is offered; inactive services can't be booked.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**any_staff_member:** `typing.Optional[bool]` — Whether any staff member can deliver the service. When false, only the staff in `staff_ids` can. Ignored for rentals.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**staff_ids:** `typing.Optional[typing.List[str]]` — Staff assigned to this service; must be empty for kind='rental'.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**asset_ids:** `typing.Optional[typing.List[str]]` — Assets, such as rooms or equipment, this service can be booked on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**advance_booking_minutes:** `typing.Optional[int]` — How far into the future customer-facing channels (public booking page, voice agent) may book this service. Applies to every kind.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**location_ids:** `typing.Optional[typing.List[str]]` — Locations where this service is offered; empty list means all locations.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**display_on_booking_page:** `typing.Optional[bool]` — Whether the service is listed on the public booking page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**travel_minutes:** `typing.Optional[int]` — Travel time in minutes added before/after appointments for customer-location services. Blocks the staff member's calendar but is not visible to the customer. Ignored when `service_location='business'`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**travel_before:** `typing.Optional[bool]` — Add travel time before the appointment (outbound trip).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**travel_after:** `typing.Optional[bool]` — Add travel time after the appointment (return trip).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**promotions:** `typing.Optional[typing.List[ReceptionServicePromotion]]` — Time-bound discounts applicable to this service or specific variants.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.services.<a href="src/elevenlabs/reception/services/client.py">get</a>(...) -> ReceptionService</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get a specific service by ID
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.services.get(
+    service_id="service_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**service_id:** `str` — ID of the service. Returned when you create one; list them with `GET /v1/reception/services`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.services.<a href="src/elevenlabs/reception/services/client.py">update</a>(...) -> ReceptionServiceUpdateResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update an existing service. Only the fields sent are changed.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.services.update(
+    service_id="service_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**service_id:** `str` — ID of the service. Returned when you create one; list them with `GET /v1/reception/services`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**pricing_mode:** `typing.Optional[PricingMode]` — 'fixed' (default): the item has a known price the agent can quote, and customers can book or order it directly. 'quote': the price depends on the job (renovation, catering, custom work), so no price or slot is offered; the agent collects the intake_questions and files a quote request instead. Takes effect only while quotes are enabled for the business. Group services cannot use 'quote'.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**intake_questions:** `typing.Optional[typing.List[ReceptionIntakeQuestion]]` — Questions the agent asks before booking or ordering this item. Required for a useful `pricing_mode='quote'` item -- without them a quote request arrives with nothing to price -- but also valid on fixed-price items that need extra detail (current hair color before a dye job, allergies before a treatment).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**groups:** `typing.Optional[typing.List[ReceptionGroupMembership]]` — Group memberships for this item. Each entry carries the group label and the item's 0-based rank within that group.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**ungrouped_rank:** `typing.Optional[int]` — Display position among items with no group; `null` sorts last. Change it with the reorder endpoint.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `typing.Optional[StrippedStr]` — Service name shown to customers and the receptionist.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**description:** `typing.Optional[StrippedStr]` — Details about the service for customers and the receptionist; empty string means none.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**variants:** `typing.Optional[typing.List[ReceptionServiceVariant]]` — Bookable options for this service. Always non-empty; `variants[0]` is the default option shown when callers don't pick a specific variant. Each entry has its own duration and (optional) price, and uniqueness is keyed by duration.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**kind:** `typing.Optional[ReceptionServiceKind]` — Classic = staff-delivered; rental = asset-based; group = multi-participant session.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**buffer_minutes:** `typing.Optional[int]` — Turnover/cleanup time reserved after each booking. Applies to every service kind; default 0 means no buffer.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**service_location:** `typing.Optional[ServiceLocationType]` — Where the service is delivered. `business` = client visits the business location (default); `customer` = staff travels to the client. Only meaningful for `kind='classic'`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**add_ons:** `typing.Optional[typing.List[ReceptionAddOn]]` — Optional extras that can be added to a booking of this service.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**max_participants:** `typing.Optional[int]` — Capacity for `kind='group'`: how many seats a single session can sell across all registrations. Must be null for classic and rental services (those are always exclusive to one client per booking).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**capacity:** `typing.Optional[int]` — Not used to limit bookings; set `max_participants` on group services instead.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**is_active:** `typing.Optional[bool]` — Whether the service is offered; inactive services can't be booked.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**any_staff_member:** `typing.Optional[bool]` — Whether any staff member can deliver the service. When false, only the staff in `staff_ids` can. Ignored for rentals.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**staff_ids:** `typing.Optional[typing.List[str]]` — Staff assigned to this service; must be empty for kind='rental'.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**asset_ids:** `typing.Optional[typing.List[str]]` — Assets, such as rooms or equipment, this service can be booked on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**advance_booking_minutes:** `typing.Optional[int]` — How far into the future customer-facing channels (public booking page, voice agent) may book this service. Applies to every kind.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**location_ids:** `typing.Optional[typing.List[str]]` — Locations where this service is offered; empty list means all locations.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**display_on_booking_page:** `typing.Optional[bool]` — Whether the service is listed on the public booking page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**travel_minutes:** `typing.Optional[int]` — Travel time in minutes added before/after appointments for customer-location services. Blocks the staff member's calendar but is not visible to the customer. Ignored when `service_location='business'`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**travel_before:** `typing.Optional[bool]` — Add travel time before the appointment (outbound trip).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**travel_after:** `typing.Optional[bool]` — Add travel time after the appointment (return trip).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**promotions:** `typing.Optional[typing.List[ReceptionServicePromotion]]` — Time-bound discounts applicable to this service or specific variants.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**duration_minutes:** `typing.Optional[int]` — Sets the first variant's duration. Ignored when `variants` is sent.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**price:** `typing.Optional[float]` — Sets the first variant's price. Ignored when `variants` is sent.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.services.<a href="src/elevenlabs/reception/services/client.py">delete</a>(...) -> typing.Dict[str, str]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete a service
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.services.delete(
+    service_id="service_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**service_id:** `str` — ID of the service. Returned when you create one; list them with `GET /v1/reception/services`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.services.<a href="src/elevenlabs/reception/services/client.py">confirm_update</a>(...) -> ReceptionServiceUpdateResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Save a service update that changes the price of existing bookings. Optionally reprice future bookings.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.services.confirm_update(
+    service_id="service_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    reprice=True,
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**service_id:** `str` — ID of the service. Returned when you create one; list them with `GET /v1/reception/services`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**reprice:** `typing.Optional[bool]` — Also update the price on the service's future bookings.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**pricing_mode:** `typing.Optional[PricingMode]` — 'fixed' (default): the item has a known price the agent can quote, and customers can book or order it directly. 'quote': the price depends on the job (renovation, catering, custom work), so no price or slot is offered; the agent collects the intake_questions and files a quote request instead. Takes effect only while quotes are enabled for the business. Group services cannot use 'quote'.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**intake_questions:** `typing.Optional[typing.List[ReceptionIntakeQuestion]]` — Questions the agent asks before booking or ordering this item. Required for a useful `pricing_mode='quote'` item -- without them a quote request arrives with nothing to price -- but also valid on fixed-price items that need extra detail (current hair color before a dye job, allergies before a treatment).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**groups:** `typing.Optional[typing.List[ReceptionGroupMembership]]` — Group memberships for this item. Each entry carries the group label and the item's 0-based rank within that group.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**ungrouped_rank:** `typing.Optional[int]` — Display position among items with no group; `null` sorts last. Change it with the reorder endpoint.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `typing.Optional[StrippedStr]` — Service name shown to customers and the receptionist.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**description:** `typing.Optional[StrippedStr]` — Details about the service for customers and the receptionist; empty string means none.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**variants:** `typing.Optional[typing.List[ReceptionServiceVariant]]` — Bookable options for this service. Always non-empty; `variants[0]` is the default option shown when callers don't pick a specific variant. Each entry has its own duration and (optional) price, and uniqueness is keyed by duration.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**kind:** `typing.Optional[ReceptionServiceKind]` — Classic = staff-delivered; rental = asset-based; group = multi-participant session.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**buffer_minutes:** `typing.Optional[int]` — Turnover/cleanup time reserved after each booking. Applies to every service kind; default 0 means no buffer.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**service_location:** `typing.Optional[ServiceLocationType]` — Where the service is delivered. `business` = client visits the business location (default); `customer` = staff travels to the client. Only meaningful for `kind='classic'`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**add_ons:** `typing.Optional[typing.List[ReceptionAddOn]]` — Optional extras that can be added to a booking of this service.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**max_participants:** `typing.Optional[int]` — Capacity for `kind='group'`: how many seats a single session can sell across all registrations. Must be null for classic and rental services (those are always exclusive to one client per booking).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**capacity:** `typing.Optional[int]` — Not used to limit bookings; set `max_participants` on group services instead.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**is_active:** `typing.Optional[bool]` — Whether the service is offered; inactive services can't be booked.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**any_staff_member:** `typing.Optional[bool]` — Whether any staff member can deliver the service. When false, only the staff in `staff_ids` can. Ignored for rentals.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**staff_ids:** `typing.Optional[typing.List[str]]` — Staff assigned to this service; must be empty for kind='rental'.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**asset_ids:** `typing.Optional[typing.List[str]]` — Assets, such as rooms or equipment, this service can be booked on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**advance_booking_minutes:** `typing.Optional[int]` — How far into the future customer-facing channels (public booking page, voice agent) may book this service. Applies to every kind.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**location_ids:** `typing.Optional[typing.List[str]]` — Locations where this service is offered; empty list means all locations.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**display_on_booking_page:** `typing.Optional[bool]` — Whether the service is listed on the public booking page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**travel_minutes:** `typing.Optional[int]` — Travel time in minutes added before/after appointments for customer-location services. Blocks the staff member's calendar but is not visible to the customer. Ignored when `service_location='business'`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**travel_before:** `typing.Optional[bool]` — Add travel time before the appointment (outbound trip).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**travel_after:** `typing.Optional[bool]` — Add travel time after the appointment (return trip).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**promotions:** `typing.Optional[typing.List[ReceptionServicePromotion]]` — Time-bound discounts applicable to this service or specific variants.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**duration_minutes:** `typing.Optional[int]` — Sets the first variant's duration. Ignored when `variants` is sent.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**price:** `typing.Optional[float]` — Sets the first variant's price. Ignored when `variants` is sent.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reception Assets
+<details><summary><code>client.reception.assets.<a href="src/elevenlabs/reception/assets/client.py">list</a>(...) -> typing.List[ReceptionAssetResource]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List the workspace's bookable assets, such as rooms or equipment.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.assets.list(
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.assets.<a href="src/elevenlabs/reception/assets/client.py">create</a>(...) -> ReceptionAssetResource</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a bookable asset, such as a room or a piece of equipment.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.assets.create(
+    xi_workspace_id="xi-workspace-id",
+    name="name",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `StrippedStr` — Internal/admin name of the asset, shown in the dashboard and owner notifications.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**groups:** `typing.Optional[typing.List[ReceptionGroupMembership]]` — Group memberships for this item. Each entry carries the group label and the item's 0-based rank within that group.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**ungrouped_rank:** `typing.Optional[int]` — Display position among items with no group; `null` sorts last. Change it with the reorder endpoint.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**description:** `typing.Optional[StrippedStr]` — Description of the asset.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**is_active:** `typing.Optional[bool]` — Whether the asset can be booked. Inactive assets keep their booking history.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**available_hours:** `typing.Optional[WorkingHours]` — Custom availability hours for this asset. Null means follow the assigned location's operating_hours (requires location_id).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**photo_url:** `typing.Optional[str]` — URL of a photo of the asset.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**location_id:** `typing.Optional[str]` — Location this asset belongs to; empty means available at all locations.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**customer_facing_name:** `typing.Optional[StrippedStr]` — Optional public-facing label. When empty, `name` is shown to customers too. `name` stays the internal/admin label used in the dashboard and business-owner notifications.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.assets.<a href="src/elevenlabs/reception/assets/client.py">get</a>(...) -> ReceptionAssetResource</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get an asset by ID.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.assets.get(
+    asset_id="asset_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**asset_id:** `str` — ID of the asset. Returned when you create one; list them with `GET /v1/reception/assets`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.assets.<a href="src/elevenlabs/reception/assets/client.py">update</a>(...) -> ReceptionAssetResource</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update an asset. Only the fields sent are changed.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.assets.update(
+    asset_id="asset_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**asset_id:** `str` — ID of the asset. Returned when you create one; list them with `GET /v1/reception/assets`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**groups:** `typing.Optional[typing.List[ReceptionGroupMembership]]` — Group memberships for this item. Each entry carries the group label and the item's 0-based rank within that group.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**ungrouped_rank:** `typing.Optional[int]` — Display position among items with no group; `null` sorts last. Change it with the reorder endpoint.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `typing.Optional[StrippedStr]` — Internal/admin name of the asset, shown in the dashboard and owner notifications.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**description:** `typing.Optional[StrippedStr]` — Description of the asset.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**is_active:** `typing.Optional[bool]` — Whether the asset can be booked. Inactive assets keep their booking history.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**available_hours:** `typing.Optional[WorkingHours]` — Custom availability hours for this asset. Null means follow the assigned location's operating_hours (requires location_id).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**photo_url:** `typing.Optional[str]` — URL of a photo of the asset.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**location_id:** `typing.Optional[str]` — Location this asset belongs to; empty means available at all locations.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**customer_facing_name:** `typing.Optional[StrippedStr]` — Optional public-facing label. When empty, `name` is shown to customers too. `name` stays the internal/admin label used in the dashboard and business-owner notifications.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.assets.<a href="src/elevenlabs/reception/assets/client.py">delete</a>(...) -> typing.Dict[str, str]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete an asset.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.assets.delete(
+    asset_id="asset_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**asset_id:** `str` — ID of the asset. Returned when you create one; list them with `GET /v1/reception/assets`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reception Products
+<details><summary><code>client.reception.products.<a href="src/elevenlabs/reception/products/client.py">list</a>(...) -> typing.List[ReceptionProduct]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List the workspace's products, optionally filtered by group or active state.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.products.list(
+    group="group",
+    is_active=True,
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**group:** `typing.Optional[str]` — Only products filed under the group with this label.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**is_active:** `typing.Optional[bool]` — Only active (`true`) or inactive (`false`) products.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.products.<a href="src/elevenlabs/reception/products/client.py">create</a>(...) -> ReceptionProduct</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a product the receptionist can quote and take orders for. A product created with `track_quantity` starts with nothing on hand; add stock with the stock endpoints.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.products.create(
+    xi_workspace_id="xi-workspace-id",
+    name="name",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `StrippedStr` — Name of the product.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**pricing_mode:** `typing.Optional[PricingMode]` — 'fixed' (default): the item has a known price the agent can quote, and customers can book or order it directly. 'quote': the price depends on the job (renovation, catering, custom work), so no price or slot is offered; the agent collects the intake_questions and files a quote request instead. Takes effect only while quotes are enabled for the business. Group services cannot use 'quote'.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**intake_questions:** `typing.Optional[typing.List[ReceptionIntakeQuestion]]` — Questions the agent asks before booking or ordering this item. Required for a useful `pricing_mode='quote'` item -- without them a quote request arrives with nothing to price -- but also valid on fixed-price items that need extra detail (current hair color before a dye job, allergies before a treatment).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**groups:** `typing.Optional[typing.List[ReceptionGroupMembership]]` — Group memberships for this item. Each entry carries the group label and the item's 0-based rank within that group.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**ungrouped_rank:** `typing.Optional[int]` — Display position among items with no group; `null` sorts last. Change it with the reorder endpoint.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**description:** `typing.Optional[StrippedStr]` — Description of the product.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**price:** `typing.Optional[float]` — Price of the product; null for no listed price.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**is_active:** `typing.Optional[bool]` — False hides the product without deleting it.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**orderable:** `typing.Optional[bool]` — False keeps the product listed (callers can ask about it) but not orderable.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**allowed_fulfillment_types:** `typing.Optional[typing.List[OrderFulfillmentType]]` — Fulfillment options customers may choose when ordering this product.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**location_ids:** `typing.Optional[typing.List[str]]` — Locations where this product is sold; empty list means all locations.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**track_quantity:** `typing.Optional[bool]` — Whether this product is counted. A counted product starts with nothing on hand at every location.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.products.<a href="src/elevenlabs/reception/products/client.py">get</a>(...) -> ReceptionProduct</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get a product by ID.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.products.get(
+    product_id="product_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**product_id:** `str` — ID of the product. Returned when you create one; list them with `GET /v1/reception/products`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.products.<a href="src/elevenlabs/reception/products/client.py">update</a>(...) -> ReceptionProduct</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update a product's catalog fields. Only the fields sent are changed. On-hand quantities are not part of this call; use the stock endpoints.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.products.update(
+    product_id="product_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**product_id:** `str` — ID of the product. Returned when you create one; list them with `GET /v1/reception/products`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**pricing_mode:** `typing.Optional[PricingMode]` — 'fixed' (default): the item has a known price the agent can quote, and customers can book or order it directly. 'quote': the price depends on the job (renovation, catering, custom work), so no price or slot is offered; the agent collects the intake_questions and files a quote request instead. Takes effect only while quotes are enabled for the business. Group services cannot use 'quote'.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**intake_questions:** `typing.Optional[typing.List[ReceptionIntakeQuestion]]` — Questions the agent asks before booking or ordering this item. Required for a useful `pricing_mode='quote'` item -- without them a quote request arrives with nothing to price -- but also valid on fixed-price items that need extra detail (current hair color before a dye job, allergies before a treatment).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**groups:** `typing.Optional[typing.List[ReceptionGroupMembership]]` — Group memberships for this item. Each entry carries the group label and the item's 0-based rank within that group.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**ungrouped_rank:** `typing.Optional[int]` — Display position among items with no group; `null` sorts last. Change it with the reorder endpoint.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `typing.Optional[StrippedStr]` — Name of the product.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**description:** `typing.Optional[StrippedStr]` — Description of the product.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**price:** `typing.Optional[float]` — Price of the product; null for no listed price.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**is_active:** `typing.Optional[bool]` — False hides the product without deleting it.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**orderable:** `typing.Optional[bool]` — False keeps the product listed (callers can ask about it) but not orderable.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**allowed_fulfillment_types:** `typing.Optional[typing.List[OrderFulfillmentType]]` — Fulfillment options customers may choose when ordering this product.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**location_ids:** `typing.Optional[typing.List[str]]` — Locations where this product is sold; empty list means all locations.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**track_quantity:** `typing.Optional[bool]` — Whether this product is counted. Switching it only changes the mode: turning it on keeps whatever is already on hand, turning it off drops the counts. Use the stock endpoints to change the amounts themselves.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.products.<a href="src/elevenlabs/reception/products/client.py">delete</a>(...) -> typing.Dict[str, str]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete a product.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.products.delete(
+    product_id="product_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**product_id:** `str` — ID of the product. Returned when you create one; list them with `GET /v1/reception/products`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reception Staff
+<details><summary><code>client.reception.staff.<a href="src/elevenlabs/reception/staff/client.py">list</a>(...) -> typing.List[ReceptionStaffResource]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get all staff for the current workspace
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.staff.list(
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.staff.<a href="src/elevenlabs/reception/staff/client.py">create</a>(...) -> ReceptionStaffResource</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a new staff member
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.staff.create(
+    xi_workspace_id="xi-workspace-id",
+    name="name",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `StrippedStr` — Internal/admin name of the staff member, shown in the dashboard and owner notifications.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**groups:** `typing.Optional[typing.List[ReceptionGroupMembership]]` — Group memberships for this item. Each entry carries the group label and the item's 0-based rank within that group.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**ungrouped_rank:** `typing.Optional[int]` — Display position among items with no group; `null` sorts last. Change it with the reorder endpoint.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**description:** `typing.Optional[StrippedStr]` — Description or bio of the staff member.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**is_active:** `typing.Optional[bool]` — Whether the staff member can be booked. Inactive staff keep their booking history.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**email:** `typing.Optional[str]` — Email address of the staff member.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**phone:** `typing.Optional[PhoneNumberOptional]` — Phone number of the staff member. Without a country code, +1 (US) is assumed.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sms_notifications_opted_in:** `typing.Optional[bool]` — Whether this staff member currently receives SMS booking notifications. Defaults to opted out — a staff member must be explicitly opted in; flipped to False automatically when they reply STOP to the workspace number.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**photo_url:** `typing.Optional[str]` — URL of a photo of the staff member.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**location_id:** `typing.Optional[str]` — Location this staff member is assigned to; empty means available at all locations.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**working_hours:** `typing.Optional[WorkingHours]` — Custom working hours for this staff member. Null means follow the assigned location's operating_hours (requires location_id).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**display_on_booking_page:** `typing.Optional[bool]` — Whether customers can see and pick this staff member by name on the booking page. False keeps them bookable, just not shown by name.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**customer_facing_name:** `typing.Optional[StrippedStr]` — Optional public-facing label. When empty, `name` is shown to customers too. `name` stays the internal/admin label used in the dashboard and business-owner notifications.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.staff.<a href="src/elevenlabs/reception/staff/client.py">get</a>(...) -> ReceptionStaffResource</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get a specific staff member by ID
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.staff.get(
+    staff_id="staff_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**staff_id:** `str` — ID of the staff member. Returned when you create one; list them with `GET /v1/reception/staff`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.staff.<a href="src/elevenlabs/reception/staff/client.py">update</a>(...) -> ReceptionStaffResource</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update an existing staff member. Only the fields sent are changed.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.staff.update(
+    staff_id="staff_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**staff_id:** `str` — ID of the staff member. Returned when you create one; list them with `GET /v1/reception/staff`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**groups:** `typing.Optional[typing.List[ReceptionGroupMembership]]` — Group memberships for this item. Each entry carries the group label and the item's 0-based rank within that group.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**ungrouped_rank:** `typing.Optional[int]` — Display position among items with no group; `null` sorts last. Change it with the reorder endpoint.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `typing.Optional[StrippedStr]` — Internal/admin name of the staff member, shown in the dashboard and owner notifications.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**description:** `typing.Optional[StrippedStr]` — Description or bio of the staff member.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**is_active:** `typing.Optional[bool]` — Whether the staff member can be booked. Inactive staff keep their booking history.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**email:** `typing.Optional[str]` — Email address of the staff member.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**phone:** `typing.Optional[PhoneNumberOptional]` — Phone number of the staff member. Without a country code, +1 (US) is assumed.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sms_notifications_opted_in:** `typing.Optional[bool]` — Whether this staff member currently receives SMS booking notifications. Defaults to opted out — a staff member must be explicitly opted in; flipped to False automatically when they reply STOP to the workspace number.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**photo_url:** `typing.Optional[str]` — URL of a photo of the staff member.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**location_id:** `typing.Optional[str]` — Location this staff member is assigned to; empty means available at all locations.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**working_hours:** `typing.Optional[WorkingHours]` — Custom working hours for this staff member. Null means follow the assigned location's operating_hours (requires location_id).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**display_on_booking_page:** `typing.Optional[bool]` — Whether customers can see and pick this staff member by name on the booking page. False keeps them bookable, just not shown by name.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**customer_facing_name:** `typing.Optional[StrippedStr]` — Optional public-facing label. When empty, `name` is shown to customers too. `name` stays the internal/admin label used in the dashboard and business-owner notifications.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.staff.<a href="src/elevenlabs/reception/staff/client.py">delete</a>(...) -> typing.Dict[str, str]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete a staff member
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.staff.delete(
+    staff_id="staff_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**staff_id:** `str` — ID of the staff member. Returned when you create one; list them with `GET /v1/reception/staff`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reception Receptionists
+<details><summary><code>client.reception.receptionists.<a href="src/elevenlabs/reception/receptionists/client.py">list</a>(...) -> typing.List[ReceptionCustomerFacingAgentResponse]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List every customer-facing receptionist for the workspace.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.receptionists.list(
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.receptionists.<a href="src/elevenlabs/reception/receptionists/client.py">update</a>(...) -> ReceptionCustomerFacingAgentResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update a receptionist's display name, config and/or widget appearance.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.receptionists.update(
+    agent_id="agent_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**agent_id:** `str` — ID of the receptionist. List them with `GET /v1/reception/customer-facing-agents`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**config:** `typing.Optional[ReceptionCustomerFacingConfigPatch]` — Receptionist settings to change; omitted settings keep their value.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `typing.Optional[str]` — New display name for the receptionist.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**widget:** `typing.Optional[ReceptionWidgetAppearance]` — New website widget appearance.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.receptionists.<a href="src/elevenlabs/reception/receptionists/client.py">activate</a>(...) -> ReceptionCustomerFacingAgentResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Re-activate a deactivated receptionist. Fails with `quota_exceeded` when the plan has no free receptionist slot.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.receptionists.activate(
+    agent_id="agent_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**agent_id:** `str` — ID of the receptionist. List them with `GET /v1/reception/customer-facing-agents`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reception PronunciationRules
+<details><summary><code>client.reception.pronunciation_rules.<a href="src/elevenlabs/reception/pronunciation_rules/client.py">get</a>(...) -> ReceptionPronunciationRulesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get how the receptionists say this business's words on calls.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.pronunciation_rules.get(
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.pronunciation_rules.<a href="src/elevenlabs/reception/pronunciation_rules/client.py">set</a>(...) -> ReceptionPronunciationRulesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Replace how the receptionists say this business's words on calls. Send the full list; an empty list clears the rules.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs, ReceptionPronunciationRule
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.pronunciation_rules.set(
+    xi_workspace_id="xi-workspace-id",
+    rules=[
+        ReceptionPronunciationRule(
+            word="word",
+            pronunciation="pronunciation",
+        )
+    ],
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**rules:** `typing.List[ReceptionPronunciationRule]` — The full list of pronunciation rules; sending it replaces the stored list.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reception PhoneNumbers
+<details><summary><code>client.reception.phone_numbers.<a href="src/elevenlabs/reception/phone_numbers/client.py">list</a>(...) -> typing.List[ReceptionPhoneAssignment]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List the workspace's phone numbers and the receptionist each one rings. A number with no `customer_facing_agent_id` is held by the workspace but not attached to a receptionist yet.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.phone_numbers.list(
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.phone_numbers.<a href="src/elevenlabs/reception/phone_numbers/client.py">create</a>(...) -> ReceptionPhoneAssignment</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Give a receptionist a phone number. A number the workspace already holds but has not attached is used first. Otherwise, in the US and Canada, a number with one of the requested `area_codes` is taken from the pool or bought, falling back to any number in the business's country. In countries that require paperwork, the number is issued right away but takes public calls only once the workspace's own registration is approved (see `accepts_public_calls`). Counts toward the plan's phone number limit, and free plans can take only a few new numbers a day. Returns 404 when no number is available and 403 `telephony_managed_by_reseller` when the reseller supplies the workspace's numbers from its own Twilio account or SIP trunk and none is free.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.phone_numbers.create(
+    xi_workspace_id="xi-workspace-id",
+    customer_facing_agent_id="agent_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**customer_facing_agent_id:** `str` — The receptionist that answers calls to the number.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**area_codes:** `typing.Optional[typing.List[str]]` — Preferred area codes, e.g. `["415", "628"]`. In the US and Canada, codes outside the business's country are ignored, and any number is given when none of these is available. For a local number in a country that requires paperwork, give the code as dialed in that country, e.g. `["020"]` for London, and only a number in one of the first five of these areas is issued. Ignored where a local number has to be in the business address's own area, or where numbers have no area.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**number_type:** `typing.Optional[ApplicationNumberType]` — Local or mobile, in a country that requires paperwork before a number takes calls. Leave unset to try mobile first. Ignored in the US and Canada.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**idempotency_key:** `typing.Optional[str]` — Client-generated key that makes a retry safe. The same key and body within 24 hours returns the first result without running again. While that first request is still running, a retry gets 409 `idempotency_key_in_progress`; a different body with the same key gets 400 `idempotency_key_reused`. A request that fails is not saved, so it can be retried with the same key.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.phone_numbers.<a href="src/elevenlabs/reception/phone_numbers/client.py">delete</a>(...)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Remove a phone number from the workspace. A pool number goes back to the pool it came from. A number the business brought from its own Twilio account, or one issued in a country that requires paperwork, is released at Twilio and cannot be recovered. Returns 403 `telephony_managed_by_reseller` when the reseller supplies the workspace's numbers from its own Twilio account or SIP trunk.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.phone_numbers.delete(
+    phone_assignment_id="phone_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**phone_assignment_id:** `str` — ID of the phone number assignment. Returned when you assign a number; list them with `GET /v1/reception/phone-numbers/assignments`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.phone_numbers.<a href="src/elevenlabs/reception/phone_numbers/client.py">update</a>(...) -> ReceptionPhoneAssignment</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Move a phone number to a different receptionist in the same workspace, which answers its calls from then on. Returns 409 `phone_number_not_attached` for a number no receptionist answers yet (attach it with `POST /v1/reception/phone-numbers/assignments`).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.phone_numbers.update(
+    phone_assignment_id="phone_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    xi_workspace_id="xi-workspace-id",
+    customer_facing_agent_id="agent_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**phone_assignment_id:** `str` — ID of the phone number assignment. Returned when you assign a number; list them with `GET /v1/reception/phone-numbers/assignments`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**customer_facing_agent_id:** `str` — The receptionist that answers calls to the number from now on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reception Holidays
+<details><summary><code>client.reception.holidays.<a href="src/elevenlabs/reception/holidays/client.py">list</a>(...) -> typing.List[HolidayResponseModel]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get all holidays/time-off entries for the current workspace with optional filters
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.holidays.list(
+    start_unix=1,
+    end_unix=1,
+    time_off_type="staff",
+    resource_id="resource_id",
+    location_id="location_id",
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start_unix:** `typing.Optional[int]` — Filter entries overlapping from this timestamp
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end_unix:** `typing.Optional[int]` — Filter entries overlapping before this timestamp
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**time_off_type:** `typing.Optional[TimeOffType]` — Filter by type: location, staff, or asset
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**resource_id:** `typing.Optional[str]` — Filter by associated resource ID (staff/asset)
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**location_id:** `typing.Optional[str]` — Filter by location ID
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.holidays.<a href="src/elevenlabs/reception/holidays/client.py">create</a>(...) -> HolidayResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a new holiday
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs, DateModel
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.holidays.create(
+    xi_workspace_id="xi-workspace-id",
+    name="Christmas Eve",
+    start_date=DateModel(
+        year=2026,
+        month=12,
+        day=25,
+    ),
+    end_date=DateModel(
+        year=2026,
+        month=12,
+        day=25,
+    ),
+    time_off_type="staff",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `str` — Display name of the closure or time off.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start_date:** `DateModel` — First day of the closure or time off, inclusive.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end_date:** `DateModel` — Last day of the closure or time off, inclusive.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**time_off_type:** `TimeOffType` — What the entry applies to: a location, a staff member, or an asset.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**holiday_type:** `typing.Optional[HolidayType]` — 'closed' for no availability, or 'override' to use override_hours instead of the regular hours.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**override_hours:** `typing.Optional[typing.List[TimeRangeModel]]` — Replacement working hours when holiday_type is 'override'.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**resource_id:** `typing.Optional[str]` — The staff member or asset ID; required when time_off_type is 'staff' or 'asset'.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**location_id:** `typing.Optional[str]` — For LOCATION type: the location this closure applies to.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**reason:** `typing.Optional[str]` — Optional note on why the closure or time off happens, up to 500 characters.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.holidays.<a href="src/elevenlabs/reception/holidays/client.py">get</a>(...) -> HolidayResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get a specific holiday by ID
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.holidays.get(
+    holiday_id="holiday_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**holiday_id:** `str` — ID of the holiday or time-off entry. Returned when you create one; list them with `GET /v1/reception/holidays`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.holidays.<a href="src/elevenlabs/reception/holidays/client.py">update</a>(...) -> HolidayResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update an existing holiday. Only the fields sent are changed.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.holidays.update(
+    holiday_id="holiday_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**holiday_id:** `str` — ID of the holiday or time-off entry. Returned when you create one; list them with `GET /v1/reception/holidays`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `typing.Optional[str]` — Display name of the closure or time off.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start_date:** `typing.Optional[DateModel]` — First day of the closure or time off, inclusive.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end_date:** `typing.Optional[DateModel]` — Last day of the closure or time off, inclusive.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**holiday_type:** `typing.Optional[HolidayType]` — 'closed' for no availability, or 'override' to use override_hours instead of the regular hours.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**override_hours:** `typing.Optional[typing.List[TimeRangeModel]]` — Replacement working hours when holiday_type is 'override'.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**time_off_type:** `typing.Optional[TimeOffType]` — What the entry applies to: a location, a staff member, or an asset.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**resource_id:** `typing.Optional[str]` — The staff member or asset ID; required when time_off_type is 'staff' or 'asset'.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**location_id:** `typing.Optional[str]` — For LOCATION type: the location this closure applies to.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**reason:** `typing.Optional[str]` — Optional note on why the closure or time off happens, up to 500 characters.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.holidays.<a href="src/elevenlabs/reception/holidays/client.py">delete</a>(...) -> typing.Dict[str, str]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete a holiday
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.holidays.delete(
+    holiday_id="holiday_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**holiday_id:** `str` — ID of the holiday or time-off entry. Returned when you create one; list them with `GET /v1/reception/holidays`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reception Locations
+<details><summary><code>client.reception.locations.<a href="src/elevenlabs/reception/locations/client.py">list</a>(...) -> typing.List[ReceptionLocationResponse]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List all business locations.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.locations.list(
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.locations.<a href="src/elevenlabs/reception/locations/client.py">create</a>(...) -> ReceptionLocationResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Add a new business location.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.locations.create(
+    xi_workspace_id="xi-workspace-id",
+    name="name",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `StrippedStr` — Internal name, e.g. 'Main Office' or 'Downtown Branch', shown in the dashboard and owner notifications.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**address:** `typing.Optional[StrippedStr]` — Street address.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**notes:** `typing.Optional[StrippedStr]` — Directions or other notes for customers, e.g. 'Free parking behind the building'.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**operating_hours:** `typing.Optional[WorkingHours]` — Per-location operating hours. On create, omit to have the server prefill from the most recently added active location.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**customer_facing_name:** `typing.Optional[StrippedStr]` — Name shown to customers; empty reuses name.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**max_concurrent_appointments:** `typing.Optional[int]` — Maximum number of appointments that may overlap at this location at a single instant. Only enforced while the booking page setting concurrent_limit_enabled is on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**is_active:** `typing.Optional[bool]` — Whether the location is active. Inactive locations take no bookings.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.locations.<a href="src/elevenlabs/reception/locations/client.py">get</a>(...) -> ReceptionLocationResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get a single location by ID.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.locations.get(
+    location_id="location_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**location_id:** `str` — ID of the location. Returned when you create one; list them with `GET /v1/reception/locations`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.locations.<a href="src/elevenlabs/reception/locations/client.py">update</a>(...) -> ReceptionLocationResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update an existing location. Only the fields sent are changed.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.locations.update(
+    location_id="location_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**location_id:** `str` — ID of the location. Returned when you create one; list them with `GET /v1/reception/locations`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `typing.Optional[StrippedStr]` — Internal name, e.g. 'Main Office' or 'Downtown Branch', shown in the dashboard and owner notifications.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**address:** `typing.Optional[StrippedStr]` — Street address.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**notes:** `typing.Optional[StrippedStr]` — Directions or other notes for customers, e.g. 'Free parking behind the building'.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**operating_hours:** `typing.Optional[WorkingHours]` — Per-location operating hours. On create, omit to have the server prefill from the most recently added active location.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**customer_facing_name:** `typing.Optional[StrippedStr]` — Name shown to customers; empty reuses name.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**max_concurrent_appointments:** `typing.Optional[int]` — Maximum number of appointments that may overlap at this location at a single instant. Only enforced while the booking page setting concurrent_limit_enabled is on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**is_active:** `typing.Optional[bool]` — Whether the location is active. Inactive locations take no bookings.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.locations.<a href="src/elevenlabs/reception/locations/client.py">delete</a>(...) -> typing.Dict[str, str]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete a location.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.locations.delete(
+    location_id="location_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**location_id:** `str` — ID of the location. Returned when you create one; list them with `GET /v1/reception/locations`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reception BusinessProfile
+<details><summary><code>client.reception.business_profile.<a href="src/elevenlabs/reception/business_profile/client.py">get</a>(...) -> ReceptionAgentInfoResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the business profile the receptionists answer from, with the current time in the business's timezone.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.business_profile.get(
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.business_profile.<a href="src/elevenlabs/reception/business_profile/client.py">update</a>(...) -> ReceptionAgentInfoResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update the business profile. Every receptionist is updated to match.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.business_profile.update(
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**business_name:** `typing.Optional[str]` — Name of the business.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**business_country:** `typing.Optional[CountryCode]` — ISO 3166-1 alpha-2 country code where the business is based (e.g. 'US', 'PL', 'DE').
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**business_description:** `typing.Optional[str]` — What the business does, given to the receptionist.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**timezone:** `typing.Optional[str]` — IANA timezone of the business.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**currency:** `typing.Optional[ReceptionUpdateAgentInfoRequestCurrency]` — Currency code for all prices (ISO 4217)
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**operating_hours:** `typing.Optional[WorkingHours]` — Default business hours. Each location's own operating_hours decide when that location is open.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**tool_call_sound:** `typing.Optional[ToolCallSoundType]` — Ambient sound played while any receptionist runs a tool (e.g. checking availability or looking up a client), filling the silence callers would otherwise hear. One sound for the whole workspace, because custom webhook and MCP tools are shared by every receptionist. Off when null.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reception KnowledgeSources
+<details><summary><code>client.reception.knowledge_sources.<a href="src/elevenlabs/reception/knowledge_sources/client.py">list</a>(...) -> typing.List[ReceptionKnowledgeSource]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List all knowledge sources for the current workspace
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.knowledge_sources.list(
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.knowledge_sources.<a href="src/elevenlabs/reception/knowledge_sources/client.py">upload</a>(...) -> ReceptionKnowledgeSource</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Upload a file as a knowledge source
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.knowledge_sources.upload(
+    xi_workspace_id="xi-workspace-id",
+    file="example_file",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**file:** `core.File` — The document the receptionist should learn from.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.knowledge_sources.<a href="src/elevenlabs/reception/knowledge_sources/client.py">get</a>(...) -> ReceptionKnowledgeSource</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get a specific knowledge source by ID
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.knowledge_sources.get(
+    source_id="ksource_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**source_id:** `str` — ID of the knowledge source. Returned when you add one; list them with `GET /v1/reception/knowledge-sources`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.knowledge_sources.<a href="src/elevenlabs/reception/knowledge_sources/client.py">delete</a>(...) -> typing.Dict[str, str]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete a knowledge source
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.knowledge_sources.delete(
+    source_id="ksource_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**source_id:** `str` — ID of the knowledge source. Returned when you add one; list them with `GET /v1/reception/knowledge-sources`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.knowledge_sources.<a href="src/elevenlabs/reception/knowledge_sources/client.py">add_url</a>(...) -> ReceptionKnowledgeSource</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Add a URL as a knowledge source
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.knowledge_sources.add_url(
+    xi_workspace_id="xi-workspace-id",
+    url="https://example.com",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**url:** `str` — The HTTPS page or site to read.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**crawl_entire_site:** `typing.Optional[bool]` — Crawl the whole site instead of only the page at url.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reception Workspaces
+<details><summary><code>client.reception.workspaces.<a href="src/elevenlabs/reception/workspaces/client.py">list</a>(...) -> ResellerWorkspacesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List workspaces attributed to the caller's reseller, with cursor-based pagination
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.workspaces.list(
+    cursor="cursor",
+    page_size=1,
+    search="search",
+    sort="newest",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**cursor:** `typing.Optional[str]` — Pagination cursor from previous response
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**page_size:** `typing.Optional[int]` — Number of workspaces per page
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**search:** `typing.Optional[str]` — Case-insensitive substring of the business name
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sort:** `typing.Optional[ResellerWorkspaceSort]` — Order of the workspaces, newest first by default
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.workspaces.<a href="src/elevenlabs/reception/workspaces/client.py">create</a>(...) -> ProvisionResellerWorkspaceResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a workspace for one of your customers, optionally with a tier, a phone number and team invites.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.workspaces.create(
+    business_name="business_name",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**business_name:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**vertical:** `typing.Optional[ReceptionVertical]` — The business's vertical, used with `complete_onboarding`. Without it, onboarding picks the vertical as usual.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**business_country:** `typing.Optional[CountryCode]` — The country the business starts in, as a two-letter ISO 3166-1 code (`GB` for the United Kingdom, not `UK`). For a country Reception has a language for, the receptionist starts in its most common one unless `language` is given, and the business's own prices use the country's currency. A `phone_number` has to be from this country. The owner can change it in sign-up.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**language:** `typing.Optional[SupportedLang]` — The language the receptionist starts in, as one of Reception's language codes, such as `fr`, or `pt-br` for Brazilian Portuguese; not a locale like `fr-CA` or a name like `French`. Needs `business_country`. A language set by your default template takes precedence.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**template_id:** `typing.Optional[str]` — The template the receptionist starts from, used with `complete_onboarding`. It must be one businesses can choose, for the business's vertical or `other`. Without it, the receptionist starts from your default for the vertical.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**charge_customer:** `typing.Optional[bool]` — Bill the workspace's own customer instead of the reseller: it checks out and sees its billing itself, and the reseller earns a commission. Only for a reseller on standard billing.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**subscription:** `typing.Optional[ProvisionResellerWorkspaceSubscription]` — Paid tier to subscribe to. Omitted leaves the workspace with no subscription.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**phone_number:** `typing.Optional[str]` — A free number from the reseller's phone pool, reserved for the workspace until onboarding binds it to the receptionist.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**members:** `typing.Optional[typing.List[TeamInviteRequest]]` — People to invite once the workspace exists, capped by the tier's team size. Best-effort: each outcome is in `member_results`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**complete_onboarding:** `typing.Optional[bool]` — Finish setup right away, as `POST /v1/reception/reseller/workspaces/{workspace_id}/complete-onboarding` does. Best-effort: `onboarding_completed_at_unix` stays null on failure, and that call can be retried.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**metadata:** `typing.Optional[typing.Dict[str, str]]` — Your own key-value pairs for the workspace, such as your customer or contract id. Up to 20 keys of up to 40 characters, without `.` or `$`, and values of up to 500 characters. Not shown to the workspace's members.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**idempotency_key:** `typing.Optional[str]` — Client-generated key that makes a retry safe. The same key and body within 24 hours returns the first result without running again. While that first request is still running, a retry gets 409 `idempotency_key_in_progress`; a different body with the same key gets 400 `idempotency_key_reused`. A request that fails is not saved, so it can be retried with the same key.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.workspaces.<a href="src/elevenlabs/reception/workspaces/client.py">delete</a>(...) -> ResellerWorkspaceSoftDeleteResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete the workspace's Reception data, unassign its phone numbers, remove it from the reseller's workspace list, and block its members from Reception. Keeps its workspace identity records. Standard billing requires the workspace's subscription to end first.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.workspaces.delete(
+    workspace_id="3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**workspace_id:** `str` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.workspaces.<a href="src/elevenlabs/reception/workspaces/client.py">update</a>(...) -> ResellerWorkspaceSummary</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update a customer workspace. Only the fields sent are changed.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.workspaces.update(
+    workspace_id="3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**workspace_id:** `str` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**metadata:** `typing.Optional[typing.Dict[str, str]]` — Replaces the workspace's whole metadata map; send `{}` to clear it. Omitted leaves it unchanged.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.workspaces.<a href="src/elevenlabs/reception/workspaces/client.py">complete_onboarding</a>(...) -> ResellerWorkspaceOnboardingResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Finish setting up the workspace: create its receptionist and assistant from the business profile, reusing a receptionist from a setup already started, and connect your phone number, if you supply one. Safe to retry.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.workspaces.complete_onboarding(
+    workspace_id="3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**workspace_id:** `str` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reception Subscriptions
+<details><summary><code>client.reception.subscriptions.<a href="src/elevenlabs/reception/subscriptions/client.py">assign</a>(...) -> typing.Dict[str, str]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Subscribe a reseller-attributed workspace to one of the reseller's tiers
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.subscriptions.assign(
+    workspace_id="3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93",
+    tier_id="tier_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**workspace_id:** `str` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**tier_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**billing_period:** `typing.Optional[AssignResellerTierRequestBillingPeriod]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**idempotency_key:** `typing.Optional[str]` — Client-generated key that makes a retry safe. The same key and body within 24 hours returns the first result without running again. While that first request is still running, a retry gets 409 `idempotency_key_in_progress`; a different body with the same key gets 400 `idempotency_key_reused`. A request that fails is not saved, so it can be retried with the same key.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.subscriptions.<a href="src/elevenlabs/reception/subscriptions/client.py">unassign</a>(...) -> typing.Dict[str, str]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+End a reseller-attributed workspace's subscription at the end of the current billing period
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.subscriptions.unassign(
+    workspace_id="3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**workspace_id:** `str` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.subscriptions.<a href="src/elevenlabs/reception/subscriptions/client.py">change</a>(...) -> typing.Dict[str, str]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Move a reseller-attributed workspace between the reseller's tiers. Upgrades apply immediately; downgrades and lateral moves take effect at the end of the billing period.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.subscriptions.change(
+    workspace_id="3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93",
+    tier_id="tier_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**workspace_id:** `str` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**tier_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**billing_period:** `typing.Optional[ChangeResellerTierRequestBillingPeriod]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**idempotency_key:** `typing.Optional[str]` — Client-generated key that makes a retry safe. The same key and body within 24 hours returns the first result without running again. While that first request is still running, a retry gets 409 `idempotency_key_in_progress`; a different body with the same key gets 400 `idempotency_key_reused`. A request that fails is not saved, so it can be retried with the same key.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.subscriptions.<a href="src/elevenlabs/reception/subscriptions/client.py">restore</a>(...) -> typing.Dict[str, str]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Undo a pending unassignment so the subscription renews normally
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.subscriptions.restore(
+    workspace_id="3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**workspace_id:** `str` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.subscriptions.<a href="src/elevenlabs/reception/subscriptions/client.py">cancel_pending_downgrade</a>(...) -> typing.Dict[str, str]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Drop a scheduled downgrade, leaving the workspace on its current tier
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.subscriptions.cancel_pending_downgrade(
+    workspace_id="3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**workspace_id:** `str` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reception Tiers
+<details><summary><code>client.reception.tiers.<a href="src/elevenlabs/reception/tiers/client.py">list</a>() -> typing.List[ResellerTierResponse]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The tiers you can sell, cheapest first. The first is the trial. Retired tiers are left out.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.tiers.list()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reception EmailBranding
+<details><summary><code>client.reception.email_branding.<a href="src/elevenlabs/reception/email_branding/client.py">get</a>() -> ResellerEmailBranding</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The language and colors of the emails sent for you
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.email_branding.get()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.email_branding.<a href="src/elevenlabs/reception/email_branding/client.py">update</a>(...) -> ResellerEmailBranding</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update the language and colors of the emails sent for you. Fields left out keep their stored values; send null to clear a color. The support email has its own route (PUT /reseller/support-email). Refused while branding is off, when every email is Reception's, in English.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.email_branding.update()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**brand_color:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**button_text_color:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**language:** `typing.Optional[ResellerEmailBrandingUpdateLanguage]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reception WelcomeEmail
+<details><summary><code>client.reception.welcome_email.<a href="src/elevenlabs/reception/welcome_email/client.py">get</a>(...) -> ResellerWelcomeEmailResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The welcome email sent to businesses you create for `language` (the current email language when left out), and whether it is the default
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.welcome_email.get(
+    language="en",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**language:** `typing.Optional[WelcomeEmailGetRequestLanguage]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.welcome_email.<a href="src/elevenlabs/reception/welcome_email/client.py">update</a>(...) -> ResellerWelcomeEmailResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Replace the welcome email sent to businesses you create, for `language` (the current email language when left out). Each language keeps its own text.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.welcome_email.update(
+    language="en",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**language:** `typing.Optional[WelcomeEmailUpdateRequestLanguage]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**details_table:** `typing.Optional[typing.List[BookingDetailRow]]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**subject:** `typing.Optional[typing.List[ResellerWelcomeCopyRequestSubjectItem]]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**heading:** `typing.Optional[typing.List[ResellerWelcomeCopyRequestHeadingItem]]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**greeting:** `typing.Optional[typing.List[ResellerWelcomeCopyRequestGreetingItem]]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**intro:** `typing.Optional[typing.List[ResellerWelcomeCopyRequestIntroItem]]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**body:** `typing.Optional[typing.List[ResellerWelcomeCopyRequestBodyItem]]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cta_label:** `typing.Optional[typing.List[ResellerWelcomeCopyRequestCtaLabelItem]]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**closing:** `typing.Optional[typing.List[ResellerWelcomeCopyRequestClosingItem]]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.welcome_email.<a href="src/elevenlabs/reception/welcome_email/client.py">reset</a>(...) -> ResellerWelcomeEmailResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Go back to the default welcome email for `language` (the current email language when left out)
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.welcome_email.reset(
+    language="en",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**language:** `typing.Optional[WelcomeEmailResetRequestLanguage]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reception Billing
+<details><summary><code>client.reception.billing.<a href="src/elevenlabs/reception/billing/client.py">list_invoices</a>(...) -> ResellerInvoicesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List the invoices charged to the reseller's card, newest first, one per workspace invoice
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.billing.list_invoices(
+    cursor="cursor",
+    page_size=1,
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**cursor:** `typing.Optional[str]` — Pagination cursor from previous response
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**page_size:** `typing.Optional[int]` — Number of invoices per page
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.billing.<a href="src/elevenlabs/reception/billing/client.py">get_invoice</a>(...) -> ResellerInvoiceDetail</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get one invoice charged to the reseller's card, broken down into the workspace invoice's lines
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.billing.get_invoice(
+    invoice_id="in_1QzX8vLkdIwHu7ix3Bv0Wy2d",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**invoice_id:** `str` — ID of the invoice. List them with `GET /v1/reception/reseller/billing/invoices`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.billing.<a href="src/elevenlabs/reception/billing/client.py">list_upcoming_payments</a>() -> ResellerUpcomingPaymentsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List the next workspace renewals the reseller's card will be charged for, soonest first
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.billing.list_upcoming_payments()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reception BulkOperations
+<details><summary><code>client.reception.bulk_operations.<a href="src/elevenlabs/reception/bulk_operations/client.py">list</a>(...) -> BulkOperationsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The reseller's bulk operations, newest first, without their rows.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.bulk_operations.list(
+    cursor="cursor",
+    page_size=1,
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**cursor:** `typing.Optional[str]` — Pagination cursor from previous response
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**page_size:** `typing.Optional[int]` — Number of bulk operations per page
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.bulk_operations.<a href="src/elevenlabs/reception/bulk_operations/client.py">create</a>(...) -> BulkOperationResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Run one operation over up to 250 rows. Every row is checked first; then the batch runs in the background. Poll it for each row's outcome. `provision_workspace` rows take the body of `POST /v1/reception/reseller/workspaces`, without `idempotency_key`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.bulk_operations.create(
+    operation="operation",
+    idempotency_key="idempotency_key",
+    rows=[
+        {
+            "key": "value"
+        }
+    ],
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**operation:** `str` — Which bulk operation each row runs.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**idempotency_key:** `str` — Client-generated key for this batch. Submitting the same key and rows again returns the batch already started; the same key with other rows gets 400 `idempotency_key_reused`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**rows:** `typing.List[typing.Dict[str, typing.Any]]` — Every row is checked before any runs: one invalid row refuses the batch with a 400 listing each row's problem.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.bulk_operations.<a href="src/elevenlabs/reception/bulk_operations/client.py">get</a>(...) -> BulkOperationResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+A bulk operation's status and every row's outcome.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.bulk_operations.get(
+    batch_id="batch_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**batch_id:** `str` — ID of the bulk operation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reception Conversations
+<details><summary><code>client.reception.conversations.<a href="src/elevenlabs/reception/conversations/client.py">list</a>(...) -> ReceptionConversationsPage</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Page through the workspace's receptionist conversations, newest first.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.conversations.list(
+    agent_id="agent_id",
+    cursor="cursor",
+    page_size=1,
+    call_start_after_unix=1,
+    call_start_before_unix=1,
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**agent_id:** `typing.Optional[str]` — Only this receptionist's conversations
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `typing.Optional[str]` — Pagination cursor from previous response
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**page_size:** `typing.Optional[int]` — Number of conversations per page
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**call_start_after_unix:** `typing.Optional[int]` — Only conversations that started after this Unix time
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**call_start_before_unix:** `typing.Optional[int]` — Only conversations that started before this Unix time
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.conversations.<a href="src/elevenlabs/reception/conversations/client.py">get</a>(...) -> ReceptionConversationDetail</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Read one conversation with its transcript, and the messages and knowledge gaps it left.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.conversations.get(
+    conversation_id="conversation_id",
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**conversation_id:** `str` — ID of the conversation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.conversations.<a href="src/elevenlabs/reception/conversations/client.py">get_recording</a>(...) -> typing.Iterator[bytes]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Stream the conversation's recording.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.conversations.get_recording(
+    conversation_id="conversation_id",
+    xi_workspace_id="xiWorkspaceId",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**conversation_id:** `str` — ID of the conversation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reception Products Stock
+<details><summary><code>client.reception.products.stock.<a href="src/elevenlabs/reception/products/stock/client.py">set</a>(...) -> ReceptionProduct</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Set the on-hand quantity of a counted product at one location. Rejected with a 409 if it changed since `expected_on_hand` was read.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.products.stock.set(
+    product_id="product_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    xi_workspace_id="xi-workspace-id",
+    location_id="location_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    on_hand=24,
+    expected_on_hand=25,
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**product_id:** `str` — ID of the product. Returned when you create one; list them with `GET /v1/reception/products`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**location_id:** `str` — Location whose count is set.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**on_hand:** `int` — The new on-hand quantity.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**expected_on_hand:** `int` — On-hand value the caller last saw. The write is rejected with a 409 if it no longer matches, so a sale made while the caller was editing is never overwritten.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.products.stock.<a href="src/elevenlabs/reception/products/stock/client.py">adjust</a>(...) -> ReceptionProduct</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Add to or subtract from the on-hand quantity of a counted product at one location, without overwriting orders taken at the same time.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.products.stock.adjust(
+    product_id="product_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    xi_workspace_id="xi-workspace-id",
+    location_id="location_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    delta=-2,
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**product_id:** `str` — ID of the product. Returned when you create one; list them with `GET /v1/reception/products`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**location_id:** `str` — Location whose count changes.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**delta:** `int` — Signed change to apply to on-hand. Prefer this over an absolute write whenever the intent is 'a few more/fewer'.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reception Receptionists Rules
+<details><summary><code>client.reception.receptionists.rules.<a href="src/elevenlabs/reception/receptionists/rules/client.py">create</a>(...) -> AgentRule</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Add a behavioral rule to the named receptionist.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.receptionists.rules.create(
+    agent_id="agent_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    xi_workspace_id="xi-workspace-id",
+    title="title",
+    description="description",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**agent_id:** `str` — ID of the receptionist. List them with `GET /v1/reception/customer-facing-agents`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**title:** `StrippedStr` — Title of the rule.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**description:** `StrippedStr` — What the agent should do, in detail.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**priority:** `typing.Optional[RulePriority]` — strict: the agent must always follow the rule; suggestion: a guideline.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.receptionists.rules.<a href="src/elevenlabs/reception/receptionists/rules/client.py">update</a>(...) -> AgentRule</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Replace an existing rule on the named receptionist. Send every field: an omitted `priority` resets to `strict`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.receptionists.rules.update(
+    agent_id="agent_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    rule_id="rule_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    xi_workspace_id="xi-workspace-id",
+    title="title",
+    description="description",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**agent_id:** `str` — ID of the receptionist. List them with `GET /v1/reception/customer-facing-agents`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**rule_id:** `str` — ID of the rule. Returned when you add one, and listed in the receptionist's `config.agent_rules`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**title:** `StrippedStr` — Title of the rule.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**description:** `StrippedStr` — What the agent should do, in detail.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**priority:** `typing.Optional[RulePriority]` — strict: the agent must always follow the rule; suggestion: a guideline.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.receptionists.rules.<a href="src/elevenlabs/reception/receptionists/rules/client.py">delete</a>(...) -> typing.Dict[str, str]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete a rule from the named receptionist.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.receptionists.rules.delete(
+    agent_id="agent_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    rule_id="rule_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**agent_id:** `str` — ID of the receptionist. List them with `GET /v1/reception/customer-facing-agents`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**rule_id:** `str` — ID of the rule. Returned when you add one, and listed in the receptionist's `config.agent_rules`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reception Receptionists Procedures
+<details><summary><code>client.reception.receptionists.procedures.<a href="src/elevenlabs/reception/receptionists/procedures/client.py">list</a>(...) -> typing.List[ReceptionProcedureResponse]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List the procedures (SOPs) on the named receptionist, with the tools each one is missing.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.receptionists.procedures.list(
+    agent_id="agent_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**agent_id:** `str` — ID of the receptionist. List them with `GET /v1/reception/customer-facing-agents`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.receptionists.procedures.<a href="src/elevenlabs/reception/receptionists/procedures/client.py">create</a>(...) -> ReceptionProcedure</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Add a procedure (SOP) to the named receptionist.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.receptionists.procedures.create(
+    agent_id="agent_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    xi_workspace_id="xi-workspace-id",
+    name="name",
+    trigger="trigger",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**agent_id:** `str` — ID of the receptionist. List them with `GET /v1/reception/customer-facing-agents`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `StrippedStr` — Name of the procedure.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**trigger:** `StrippedStr` — When the receptionist should run the procedure, in natural language. The receptionist matches caller requests against it, e.g. 'When the caller wants to book an appointment'.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**body:** `typing.Optional[str]` — Step-by-step instructions, as markdown.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.receptionists.procedures.<a href="src/elevenlabs/reception/receptionists/procedures/client.py">update</a>(...) -> ReceptionProcedure</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Replace an existing procedure on the named receptionist. Send every field: an omitted `body` resets to empty.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.receptionists.procedures.update(
+    agent_id="agent_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    procedure_id="agtprc_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    xi_workspace_id="xi-workspace-id",
+    name="name",
+    trigger="trigger",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**agent_id:** `str` — ID of the receptionist. List them with `GET /v1/reception/customer-facing-agents`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**procedure_id:** `str` — ID of the procedure. Returned when you add one; list them with `GET /v1/reception/customer-facing-agents/{agent_id}/procedures`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `StrippedStr` — Name of the procedure.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**trigger:** `StrippedStr` — When the receptionist should run the procedure, in natural language. The receptionist matches caller requests against it, e.g. 'When the caller wants to book an appointment'.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**body:** `typing.Optional[str]` — Step-by-step instructions, as markdown.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.receptionists.procedures.<a href="src/elevenlabs/reception/receptionists/procedures/client.py">delete</a>(...) -> typing.Dict[str, str]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete a procedure from the named receptionist.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.receptionists.procedures.delete(
+    agent_id="agent_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    procedure_id="agtprc_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**agent_id:** `str` — ID of the receptionist. List them with `GET /v1/reception/customer-facing-agents`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**procedure_id:** `str` — ID of the procedure. Returned when you add one; list them with `GET /v1/reception/customer-facing-agents/{agent_id}/procedures`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reception Receptionists TransferRules
+<details><summary><code>client.reception.receptionists.transfer_rules.<a href="src/elevenlabs/reception/receptionists/transfer_rules/client.py">create</a>(...) -> ReceptionTransferRule</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Add a phone forwarding rule to the named receptionist.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.receptionists.transfer_rules.create(
+    agent_id="agent_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    xi_workspace_id="xi-workspace-id",
+    label="label",
+    phone_number="phone_number",
+    condition="condition",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**agent_id:** `str` — ID of the receptionist. List them with `GET /v1/reception/customer-facing-agents`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**label:** `StrippedStr` — Name of the transfer destination, e.g. 'Alvin' or 'Billing team'.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**phone_number:** `PhoneNumber` — Number to transfer to. Without a country code it is dialed locally in the business's country, so include the country code for a number abroad.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**condition:** `StrippedStr` — What the caller does that triggers the transfer, e.g. 'The caller asks to speak to a human or to Alvin'. Describe only the trigger; do not restate the phone number or the word 'transfer'.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**post_dial_digits:** `typing.Optional[str]` — DTMF digits automatically played after the transfer destination picks up (e.g. '1' to answer a 'press 1 to accept' screen, or 'www1234' to key an extension after a pause). Valid characters are 0-9, *, #, w (0.5s pause) and W (1s pause). Twilio transfers only.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.receptionists.transfer_rules.<a href="src/elevenlabs/reception/receptionists/transfer_rules/client.py">update</a>(...) -> ReceptionTransferRule</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Replace an existing transfer rule on the named receptionist. Send every field: an omitted `post_dial_digits` clears it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.receptionists.transfer_rules.update(
+    agent_id="agent_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    rule_id="transferrule_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    xi_workspace_id="xi-workspace-id",
+    label="label",
+    phone_number="phone_number",
+    condition="condition",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**agent_id:** `str` — ID of the receptionist. List them with `GET /v1/reception/customer-facing-agents`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**rule_id:** `str` — ID of the transfer rule. Returned when you add one, and listed in the receptionist's `config.transfer_rules`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**label:** `StrippedStr` — Name of the transfer destination, e.g. 'Alvin' or 'Billing team'.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**phone_number:** `PhoneNumber` — Number to transfer to. Without a country code it is dialed locally in the business's country, so include the country code for a number abroad.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**condition:** `StrippedStr` — What the caller does that triggers the transfer, e.g. 'The caller asks to speak to a human or to Alvin'. Describe only the trigger; do not restate the phone number or the word 'transfer'.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**post_dial_digits:** `typing.Optional[str]` — DTMF digits automatically played after the transfer destination picks up (e.g. '1' to answer a 'press 1 to accept' screen, or 'www1234' to key an extension after a pause). Valid characters are 0-9, *, #, w (0.5s pause) and W (1s pause). Twilio transfers only.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.receptionists.transfer_rules.<a href="src/elevenlabs/reception/receptionists/transfer_rules/client.py">delete</a>(...) -> typing.Dict[str, str]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete a transfer rule from the named receptionist.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.receptionists.transfer_rules.delete(
+    agent_id="agent_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    rule_id="transferrule_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**agent_id:** `str` — ID of the receptionist. List them with `GET /v1/reception/customer-facing-agents`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**rule_id:** `str` — ID of the transfer rule. Returned when you add one, and listed in the receptionist's `config.transfer_rules`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reception Receptionists Conversations
+<details><summary><code>client.reception.receptionists.conversations.<a href="src/elevenlabs/reception/receptionists/conversations/client.py">list</a>(...) -> ReceptionConversationsPage</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Page through one receptionist's conversations, newest first.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.receptionists.conversations.list(
+    agent_id="agent_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    cursor="cursor",
+    page_size=1,
+    call_start_after_unix=1,
+    call_start_before_unix=1,
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**agent_id:** `str` — ID of the receptionist. List them with `GET /v1/reception/customer-facing-agents`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `typing.Optional[str]` — Pagination cursor from previous response
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**page_size:** `typing.Optional[int]` — Number of conversations per page
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**call_start_after_unix:** `typing.Optional[int]` — Only conversations that started after this Unix time
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**call_start_before_unix:** `typing.Optional[int]` — Only conversations that started before this Unix time
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reception Team Members
+<details><summary><code>client.reception.team.members.<a href="src/elevenlabs/reception/team/members/client.py">list</a>(...) -> typing.List[ReceptionTeamMemberResponse]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List the workspace's members, suspended members last.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.team.members.list(
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.team.members.<a href="src/elevenlabs/reception/team/members/client.py">remove</a>(...) -> typing.Dict[str, str]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Remove a member from the workspace. Their seat goes to a suspended member, if any.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.team.members.remove(
+    user_id="user_id",
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**user_id:** `str` — User ID of the member to remove
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.team.members.<a href="src/elevenlabs/reception/team/members/client.py">update_role</a>(...) -> typing.Dict[str, str]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Promote a member to admin or demote an admin to member.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.team.members.update_role(
+    user_id="user_id",
+    xi_workspace_id="xi-workspace-id",
+    role="workspace_admin",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**user_id:** `str` — User ID of the member to update
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**role:** `BodySmbUpdateTeamMemberRoleRole` — The member's new role.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reception Team Invites
+<details><summary><code>client.reception.team.invites.<a href="src/elevenlabs/reception/team/invites/client.py">list</a>(...) -> typing.List[ReceptionTeamInviteResponse]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List the workspace's pending invites.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.team.invites.list(
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.team.invites.<a href="src/elevenlabs/reception/team/invites/client.py">create</a>(...) -> typing.Dict[str, str]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Email an invite to join the workspace. A pending invite takes a seat, so this is refused once members and invites reach the plan's team limit.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs, CreateTeamInviteRequest
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.team.invites.create(
+    xi_workspace_id="xi-workspace-id",
+    request=CreateTeamInviteRequest(
+        email="sam@example.com",
+    ),
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `CreateTeamInviteRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.team.invites.<a href="src/elevenlabs/reception/team/invites/client.py">cancel</a>(...) -> typing.Dict[str, str]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Cancel a pending invite, freeing its seat.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.team.invites.cancel(
+    xi_workspace_id="xi-workspace-id",
+    email="jane@example.com",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**email:** `str` — Email address the pending invite was sent to.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reception Workspaces Usage
+<details><summary><code>client.reception.workspaces.usage.<a href="src/elevenlabs/reception/workspaces/usage/client.py">list</a>(...) -> ResellerWorkspacesUsageResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Usage per channel over the window for each workspace attributed to the caller's reseller, with cursor-based pagination; a workspace with no usage has empty totals. On an enterprise contract usage counts by when it was recorded, the same windows ElevenLabs bills from; otherwise by when the conversation started
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.workspaces.usage.list(
+    start_unix=1,
+    end_unix=1,
+    cursor="cursor",
+    page_size=1,
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**start_unix:** `int` — Start of the usage window, inclusive
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end_unix:** `int` — End of the usage window, exclusive
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `typing.Optional[str]` — Pagination cursor from previous response
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**page_size:** `typing.Optional[int]` — Number of workspaces per page
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.workspaces.usage.<a href="src/elevenlabs/reception/workspaces/usage/client.py">get</a>(...) -> ResellerWorkspaceUsage</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Usage per channel for one workspace over the window
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.workspaces.usage.get(
+    workspace_id="3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93",
+    start_unix=1,
+    end_unix=1,
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**workspace_id:** `str` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start_unix:** `int` — Start of the usage window, inclusive
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end_unix:** `int` — End of the usage window, exclusive
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reception Workspaces BillingPeriods
+<details><summary><code>client.reception.workspaces.billing_periods.<a href="src/elevenlabs/reception/workspaces/billing_periods/client.py">list</a>(...) -> ReceptionResellerWorkspacesBillingPeriodsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Closed billing periods for each workspace attributed to the caller's reseller: the tier's allowance and what was used against it, as of the close. With cursor-based pagination over workspaces
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.workspaces.billing_periods.list(
+    periods=1,
+    ended_after_unix=1,
+    cursor="cursor",
+    page_size=1,
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**periods:** `typing.Optional[int]` — The latest N closed periods per workspace. Give this or `ended_after_unix`
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**ended_after_unix:** `typing.Optional[int]` — Closed periods that ended at or after this time, at most 366 days ago. Give this or `periods`
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `typing.Optional[str]` — Pagination cursor from previous response
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**page_size:** `typing.Optional[int]` — Number of workspaces per page
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.workspaces.billing_periods.<a href="src/elevenlabs/reception/workspaces/billing_periods/client.py">get</a>(...) -> ReceptionResellerWorkspaceBillingPeriods</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Closed billing periods for one workspace
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.workspaces.billing_periods.get(
+    workspace_id="3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93",
+    periods=1,
+    ended_after_unix=1,
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**workspace_id:** `str` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**periods:** `typing.Optional[int]` — The latest N closed periods per workspace. Give this or `ended_after_unix`
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**ended_after_unix:** `typing.Optional[int]` — Closed periods that ended at or after this time, at most 366 days ago. Give this or `periods`
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reception Workspaces Team
+<details><summary><code>client.reception.workspaces.team.<a href="src/elevenlabs/reception/workspaces/team/client.py">get</a>(...) -> ReceptionResellerWorkspaceTeamResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The workspace's members, pending invites and team cap.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.workspaces.team.get(
+    workspace_id="3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**workspace_id:** `str` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.workspaces.team.<a href="src/elevenlabs/reception/workspaces/team/client.py">invite</a>(...) -> ReceptionResellerWorkspaceTeamResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Email an invite to join the workspace, within the plan's team limit. Returns the updated team.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs, CreateTeamInviteRequest
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.workspaces.team.invite(
+    workspace_id="3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93",
+    request=CreateTeamInviteRequest(
+        email="sam@example.com",
+    ),
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**workspace_id:** `str` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `CreateTeamInviteRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.workspaces.team.<a href="src/elevenlabs/reception/workspaces/team/client.py">resend_invite</a>(...) -> ReceptionResellerWorkspaceTeamResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Email a pending invite again. Returns the updated team.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.workspaces.team.resend_invite(
+    workspace_id="3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93",
+    email="email",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**workspace_id:** `str` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**email:** `str` — Email address the invite was sent to.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.workspaces.team.<a href="src/elevenlabs/reception/workspaces/team/client.py">revoke_invite</a>(...) -> ReceptionResellerWorkspaceTeamResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Cancel a pending invite, freeing its seat. Returns the updated team.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.workspaces.team.revoke_invite(
+    workspace_id="3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93",
+    email="email",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**workspace_id:** `str` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**email:** `str` — Email address the invite was sent to.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.workspaces.team.<a href="src/elevenlabs/reception/workspaces/team/client.py">remove_member</a>(...) -> ReceptionResellerWorkspaceTeamResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Remove a member from the workspace. Their seat goes to a suspended member, if any. Returns the updated team.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.workspaces.team.remove_member(
+    workspace_id="3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93",
+    user_id="user_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**workspace_id:** `str` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**user_id:** `str` — User ID of the member to remove
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## ServiceAccounts ApiKeys
 <details><summary><code>client.service_accounts.api_keys.<a href="src/elevenlabs/service_accounts/api_keys/client.py">list</a>(...) -> WorkspaceApiKeyListResponseModel</code></summary>
 <dl>
@@ -37511,6 +54439,7 @@ client = ElevenLabs(
 
 client.studio.projects.convert(
     project_id="21m00Tcm4TlvDq8ikWAM",
+    regenerate_outdated=True,
 )
 
 ```
@@ -37528,6 +54457,14 @@ client.studio.projects.convert(
 <dd>
 
 **project_id:** `str` — The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**regenerate_outdated:** `typing.Optional[bool]` — Whether to also regenerate the converted paragraphs whose audio no longer matches the current settings.
     
 </dd>
 </dl>
@@ -37827,331 +54764,97 @@ client.studio.projects.content.update(
 </dl>
 </details>
 
-## Studio Projects Snapshots
-<details><summary><code>client.studio.projects.snapshots.<a href="src/elevenlabs/studio/projects/snapshots/client.py">list</a>(...) -> ProjectSnapshotsResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Retrieves a list of snapshots for a Studio project.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from elevenlabs import ElevenLabs
-from elevenlabs.environment import ElevenLabsEnvironment
-
-client = ElevenLabs(
-    environment=ElevenLabsEnvironment.PRODUCTION,
-)
-
-client.studio.projects.snapshots.list(
-    project_id="21m00Tcm4TlvDq8ikWAM",
-)
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**project_id:** `str` — The ID of the Studio project.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.studio.projects.snapshots.<a href="src/elevenlabs/studio/projects/snapshots/client.py">get</a>(...) -> ProjectSnapshotExtendedResponseModel</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Returns the project snapshot.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from elevenlabs import ElevenLabs
-from elevenlabs.environment import ElevenLabsEnvironment
-
-client = ElevenLabs(
-    environment=ElevenLabsEnvironment.PRODUCTION,
-)
-
-client.studio.projects.snapshots.get(
-    project_id="21m00Tcm4TlvDq8ikWAM",
-    project_snapshot_id="21m00Tcm4TlvDq8ikWAM",
-)
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**project_id:** `str` — The ID of the Studio project.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**project_snapshot_id:** `str` — The ID of the Studio project snapshot.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.studio.projects.snapshots.<a href="src/elevenlabs/studio/projects/snapshots/client.py">stream</a>(...) -> typing.Iterator[bytes]</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Stream the audio from a Studio project snapshot.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from elevenlabs import ElevenLabs
-from elevenlabs.environment import ElevenLabsEnvironment
-
-client = ElevenLabs(
-    environment=ElevenLabsEnvironment.PRODUCTION,
-)
-
-client.studio.projects.snapshots.stream(
-    project_id="project_id",
-    project_snapshot_id="project_snapshot_id",
-)
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**project_id:** `str` — The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**project_snapshot_id:** `str` — The ID of the Studio project snapshot.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**convert_to_mpeg:** `typing.Optional[bool]` — Whether to convert the audio to mpeg format.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.studio.projects.snapshots.<a href="src/elevenlabs/studio/projects/snapshots/client.py">stream_archive</a>(...) -> typing.Iterator[bytes]</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Returns a compressed archive of the Studio project's audio.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from elevenlabs import ElevenLabs
-from elevenlabs.environment import ElevenLabsEnvironment
-
-client = ElevenLabs(
-    environment=ElevenLabsEnvironment.PRODUCTION,
-)
-
-client.studio.projects.snapshots.stream_archive(
-    project_id="project_id",
-    project_snapshot_id="project_snapshot_id",
-)
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**project_id:** `str` — The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**project_snapshot_id:** `str` — The ID of the Studio project snapshot.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
 ## Studio Projects Chapters
+<details><summary><code>client.studio.projects.chapters.<a href="src/elevenlabs/studio/projects/chapters/client.py">convert</a>(...) -> ConvertChapterResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Starts conversion of a specific chapter.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.studio.projects.chapters.convert(
+    project_id="21m00Tcm4TlvDq8ikWAM",
+    chapter_id="21m00Tcm4TlvDq8ikWAM",
+    regenerate_outdated=True,
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**project_id:** `str` — The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**chapter_id:** `str` — The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**regenerate_outdated:** `typing.Optional[bool]` — Whether to also regenerate the converted paragraphs whose audio no longer matches the current settings.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.studio.projects.chapters.<a href="src/elevenlabs/studio/projects/chapters/client.py">list</a>(...) -> GetChaptersResponse</code></summary>
 <dl>
 <dd>
@@ -38572,7 +55275,8 @@ client.studio.projects.chapters.delete(
 </dl>
 </details>
 
-<details><summary><code>client.studio.projects.chapters.<a href="src/elevenlabs/studio/projects/chapters/client.py">convert</a>(...) -> ConvertChapterResponseModel</code></summary>
+## Studio Projects Snapshots
+<details><summary><code>client.studio.projects.snapshots.<a href="src/elevenlabs/studio/projects/snapshots/client.py">list</a>(...) -> ProjectSnapshotsResponse</code></summary>
 <dl>
 <dd>
 
@@ -38584,7 +55288,7 @@ client.studio.projects.chapters.delete(
 <dl>
 <dd>
 
-Starts conversion of a specific chapter.
+Retrieves a list of snapshots for a Studio project.
 </dd>
 </dl>
 </dd>
@@ -38606,9 +55310,162 @@ client = ElevenLabs(
     environment=ElevenLabsEnvironment.PRODUCTION,
 )
 
-client.studio.projects.chapters.convert(
+client.studio.projects.snapshots.list(
     project_id="21m00Tcm4TlvDq8ikWAM",
-    chapter_id="21m00Tcm4TlvDq8ikWAM",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**project_id:** `str` — The ID of the Studio project.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.studio.projects.snapshots.<a href="src/elevenlabs/studio/projects/snapshots/client.py">get</a>(...) -> ProjectSnapshotExtendedResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the project snapshot.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.studio.projects.snapshots.get(
+    project_id="21m00Tcm4TlvDq8ikWAM",
+    project_snapshot_id="21m00Tcm4TlvDq8ikWAM",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**project_id:** `str` — The ID of the Studio project.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**project_snapshot_id:** `str` — The ID of the Studio project snapshot.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.studio.projects.snapshots.<a href="src/elevenlabs/studio/projects/snapshots/client.py">stream</a>(...) -> typing.Iterator[bytes]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Stream the audio from a Studio project snapshot.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.studio.projects.snapshots.stream(
+    project_id="project_id",
+    project_snapshot_id="project_snapshot_id",
 )
 
 ```
@@ -38633,7 +55490,96 @@ client.studio.projects.chapters.convert(
 <dl>
 <dd>
 
-**chapter_id:** `str` — The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
+**project_snapshot_id:** `str` — The ID of the Studio project snapshot.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**convert_to_mpeg:** `typing.Optional[bool]` — Whether to convert the audio to mpeg format.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.studio.projects.snapshots.<a href="src/elevenlabs/studio/projects/snapshots/client.py">stream_archive</a>(...) -> typing.Iterator[bytes]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns a compressed archive of the Studio project's audio.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.studio.projects.snapshots.stream_archive(
+    project_id="project_id",
+    project_snapshot_id="project_snapshot_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**project_id:** `str` — The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**project_snapshot_id:** `str` — The ID of the Studio project snapshot.
     
 </dd>
 </dl>
@@ -39033,6 +55979,7 @@ client = ElevenLabs(
 
 client.tokens.single_use.create(
     token_type="realtime_scribe",
+    max_session_duration_seconds=1,
 )
 
 ```
@@ -39050,6 +55997,14 @@ client.tokens.single_use.create(
 <dd>
 
 **token_type:** `SingleUseTokenType` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**max_session_duration_seconds:** `typing.Optional[int]` — Closes the realtime transcription session opened with this token after this many seconds. Only for realtime_scribe tokens.
     
 </dd>
 </dl>
@@ -41172,7 +58127,7 @@ client.voices.pvc.samples.speakers.audio.get(
 </details>
 
 ## Voices Pvc Verification Captcha
-<details><summary><code>client.voices.pvc.verification.captcha.<a href="src/elevenlabs/voices/pvc/verification/captcha/client.py">get</a>(...)</code></summary>
+<details><summary><code>client.voices.pvc.verification.captcha.<a href="src/elevenlabs/voices/pvc/verification/captcha/client.py">get</a>(...) -> typing.Iterator[bytes]</code></summary>
 <dl>
 <dd>
 
@@ -41207,7 +58162,7 @@ client = ElevenLabs(
 )
 
 client.voices.pvc.verification.captcha.get(
-    voice_id="21m00Tcm4TlvDq8ikWAM",
+    voice_id="voice_id",
 )
 
 ```
@@ -41448,8 +58403,8 @@ client.workspace.audit_logs.list(
     time_from_unix_ms=1,
     time_to_unix_ms=1,
     actor_uid="actor_uid",
-    class_name="class_name",
-    activity_name="activity_name",
+    class_name="Account Change",
+    activity_name="Account Security Change",
 )
 
 ```
@@ -41506,7 +58461,7 @@ client.workspace.audit_logs.list(
 <dl>
 <dd>
 
-**class_name:** `typing.Optional[str]` — Filter by OCSF event class name (e.g. Account Change)
+**class_name:** `typing.Optional[AuditClassName]` — Filter by OCSF event class name
     
 </dd>
 </dl>
@@ -41514,7 +58469,7 @@ client.workspace.audit_logs.list(
 <dl>
 <dd>
 
-**activity_name:** `typing.Optional[str]` — Filter by audit activity name (e.g. Subscription Creation)
+**activity_name:** `typing.Optional[AuditActivityName]` — Filter by audit activity name
     
 </dd>
 </dl>
@@ -41947,6 +58902,87 @@ client.workspace.groups.search(
 <dd>
 
 **name:** `str` — Name of the target group.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.workspace.groups.<a href="src/elevenlabs/workspace/groups/client.py">update_usage_limit</a>(...) -> UpdateWorkspaceGroupUsageLimitResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Sets the monthly credit usage limit of a billing group, or removes it with `unlimited`. Requires admin access.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.workspace.groups.update_usage_limit(
+    group_id="group_id",
+    usage_limit="unlimited",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**group_id:** `str` — The ID of the target group.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**usage_limit:** `UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit` — Monthly credit usage limit shared by the billing group. Use `unlimited` to remove the limit.
     
 </dd>
 </dl>
@@ -42408,6 +59444,158 @@ client.workspace.members.update(
 </dl>
 </details>
 
+<details><summary><code>client.workspace.members.<a href="src/elevenlabs/workspace/members/client.py">get_usage_limit</a>(...) -> GetMemberUsageLimitResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the `usage_limits_manage` workspace permission.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.workspace.members.get_usage_limit(
+    user_id="user_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**user_id:** `str` — User ID of the target user.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.workspace.members.<a href="src/elevenlabs/workspace/members/client.py">update_usage_limit</a>(...) -> UpdateMemberUsageLimitResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Sets or clears the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the `usage_limits_manage` workspace permission.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.workspace.members.update_usage_limit(
+    user_id="user_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**user_id:** `str` — User ID of the target user.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**usage_limit:** `typing.Optional[int]` — Monthly credit usage limit for the member. Set to null to remove the limit.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Workspace Resources
 <details><summary><code>client.workspace.resources.<a href="src/elevenlabs/workspace/resources/client.py">get</a>(...) -> ResourceMetadataResponseModel</code></summary>
 <dl>
@@ -42722,7 +59910,7 @@ client.workspace.resources.unshare(
 <dl>
 <dd>
 
-Returns credit usage broken down by product type over time. The response is a tabular structure with columns, column_types, column_units, and rows. Some id columns also get a display-name column, such as user_label or voice_name, appended after the existing columns.
+Returns credit usage broken down by product type over time, for workspaces billed in credits. The response is a tabular structure with columns, column_types, column_units, and rows. Some id columns also get a display-name column, such as user_label or voice_name, appended after the existing columns. For workspaces billed by cost, ranges that reach the date the workspace moved to cost billing return an error; use /v1/workspace/analytics/usage instead.
 </dd>
 </dl>
 </dd>
@@ -42804,6 +59992,112 @@ client.workspace.usage.get_usage_by_product_over_time(
 <dd>
 
 **time_zone:** `typing.Optional[str]` — IANA time zone identifier (e.g. 'America/New_York', 'Europe/London', 'UTC') used to align bucket boundaries for eligible `interval_seconds` values. Week multiples (e.g. 604800) are calendar weeks that start Monday at local midnight. Whole-day multiples that are not whole weeks start at local midnight; whole-hour multiples up to 24 hours align to local hour boundaries from midnight. Sub-hour intervals and other bucket sizes remain UTC-anchored regardless of this setting. Defaults to UTC.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.workspace.usage.<a href="src/elevenlabs/workspace/usage/client.py">get_usage</a>(...) -> WorkspaceAnalyticsQueryResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the base cost of the workspace's usage over time, bucketed by UTC day. The response is a tabular structure with columns, column_types, column_units, and rows, with one row per group and bucket. `total_cost` is the base cost in the workspace's currency (excluding overage surcharges) and `total_charge_count` is the billed quantity. Usage can be grouped or filtered by at most two of `user_id`, `hashed_xi_api_key`, `region`, `reporting_workspace_id`, `billing_group_id`, `product_type`, `surface` and `actor`, and grouping by two of them requires an `eq` or `in` filter on one. `model`, `request_source`, `fiat_charge_type` and `fiat_currency` can always be added. Some id columns also get a display-name column, such as user_label, appended after the existing columns.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.workspace.usage.get_usage(
+    start_time=1,
+    end_time=1,
+    interval_seconds=1,
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**start_time:** `int` — Start of the time range as a Unix timestamp in milliseconds. Must be at least 2020-01-01.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end_time:** `int` — End of the time range as a Unix timestamp in milliseconds. Must be at least 2020-01-01.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**interval_seconds:** `int` — Bucket size in seconds, in whole UTC days. Pass 86400 for daily buckets or 604800 for weekly buckets, which start on Monday.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**group_by:** `typing.Optional[typing.List[BodyGetWorkspaceCostUsageV1WorkspaceAnalyticsUsagePostGroupByItem]]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**filters:** `typing.Optional[typing.List[MetronomeUsageColumnFilter]]` 
     
 </dd>
 </dl>

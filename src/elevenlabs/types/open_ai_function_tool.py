@@ -11,6 +11,10 @@ class OpenAiFunctionTool(UncheckedBaseModel):
     name: str
     description: typing.Optional[str] = None
     parameters: typing.Optional[typing.Dict[str, typing.Any]] = None
+    response_timeout_secs: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    ElevenLabs extension: seconds to wait for this function's output before the call times out. Between 1 and 120, or -1 to wait indefinitely. Defaults to 20.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

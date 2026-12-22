@@ -65,6 +65,8 @@ class MusicClient:
         add_sfx: typing.Optional[bool] = OMIT,
         separate_tracks: typing.Optional[bool] = OMIT,
         use_audio_as_reference: typing.Optional[bool] = OMIT,
+        finetune_id: typing.Optional[str] = OMIT,
+        finetune_strength: typing.Optional[float] = OMIT,
         sign_with_c_2_pa: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> typing.Iterator[bytes]:
@@ -100,6 +102,12 @@ class MusicClient:
         use_audio_as_reference : typing.Optional[bool]
             When true, analyze the video's audio track and use its genres, BPM, instrumentation, mood, and arc as reference characteristics for music generation.
 
+        finetune_id : typing.Optional[str]
+            The ID of the finetune to use for the generation
+
+        finetune_strength : typing.Optional[float]
+            How strongly the finetune influences the generation, where 1 is the strongest..
+
         sign_with_c_2_pa : typing.Optional[bool]
             Whether to sign the generated song with C2PA. Applicable only for mp3 files.
 
@@ -121,6 +129,8 @@ class MusicClient:
             add_sfx=add_sfx,
             separate_tracks=separate_tracks,
             use_audio_as_reference=use_audio_as_reference,
+            finetune_id=finetune_id,
+            finetune_strength=finetune_strength,
             sign_with_c_2_pa=sign_with_c_2_pa,
             request_options=request_options,
         ) as r:
@@ -138,6 +148,7 @@ class MusicClient:
         seed: typing.Optional[int] = OMIT,
         force_instrumental: typing.Optional[bool] = OMIT,
         finetune_id: typing.Optional[str] = OMIT,
+        finetune_strength: typing.Optional[float] = OMIT,
         respect_sections_durations: typing.Optional[bool] = OMIT,
         store_for_inpainting: typing.Optional[bool] = OMIT,
         sign_with_c_2_pa: typing.Optional[bool] = OMIT,
@@ -175,6 +186,9 @@ class MusicClient:
         finetune_id : typing.Optional[str]
             The ID of the finetune to use for the generation
 
+        finetune_strength : typing.Optional[float]
+            How strongly the finetune influences the generation. Defaults to 1.0 (full strength). Lower values soften the influence of the finetune, leaving more room for prompt-level steering. Only meaningful when `finetune_id` is also provided.
+
         respect_sections_durations : typing.Optional[bool]
             Controls how strictly section durations in the `composition_plan` are enforced. Only used with `composition_plan` and only applies to `music_v1`; for `music_v2` and `music_v2_5` section durations are always enforced and this is ignored. When false for `music_v1`, the model may adjust individual section durations for better quality and latency, while preserving the total song duration from the plan.
 
@@ -211,6 +225,7 @@ class MusicClient:
             seed=seed,
             force_instrumental=force_instrumental,
             finetune_id=finetune_id,
+            finetune_strength=finetune_strength,
             respect_sections_durations=respect_sections_durations,
             store_for_inpainting=store_for_inpainting,
             sign_with_c_2_pa=sign_with_c_2_pa,
@@ -232,6 +247,7 @@ class MusicClient:
         seed: typing.Optional[int] = OMIT,
         force_instrumental: typing.Optional[bool] = OMIT,
         finetune_id: typing.Optional[str] = OMIT,
+        finetune_strength: typing.Optional[float] = OMIT,
         respect_sections_durations: typing.Optional[bool] = OMIT,
         store_for_inpainting: typing.Optional[bool] = OMIT,
         with_timestamps: typing.Optional[bool] = OMIT,
@@ -270,6 +286,9 @@ class MusicClient:
 
         finetune_id : typing.Optional[str]
             The ID of the finetune to use for the generation
+
+        finetune_strength : typing.Optional[float]
+            How strongly the finetune influences the generation. Defaults to 1.0 (full strength). Lower values soften the influence of the finetune, leaving more room for prompt-level steering. Only meaningful when `finetune_id` is also provided.
 
         respect_sections_durations : typing.Optional[bool]
             Controls how strictly section durations in the `composition_plan` are enforced. Only used with `composition_plan` and only applies to `music_v1`; for `music_v2` and `music_v2_5` section durations are always enforced and this is ignored. When false for `music_v1`, the model may adjust individual section durations for better quality and latency, while preserving the total song duration from the plan.
@@ -313,6 +332,7 @@ class MusicClient:
             seed=seed,
             force_instrumental=force_instrumental,
             finetune_id=finetune_id,
+            finetune_strength=finetune_strength,
             respect_sections_durations=respect_sections_durations,
             store_for_inpainting=store_for_inpainting,
             with_timestamps=with_timestamps,
@@ -336,6 +356,7 @@ class MusicClient:
         seed: typing.Optional[int] = OMIT,
         force_instrumental: typing.Optional[bool] = OMIT,
         finetune_id: typing.Optional[str] = OMIT,
+        finetune_strength: typing.Optional[float] = OMIT,
         store_for_inpainting: typing.Optional[bool] = OMIT,
         with_timestamps: typing.Optional[bool] = OMIT,
         with_waveform_visual: typing.Optional[bool] = OMIT,
@@ -372,6 +393,9 @@ class MusicClient:
 
         finetune_id : typing.Optional[str]
             The ID of the finetune to use for the generation
+
+        finetune_strength : typing.Optional[float]
+            How strongly the finetune influences the generation. Defaults to 1.0 (full strength). Lower values soften the influence of the finetune, leaving more room for prompt-level steering. Only meaningful when `finetune_id` is also provided.
 
         store_for_inpainting : typing.Optional[bool]
             Whether to store the generated song for inpainting.
@@ -414,6 +438,7 @@ class MusicClient:
             seed=seed,
             force_instrumental=force_instrumental,
             finetune_id=finetune_id,
+            finetune_strength=finetune_strength,
             store_for_inpainting=store_for_inpainting,
             with_timestamps=with_timestamps,
             with_waveform_visual=with_waveform_visual,
@@ -433,6 +458,7 @@ class MusicClient:
         seed: typing.Optional[int] = OMIT,
         force_instrumental: typing.Optional[bool] = OMIT,
         finetune_id: typing.Optional[str] = OMIT,
+        finetune_strength: typing.Optional[float] = OMIT,
         store_for_inpainting: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> typing.Iterator[bytes]:
@@ -468,6 +494,9 @@ class MusicClient:
         finetune_id : typing.Optional[str]
             The ID of the finetune to use for the generation
 
+        finetune_strength : typing.Optional[float]
+            How strongly the finetune influences the generation. Defaults to 1.0 (full strength). Lower values soften the influence of the finetune, leaving more room for prompt-level steering. Only meaningful when `finetune_id` is also provided.
+
         store_for_inpainting : typing.Optional[bool]
             Whether to store the generated song for inpainting.
 
@@ -498,6 +527,7 @@ class MusicClient:
             seed=seed,
             force_instrumental=force_instrumental,
             finetune_id=finetune_id,
+            finetune_strength=finetune_strength,
             store_for_inpainting=store_for_inpainting,
             request_options=request_options,
         ) as r:
@@ -650,6 +680,8 @@ class AsyncMusicClient:
         add_sfx: typing.Optional[bool] = OMIT,
         separate_tracks: typing.Optional[bool] = OMIT,
         use_audio_as_reference: typing.Optional[bool] = OMIT,
+        finetune_id: typing.Optional[str] = OMIT,
+        finetune_strength: typing.Optional[float] = OMIT,
         sign_with_c_2_pa: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> typing.AsyncIterator[bytes]:
@@ -685,6 +717,12 @@ class AsyncMusicClient:
         use_audio_as_reference : typing.Optional[bool]
             When true, analyze the video's audio track and use its genres, BPM, instrumentation, mood, and arc as reference characteristics for music generation.
 
+        finetune_id : typing.Optional[str]
+            The ID of the finetune to use for the generation
+
+        finetune_strength : typing.Optional[float]
+            How strongly the finetune influences the generation, where 1 is the strongest..
+
         sign_with_c_2_pa : typing.Optional[bool]
             Whether to sign the generated song with C2PA. Applicable only for mp3 files.
 
@@ -706,6 +744,8 @@ class AsyncMusicClient:
             add_sfx=add_sfx,
             separate_tracks=separate_tracks,
             use_audio_as_reference=use_audio_as_reference,
+            finetune_id=finetune_id,
+            finetune_strength=finetune_strength,
             sign_with_c_2_pa=sign_with_c_2_pa,
             request_options=request_options,
         ) as r:
@@ -724,6 +764,7 @@ class AsyncMusicClient:
         seed: typing.Optional[int] = OMIT,
         force_instrumental: typing.Optional[bool] = OMIT,
         finetune_id: typing.Optional[str] = OMIT,
+        finetune_strength: typing.Optional[float] = OMIT,
         respect_sections_durations: typing.Optional[bool] = OMIT,
         store_for_inpainting: typing.Optional[bool] = OMIT,
         sign_with_c_2_pa: typing.Optional[bool] = OMIT,
@@ -760,6 +801,9 @@ class AsyncMusicClient:
 
         finetune_id : typing.Optional[str]
             The ID of the finetune to use for the generation
+
+        finetune_strength : typing.Optional[float]
+            How strongly the finetune influences the generation. Defaults to 1.0 (full strength). Lower values soften the influence of the finetune, leaving more room for prompt-level steering. Only meaningful when `finetune_id` is also provided.
 
         respect_sections_durations : typing.Optional[bool]
             Controls how strictly section durations in the `composition_plan` are enforced. Only used with `composition_plan` and only applies to `music_v1`; for `music_v2` and `music_v2_5` section durations are always enforced and this is ignored. When false for `music_v1`, the model may adjust individual section durations for better quality and latency, while preserving the total song duration from the plan.
@@ -805,6 +849,7 @@ class AsyncMusicClient:
             seed=seed,
             force_instrumental=force_instrumental,
             finetune_id=finetune_id,
+            finetune_strength=finetune_strength,
             respect_sections_durations=respect_sections_durations,
             store_for_inpainting=store_for_inpainting,
             sign_with_c_2_pa=sign_with_c_2_pa,
@@ -827,6 +872,7 @@ class AsyncMusicClient:
         seed: typing.Optional[int] = OMIT,
         force_instrumental: typing.Optional[bool] = OMIT,
         finetune_id: typing.Optional[str] = OMIT,
+        finetune_strength: typing.Optional[float] = OMIT,
         respect_sections_durations: typing.Optional[bool] = OMIT,
         store_for_inpainting: typing.Optional[bool] = OMIT,
         with_timestamps: typing.Optional[bool] = OMIT,
@@ -865,6 +911,9 @@ class AsyncMusicClient:
 
         finetune_id : typing.Optional[str]
             The ID of the finetune to use for the generation
+
+        finetune_strength : typing.Optional[float]
+            How strongly the finetune influences the generation. Defaults to 1.0 (full strength). Lower values soften the influence of the finetune, leaving more room for prompt-level steering. Only meaningful when `finetune_id` is also provided.
 
         respect_sections_durations : typing.Optional[bool]
             Controls how strictly section durations in the `composition_plan` are enforced. Only used with `composition_plan` and only applies to `music_v1`; for `music_v2` and `music_v2_5` section durations are always enforced and this is ignored. When false for `music_v1`, the model may adjust individual section durations for better quality and latency, while preserving the total song duration from the plan.
@@ -916,6 +965,7 @@ class AsyncMusicClient:
             seed=seed,
             force_instrumental=force_instrumental,
             finetune_id=finetune_id,
+            finetune_strength=finetune_strength,
             respect_sections_durations=respect_sections_durations,
             store_for_inpainting=store_for_inpainting,
             with_timestamps=with_timestamps,
@@ -940,6 +990,7 @@ class AsyncMusicClient:
         seed: typing.Optional[int] = OMIT,
         force_instrumental: typing.Optional[bool] = OMIT,
         finetune_id: typing.Optional[str] = OMIT,
+        finetune_strength: typing.Optional[float] = OMIT,
         store_for_inpainting: typing.Optional[bool] = OMIT,
         with_timestamps: typing.Optional[bool] = OMIT,
         with_waveform_visual: typing.Optional[bool] = OMIT,
@@ -976,6 +1027,9 @@ class AsyncMusicClient:
 
         finetune_id : typing.Optional[str]
             The ID of the finetune to use for the generation
+
+        finetune_strength : typing.Optional[float]
+            How strongly the finetune influences the generation. Defaults to 1.0 (full strength). Lower values soften the influence of the finetune, leaving more room for prompt-level steering. Only meaningful when `finetune_id` is also provided.
 
         store_for_inpainting : typing.Optional[bool]
             Whether to store the generated song for inpainting.
@@ -1026,6 +1080,7 @@ class AsyncMusicClient:
             seed=seed,
             force_instrumental=force_instrumental,
             finetune_id=finetune_id,
+            finetune_strength=finetune_strength,
             store_for_inpainting=store_for_inpainting,
             with_timestamps=with_timestamps,
             with_waveform_visual=with_waveform_visual,
@@ -1046,6 +1101,7 @@ class AsyncMusicClient:
         seed: typing.Optional[int] = OMIT,
         force_instrumental: typing.Optional[bool] = OMIT,
         finetune_id: typing.Optional[str] = OMIT,
+        finetune_strength: typing.Optional[float] = OMIT,
         store_for_inpainting: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> typing.AsyncIterator[bytes]:
@@ -1080,6 +1136,9 @@ class AsyncMusicClient:
 
         finetune_id : typing.Optional[str]
             The ID of the finetune to use for the generation
+
+        finetune_strength : typing.Optional[float]
+            How strongly the finetune influences the generation. Defaults to 1.0 (full strength). Lower values soften the influence of the finetune, leaving more room for prompt-level steering. Only meaningful when `finetune_id` is also provided.
 
         store_for_inpainting : typing.Optional[bool]
             Whether to store the generated song for inpainting.
@@ -1119,6 +1178,7 @@ class AsyncMusicClient:
             seed=seed,
             force_instrumental=force_instrumental,
             finetune_id=finetune_id,
+            finetune_strength=finetune_strength,
             store_for_inpainting=store_for_inpainting,
             request_options=request_options,
         ) as r:

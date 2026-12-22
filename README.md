@@ -24,30 +24,31 @@ pip install elevenlabs
 
 ### Main Models
 
-1. **Eleven v3** (`eleven_v3`)
-    - Dramatic delivery and performances
-    - 70+ languages supported
-    - Supported for natural multi-speaker dialogue
+1. **Eleven v4** (`eleven_v4`)
+    - Our most expressive, highest quality speech synthesis model
+    - Supports 90+ languages
+    - Exceptional voice cloning and natural multi-speaker dialogue
+    - Recommended for content creation, audiobooks and voiceovers
 
-2. **Eleven Multilingual v2** (`eleven_multilingual_v2`)
+2. **Eleven v4 Turbo** (`eleven_v4_turbo`)
+    - Our most expressive real-time model, with a median latency of ~100ms
+    - Supports 90+ languages
+    - Audio tags for fine-grained control
+    - Recommended for voice agents and other real-time use cases
 
-    - Excels in stability, language diversity, and accent accuracy
+3. **Eleven Multilingual v2** (`eleven_multilingual_v2`)
+    - Lifelike, consistent quality
     - Supports 29 languages
-    - Recommended for most use cases
+    - Most stable on long-form generations
 
-3. **Eleven Flash v2.5** (`eleven_flash_v2_5`)
-
-    - Ultra-low latency
+4. **Eleven Flash v2.5** (`eleven_flash_v2_5`)
+    - Ultra-low latency (~100ms median)
     - Supports 32 languages
-    - Faster model, 50% lower price per character
+    - 50% lower price per character
 
-4. **Eleven Turbo v2.5** (`eleven_turbo_v2_5`)
+For speech to text use Scribe v2 (`scribe_v2`, or `scribe_v2_realtime` for live audio), and for music use Eleven Music v2.5 (`music_v2_5`). For more detailed information about these models and others, visit the [ElevenLabs Models documentation](https://elevenlabs.io/docs/overview/models).
 
-    - Good balance of quality and latency
-    - Ideal for developer use cases where speed is crucial
-    - Supports 32 languages
-
-For more detailed information about these models and others, visit the [ElevenLabs Models documentation](https://elevenlabs.io/docs/models).
+The client reads your API key from the `ELEVENLABS_API_KEY` environment variable. The example below loads it from a `.env` file, which needs `pip install python-dotenv`.
 
 ```py
 from dotenv import load_dotenv
@@ -61,7 +62,7 @@ elevenlabs = ElevenLabs()
 audio = elevenlabs.text_to_speech.convert(
     text="The first move is what sets everything in motion.",
     voice_id="JBFqnCBsd6RMkjVDRZzb",
-    model_id="eleven_v3",
+    model_id="eleven_v4",
     output_format="mp3_44100_128",
 )
 
@@ -93,8 +94,6 @@ For information about the structure of the voices output, please refer to the [o
 
 Build a voice object with custom settings to personalize the voice style, or call
 `elevenlabs.voices.settings.get("your-voice-id")` to get the default settings for the voice.
-
-</details>
 
 ## Clone Voice
 
@@ -130,7 +129,7 @@ elevenlabs = ElevenLabs(
 audio_stream = elevenlabs.text_to_speech.stream(
     text="This is a test",
     voice_id="JBFqnCBsd6RMkjVDRZzb",
-    model_id="eleven_multilingual_v2"
+    model_id="eleven_v4"
 )
 
 # option 1: play the streamed audio locally
@@ -162,6 +161,44 @@ async def print_models() -> None:
 
 asyncio.run(print_models())
 ```
+
+## Realtime Speech to Text
+
+Stream audio to Scribe and receive transcripts while you send it.
+
+```python
+import base64
+
+from elevenlabs import AudioFormat, ElevenLabs, RealtimeEvents
+
+elevenlabs = ElevenLabs(api_key="MY_API_KEY")
+
+async def transcribe(chunks) -> None:
+    connection = await elevenlabs.speech_to_text.realtime.connect({
+        "model_id": "scribe_v2_realtime",
+        "audio_format": AudioFormat.PCM_16000,
+        "sample_rate": 16000,
+    })
+    connection.on(RealtimeEvents.COMMITTED_TRANSCRIPT, lambda data: print(data["text"]))
+    for chunk in chunks:
+        await connection.send({"audio_base_64": base64.b64encode(chunk).decode()})
+    await connection.commit()
+    await connection.close()
+```
+
+### Session Resume
+
+Pass `"session_resume": True` to keep a session going when its connection drops. After an abnormal close the connection reconnects on its own, the server continues the same session, and the SDK resends the audio the server had not committed yet. Each committed transcript is delivered once, including one the server committed while the connection was down. You can keep calling `send()` and `commit()` while it reconnects. The SDK resends audio at up to 8 times real time, then sends any audio you queued in the meantime, so resume expects audio sent at no more than a few times real time, as live audio is.
+
+With manual commits, the first commit after a resume or reset needs at least 0.3 seconds of audio, including replayed audio. If you call `commit()` too early, the SDK keeps the audio for your next `commit()`.
+
+- `RealtimeEvents.RECONNECTING`: before each attempt, with `session_id`, `attempt`, `delay_seconds`, and the `code` and `reason` of the dropped connection.
+- `RealtimeEvents.SESSION_RESUMED`: the server continued the session, with `session_id`, `audio_position_seconds` and `last_committed_transcript`.
+- `RealtimeEvents.SESSION_STATE_RESET`: the session could not be continued, with `previous_session_id` and `reason`. `SESSION_STARTED` follows for the new session, which receives the audio sent while disconnected. Audio from before the drop that was not committed yet is not transcribed.
+
+The connection stops after 10 minutes or 15 attempts and then emits `ERROR` and `CLOSE` as it does without the option. It does not reconnect after `close()`, after the server ends the session with an error, or when the server ends the session on purpose. A reconnect the server turns away with `rate_limited` or `resource_exhausted` is retried.
+
+Resume needs API key authentication. Sessions opened with a single-use `token`, `enable_logging=False`, or `filter_background_audio=True` cannot be resumed and behave as if the option were off.
 
 ## ElevenAgents
 
@@ -217,6 +254,26 @@ conversation = Conversation(
 ```
 
 `reason` is `"user"` for `end_session()`, `"agent"` for a normal server close, or `"error"` for an abnormal close or other exception. WebSocket close details are included when available; `message` describes errors. The callback runs once, after `callback_end_session`. For `AsyncConversation`, provide an async callback.
+
+### Unhandled Client Tool Calls
+
+Pass `callback_unhandled_client_tool_call` to be told when the agent calls a client tool that has no handler registered in `client_tools`. It receives the `client_tool_call` payload with `tool_name`, `tool_call_id`, `parameters` and `expects_response`. The agent still receives an error result for the call:
+
+```python
+def on_unhandled_client_tool_call(tool_call: dict):
+    print(f"No handler registered for client tool {tool_call['tool_name']}")
+
+
+conversation = Conversation(
+    client=elevenlabs,
+    agent_id="your-agent-id",
+    requires_auth=True,
+    client_tools=client_tools,
+    callback_unhandled_client_tool_call=on_unhandled_client_tool_call,
+)
+```
+
+For `AsyncConversation`, provide an async callback.
 
 ### Custom Event Loop Support
 
@@ -295,7 +352,7 @@ Build an agent [workflow](https://elevenlabs.io/docs/eleven-agents/customization
 | Verb | Adds |
 |---|---|
 | `converse(id, prompt, **options)` | The agent holds a conversation with `prompt` added to its instructions (a subagent node) |
-| `tool(id, tool_ids, **options)` | A node that runs tools; route on the result with `on_result()`, or `on_success()` / `on_failure()` |
+| `tool(id, tool_ids, **options)` | A node that runs tools (by id, or as `Tool` objects that [`agents.push()`](#agents-as-code) creates); route on the result with `on_result()`, or `on_success()` / `on_failure()` |
 | `transfer(id, destination, **options)` | A transfer to a phone number, SIP URI or another agent |
 | `end(id="end")` | The end of the conversation (shared `"end"` node unless you pass an `id`) |
 
@@ -368,6 +425,192 @@ client.conversational_ai.agents.update(
     "agent_id", request_options={"additional_body_parameters": {"workflow": wf.to_json()}}
 )
 ```
+
+### Agent tools as code
+
+Define webhook, client and system tools with chained methods instead of nested JSON schemas. `build()` returns the request `tools.create()` and `tools.update()` accept, and `to_json_string()` writes the same file the ElevenLabs CLI keeps in `tool_configs/`:
+
+```python
+from pathlib import Path
+
+from elevenlabs import ElevenLabs
+from elevenlabs.agent_tools import Destination, Header, Schema, SystemTool, Tool
+
+refund = (
+    Tool.webhook("issue_refund", "Refund an order the caller asked to return")
+    .post("https://api.example.com/orders/{order_id}/refunds")
+    .path_param("order_id", Schema.string().describe("The order number, e.g. A-1042"))
+    .header("Authorization", Header.secret("sec_orders_api"))
+    .body(
+        Schema.object()
+        .property("customer_id", Schema.string().from_variable("customer_id"))
+        .property("reason", Schema.string().describe("Why the caller wants a refund").choices(["damaged", "late", "other"]))
+        .property("note", Schema.string().describe("Anything else the caller said").optional())
+    )
+    .assign("refund_id", "refund.id")
+    .options(response_timeout_secs=10)
+)
+
+client = ElevenLabs()
+client.conversational_ai.tools.create(request=refund.build())
+Path("tool_configs/issue_refund.json").write_text(refund.to_json_string())
+
+transfer = SystemTool.transfer_to_number().transfer("Caller asks for billing", Destination.phone("+15551234567"))
+```
+
+Each schema property gets its value from exactly one place: the LLM (`describe()`), a dynamic variable (`from_variable()`), a `constant()`, the system (`system_provided()`), or nowhere (`omit()`). Properties are required unless you call `optional()`. Schemas are values, so you can reuse one across tools.
+
+System tools aren't created with `tools.create()`. `build_config()` returns their entry for the agent's `built_in_tools`:
+
+```python
+from elevenlabs.types import AgentConfig, BuiltInToolsOutput, ConversationalConfig, PromptAgentApiModelOutput
+
+prompt = PromptAgentApiModelOutput(
+    built_in_tools=BuiltInToolsOutput(
+        end_call=SystemTool.end_call().build_config(),
+        transfer_to_number=transfer.build_config(),
+    )
+)
+client.conversational_ai.agents.create(conversation_config=ConversationalConfig(agent=AgentConfig(prompt=prompt)))
+```
+
+`build()` checks the whole tool first and raises a `ToolValidationError` whose `issues` list every problem (each with a `code`, `path` and `message`). For example, it reports a `{placeholder}` in the URL with no matching `path_param()`, a property with two value sources, or a `GET` with a body. Load an existing tool with `Tool.from_response(client.conversational_ai.tools.get(tool_id))` or `Tool.from_json(file)`, edit it, and push it back with `tools.update()`. To create or update tools together with the agent that uses them, see [Agents as code](#agents-as-code).
+
+#### Client tools from functions
+
+For a client tool, `@client_tool` builds the tool from a function: its name, its docstring and its typed params. The same function then runs when the agent calls the tool.
+
+```python
+# cart_tools.py
+from typing import Literal, Optional
+
+from typing_extensions import Annotated
+
+from elevenlabs.agent_tools import Param, client_tool
+
+
+@client_tool(expects_response=True)
+def add_to_cart(
+    sku: str,
+    quantity: int = 1,
+    size: Optional[Literal["S", "M", "L"]] = None,
+    store_id: Annotated[str, Param(from_variable="store_id")] = "",
+) -> dict:
+    """Add a product to the shopper's cart.
+
+    Args:
+        sku: The product SKU, e.g. TSH-0042
+        quantity: How many to add
+        size: Clothing size, only for apparel
+    """
+    cart.add(sku, quantity, size, store_id)
+    return {"items": len(cart)}
+```
+
+Push the tool's schema once, when you deploy, not each time a conversation starts:
+
+```python
+# deploy.py, run from CI or by hand
+from cart_tools import add_to_cart
+
+if tool_id:  # the id from the first push, kept in your config
+    client.conversational_ai.tools.update(tool_id, request=add_to_cart)
+else:
+    tool_id = client.conversational_ai.tools.create(request=add_to_cart).id
+    client.conversational_ai.agents.update(  # replaces the agent's tool list
+        agent_id, conversation_config={"agent": {"prompt": {"tool_ids": [tool_id]}}}
+    )
+```
+
+At runtime, only register the function so it runs when the agent calls the tool:
+
+```python
+from elevenlabs.conversational_ai.conversation import ClientTools, Conversation
+
+from cart_tools import add_to_cart
+
+# Warns about each param the function and the agent's tool disagree on. strict=True raises instead.
+client.conversational_ai.tools.check_client_tools(agent_id, add_to_cart)
+
+client_tools = ClientTools()
+client_tools.register_tools(add_to_cart)
+conversation = Conversation(client, agent_id, requires_auth=True, client_tools=client_tools)
+```
+
+`check_client_tools()` compares each function with the client tool of the same name on the agent: param names, types, choices and which params are required. It ignores descriptions and value sources, which don't change what the function receives. Each difference is issued as a `ToolSchemaDriftWarning` and returned as a `ToolSchemaDrift`, so a mismatch shows up when the app starts rather than when the agent calls the tool.
+
+> **The schema is shared.** The tool's params are stored on the server with the tool, and every client that talks to the agent gets the same schema, including copies of your app that are still running an older version. A pushed change reaches all of them right away. Adding an optional param is safe. Renaming or removing a param, changing its type, or making it required breaks clients that are already deployed, so ship that kind of change under a new tool name, such as `add_to_cart_v2`, and remove the old tool once no client uses it.
+
+- **Params:** `str`, `int`, `float`, `bool`, `Literal` of strings, `List[T]` and `TypedDict` map to the matching schema types. A param with a default or an `Optional` type is optional.
+- **Descriptions and value sources:** descriptions come from the docstring's `Args:` section (or `:param name:` lines). `Annotated[T, Param(...)]` sets a description, a dynamic variable or a constant instead.
+- **No `build()` step:** pass the function itself to `tools.create()` or `tools.update()`. The tool is checked when the function is defined, so a mistake raises `ToolValidationError` at import.
+- **Still a function and still a builder:** you can call it directly in tests, and `add_to_cart.tool` is a normal `ClientTool`, for `to_json_string()` or any setting the signature can't express.
+
+### Agents as code
+
+`Agent` puts an agent's settings, tools and workflow in one definition. `agents.push()` creates or updates every webhook and client tool it uses, then the agent, with the tools' ids filled in:
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.agent_builder import Agent
+from elevenlabs.agent_tools import Schema, SystemTool, Tool
+from elevenlabs.agent_workflows import Workflow
+
+get_order = (
+    Tool.webhook("get_order", "Look up an order by its number")
+    .get("https://api.example.com/orders/{order_id}")
+    .path_param("order_id", Schema.string().describe("The order number, e.g. A-1042"))
+)
+
+wf = Workflow()
+(
+    wf.converse("triage", "Find out what the caller needs")
+    .when("Caller gave an order number")
+    .tool("lookup", [get_order])  # a Tool object: push fills in its id
+    .on_success()
+    .converse("resolve", "Explain the order status")
+)
+
+agent = Agent(
+    "Support line",
+    prompt="You are a support agent for Acme.",
+    first_message="Hi, how can I help?",
+    voice_id="21m00Tcm4TlvDq8ikWAM",
+    tools=[SystemTool.end_call()],
+    workflow=wf,
+)
+
+client = ElevenLabs()
+result = client.conversational_ai.agents.push(agent)  # creates the agent and get_order
+client.conversational_ai.agents.push(agent, agent_id=result.agent_id)  # later: updates only what changed
+```
+
+- **Validation first:** `push()` calls `agent.validate()` before any request, so an invalid agent writes nothing. CI can call `validate()` without an API key; it raises an `AgentValidationError` whose `issues` list every problem.
+- **Tools are matched safely:** with `agent_id`, existing tools are found among the tools that agent already uses, by name. A tool with the same name that another agent uses is never touched. Tools the agent stops using are reported as `"detached"`, not deleted.
+- **Escape hatch:** `conversation_config` and `platform_settings` take any other setting, as the generated models or as snake_case dicts, merged under the typed options. `tool_ids` attaches existing tools that `push()` leaves alone. `agent.build(tool_ids=...)` returns the keyword arguments `agents.create()` takes, if you'd rather make the calls yourself.
+- **Partial failures:** if a request fails, `push()` raises an `AgentPushError` whose `result` lists the tools it had already created.
+- **Async:** `AsyncElevenLabs` has the same `push()` and `pull()`, to `await`.
+
+#### Keeping agents in git
+
+`AgentProject` reads and writes the ElevenLabs CLI's project layout (`agents.json`, `tools.json`, `agent_configs/`, `tool_configs/`). The same repo works with the SDK and with `elevenlabs agents push`. The project records each agent's and tool's id, so running a script again updates them instead of making copies:
+
+```python
+from elevenlabs.agent_builder import AgentProject
+
+project = AgentProject.open(".")  # an empty directory works too
+client.conversational_ai.agents.push(agent, project=project)  # writes the configs and ids it pushed
+
+# Edit an agent stored in the project
+support = project.agent("Support line")
+support.update(first_message="Hello!")
+client.conversational_ai.agents.push(support, project=project)
+
+# Bring an agent made in the dashboard into the repo
+client.conversational_ai.agents.pull("agent_123", project=project)
+```
+
+Configs are kept in API format and settings the SDK doesn't model survive a round trip. Only JSON configs are supported for now; projects that use YAML or TOML configs raise an `AgentProjectError`.
 
 ## Speech Engine
 
@@ -525,7 +768,7 @@ When auth is disabled the server accepts any client that can reach it and emits 
 
 ## Languages Supported
 
-Explore [all models & languages](https://elevenlabs.io/docs/models).
+Explore [all models & languages](https://elevenlabs.io/docs/overview/models).
 
 ## Contributing
 

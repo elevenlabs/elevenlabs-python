@@ -5,6 +5,7 @@ import typing
 from ....core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ....core.request_options import RequestOptions
 from ....types.dynamic_variable_assignment import DynamicVariableAssignment
+from ....types.large_result_handling import LargeResultHandling
 from ....types.mcp_server_response_model import McpServerResponseModel
 from ....types.mcp_tool_config_override_output import McpToolConfigOverrideOutput
 from ....types.pre_tool_speech_mode import PreToolSpeechMode
@@ -58,6 +59,7 @@ class ToolConfigsClient:
         tool_call_sound: typing.Optional[McpToolConfigOverrideCreateRequestModelToolCallSound] = OMIT,
         tool_call_sound_behavior: typing.Optional[ToolCallSoundBehavior] = OMIT,
         execution_mode: typing.Optional[ToolExecutionMode] = OMIT,
+        large_result_handling: typing.Optional[LargeResultHandling] = OMIT,
         response_timeout_secs: typing.Optional[int] = OMIT,
         assignments: typing.Optional[typing.Sequence[DynamicVariableAssignment]] = OMIT,
         input_overrides: typing.Optional[
@@ -100,6 +102,9 @@ class ToolConfigsClient:
 
         execution_mode : typing.Optional[ToolExecutionMode]
             If set, overrides the server's execution_mode setting for this tool
+
+        large_result_handling : typing.Optional[LargeResultHandling]
+            If set, replaces the server's whole large_result_handling setting for this tool.
 
         response_timeout_secs : typing.Optional[int]
             If set, overrides the server's response timeout for this MCP tool.
@@ -145,6 +150,7 @@ class ToolConfigsClient:
             tool_call_sound=tool_call_sound,
             tool_call_sound_behavior=tool_call_sound_behavior,
             execution_mode=execution_mode,
+            large_result_handling=large_result_handling,
             response_timeout_secs=response_timeout_secs,
             assignments=assignments,
             input_overrides=input_overrides,
@@ -240,6 +246,7 @@ class ToolConfigsClient:
         tool_call_sound: typing.Optional[McpToolConfigOverrideUpdateRequestModelToolCallSound] = OMIT,
         tool_call_sound_behavior: typing.Optional[ToolCallSoundBehavior] = OMIT,
         execution_mode: typing.Optional[ToolExecutionMode] = OMIT,
+        large_result_handling: typing.Optional[LargeResultHandling] = OMIT,
         response_timeout_secs: typing.Optional[int] = OMIT,
         assignments: typing.Optional[typing.Sequence[DynamicVariableAssignment]] = OMIT,
         input_overrides: typing.Optional[
@@ -282,6 +289,9 @@ class ToolConfigsClient:
 
         execution_mode : typing.Optional[ToolExecutionMode]
             If set, overrides the server's execution_mode setting for this tool
+
+        large_result_handling : typing.Optional[LargeResultHandling]
+            If set, replaces the server's whole large_result_handling setting for this tool.
 
         response_timeout_secs : typing.Optional[int]
             If set, overrides the server's response timeout for this MCP tool.
@@ -327,6 +337,7 @@ class ToolConfigsClient:
             tool_call_sound=tool_call_sound,
             tool_call_sound_behavior=tool_call_sound_behavior,
             execution_mode=execution_mode,
+            large_result_handling=large_result_handling,
             response_timeout_secs=response_timeout_secs,
             assignments=assignments,
             input_overrides=input_overrides,
@@ -364,6 +375,7 @@ class AsyncToolConfigsClient:
         tool_call_sound: typing.Optional[McpToolConfigOverrideCreateRequestModelToolCallSound] = OMIT,
         tool_call_sound_behavior: typing.Optional[ToolCallSoundBehavior] = OMIT,
         execution_mode: typing.Optional[ToolExecutionMode] = OMIT,
+        large_result_handling: typing.Optional[LargeResultHandling] = OMIT,
         response_timeout_secs: typing.Optional[int] = OMIT,
         assignments: typing.Optional[typing.Sequence[DynamicVariableAssignment]] = OMIT,
         input_overrides: typing.Optional[
@@ -406,6 +418,9 @@ class AsyncToolConfigsClient:
 
         execution_mode : typing.Optional[ToolExecutionMode]
             If set, overrides the server's execution_mode setting for this tool
+
+        large_result_handling : typing.Optional[LargeResultHandling]
+            If set, replaces the server's whole large_result_handling setting for this tool.
 
         response_timeout_secs : typing.Optional[int]
             If set, overrides the server's response timeout for this MCP tool.
@@ -459,6 +474,7 @@ class AsyncToolConfigsClient:
             tool_call_sound=tool_call_sound,
             tool_call_sound_behavior=tool_call_sound_behavior,
             execution_mode=execution_mode,
+            large_result_handling=large_result_handling,
             response_timeout_secs=response_timeout_secs,
             assignments=assignments,
             input_overrides=input_overrides,
@@ -570,6 +586,7 @@ class AsyncToolConfigsClient:
         tool_call_sound: typing.Optional[McpToolConfigOverrideUpdateRequestModelToolCallSound] = OMIT,
         tool_call_sound_behavior: typing.Optional[ToolCallSoundBehavior] = OMIT,
         execution_mode: typing.Optional[ToolExecutionMode] = OMIT,
+        large_result_handling: typing.Optional[LargeResultHandling] = OMIT,
         response_timeout_secs: typing.Optional[int] = OMIT,
         assignments: typing.Optional[typing.Sequence[DynamicVariableAssignment]] = OMIT,
         input_overrides: typing.Optional[
@@ -612,6 +629,9 @@ class AsyncToolConfigsClient:
 
         execution_mode : typing.Optional[ToolExecutionMode]
             If set, overrides the server's execution_mode setting for this tool
+
+        large_result_handling : typing.Optional[LargeResultHandling]
+            If set, replaces the server's whole large_result_handling setting for this tool.
 
         response_timeout_secs : typing.Optional[int]
             If set, overrides the server's response timeout for this MCP tool.
@@ -665,6 +685,7 @@ class AsyncToolConfigsClient:
             tool_call_sound=tool_call_sound,
             tool_call_sound_behavior=tool_call_sound_behavior,
             execution_mode=execution_mode,
+            large_result_handling=large_result_handling,
             response_timeout_secs=response_timeout_secs,
             assignments=assignments,
             input_overrides=input_overrides,

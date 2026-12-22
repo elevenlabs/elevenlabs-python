@@ -7,6 +7,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.unchecked_base_model import UncheckedBaseModel
 from .auth_connection_dependencies_mcp_servers_item import AuthConnectionDependenciesMcpServersItem
 from .auth_connection_dependencies_tools_item import AuthConnectionDependenciesToolsItem
+from .dependent_environment_variable_identifier import DependentEnvironmentVariableIdentifier
 from .dependent_integration_connection_identifier import DependentIntegrationConnectionIdentifier
 
 
@@ -18,6 +19,7 @@ class AuthConnectionDependencies(UncheckedBaseModel):
     tools: typing.Optional[typing.List[AuthConnectionDependenciesToolsItem]] = None
     mcp_servers: typing.Optional[typing.List[AuthConnectionDependenciesMcpServersItem]] = None
     integration_connections: typing.Optional[typing.List[DependentIntegrationConnectionIdentifier]] = None
+    environment_variables: typing.Optional[typing.List[DependentEnvironmentVariableIdentifier]] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

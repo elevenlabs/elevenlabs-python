@@ -12,6 +12,11 @@ from .workflow_state_update_output import WorkflowStateUpdateOutput
 
 
 class WorkflowUpdateStateNodeModelOutput(UncheckedBaseModel):
+    label: str = pydantic.Field()
+    """
+    Human-readable label for the node used throughout the UI.
+    """
+
     position: PositionOutput = pydantic.Field()
     """
     Position of the node in the workflow.
@@ -20,11 +25,6 @@ class WorkflowUpdateStateNodeModelOutput(UncheckedBaseModel):
     edge_order: typing.List[str] = pydantic.Field()
     """
     The ids of outgoing edges in the order they should be evaluated.
-    """
-
-    label: str = pydantic.Field()
-    """
-    Human-readable label for the node used throughout the UI.
     """
 
     updates: typing.List[WorkflowStateUpdateOutput] = pydantic.Field()

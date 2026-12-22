@@ -9,6 +9,7 @@ import typing_extensions
 from ....core.pydantic_utilities import IS_PYDANTIC_V2
 from ....core.unchecked_base_model import UncheckedBaseModel, UnionMetadata
 from ....types.update_o_auth_2_jwt_request_algorithm import UpdateOAuth2JwtRequestAlgorithm
+from ....types.update_o_auth_2_jwt_request_jwt_usage import UpdateOAuth2JwtRequestJwtUsage
 from ....types.update_o_auth_2_jwt_request_token_response_field import UpdateOAuth2JwtRequestTokenResponseField
 
 
@@ -91,7 +92,31 @@ class AuthConnectionsUpdateRequestBody_Oauth2Jwt(UncheckedBaseModel):
     extra_params: typing.Optional[typing.Dict[str, typing.Optional[str]]] = None
     scopes: typing.Optional[typing.List[str]] = None
     token_response_field: typing.Optional[UpdateOAuth2JwtRequestTokenResponseField] = None
+    jwt_usage: typing.Optional[UpdateOAuth2JwtRequestJwtUsage] = None
+    extra_headers: typing.Optional[typing.Dict[str, typing.Optional[str]]] = None
     secret_key: typing.Optional[str] = None
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
+class AuthConnectionsUpdateRequestBody_Mtls(UncheckedBaseModel):
+    """
+    Updated auth connection fields
+    """
+
+    auth_type: typing.Literal["mtls"] = "mtls"
+    provider: typing.Optional[str] = None
+    client_certificate: typing.Optional[str] = None
+    client_key: typing.Optional[str] = None
+    ca_certificate: typing.Optional[str] = None
+    key_passphrase: typing.Optional[str] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
@@ -109,6 +134,7 @@ AuthConnectionsUpdateRequestBody = typing_extensions.Annotated[
         AuthConnectionsUpdateRequestBody_BasicAuth,
         AuthConnectionsUpdateRequestBody_BearerAuth,
         AuthConnectionsUpdateRequestBody_Oauth2Jwt,
+        AuthConnectionsUpdateRequestBody_Mtls,
     ],
     UnionMetadata(discriminant="auth_type"),
 ]

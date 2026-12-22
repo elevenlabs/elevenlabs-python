@@ -8,6 +8,7 @@ from ..core.unchecked_base_model import UncheckedBaseModel
 from .custom_guardrail_config_model import CustomGuardrailConfigModel
 from .custom_guardrail_config_trigger_action import CustomGuardrailConfigTriggerAction
 from .guardrail_execution_mode import GuardrailExecutionMode
+from .llm_service_tier import LlmServiceTier
 
 
 class CustomGuardrailConfig(UncheckedBaseModel):
@@ -32,12 +33,22 @@ class CustomGuardrailConfig(UncheckedBaseModel):
     LLM model to use for custom guardrail evaluation
     """
 
+    service_tier: typing.Optional[LlmServiceTier] = pydantic.Field(default=None)
+    """
+    Service tier of the model, trading a per-token price premium for higher token throughput. Only available for some models.
+    """
+
     history_message_count: typing.Optional[int] = pydantic.Field(default=None)
     """
     How much recent history the guardrail sees before the reply it evaluates, counted in user messages (the agent replies between them are included too). The guardrail always gets a single <conversation_history> transcript ending in the evaluated reply, marked 'AGENT [current reply]:'. 0 (default) adds no prior history (just that line); 1 adds the latest user message onward.
     """
 
     trigger_action: typing.Optional[CustomGuardrailConfigTriggerAction] = None
+    include_rationale: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Have the LLM write a rationale before each decision. This improves accuracy and records why the guardrail triggered, but adds latency and token cost. Disabling is recommended only for simple rules or models with adaptive reasoning.
+    """
+
     evaluate_full_response_only: typing.Optional[bool] = pydantic.Field(default=None)
     """
     Evaluate once against the complete non-TTS response instead of cumulative partials. Requires blocking mode.

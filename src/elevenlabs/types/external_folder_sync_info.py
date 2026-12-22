@@ -13,7 +13,7 @@ class ExternalFolderSyncInfo(UncheckedBaseModel):
     Metadata for a KB folder that mirrors an external source folder.
     """
 
-    type: ExternalSyncProvider = pydantic.Field(default="google_drive")
+    type: ExternalSyncProvider = pydantic.Field()
     """
     Provider identifier
     """

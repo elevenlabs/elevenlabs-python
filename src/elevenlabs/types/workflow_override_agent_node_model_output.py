@@ -14,6 +14,11 @@ from .position_output import PositionOutput
 
 
 class WorkflowOverrideAgentNodeModelOutput(UncheckedBaseModel):
+    label: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Human-readable label for the node used throughout the UI.
+    """
+
     position: PositionOutput = pydantic.Field()
     """
     Position of the node in the workflow.
@@ -44,14 +49,14 @@ class WorkflowOverrideAgentNodeModelOutput(UncheckedBaseModel):
     IDs of additional tools that the subagent has access to. These will be used in addition to the main agent's tools.
     """
 
-    label: str = pydantic.Field()
-    """
-    Human-readable label for the node used throughout the UI.
-    """
-
     entry_behavior: EntryBehavior = pydantic.Field()
     """
     Dictates whether this node should immediately generate a response upon entry or wait for the user input. When set to "auto", the behavior will be decided based on the type of the preceding node: "wait_for_user" after the "say" and "start" nodes and "generate_immediately" otherwise.
+    """
+
+    allow_interruptions_on_entry: bool = pydantic.Field()
+    """
+    Lets the caller interrupt the response this node gives on entry. Ignored unless entry_behavior is "generate_immediately".
     """
 
     if IS_PYDANTIC_V2:

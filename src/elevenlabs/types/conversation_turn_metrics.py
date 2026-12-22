@@ -14,6 +14,10 @@ class ConversationTurnMetrics(UncheckedBaseModel):
     convai_tts_model: typing.Optional[str] = None
     convai_tts_cascade: typing.Optional[str] = None
     voice_id: typing.Optional[str] = None
+    language: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Language of the message in this turn. Set on agent turns with generated speech, to the language the agent was speaking in.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

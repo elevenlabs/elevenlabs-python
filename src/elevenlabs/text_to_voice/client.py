@@ -11,6 +11,7 @@ from ..types.voice import Voice
 from ..types.voice_design_preview_response import VoiceDesignPreviewResponse
 from .raw_client import AsyncRawTextToVoiceClient, RawTextToVoiceClient
 from .types.voice_design_request_model_model_id import VoiceDesignRequestModelModelId
+from .types.voice_remix_request_model_model_id import VoiceRemixRequestModelModelId
 
 if typing.TYPE_CHECKING:
     from .preview.client import AsyncPreviewClient, PreviewClient
@@ -67,7 +68,7 @@ class TextToVoiceClient:
             Whether to automatically generate a text suitable for the voice description.
 
         loudness : typing.Optional[float]
-            Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS.
+            Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS. Not supported with eleven_ttv_v4; describe the loudness in the voice description instead, such as 'a soft, whispery voice'.
 
         quality : typing.Optional[float]
             Higher quality results in better voice output but less variety.
@@ -76,7 +77,7 @@ class TextToVoiceClient:
             Random number that controls the voice generation. Same seed with same inputs produces same voice.
 
         guidance_scale : typing.Optional[float]
-            Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale.
+            Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale. With eleven_ttv_v4, values are limited to 2.5 to 7.5, and remixes don't use it.
 
         should_enhance : typing.Optional[bool]
             Whether to enhance the voice description using AI to add more detail and improve voice generation quality. When enabled, the system will automatically expand simple prompts into more detailed voice descriptions. Defaults to False
@@ -208,7 +209,7 @@ class TextToVoiceClient:
             Output format of the generated audio. Formatted as codec_sample_rate_bitrate. So an mp3 with 22.05kHz sample rate at 32kbs is represented as mp3_22050_32. MP3 with 192kbps bitrate requires you to be subscribed to Creator tier or above. PCM with 44.1kHz sample rate requires you to be subscribed to Pro tier or above. Note that the μ-law format (sometimes written mu-law, often approximated as u-law) is commonly used for Twilio audio inputs.
 
         model_id : typing.Optional[VoiceDesignRequestModelModelId]
-            Model to use for the voice generation. Possible values: eleven_multilingual_ttv_v2, eleven_ttv_v3.
+            Model to use for the voice generation. Possible values: eleven_multilingual_ttv_v2, eleven_ttv_v3, eleven_ttv_v4.
 
         text : typing.Optional[str]
             Text to generate, text length has to be between 100 and 1000.
@@ -217,13 +218,13 @@ class TextToVoiceClient:
             Whether to automatically generate a text suitable for the voice description.
 
         loudness : typing.Optional[float]
-            Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS.
+            Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS. Not supported with eleven_ttv_v4; describe the loudness in the voice description instead, such as 'a soft, whispery voice'.
 
         seed : typing.Optional[int]
             Random number that controls the voice generation. Same seed with same inputs produces same voice.
 
         guidance_scale : typing.Optional[float]
-            Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale.
+            Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale. With eleven_ttv_v4, values are limited to 2.5 to 7.5, and remixes don't use it.
 
         stream_previews : typing.Optional[bool]
             Determines whether the Text to Voice previews should be included in the response. If true, only the generated IDs will be returned which can then be streamed via the /v1/text-to-voice/:generated_voice_id/stream endpoint.
@@ -241,10 +242,10 @@ class TextToVoiceClient:
             Higher quality results in better voice output but less variety.
 
         reference_audio_base_64 : typing.Optional[str]
-            Reference audio to use for the voice generation. The audio should be base64 encoded. Only supported when using the  eleven_ttv_v3 model.
+            Reference audio to use for the voice generation. The audio should be base64 encoded. Not supported with eleven_multilingual_ttv_v2.
 
         prompt_strength : typing.Optional[float]
-            Controls the balance of prompt versus reference audio when generating voice samples. 0 means almost no prompt influence, 1 means almost no reference audio influence. Only supported when using the eleven_ttv_v3 model.
+            How strongly the prompt edits the voice, from 0 (subtle) to 1 (full edit). Higher values follow the prompt more closely but can sound less like the original voice. Defaults to 0.6 with eleven_ttv_v4.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -301,6 +302,7 @@ class TextToVoiceClient:
         remixing_session_id: typing.Optional[str] = OMIT,
         remixing_session_iteration_id: typing.Optional[str] = OMIT,
         prompt_strength: typing.Optional[float] = OMIT,
+        model_id: typing.Optional[VoiceRemixRequestModelModelId] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> VoiceDesignPreviewResponse:
         """
@@ -312,7 +314,7 @@ class TextToVoiceClient:
             Voice ID to be used, you can use https://api.elevenlabs.io/v1/voices to list all the available voices.
 
         voice_description : str
-            Description of the changes to make to the voice.
+            The change to make to the voice, such as 'Make this sound older.'
 
         output_format : typing.Optional[AllowedOutputFormats]
             Output format of the generated audio. Formatted as codec_sample_rate_bitrate. So an mp3 with 22.05kHz sample rate at 32kbs is represented as mp3_22050_32. MP3 with 192kbps bitrate requires you to be subscribed to Creator tier or above. PCM with 44.1kHz sample rate requires you to be subscribed to Pro tier or above. Note that the μ-law format (sometimes written mu-law, often approximated as u-law) is commonly used for Twilio audio inputs.
@@ -324,13 +326,13 @@ class TextToVoiceClient:
             Whether to automatically generate a text suitable for the voice description.
 
         loudness : typing.Optional[float]
-            Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS.
+            Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS. Not supported with eleven_ttv_v4; describe the loudness in the voice description instead, such as 'a soft, whispery voice'.
 
         seed : typing.Optional[int]
             Random number that controls the voice generation. Same seed with same inputs produces same voice.
 
         guidance_scale : typing.Optional[float]
-            Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale.
+            Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale. With eleven_ttv_v4, values are limited to 2.5 to 7.5, and remixes don't use it.
 
         stream_previews : typing.Optional[bool]
             Determines whether the Text to Voice previews should be included in the response. If true, only the generated IDs will be returned which can then be streamed via the /v1/text-to-voice/:generated_voice_id/stream endpoint.
@@ -342,7 +344,10 @@ class TextToVoiceClient:
             The id of the remixing session iteration where these generations should be attached to. If not provided, a new iteration will be created.
 
         prompt_strength : typing.Optional[float]
-            Controls the balance of prompt versus reference audio when generating voice samples. 0 means almost no prompt influence, 1 means almost no reference audio influence. Only supported when using the eleven_ttv_v3 model.
+            How strongly the prompt edits the voice, from 0 (subtle) to 1 (full edit). Higher values follow the prompt more closely but can sound less like the original voice. Defaults to 0.6 with eleven_ttv_v4.
+
+        model_id : typing.Optional[VoiceRemixRequestModelModelId]
+            Model to use for the remix. Possible values: eleven_ttv_v3, eleven_ttv_v4.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -378,6 +383,7 @@ class TextToVoiceClient:
             remixing_session_id=remixing_session_id,
             remixing_session_iteration_id=remixing_session_iteration_id,
             prompt_strength=prompt_strength,
+            model_id=model_id,
             request_options=request_options,
         )
         return _response.data
@@ -440,7 +446,7 @@ class AsyncTextToVoiceClient:
             Whether to automatically generate a text suitable for the voice description.
 
         loudness : typing.Optional[float]
-            Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS.
+            Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS. Not supported with eleven_ttv_v4; describe the loudness in the voice description instead, such as 'a soft, whispery voice'.
 
         quality : typing.Optional[float]
             Higher quality results in better voice output but less variety.
@@ -449,7 +455,7 @@ class AsyncTextToVoiceClient:
             Random number that controls the voice generation. Same seed with same inputs produces same voice.
 
         guidance_scale : typing.Optional[float]
-            Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale.
+            Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale. With eleven_ttv_v4, values are limited to 2.5 to 7.5, and remixes don't use it.
 
         should_enhance : typing.Optional[bool]
             Whether to enhance the voice description using AI to add more detail and improve voice generation quality. When enabled, the system will automatically expand simple prompts into more detailed voice descriptions. Defaults to False
@@ -597,7 +603,7 @@ class AsyncTextToVoiceClient:
             Output format of the generated audio. Formatted as codec_sample_rate_bitrate. So an mp3 with 22.05kHz sample rate at 32kbs is represented as mp3_22050_32. MP3 with 192kbps bitrate requires you to be subscribed to Creator tier or above. PCM with 44.1kHz sample rate requires you to be subscribed to Pro tier or above. Note that the μ-law format (sometimes written mu-law, often approximated as u-law) is commonly used for Twilio audio inputs.
 
         model_id : typing.Optional[VoiceDesignRequestModelModelId]
-            Model to use for the voice generation. Possible values: eleven_multilingual_ttv_v2, eleven_ttv_v3.
+            Model to use for the voice generation. Possible values: eleven_multilingual_ttv_v2, eleven_ttv_v3, eleven_ttv_v4.
 
         text : typing.Optional[str]
             Text to generate, text length has to be between 100 and 1000.
@@ -606,13 +612,13 @@ class AsyncTextToVoiceClient:
             Whether to automatically generate a text suitable for the voice description.
 
         loudness : typing.Optional[float]
-            Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS.
+            Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS. Not supported with eleven_ttv_v4; describe the loudness in the voice description instead, such as 'a soft, whispery voice'.
 
         seed : typing.Optional[int]
             Random number that controls the voice generation. Same seed with same inputs produces same voice.
 
         guidance_scale : typing.Optional[float]
-            Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale.
+            Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale. With eleven_ttv_v4, values are limited to 2.5 to 7.5, and remixes don't use it.
 
         stream_previews : typing.Optional[bool]
             Determines whether the Text to Voice previews should be included in the response. If true, only the generated IDs will be returned which can then be streamed via the /v1/text-to-voice/:generated_voice_id/stream endpoint.
@@ -630,10 +636,10 @@ class AsyncTextToVoiceClient:
             Higher quality results in better voice output but less variety.
 
         reference_audio_base_64 : typing.Optional[str]
-            Reference audio to use for the voice generation. The audio should be base64 encoded. Only supported when using the  eleven_ttv_v3 model.
+            Reference audio to use for the voice generation. The audio should be base64 encoded. Not supported with eleven_multilingual_ttv_v2.
 
         prompt_strength : typing.Optional[float]
-            Controls the balance of prompt versus reference audio when generating voice samples. 0 means almost no prompt influence, 1 means almost no reference audio influence. Only supported when using the eleven_ttv_v3 model.
+            How strongly the prompt edits the voice, from 0 (subtle) to 1 (full edit). Higher values follow the prompt more closely but can sound less like the original voice. Defaults to 0.6 with eleven_ttv_v4.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -698,6 +704,7 @@ class AsyncTextToVoiceClient:
         remixing_session_id: typing.Optional[str] = OMIT,
         remixing_session_iteration_id: typing.Optional[str] = OMIT,
         prompt_strength: typing.Optional[float] = OMIT,
+        model_id: typing.Optional[VoiceRemixRequestModelModelId] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> VoiceDesignPreviewResponse:
         """
@@ -709,7 +716,7 @@ class AsyncTextToVoiceClient:
             Voice ID to be used, you can use https://api.elevenlabs.io/v1/voices to list all the available voices.
 
         voice_description : str
-            Description of the changes to make to the voice.
+            The change to make to the voice, such as 'Make this sound older.'
 
         output_format : typing.Optional[AllowedOutputFormats]
             Output format of the generated audio. Formatted as codec_sample_rate_bitrate. So an mp3 with 22.05kHz sample rate at 32kbs is represented as mp3_22050_32. MP3 with 192kbps bitrate requires you to be subscribed to Creator tier or above. PCM with 44.1kHz sample rate requires you to be subscribed to Pro tier or above. Note that the μ-law format (sometimes written mu-law, often approximated as u-law) is commonly used for Twilio audio inputs.
@@ -721,13 +728,13 @@ class AsyncTextToVoiceClient:
             Whether to automatically generate a text suitable for the voice description.
 
         loudness : typing.Optional[float]
-            Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS.
+            Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS. Not supported with eleven_ttv_v4; describe the loudness in the voice description instead, such as 'a soft, whispery voice'.
 
         seed : typing.Optional[int]
             Random number that controls the voice generation. Same seed with same inputs produces same voice.
 
         guidance_scale : typing.Optional[float]
-            Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale.
+            Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale. With eleven_ttv_v4, values are limited to 2.5 to 7.5, and remixes don't use it.
 
         stream_previews : typing.Optional[bool]
             Determines whether the Text to Voice previews should be included in the response. If true, only the generated IDs will be returned which can then be streamed via the /v1/text-to-voice/:generated_voice_id/stream endpoint.
@@ -739,7 +746,10 @@ class AsyncTextToVoiceClient:
             The id of the remixing session iteration where these generations should be attached to. If not provided, a new iteration will be created.
 
         prompt_strength : typing.Optional[float]
-            Controls the balance of prompt versus reference audio when generating voice samples. 0 means almost no prompt influence, 1 means almost no reference audio influence. Only supported when using the eleven_ttv_v3 model.
+            How strongly the prompt edits the voice, from 0 (subtle) to 1 (full edit). Higher values follow the prompt more closely but can sound less like the original voice. Defaults to 0.6 with eleven_ttv_v4.
+
+        model_id : typing.Optional[VoiceRemixRequestModelModelId]
+            Model to use for the remix. Possible values: eleven_ttv_v3, eleven_ttv_v4.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -783,6 +793,7 @@ class AsyncTextToVoiceClient:
             remixing_session_id=remixing_session_id,
             remixing_session_iteration_id=remixing_session_iteration_id,
             prompt_strength=prompt_strength,
+            model_id=model_id,
             request_options=request_options,
         )
         return _response.data

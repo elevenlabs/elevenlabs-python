@@ -14,7 +14,7 @@ class ExternalFileSyncInfo(UncheckedBaseModel):
     Tracks the link back to the original file in an external source.
     """
 
-    type: ExternalSyncProvider = pydantic.Field(default="google_drive")
+    type: ExternalSyncProvider = pydantic.Field()
     """
     Provider identifier
     """

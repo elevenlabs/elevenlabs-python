@@ -2,4 +2,6 @@
 
 import typing
 
-TranscriptPlatformEvent = typing.Union[typing.Literal["user_turn_timeout", "skip_turn_wait_elapsed"], typing.Any]
+TranscriptPlatformEvent = typing.Union[
+    typing.Literal["user_turn_timeout", "skip_turn_wait_elapsed", "turn_stopped"], typing.Any
+]

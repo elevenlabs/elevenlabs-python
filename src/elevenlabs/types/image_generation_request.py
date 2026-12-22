@@ -28,11 +28,21 @@ from .gpt_image_15_request_aspect_ratio import GptImage15RequestAspectRatio
 from .gpt_image_15_request_background import GptImage15RequestBackground
 from .gpt_image_15_request_quality import GptImage15RequestQuality
 from .gpt_image_25_flare_request_aspect_ratio import GptImage25FlareRequestAspectRatio
+from .gpt_image_25_flare_request_background import GptImage25FlareRequestBackground
 from .gpt_image_25_flare_request_quality import GptImage25FlareRequestQuality
 from .gpt_image_25_flare_request_resolution import GptImage25FlareRequestResolution
 from .gpt_image_25_sunburst_request_aspect_ratio import GptImage25SunburstRequestAspectRatio
+from .gpt_image_25_sunburst_request_background import GptImage25SunburstRequestBackground
 from .gpt_image_25_sunburst_request_quality import GptImage25SunburstRequestQuality
 from .gpt_image_25_sunburst_request_resolution import GptImage25SunburstRequestResolution
+from .gpt_image_26_flare_request_aspect_ratio import GptImage26FlareRequestAspectRatio
+from .gpt_image_26_flare_request_background import GptImage26FlareRequestBackground
+from .gpt_image_26_flare_request_quality import GptImage26FlareRequestQuality
+from .gpt_image_26_flare_request_resolution import GptImage26FlareRequestResolution
+from .gpt_image_26_sunburst_request_aspect_ratio import GptImage26SunburstRequestAspectRatio
+from .gpt_image_26_sunburst_request_background import GptImage26SunburstRequestBackground
+from .gpt_image_26_sunburst_request_quality import GptImage26SunburstRequestQuality
+from .gpt_image_26_sunburst_request_resolution import GptImage26SunburstRequestResolution
 from .image_reference import ImageReference
 from .webhook_target import WebhookTarget
 
@@ -215,6 +225,7 @@ class ImageGenerationRequest_GptImage25Flare(UncheckedBaseModel):
     quality: typing.Optional[GptImage25FlareRequestQuality] = None
     aspect_ratio: typing.Optional[GptImage25FlareRequestAspectRatio] = None
     resolution: typing.Optional[GptImage25FlareRequestResolution] = None
+    background: typing.Optional[GptImage25FlareRequestBackground] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
@@ -235,6 +246,49 @@ class ImageGenerationRequest_GptImage25Sunburst(UncheckedBaseModel):
     quality: typing.Optional[GptImage25SunburstRequestQuality] = None
     aspect_ratio: typing.Optional[GptImage25SunburstRequestAspectRatio] = None
     resolution: typing.Optional[GptImage25SunburstRequestResolution] = None
+    background: typing.Optional[GptImage25SunburstRequestBackground] = None
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
+class ImageGenerationRequest_GptImage26Flare(UncheckedBaseModel):
+    model_id: typing.Literal["gpt-image-2.6-flare"] = "gpt-image-2.6-flare"
+    webhook: typing.Optional[WebhookTarget] = None
+    prompt: str
+    images: typing.Optional[typing.List[ImageReference]] = None
+    mask: typing.Optional[ImageReference] = None
+    quality: typing.Optional[GptImage26FlareRequestQuality] = None
+    aspect_ratio: typing.Optional[GptImage26FlareRequestAspectRatio] = None
+    resolution: typing.Optional[GptImage26FlareRequestResolution] = None
+    background: typing.Optional[GptImage26FlareRequestBackground] = None
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
+class ImageGenerationRequest_GptImage26Sunburst(UncheckedBaseModel):
+    model_id: typing.Literal["gpt-image-2.6-sunburst"] = "gpt-image-2.6-sunburst"
+    webhook: typing.Optional[WebhookTarget] = None
+    prompt: str
+    images: typing.Optional[typing.List[ImageReference]] = None
+    mask: typing.Optional[ImageReference] = None
+    quality: typing.Optional[GptImage26SunburstRequestQuality] = None
+    aspect_ratio: typing.Optional[GptImage26SunburstRequestAspectRatio] = None
+    resolution: typing.Optional[GptImage26SunburstRequestResolution] = None
+    background: typing.Optional[GptImage26SunburstRequestBackground] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
@@ -259,6 +313,8 @@ ImageGenerationRequest = typing_extensions.Annotated[
         ImageGenerationRequest_GptImage2,
         ImageGenerationRequest_GptImage25Flare,
         ImageGenerationRequest_GptImage25Sunburst,
+        ImageGenerationRequest_GptImage26Flare,
+        ImageGenerationRequest_GptImage26Sunburst,
     ],
     UnionMetadata(discriminant="model_id"),
 ]

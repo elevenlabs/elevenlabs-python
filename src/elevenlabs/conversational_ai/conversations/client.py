@@ -6,9 +6,12 @@ import typing
 
 from ...core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ...core.request_options import RequestOptions
+from ...types.agent_messages_persisted_agent import AgentMessagesPersistedAgent
 from ...types.conversation_initiation_source import ConversationInitiationSource
 from ...types.conversation_product import ConversationProduct
 from ...types.conversation_signed_url_response_model import ConversationSignedUrlResponseModel
+from ...types.conversation_turn import ConversationTurn
+from ...types.create_agent_conversation_response import CreateAgentConversationResponse
 from ...types.evaluation_result_filter import EvaluationResultFilter
 from ...types.get_conversation_response_model import GetConversationResponseModel
 from ...types.get_conversation_summary_response_model import GetConversationSummaryResponseModel
@@ -16,11 +19,15 @@ from ...types.get_conversations_page_response_model import GetConversationsPageR
 from ...types.get_sip_log_messages_response import GetSipLogMessagesResponse
 from ...types.guardrail_type import GuardrailType
 from ...types.sort_direction import SortDirection
+from ...types.stop_conversation_turn_request import StopConversationTurnRequest
+from ...types.stream_envelope import StreamEnvelope
 from ...types.token_response_model import TokenResponseModel
 from .raw_client import AsyncRawConversationsClient, RawConversationsClient
 from .types.conversations_get_request_format import ConversationsGetRequestFormat
 from .types.conversations_list_request_exclude_statuses_item import ConversationsListRequestExcludeStatusesItem
 from .types.conversations_list_request_summary_mode import ConversationsListRequestSummaryMode
+from .types.send_conversation_message_request_input_item import SendConversationMessageRequestInputItem
+from .types.send_conversation_message_stream_request_input_item import SendConversationMessageStreamRequestInputItem
 
 if typing.TYPE_CHECKING:
     from .analysis.client import AnalysisClient, AsyncAnalysisClient
@@ -30,6 +37,8 @@ if typing.TYPE_CHECKING:
     from .messages.client import AsyncMessagesClient, MessagesClient
     from .tags.client import AsyncTagsClient, TagsClient
     from .topics.client import AsyncTopicsClient, TopicsClient
+# this is used as the default value for optional parameters
+OMIT = typing.cast(typing.Any, ...)
 
 
 class ConversationsClient:
@@ -37,10 +46,10 @@ class ConversationsClient:
         self._raw_client = RawConversationsClient(client_wrapper=client_wrapper)
         self._client_wrapper = client_wrapper
         self._audio: typing.Optional[AudioClient] = None
+        self._files: typing.Optional[FilesClient] = None
         self._feedback: typing.Optional[FeedbackClient] = None
         self._messages: typing.Optional[MessagesClient] = None
         self._tags: typing.Optional[TagsClient] = None
-        self._files: typing.Optional[FilesClient] = None
         self._topics: typing.Optional[TopicsClient] = None
         self._analysis: typing.Optional[AnalysisClient] = None
 
@@ -213,13 +222,20 @@ class ConversationsClient:
         evaluation_params: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         data_collection_params: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         dynamic_variable_params: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        data_collection_filter: typing.Optional[str] = None,
+        dynamic_variable_filter: typing.Optional[str] = None,
         data_collection_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         evaluation_criteria_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         tool_names: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         tool_names_successful: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         tool_names_errored: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        tool_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        tool_ids_successful: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        tool_ids_errored: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         include_invalid_tool_calls: typing.Optional[bool] = None,
         main_languages: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        phone_number_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        whatsapp_phone_number_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         page_size: typing.Optional[int] = None,
         summary_mode: typing.Optional[ConversationsListRequestSummaryMode] = None,
         search: typing.Optional[str] = None,
@@ -300,6 +316,12 @@ class ConversationsClient:
         dynamic_variable_params : typing.Optional[typing.Union[str, typing.Sequence[str]]]
             Dynamic variable filters. Repeat param. Format: name:op:value where op is one of eq|neq|gt|gte|lt|lte|in. For in, pipe-delimit values. An empty value matches conversations where the variable was not set (name:eq:), and neq with an empty value matches where it was (name:neq:). eq is exact equality. gt|gte|lt|lte require a numeric value. Names containing ':' cannot be expressed.
 
+        data_collection_filter : typing.Optional[str]
+            A single data collection filter, for callers that can only send one scalar value per query param. Same format as data_collection_params (id:op:value); combined with it when both are given.
+
+        dynamic_variable_filter : typing.Optional[str]
+            A single dynamic variable filter, for callers that can only send one scalar value per query param. Same format as dynamic_variable_params (name:op:value); combined with it when both are given.
+
         data_collection_ids : typing.Optional[typing.Union[str, typing.Sequence[str]]]
             Data collection field IDs to include in each conversation summary. Repeat param. When omitted, data_collection_results is not returned.
 
@@ -315,11 +337,26 @@ class ConversationsClient:
         tool_names_errored : typing.Optional[typing.Union[str, typing.Sequence[str]]]
             Filter conversations by tool names that had errored calls.
 
+        tool_ids : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Filter conversations by IDs of tools used during the call. Use '__system_<tool_name>' for system tools. Unlike tool_names, distinguishes between tools that share a name.
+
+        tool_ids_successful : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Filter conversations by IDs of tools that had successful calls.
+
+        tool_ids_errored : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Filter conversations by IDs of tools that had errored calls.
+
         include_invalid_tool_calls : typing.Optional[bool]
             Also match tool calls that never ran.
 
         main_languages : typing.Optional[typing.Union[str, typing.Sequence[str]]]
             Filter conversations by detected main language (language code).
+
+        phone_number_ids : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Filter conversations by agent phone number IDs.
+
+        whatsapp_phone_number_ids : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Filter conversations by agent WhatsApp number IDs.
 
         page_size : typing.Optional[int]
             How many conversations to return at maximum. Can not exceed 100, defaults to 30.
@@ -403,13 +440,20 @@ class ConversationsClient:
             evaluation_params=["evaluation_params"],
             data_collection_params=["data_collection_params"],
             dynamic_variable_params=["dynamic_variable_params"],
+            data_collection_filter="data_collection_filter",
+            dynamic_variable_filter="dynamic_variable_filter",
             data_collection_ids=["data_collection_ids"],
             evaluation_criteria_ids=["evaluation_criteria_ids"],
             tool_names=["tool_names"],
             tool_names_successful=["tool_names_successful"],
             tool_names_errored=["tool_names_errored"],
+            tool_ids=["tool_ids"],
+            tool_ids_successful=["tool_ids_successful"],
+            tool_ids_errored=["tool_ids_errored"],
             include_invalid_tool_calls=True,
             main_languages=["main_languages"],
+            phone_number_ids=["phone_number_ids"],
+            whatsapp_phone_number_ids=["whatsapp_phone_number_ids"],
             page_size=1,
             summary_mode="exclude",
             search="search",
@@ -447,13 +491,20 @@ class ConversationsClient:
             evaluation_params=evaluation_params,
             data_collection_params=data_collection_params,
             dynamic_variable_params=dynamic_variable_params,
+            data_collection_filter=data_collection_filter,
+            dynamic_variable_filter=dynamic_variable_filter,
             data_collection_ids=data_collection_ids,
             evaluation_criteria_ids=evaluation_criteria_ids,
             tool_names=tool_names,
             tool_names_successful=tool_names_successful,
             tool_names_errored=tool_names_errored,
+            tool_ids=tool_ids,
+            tool_ids_successful=tool_ids_successful,
+            tool_ids_errored=tool_ids_errored,
             include_invalid_tool_calls=include_invalid_tool_calls,
             main_languages=main_languages,
+            phone_number_ids=phone_number_ids,
+            whatsapp_phone_number_ids=whatsapp_phone_number_ids,
             page_size=page_size,
             summary_mode=summary_mode,
             search=search,
@@ -471,6 +522,61 @@ class ConversationsClient:
             guardrail_types=guardrail_types,
             custom_guardrail_names=custom_guardrail_names,
             sort_direction=sort_direction,
+            request_options=request_options,
+        )
+        return _response.data
+
+    def create(
+        self,
+        *,
+        agent: AgentMessagesPersistedAgent,
+        environment: typing.Optional[str] = OMIT,
+        user_id: typing.Optional[str] = OMIT,
+        dynamic_variables: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> CreateAgentConversationResponse:
+        """
+        Create a text conversation with an agent. This does not run the agent, and the agent sends no first message. This endpoint is in alpha and may change.
+
+        Parameters
+        ----------
+        agent : AgentMessagesPersistedAgent
+            The agent that runs the turns.
+
+        environment : typing.Optional[str]
+            The environment to use for resolving environment variables (e.g. 'production', 'staging'). Defaults to the branch's environment, then 'production'.
+
+        user_id : typing.Optional[str]
+            ID of the end user participating in this conversation (for agent owner's user identification)
+
+        dynamic_variables : typing.Optional[typing.Dict[str, typing.Any]]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        CreateAgentConversationResponse
+            Successful Response
+
+        Examples
+        --------
+        from elevenlabs import AgentMessagesPersistedAgent, ElevenLabs
+
+        client = ElevenLabs(
+            api_key="YOUR_API_KEY",
+        )
+        client.conversational_ai.conversations.create(
+            agent=AgentMessagesPersistedAgent(
+                agent_id="agent_id",
+            ),
+        )
+        """
+        _response = self._raw_client.create(
+            agent=agent,
+            environment=environment,
+            user_id=user_id,
+            dynamic_variables=dynamic_variables,
             request_options=request_options,
         )
         return _response.data
@@ -674,6 +780,239 @@ class ConversationsClient:
         )
         return _response.data
 
+    def send_message(
+        self,
+        conversation_id: str,
+        *,
+        input: typing.Sequence[SendConversationMessageRequestInputItem],
+        background: typing.Optional[bool] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> ConversationTurn:
+        """
+        Send input to a conversation, and wait until the agent finishes or waits on client tool results. With `background` set to true, the endpoint returns 202 when the server admits the turn. Then stream the turn's events with `Last-Event-ID` set to the `stream_cursor`. This endpoint is in alpha and may change.
+
+        Parameters
+        ----------
+        conversation_id : str
+            The Conversation ID
+
+        input : typing.Sequence[SendConversationMessageRequestInputItem]
+            Either one `user_message`, which starts a new turn, or `client_tool_result` items, which answer the `required_actions` of the waiting turn and continue it. Calls that they leave out stay pending. Client tools wait with no timeout. While calls are pending, a `user_message` is rejected. A `user_message` can come with `contextual_update` items, at most one per `context_id`. `client_tool_result` items that answer every pending call can come with `end` updates.
+
+        background : typing.Optional[bool]
+            If true, return a 202 handle after the turn is admitted instead of waiting for generation to finish.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ConversationTurn
+            Successful Response
+
+        Examples
+        --------
+        from elevenlabs import ElevenLabs
+        from elevenlabs.conversational_ai.conversations import (
+            SendConversationMessageRequestInputItem_ClientToolResult,
+        )
+
+        client = ElevenLabs(
+            api_key="YOUR_API_KEY",
+        )
+        client.conversational_ai.conversations.send_message(
+            conversation_id="conversation_id",
+            input=[
+                SendConversationMessageRequestInputItem_ClientToolResult(
+                    tool_call_id="tool_call_id",
+                    result="result",
+                    is_error=True,
+                )
+            ],
+        )
+        """
+        _response = self._raw_client.send_message(
+            conversation_id, input=input, background=background, request_options=request_options
+        )
+        return _response.data
+
+    def send_message_stream(
+        self,
+        conversation_id: str,
+        *,
+        input: typing.Sequence[SendConversationMessageStreamRequestInputItem],
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> typing.Iterator[StreamEnvelope]:
+        """
+        Send input to a conversation, and stream the events of the request as server-sent events. The last event is `stream_ended`, which has the outcome of the turn. This endpoint is in alpha and may change.
+
+        Parameters
+        ----------
+        conversation_id : str
+            The Conversation ID
+
+        input : typing.Sequence[SendConversationMessageStreamRequestInputItem]
+            Either one `user_message`, which starts a new turn, or `client_tool_result` items, which answer the `required_actions` of the waiting turn and continue it. Calls that they leave out stay pending. Client tools wait with no timeout. While calls are pending, a `user_message` is rejected. A `user_message` can come with `contextual_update` items, at most one per `context_id`. `client_tool_result` items that answer every pending call can come with `end` updates.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Yields
+        ------
+        typing.Iterator[StreamEnvelope]
+            Server-sent events. Each event has the stream cursor as its `id`, the event type as its `event`, and a stream envelope as its `data`.
+
+        Examples
+        --------
+        from elevenlabs import ElevenLabs
+        from elevenlabs.conversational_ai.conversations import (
+            SendConversationMessageStreamRequestInputItem_ClientToolResult,
+        )
+
+        client = ElevenLabs(
+            api_key="YOUR_API_KEY",
+        )
+        response = client.conversational_ai.conversations.send_message_stream(
+            conversation_id="conversation_id",
+            input=[
+                SendConversationMessageStreamRequestInputItem_ClientToolResult(
+                    tool_call_id="tool_call_id",
+                    result="result",
+                    is_error=True,
+                )
+            ],
+        )
+        for chunk in response:
+            yield chunk
+        """
+        with self._raw_client.send_message_stream(conversation_id, input=input, request_options=request_options) as r:
+            yield from r.data
+
+    def get_turn(
+        self, conversation_id: str, turn_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> ConversationTurn:
+        """
+        Get the status and output of a turn. The status comes from the stored transcript, so a turn that failed after the agent started can show as completed. Only the `stream_ended` event has the real outcome. This endpoint is in alpha and may change.
+
+        Parameters
+        ----------
+        conversation_id : str
+            The Conversation ID
+
+        turn_id : str
+            The Turn ID
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ConversationTurn
+            Successful Response
+
+        Examples
+        --------
+        from elevenlabs import ElevenLabs
+
+        client = ElevenLabs(
+            api_key="YOUR_API_KEY",
+        )
+        client.conversational_ai.conversations.get_turn(
+            conversation_id="conversation_id",
+            turn_id="turn_id",
+        )
+        """
+        _response = self._raw_client.get_turn(conversation_id, turn_id, request_options=request_options)
+        return _response.data
+
+    def stop_turn(
+        self,
+        conversation_id: str,
+        *,
+        request: typing.Optional[StopConversationTurnRequest] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> ConversationTurn:
+        """
+        Stop the latest turn of a conversation, and wait until it ends. The turn then has the `interrupted` status, or its own status if it ended before the stop. If the turn does not end in time, the endpoint returns 202 and `in_progress`. This endpoint is in alpha and may change.
+
+        Parameters
+        ----------
+        conversation_id : str
+            The Conversation ID
+
+        request : typing.Optional[StopConversationTurnRequest]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ConversationTurn
+            Successful Response
+
+        Examples
+        --------
+        from elevenlabs import ElevenLabs, StopConversationTurnRequest
+
+        client = ElevenLabs(
+            api_key="YOUR_API_KEY",
+        )
+        client.conversational_ai.conversations.stop_turn(
+            conversation_id="conversation_id",
+            request=StopConversationTurnRequest(),
+        )
+        """
+        _response = self._raw_client.stop_turn(conversation_id, request=request, request_options=request_options)
+        return _response.data
+
+    def stream_turn_events(
+        self,
+        conversation_id: str,
+        turn_id: str,
+        *,
+        last_event_id: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> typing.Iterator[StreamEnvelope]:
+        """
+        Stream the events of a turn as server-sent events. Send `Last-Event-ID` to resume after an event. The server keeps events for about an hour. This endpoint is in alpha and may change.
+
+        Parameters
+        ----------
+        conversation_id : str
+            The Conversation ID
+
+        turn_id : str
+            The Turn ID
+
+        last_event_id : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Yields
+        ------
+        typing.Iterator[StreamEnvelope]
+            Server-sent events. Each event has the stream cursor as its `id`, the event type as its `event`, and a stream envelope as its `data`.
+
+        Examples
+        --------
+        from elevenlabs import ElevenLabs
+
+        client = ElevenLabs(
+            api_key="YOUR_API_KEY",
+        )
+        response = client.conversational_ai.conversations.stream_turn_events(
+            conversation_id="conversation_id",
+            turn_id="turn_id",
+        )
+        for chunk in response:
+            yield chunk
+        """
+        with self._raw_client.stream_turn_events(
+            conversation_id, turn_id, last_event_id=last_event_id, request_options=request_options
+        ) as r:
+            yield from r.data
+
     @property
     def audio(self):
         if self._audio is None:
@@ -681,6 +1020,14 @@ class ConversationsClient:
 
             self._audio = AudioClient(client_wrapper=self._client_wrapper)
         return self._audio
+
+    @property
+    def files(self):
+        if self._files is None:
+            from .files.client import FilesClient  # noqa: E402
+
+            self._files = FilesClient(client_wrapper=self._client_wrapper)
+        return self._files
 
     @property
     def feedback(self):
@@ -707,14 +1054,6 @@ class ConversationsClient:
         return self._tags
 
     @property
-    def files(self):
-        if self._files is None:
-            from .files.client import FilesClient  # noqa: E402
-
-            self._files = FilesClient(client_wrapper=self._client_wrapper)
-        return self._files
-
-    @property
     def topics(self):
         if self._topics is None:
             from .topics.client import TopicsClient  # noqa: E402
@@ -736,10 +1075,10 @@ class AsyncConversationsClient:
         self._raw_client = AsyncRawConversationsClient(client_wrapper=client_wrapper)
         self._client_wrapper = client_wrapper
         self._audio: typing.Optional[AsyncAudioClient] = None
+        self._files: typing.Optional[AsyncFilesClient] = None
         self._feedback: typing.Optional[AsyncFeedbackClient] = None
         self._messages: typing.Optional[AsyncMessagesClient] = None
         self._tags: typing.Optional[AsyncTagsClient] = None
-        self._files: typing.Optional[AsyncFilesClient] = None
         self._topics: typing.Optional[AsyncTopicsClient] = None
         self._analysis: typing.Optional[AsyncAnalysisClient] = None
 
@@ -928,13 +1267,20 @@ class AsyncConversationsClient:
         evaluation_params: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         data_collection_params: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         dynamic_variable_params: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        data_collection_filter: typing.Optional[str] = None,
+        dynamic_variable_filter: typing.Optional[str] = None,
         data_collection_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         evaluation_criteria_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         tool_names: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         tool_names_successful: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         tool_names_errored: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        tool_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        tool_ids_successful: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        tool_ids_errored: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         include_invalid_tool_calls: typing.Optional[bool] = None,
         main_languages: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        phone_number_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        whatsapp_phone_number_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         page_size: typing.Optional[int] = None,
         summary_mode: typing.Optional[ConversationsListRequestSummaryMode] = None,
         search: typing.Optional[str] = None,
@@ -1015,6 +1361,12 @@ class AsyncConversationsClient:
         dynamic_variable_params : typing.Optional[typing.Union[str, typing.Sequence[str]]]
             Dynamic variable filters. Repeat param. Format: name:op:value where op is one of eq|neq|gt|gte|lt|lte|in. For in, pipe-delimit values. An empty value matches conversations where the variable was not set (name:eq:), and neq with an empty value matches where it was (name:neq:). eq is exact equality. gt|gte|lt|lte require a numeric value. Names containing ':' cannot be expressed.
 
+        data_collection_filter : typing.Optional[str]
+            A single data collection filter, for callers that can only send one scalar value per query param. Same format as data_collection_params (id:op:value); combined with it when both are given.
+
+        dynamic_variable_filter : typing.Optional[str]
+            A single dynamic variable filter, for callers that can only send one scalar value per query param. Same format as dynamic_variable_params (name:op:value); combined with it when both are given.
+
         data_collection_ids : typing.Optional[typing.Union[str, typing.Sequence[str]]]
             Data collection field IDs to include in each conversation summary. Repeat param. When omitted, data_collection_results is not returned.
 
@@ -1030,11 +1382,26 @@ class AsyncConversationsClient:
         tool_names_errored : typing.Optional[typing.Union[str, typing.Sequence[str]]]
             Filter conversations by tool names that had errored calls.
 
+        tool_ids : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Filter conversations by IDs of tools used during the call. Use '__system_<tool_name>' for system tools. Unlike tool_names, distinguishes between tools that share a name.
+
+        tool_ids_successful : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Filter conversations by IDs of tools that had successful calls.
+
+        tool_ids_errored : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Filter conversations by IDs of tools that had errored calls.
+
         include_invalid_tool_calls : typing.Optional[bool]
             Also match tool calls that never ran.
 
         main_languages : typing.Optional[typing.Union[str, typing.Sequence[str]]]
             Filter conversations by detected main language (language code).
+
+        phone_number_ids : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Filter conversations by agent phone number IDs.
+
+        whatsapp_phone_number_ids : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Filter conversations by agent WhatsApp number IDs.
 
         page_size : typing.Optional[int]
             How many conversations to return at maximum. Can not exceed 100, defaults to 30.
@@ -1123,13 +1490,20 @@ class AsyncConversationsClient:
                 evaluation_params=["evaluation_params"],
                 data_collection_params=["data_collection_params"],
                 dynamic_variable_params=["dynamic_variable_params"],
+                data_collection_filter="data_collection_filter",
+                dynamic_variable_filter="dynamic_variable_filter",
                 data_collection_ids=["data_collection_ids"],
                 evaluation_criteria_ids=["evaluation_criteria_ids"],
                 tool_names=["tool_names"],
                 tool_names_successful=["tool_names_successful"],
                 tool_names_errored=["tool_names_errored"],
+                tool_ids=["tool_ids"],
+                tool_ids_successful=["tool_ids_successful"],
+                tool_ids_errored=["tool_ids_errored"],
                 include_invalid_tool_calls=True,
                 main_languages=["main_languages"],
+                phone_number_ids=["phone_number_ids"],
+                whatsapp_phone_number_ids=["whatsapp_phone_number_ids"],
                 page_size=1,
                 summary_mode="exclude",
                 search="search",
@@ -1170,13 +1544,20 @@ class AsyncConversationsClient:
             evaluation_params=evaluation_params,
             data_collection_params=data_collection_params,
             dynamic_variable_params=dynamic_variable_params,
+            data_collection_filter=data_collection_filter,
+            dynamic_variable_filter=dynamic_variable_filter,
             data_collection_ids=data_collection_ids,
             evaluation_criteria_ids=evaluation_criteria_ids,
             tool_names=tool_names,
             tool_names_successful=tool_names_successful,
             tool_names_errored=tool_names_errored,
+            tool_ids=tool_ids,
+            tool_ids_successful=tool_ids_successful,
+            tool_ids_errored=tool_ids_errored,
             include_invalid_tool_calls=include_invalid_tool_calls,
             main_languages=main_languages,
+            phone_number_ids=phone_number_ids,
+            whatsapp_phone_number_ids=whatsapp_phone_number_ids,
             page_size=page_size,
             summary_mode=summary_mode,
             search=search,
@@ -1194,6 +1575,69 @@ class AsyncConversationsClient:
             guardrail_types=guardrail_types,
             custom_guardrail_names=custom_guardrail_names,
             sort_direction=sort_direction,
+            request_options=request_options,
+        )
+        return _response.data
+
+    async def create(
+        self,
+        *,
+        agent: AgentMessagesPersistedAgent,
+        environment: typing.Optional[str] = OMIT,
+        user_id: typing.Optional[str] = OMIT,
+        dynamic_variables: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> CreateAgentConversationResponse:
+        """
+        Create a text conversation with an agent. This does not run the agent, and the agent sends no first message. This endpoint is in alpha and may change.
+
+        Parameters
+        ----------
+        agent : AgentMessagesPersistedAgent
+            The agent that runs the turns.
+
+        environment : typing.Optional[str]
+            The environment to use for resolving environment variables (e.g. 'production', 'staging'). Defaults to the branch's environment, then 'production'.
+
+        user_id : typing.Optional[str]
+            ID of the end user participating in this conversation (for agent owner's user identification)
+
+        dynamic_variables : typing.Optional[typing.Dict[str, typing.Any]]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        CreateAgentConversationResponse
+            Successful Response
+
+        Examples
+        --------
+        import asyncio
+
+        from elevenlabs import AgentMessagesPersistedAgent, AsyncElevenLabs
+
+        client = AsyncElevenLabs(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.conversational_ai.conversations.create(
+                agent=AgentMessagesPersistedAgent(
+                    agent_id="agent_id",
+                ),
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.create(
+            agent=agent,
+            environment=environment,
+            user_id=user_id,
+            dynamic_variables=dynamic_variables,
             request_options=request_options,
         )
         return _response.data
@@ -1441,6 +1885,283 @@ class AsyncConversationsClient:
         )
         return _response.data
 
+    async def send_message(
+        self,
+        conversation_id: str,
+        *,
+        input: typing.Sequence[SendConversationMessageRequestInputItem],
+        background: typing.Optional[bool] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> ConversationTurn:
+        """
+        Send input to a conversation, and wait until the agent finishes or waits on client tool results. With `background` set to true, the endpoint returns 202 when the server admits the turn. Then stream the turn's events with `Last-Event-ID` set to the `stream_cursor`. This endpoint is in alpha and may change.
+
+        Parameters
+        ----------
+        conversation_id : str
+            The Conversation ID
+
+        input : typing.Sequence[SendConversationMessageRequestInputItem]
+            Either one `user_message`, which starts a new turn, or `client_tool_result` items, which answer the `required_actions` of the waiting turn and continue it. Calls that they leave out stay pending. Client tools wait with no timeout. While calls are pending, a `user_message` is rejected. A `user_message` can come with `contextual_update` items, at most one per `context_id`. `client_tool_result` items that answer every pending call can come with `end` updates.
+
+        background : typing.Optional[bool]
+            If true, return a 202 handle after the turn is admitted instead of waiting for generation to finish.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ConversationTurn
+            Successful Response
+
+        Examples
+        --------
+        import asyncio
+
+        from elevenlabs import AsyncElevenLabs
+        from elevenlabs.conversational_ai.conversations import (
+            SendConversationMessageRequestInputItem_ClientToolResult,
+        )
+
+        client = AsyncElevenLabs(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.conversational_ai.conversations.send_message(
+                conversation_id="conversation_id",
+                input=[
+                    SendConversationMessageRequestInputItem_ClientToolResult(
+                        tool_call_id="tool_call_id",
+                        result="result",
+                        is_error=True,
+                    )
+                ],
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.send_message(
+            conversation_id, input=input, background=background, request_options=request_options
+        )
+        return _response.data
+
+    async def send_message_stream(
+        self,
+        conversation_id: str,
+        *,
+        input: typing.Sequence[SendConversationMessageStreamRequestInputItem],
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> typing.AsyncIterator[StreamEnvelope]:
+        """
+        Send input to a conversation, and stream the events of the request as server-sent events. The last event is `stream_ended`, which has the outcome of the turn. This endpoint is in alpha and may change.
+
+        Parameters
+        ----------
+        conversation_id : str
+            The Conversation ID
+
+        input : typing.Sequence[SendConversationMessageStreamRequestInputItem]
+            Either one `user_message`, which starts a new turn, or `client_tool_result` items, which answer the `required_actions` of the waiting turn and continue it. Calls that they leave out stay pending. Client tools wait with no timeout. While calls are pending, a `user_message` is rejected. A `user_message` can come with `contextual_update` items, at most one per `context_id`. `client_tool_result` items that answer every pending call can come with `end` updates.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Yields
+        ------
+        typing.AsyncIterator[StreamEnvelope]
+            Server-sent events. Each event has the stream cursor as its `id`, the event type as its `event`, and a stream envelope as its `data`.
+
+        Examples
+        --------
+        import asyncio
+
+        from elevenlabs import AsyncElevenLabs
+        from elevenlabs.conversational_ai.conversations import (
+            SendConversationMessageStreamRequestInputItem_ClientToolResult,
+        )
+
+        client = AsyncElevenLabs(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            response = await client.conversational_ai.conversations.send_message_stream(
+                conversation_id="conversation_id",
+                input=[
+                    SendConversationMessageStreamRequestInputItem_ClientToolResult(
+                        tool_call_id="tool_call_id",
+                        result="result",
+                        is_error=True,
+                    )
+                ],
+            )
+            async for chunk in response:
+                yield chunk
+
+
+        asyncio.run(main())
+        """
+        async with self._raw_client.send_message_stream(
+            conversation_id, input=input, request_options=request_options
+        ) as r:
+            async for _chunk in r.data:
+                yield _chunk
+
+    async def get_turn(
+        self, conversation_id: str, turn_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> ConversationTurn:
+        """
+        Get the status and output of a turn. The status comes from the stored transcript, so a turn that failed after the agent started can show as completed. Only the `stream_ended` event has the real outcome. This endpoint is in alpha and may change.
+
+        Parameters
+        ----------
+        conversation_id : str
+            The Conversation ID
+
+        turn_id : str
+            The Turn ID
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ConversationTurn
+            Successful Response
+
+        Examples
+        --------
+        import asyncio
+
+        from elevenlabs import AsyncElevenLabs
+
+        client = AsyncElevenLabs(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.conversational_ai.conversations.get_turn(
+                conversation_id="conversation_id",
+                turn_id="turn_id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.get_turn(conversation_id, turn_id, request_options=request_options)
+        return _response.data
+
+    async def stop_turn(
+        self,
+        conversation_id: str,
+        *,
+        request: typing.Optional[StopConversationTurnRequest] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> ConversationTurn:
+        """
+        Stop the latest turn of a conversation, and wait until it ends. The turn then has the `interrupted` status, or its own status if it ended before the stop. If the turn does not end in time, the endpoint returns 202 and `in_progress`. This endpoint is in alpha and may change.
+
+        Parameters
+        ----------
+        conversation_id : str
+            The Conversation ID
+
+        request : typing.Optional[StopConversationTurnRequest]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ConversationTurn
+            Successful Response
+
+        Examples
+        --------
+        import asyncio
+
+        from elevenlabs import AsyncElevenLabs, StopConversationTurnRequest
+
+        client = AsyncElevenLabs(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.conversational_ai.conversations.stop_turn(
+                conversation_id="conversation_id",
+                request=StopConversationTurnRequest(),
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.stop_turn(conversation_id, request=request, request_options=request_options)
+        return _response.data
+
+    async def stream_turn_events(
+        self,
+        conversation_id: str,
+        turn_id: str,
+        *,
+        last_event_id: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> typing.AsyncIterator[StreamEnvelope]:
+        """
+        Stream the events of a turn as server-sent events. Send `Last-Event-ID` to resume after an event. The server keeps events for about an hour. This endpoint is in alpha and may change.
+
+        Parameters
+        ----------
+        conversation_id : str
+            The Conversation ID
+
+        turn_id : str
+            The Turn ID
+
+        last_event_id : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Yields
+        ------
+        typing.AsyncIterator[StreamEnvelope]
+            Server-sent events. Each event has the stream cursor as its `id`, the event type as its `event`, and a stream envelope as its `data`.
+
+        Examples
+        --------
+        import asyncio
+
+        from elevenlabs import AsyncElevenLabs
+
+        client = AsyncElevenLabs(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            response = await client.conversational_ai.conversations.stream_turn_events(
+                conversation_id="conversation_id",
+                turn_id="turn_id",
+            )
+            async for chunk in response:
+                yield chunk
+
+
+        asyncio.run(main())
+        """
+        async with self._raw_client.stream_turn_events(
+            conversation_id, turn_id, last_event_id=last_event_id, request_options=request_options
+        ) as r:
+            async for _chunk in r.data:
+                yield _chunk
+
     @property
     def audio(self):
         if self._audio is None:
@@ -1448,6 +2169,14 @@ class AsyncConversationsClient:
 
             self._audio = AsyncAudioClient(client_wrapper=self._client_wrapper)
         return self._audio
+
+    @property
+    def files(self):
+        if self._files is None:
+            from .files.client import AsyncFilesClient  # noqa: E402
+
+            self._files = AsyncFilesClient(client_wrapper=self._client_wrapper)
+        return self._files
 
     @property
     def feedback(self):
@@ -1472,14 +2201,6 @@ class AsyncConversationsClient:
 
             self._tags = AsyncTagsClient(client_wrapper=self._client_wrapper)
         return self._tags
-
-    @property
-    def files(self):
-        if self._files is None:
-            from .files.client import AsyncFilesClient  # noqa: E402
-
-            self._files = AsyncFilesClient(client_wrapper=self._client_wrapper)
-        return self._files
 
     @property
     def topics(self):

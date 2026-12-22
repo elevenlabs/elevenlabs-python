@@ -10,6 +10,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, update_forward_refs
 from ..core.unchecked_base_model import UncheckedBaseModel, UnionMetadata
 from .dynamic_variable_assignment import DynamicVariableAssignment
 from .dynamic_variables_config import DynamicVariablesConfig
+from .large_result_handling import LargeResultHandling
 from .pre_tool_speech_mode import PreToolSpeechMode
 from .system_tool_config_input_params import SystemToolConfigInputParams
 from .tool_call_sound_behavior import ToolCallSoundBehavior
@@ -37,6 +38,7 @@ class ToolRequestModelToolConfig_Client(UncheckedBaseModel):
     tool_call_sound: typing.Optional[ToolCallSoundType] = None
     tool_call_sound_behavior: typing.Optional[ToolCallSoundBehavior] = None
     tool_error_handling_mode: typing.Optional[ToolErrorHandlingMode] = None
+    large_result_handling: typing.Optional[LargeResultHandling] = None
     parameters: typing.Optional["ObjectJsonSchemaPropertyInput"] = None
     expects_response: typing.Optional[bool] = None
     dynamic_variables: typing.Optional[DynamicVariablesConfig] = None
@@ -50,19 +52,6 @@ class ToolRequestModelToolConfig_Client(UncheckedBaseModel):
             frozen = True
             smart_union = True
             extra = pydantic.Extra.allow
-
-
-class ToolRequestModelToolConfig_Mcp(UncheckedBaseModel):
-    value: typing.Any
-    type: typing.Literal["mcp"] = "mcp"
-
-    if IS_PYDANTIC_V2:
-        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(frozen=True)  # type: ignore # Pydantic v2
-    else:
-
-        class Config:
-            frozen = True
-            smart_union = True
 
 
 class ToolRequestModelToolConfig_System(UncheckedBaseModel):
@@ -82,6 +71,7 @@ class ToolRequestModelToolConfig_System(UncheckedBaseModel):
     tool_call_sound: typing.Optional[ToolCallSoundType] = None
     tool_call_sound_behavior: typing.Optional[ToolCallSoundBehavior] = None
     tool_error_handling_mode: typing.Optional[ToolErrorHandlingMode] = None
+    large_result_handling: typing.Optional[LargeResultHandling] = None
     params: SystemToolConfigInputParams
 
     if IS_PYDANTIC_V2:
@@ -111,6 +101,7 @@ class ToolRequestModelToolConfig_Webhook(UncheckedBaseModel):
     tool_call_sound: typing.Optional[ToolCallSoundType] = None
     tool_call_sound_behavior: typing.Optional[ToolCallSoundBehavior] = None
     tool_error_handling_mode: typing.Optional[ToolErrorHandlingMode] = None
+    large_result_handling: typing.Optional[LargeResultHandling] = None
     dynamic_variables: typing.Optional[DynamicVariablesConfig] = None
     execution_mode: typing.Optional[ToolExecutionMode] = None
     api_schema: WebhookToolApiSchemaConfigInput
@@ -129,23 +120,25 @@ class ToolRequestModelToolConfig_Webhook(UncheckedBaseModel):
 
 ToolRequestModelToolConfig = typing_extensions.Annotated[
     typing.Union[
-        ToolRequestModelToolConfig_Client,
-        ToolRequestModelToolConfig_Mcp,
-        ToolRequestModelToolConfig_System,
-        ToolRequestModelToolConfig_Webhook,
+        ToolRequestModelToolConfig_Client, ToolRequestModelToolConfig_System, ToolRequestModelToolConfig_Webhook
     ],
     UnionMetadata(discriminant="type"),
 ]
+from .any_of_json_schema_property_input import AnyOfJsonSchemaPropertyInput  # noqa: E402, I001
 from .array_json_schema_property_input import ArrayJsonSchemaPropertyInput  # noqa: E402, I001
 from .array_json_schema_property_input_items import ArrayJsonSchemaPropertyInputItems  # noqa: E402, I001
 from .object_json_schema_property_input import ObjectJsonSchemaPropertyInput  # noqa: E402, I001
+from .object_json_schema_property_input_additional_properties import ObjectJsonSchemaPropertyInputAdditionalProperties  # noqa: E402, I001
 from .object_json_schema_property_input_properties_value import ObjectJsonSchemaPropertyInputPropertiesValue  # noqa: E402, I001
 
 update_forward_refs(
     ToolRequestModelToolConfig_Client,
+    AnyOfJsonSchemaPropertyInput=AnyOfJsonSchemaPropertyInput,
     ArrayJsonSchemaPropertyInput=ArrayJsonSchemaPropertyInput,
     ArrayJsonSchemaPropertyInputItems=ArrayJsonSchemaPropertyInputItems,
     ObjectJsonSchemaPropertyInput=ObjectJsonSchemaPropertyInput,
+    ObjectJsonSchemaPropertyInputAdditionalProperties=ObjectJsonSchemaPropertyInputAdditionalProperties,
     ObjectJsonSchemaPropertyInputPropertiesValue=ObjectJsonSchemaPropertyInputPropertiesValue,
 )
+update_forward_refs(ToolRequestModelToolConfig_System)
 update_forward_refs(ToolRequestModelToolConfig_Webhook)

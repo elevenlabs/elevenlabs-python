@@ -12,6 +12,9 @@ from .workflow_phone_number_node_model_input_custom_sip_headers_item import (
     WorkflowPhoneNumberNodeModelInputCustomSipHeadersItem,
 )
 from .workflow_phone_number_node_model_input_post_dial_digits import WorkflowPhoneNumberNodeModelInputPostDialDigits
+from .workflow_phone_number_node_model_input_provider_configs_item import (
+    WorkflowPhoneNumberNodeModelInputProviderConfigsItem,
+)
 from .workflow_phone_number_node_model_input_transfer_destination import (
     WorkflowPhoneNumberNodeModelInputTransferDestination,
 )
@@ -42,6 +45,11 @@ class WorkflowPhoneNumberNodeModelInput(UncheckedBaseModel):
     DTMF digits to send after call connects (e.g., 'ww1234' for extension). Can be either a static value or a dynamic variable reference. Use 'w' for 0.5s pause. Only supported for Twilio transfers.
     """
 
+    label: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Human-readable label for the node used throughout the UI.
+    """
+
     position: typing.Optional[PositionInput] = pydantic.Field(default=None)
     """
     Position of the node in the workflow.
@@ -50,6 +58,13 @@ class WorkflowPhoneNumberNodeModelInput(UncheckedBaseModel):
     edge_order: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
     """
     The ids of outgoing edges in the order they should be evaluated.
+    """
+
+    provider_configs: typing.Optional[typing.List[WorkflowPhoneNumberNodeModelInputProviderConfigsItem]] = (
+        pydantic.Field(default=None)
+    )
+    """
+    Per-provider transfer configuration. Mutually exclusive with a non-empty `transfer_destination`: when present, the configuration matching the call's telephony provider is executed and the legacy transfer fields are ignored.
     """
 
     if IS_PYDANTIC_V2:

@@ -17,6 +17,7 @@ from .api_integration_o_auth_2_custom_app_response_scope_separator import (
 from .auth_connection_dependencies import AuthConnectionDependencies
 from .auth_connection_status import AuthConnectionStatus
 from .o_auth_2_jwt_response_algorithm import OAuth2JwtResponseAlgorithm
+from .o_auth_2_jwt_response_jwt_usage import OAuth2JwtResponseJwtUsage
 from .o_auth_2_jwt_response_token_response_field import OAuth2JwtResponseTokenResponseField
 from .private_key_jwt_response_algorithm import PrivateKeyJwtResponseAlgorithm
 
@@ -225,9 +226,39 @@ class ListAuthConnectionsResponseAuthConnectionsItem_Oauth2Jwt(UncheckedBaseMode
     subject: str
     expiration_seconds: typing.Optional[int] = None
     extra_params: typing.Optional[typing.Dict[str, str]] = None
+    extra_headers: typing.Optional[typing.Dict[str, str]] = None
     token_url: str
     scopes: typing.Optional[typing.List[str]] = None
     token_response_field: typing.Optional[OAuth2JwtResponseTokenResponseField] = None
+    jwt_usage: typing.Optional[OAuth2JwtResponseJwtUsage] = None
+    id: str
+    used_by: typing.Optional[AuthConnectionDependencies] = None
+    status: typing.Optional[AuthConnectionStatus] = None
+    status_detail: typing.Optional[str] = None
+    status_updated_at: typing.Optional[str] = None
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
+class ListAuthConnectionsResponseAuthConnectionsItem_Oauth2PasswordGrant(UncheckedBaseModel):
+    """
+    The type of auth connection config
+    """
+
+    auth_type: typing.Literal["oauth2_password_grant"] = "oauth2_password_grant"
+    name: str
+    provider: str
+    token_url: str
+    username: str
+    credential_id: str
+    scopes: typing.Optional[typing.List[str]] = None
     id: str
     used_by: typing.Optional[AuthConnectionDependencies] = None
     status: typing.Optional[AuthConnectionStatus] = None
@@ -259,6 +290,7 @@ class ListAuthConnectionsResponseAuthConnectionsItem_PrivateKeyJwt(UncheckedBase
     subject: str
     expiration_seconds: typing.Optional[int] = None
     extra_params: typing.Optional[typing.Dict[str, str]] = None
+    extra_headers: typing.Optional[typing.Dict[str, str]] = None
     id: str
     used_by: typing.Optional[AuthConnectionDependencies] = None
     status: typing.Optional[AuthConnectionStatus] = None
@@ -386,6 +418,7 @@ ListAuthConnectionsResponseAuthConnectionsItem = typing_extensions.Annotated[
         ListAuthConnectionsResponseAuthConnectionsItem_Mtls,
         ListAuthConnectionsResponseAuthConnectionsItem_Oauth2ClientCredentials,
         ListAuthConnectionsResponseAuthConnectionsItem_Oauth2Jwt,
+        ListAuthConnectionsResponseAuthConnectionsItem_Oauth2PasswordGrant,
         ListAuthConnectionsResponseAuthConnectionsItem_PrivateKeyJwt,
         ListAuthConnectionsResponseAuthConnectionsItem_RefreshTokenAuth,
         ListAuthConnectionsResponseAuthConnectionsItem_SlackBotAuth,

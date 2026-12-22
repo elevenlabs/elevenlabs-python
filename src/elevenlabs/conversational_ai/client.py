@@ -15,16 +15,19 @@ from .raw_client import AsyncRawConversationalAiClient, RawConversationalAiClien
 
 if typing.TYPE_CHECKING:
     from .agents.client import AgentsClient, AsyncAgentsClient
+    from .agents_users.client import AgentsUsersClient, AsyncAgentsUsersClient
     from .analysis_items.client import AnalysisItemsClient, AsyncAnalysisItemsClient
     from .analytics.client import AnalyticsClient, AsyncAnalyticsClient
     from .batch_calls.client import AsyncBatchCallsClient, BatchCallsClient
     from .conversations.client import AsyncConversationsClient, ConversationsClient
     from .dashboard.client import AsyncDashboardClient, DashboardClient
     from .exotel.client import AsyncExotelClient, ExotelClient
+    from .issues.client import AsyncIssuesClient, IssuesClient
     from .knowledge_base.client import AsyncKnowledgeBaseClient, KnowledgeBaseClient
     from .llm.client import AsyncLlmClient, LlmClient
     from .llm_usage.client import AsyncLlmUsageClient, LlmUsageClient
     from .mcp_servers.client import AsyncMcpServersClient, McpServersClient
+    from .outbound_campaigns.client import AsyncOutboundCampaignsClient, OutboundCampaignsClient
     from .phone_numbers.client import AsyncPhoneNumbersClient, PhoneNumbersClient
     from .realtime.client import AsyncRealtimeClient, RealtimeClient
     from .secrets.client import AsyncSecretsClient, SecretsClient
@@ -34,6 +37,7 @@ if typing.TYPE_CHECKING:
     from .tools.client import AsyncToolsClient, ToolsClient
     from .triage_tickets.client import AsyncTriageTicketsClient, TriageTicketsClient
     from .twilio.client import AsyncTwilioClient, TwilioClient
+    from .user_memory.client import AsyncUserMemoryClient, UserMemoryClient
     from .users.client import AsyncUsersClient, UsersClient
     from .whatsapp.client import AsyncWhatsappClient, WhatsappClient
     from .whatsapp_accounts.client import AsyncWhatsappAccountsClient, WhatsappAccountsClient
@@ -52,6 +56,7 @@ class ConversationalAiClient:
         self._agents: typing.Optional[AgentsClient] = None
         self._tests: typing.Optional[TestsClient] = None
         self._users: typing.Optional[UsersClient] = None
+        self._issues: typing.Optional[IssuesClient] = None
         self._triage_tickets: typing.Optional[TriageTicketsClient] = None
         self._phone_numbers: typing.Optional[PhoneNumbersClient] = None
         self._llm_usage: typing.Optional[LlmUsageClient] = None
@@ -65,6 +70,9 @@ class ConversationalAiClient:
         self._sip_trunk: typing.Optional[SipTrunkClient] = None
         self._mcp_servers: typing.Optional[McpServersClient] = None
         self._whatsapp_accounts: typing.Optional[WhatsappAccountsClient] = None
+        self._outbound_campaigns: typing.Optional[OutboundCampaignsClient] = None
+        self._user_memory: typing.Optional[UserMemoryClient] = None
+        self._agents_users: typing.Optional[AgentsUsersClient] = None
         self._realtime: typing.Optional[RealtimeClient] = None
         self._analytics: typing.Optional[AnalyticsClient] = None
         self._dashboard: typing.Optional[DashboardClient] = None
@@ -286,6 +294,14 @@ class ConversationalAiClient:
         return self._users
 
     @property
+    def issues(self):
+        if self._issues is None:
+            from .issues.client import IssuesClient  # noqa: E402
+
+            self._issues = IssuesClient(client_wrapper=self._client_wrapper)
+        return self._issues
+
+    @property
     def triage_tickets(self):
         if self._triage_tickets is None:
             from .triage_tickets.client import TriageTicketsClient  # noqa: E402
@@ -390,6 +406,30 @@ class ConversationalAiClient:
         return self._whatsapp_accounts
 
     @property
+    def outbound_campaigns(self):
+        if self._outbound_campaigns is None:
+            from .outbound_campaigns.client import OutboundCampaignsClient  # noqa: E402
+
+            self._outbound_campaigns = OutboundCampaignsClient(client_wrapper=self._client_wrapper)
+        return self._outbound_campaigns
+
+    @property
+    def user_memory(self):
+        if self._user_memory is None:
+            from .user_memory.client import UserMemoryClient  # noqa: E402
+
+            self._user_memory = UserMemoryClient(client_wrapper=self._client_wrapper)
+        return self._user_memory
+
+    @property
+    def agents_users(self):
+        if self._agents_users is None:
+            from .agents_users.client import AgentsUsersClient  # noqa: E402
+
+            self._agents_users = AgentsUsersClient(client_wrapper=self._client_wrapper)
+        return self._agents_users
+
+    @property
     def realtime(self):
         if self._realtime is None:
             from .realtime.client import RealtimeClient  # noqa: E402
@@ -425,6 +465,7 @@ class AsyncConversationalAiClient:
         self._agents: typing.Optional[AsyncAgentsClient] = None
         self._tests: typing.Optional[AsyncTestsClient] = None
         self._users: typing.Optional[AsyncUsersClient] = None
+        self._issues: typing.Optional[AsyncIssuesClient] = None
         self._triage_tickets: typing.Optional[AsyncTriageTicketsClient] = None
         self._phone_numbers: typing.Optional[AsyncPhoneNumbersClient] = None
         self._llm_usage: typing.Optional[AsyncLlmUsageClient] = None
@@ -438,6 +479,9 @@ class AsyncConversationalAiClient:
         self._sip_trunk: typing.Optional[AsyncSipTrunkClient] = None
         self._mcp_servers: typing.Optional[AsyncMcpServersClient] = None
         self._whatsapp_accounts: typing.Optional[AsyncWhatsappAccountsClient] = None
+        self._outbound_campaigns: typing.Optional[AsyncOutboundCampaignsClient] = None
+        self._user_memory: typing.Optional[AsyncUserMemoryClient] = None
+        self._agents_users: typing.Optional[AsyncAgentsUsersClient] = None
         self._realtime: typing.Optional[AsyncRealtimeClient] = None
         self._analytics: typing.Optional[AsyncAnalyticsClient] = None
         self._dashboard: typing.Optional[AsyncDashboardClient] = None
@@ -691,6 +735,14 @@ class AsyncConversationalAiClient:
         return self._users
 
     @property
+    def issues(self):
+        if self._issues is None:
+            from .issues.client import AsyncIssuesClient  # noqa: E402
+
+            self._issues = AsyncIssuesClient(client_wrapper=self._client_wrapper)
+        return self._issues
+
+    @property
     def triage_tickets(self):
         if self._triage_tickets is None:
             from .triage_tickets.client import AsyncTriageTicketsClient  # noqa: E402
@@ -793,6 +845,30 @@ class AsyncConversationalAiClient:
 
             self._whatsapp_accounts = AsyncWhatsappAccountsClient(client_wrapper=self._client_wrapper)
         return self._whatsapp_accounts
+
+    @property
+    def outbound_campaigns(self):
+        if self._outbound_campaigns is None:
+            from .outbound_campaigns.client import AsyncOutboundCampaignsClient  # noqa: E402
+
+            self._outbound_campaigns = AsyncOutboundCampaignsClient(client_wrapper=self._client_wrapper)
+        return self._outbound_campaigns
+
+    @property
+    def user_memory(self):
+        if self._user_memory is None:
+            from .user_memory.client import AsyncUserMemoryClient  # noqa: E402
+
+            self._user_memory = AsyncUserMemoryClient(client_wrapper=self._client_wrapper)
+        return self._user_memory
+
+    @property
+    def agents_users(self):
+        if self._agents_users is None:
+            from .agents_users.client import AsyncAgentsUsersClient  # noqa: E402
+
+            self._agents_users = AsyncAgentsUsersClient(client_wrapper=self._client_wrapper)
+        return self._agents_users
 
     @property
     def realtime(self):

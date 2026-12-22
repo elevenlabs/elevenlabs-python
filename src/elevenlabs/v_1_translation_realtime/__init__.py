@@ -11,6 +11,7 @@ if typing.TYPE_CHECKING:
         SendTranslateStreamMessage,
         TextToDialogueApplyTextNormalization,
         TextToDialogueEagerness,
+        TextToDialogueSttModelId,
         TextToDialogueTtsModelId,
     )
 _dynamic_imports: typing.Dict[str, str] = {
@@ -18,6 +19,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SendTranslateStreamMessage": ".types",
     "TextToDialogueApplyTextNormalization": ".types",
     "TextToDialogueEagerness": ".types",
+    "TextToDialogueSttModelId": ".types",
     "TextToDialogueTtsModelId": ".types",
 }
 
@@ -48,5 +50,6 @@ __all__ = [
     "SendTranslateStreamMessage",
     "TextToDialogueApplyTextNormalization",
     "TextToDialogueEagerness",
+    "TextToDialogueSttModelId",
     "TextToDialogueTtsModelId",
 ]

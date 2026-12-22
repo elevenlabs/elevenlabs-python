@@ -11,6 +11,7 @@ from .evaluation_success_result import EvaluationSuccessResult
 
 class ConversationHistoryEvaluationCriteriaResultCommonModel(UncheckedBaseModel):
     criteria_id: str
+    name: typing.Optional[str] = None
     result: EvaluationSuccessResult
     rationale: str
     scoring_mode: typing.Optional[CriteriaScoringMode] = None

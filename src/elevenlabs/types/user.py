@@ -55,6 +55,16 @@ class User(UncheckedBaseModel):
     First name of the user.
     """
 
+    email: str = pydantic.Field()
+    """
+    Email address of the user.
+    """
+
+    picture: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    URL of the photo from the user's sign-in provider, such as Google. Null unless requested with `include_picture`, and when there is none or it can't be read.
+    """
+
     is_api_key_hashed: typing.Optional[bool] = pydantic.Field(default=None)
     """
     Whether the user's API key is hashed.

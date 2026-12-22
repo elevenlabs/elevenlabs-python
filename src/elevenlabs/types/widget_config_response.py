@@ -14,7 +14,9 @@ from .widget_end_feedback_config import WidgetEndFeedbackConfig
 from .widget_expandable import WidgetExpandable
 from .widget_feedback_mode import WidgetFeedbackMode
 from .widget_language_preset_response import WidgetLanguagePresetResponse
+from .widget_layout import WidgetLayout
 from .widget_placement import WidgetPlacement
+from .widget_start_collapsed import WidgetStartCollapsed
 from .widget_styles import WidgetStyles
 from .widget_text_contents import WidgetTextContents
 
@@ -210,6 +212,11 @@ class WidgetConfigResponse(UncheckedBaseModel):
     Whether the widget can be dismissed by the user
     """
 
+    start_collapsed: typing.Optional[WidgetStartCollapsed] = pydantic.Field(default=None)
+    """
+    Whether the launcher starts as just the agent's logo: never, on screens under 768px wide, or always
+    """
+
     show_agent_status: typing.Optional[bool] = pydantic.Field(default=None)
     """
     Whether to show agent working/done/error status during tool use
@@ -258,6 +265,11 @@ class WidgetConfigResponse(UncheckedBaseModel):
     transcript_speech_sync_enabled: typing.Optional[bool] = pydantic.Field(default=None)
     """
     Whether voice call transcripts are revealed as the agent speaks
+    """
+
+    layout: typing.Optional[WidgetLayout] = pydantic.Field(default=None)
+    """
+    Whether the widget floats over a corner of the page or opens as a full-height side panel
     """
 
     language: str

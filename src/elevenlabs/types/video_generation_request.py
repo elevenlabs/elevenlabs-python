@@ -17,6 +17,7 @@ from .bytedance_seedance_2_request_aspect_ratio import BytedanceSeedance2Request
 from .bytedance_seedance_2_request_resolution import BytedanceSeedance2RequestResolution
 from .bytedance_seedance_25_request_aspect_ratio import BytedanceSeedance25RequestAspectRatio
 from .bytedance_seedance_25_request_resolution import BytedanceSeedance25RequestResolution
+from .creatify_aurora_2_request_resolution import CreatifyAurora2RequestResolution
 from .creatify_aurora_request_resolution import CreatifyAuroraRequestResolution
 from .image_reference import ImageReference
 from .veo_31_fast_request_aspect_ratio import Veo31FastRequestAspectRatio
@@ -146,6 +147,23 @@ class VideoGenerationRequest_CreatifyAurora(UncheckedBaseModel):
             extra = pydantic.Extra.allow
 
 
+class VideoGenerationRequest_CreatifyAurora2(UncheckedBaseModel):
+    model_id: typing.Literal["creatify-aurora-2"] = "creatify-aurora-2"
+    webhook: typing.Optional[WebhookTarget] = None
+    image: ImageReference
+    audio: AudioReference
+    resolution: typing.Optional[CreatifyAurora2RequestResolution] = None
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
 class VideoGenerationRequest_Veo31FastGenerate001(UncheckedBaseModel):
     model_id: typing.Literal["veo-3.1-fast-generate-001"] = "veo-3.1-fast-generate-001"
     webhook: typing.Optional[WebhookTarget] = None
@@ -203,6 +221,7 @@ VideoGenerationRequest = typing_extensions.Annotated[
         VideoGenerationRequest_BytedanceSeedanceV2Mini,
         VideoGenerationRequest_BytedanceSeedanceV25,
         VideoGenerationRequest_CreatifyAurora,
+        VideoGenerationRequest_CreatifyAurora2,
         VideoGenerationRequest_Veo31FastGenerate001,
         VideoGenerationRequest_Veo31Generate001,
     ],

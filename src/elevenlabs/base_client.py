@@ -15,17 +15,21 @@ if typing.TYPE_CHECKING:
     from .audio_effects.client import AsyncAudioEffectsClient, AudioEffectsClient
     from .audio_isolation.client import AsyncAudioIsolationClient, AudioIsolationClient
     from .audio_native.client import AsyncAudioNativeClient, AudioNativeClient
+    from .content_provenance.client import AsyncContentProvenanceClient, ContentProvenanceClient
     from .conversational_ai.client import AsyncConversationalAiClient, ConversationalAiClient
+    from .customer_support.client import AsyncCustomerSupportClient, CustomerSupportClient
     from .dubbing.client import AsyncDubbingClient, DubbingClient
     from .environment_variables.client import AsyncEnvironmentVariablesClient, EnvironmentVariablesClient
     from .environments.client import AsyncEnvironmentsClient, EnvironmentsClient
     from .flows.client import AsyncFlowsClient, FlowsClient
     from .forced_alignment.client import AsyncForcedAlignmentClient, ForcedAlignmentClient
     from .history.client import AsyncHistoryClient, HistoryClient
+    from .lipsync.client import AsyncLipsyncClient, LipsyncClient
     from .models.client import AsyncModelsClient, ModelsClient
     from .music.client import AsyncMusicClient, MusicClient
     from .productions.client import AsyncProductionsClient, ProductionsClient
     from .pronunciation_dictionaries.client import AsyncPronunciationDictionariesClient, PronunciationDictionariesClient
+    from .reception.client import AsyncReceptionClient, ReceptionClient
     from .samples.client import AsyncSamplesClient, SamplesClient
     from .service_accounts.client import AsyncServiceAccountsClient, ServiceAccountsClient
     from .speech_engine.client import AsyncSpeechEngineClient, SpeechEngineClient
@@ -127,24 +131,28 @@ class BaseElevenLabs:
         self._user: typing.Optional[UserClient] = None
         self._voices: typing.Optional[VoicesClient] = None
         self._studio: typing.Optional[StudioClient] = None
+        self._audio_native: typing.Optional[AudioNativeClient] = None
+        self._lipsync: typing.Optional[LipsyncClient] = None
         self._dubbing: typing.Optional[DubbingClient] = None
         self._models: typing.Optional[ModelsClient] = None
-        self._audio_native: typing.Optional[AudioNativeClient] = None
+        self._content_provenance: typing.Optional[ContentProvenanceClient] = None
         self._usage: typing.Optional[UsageClient] = None
         self._pronunciation_dictionaries: typing.Optional[PronunciationDictionariesClient] = None
         self._workspace: typing.Optional[WorkspaceClient] = None
         self._service_accounts: typing.Optional[ServiceAccountsClient] = None
         self._webhooks: typing.Optional[WebhooksClient] = None
-        self._music: typing.Optional[MusicClient] = None
         self._speech_to_text: typing.Optional[SpeechToTextClient] = None
         self._forced_alignment: typing.Optional[ForcedAlignmentClient] = None
         self._conversational_ai: typing.Optional[ConversationalAiClient] = None
         self._speech_engine: typing.Optional[SpeechEngineClient] = None
         self._environment_variables: typing.Optional[EnvironmentVariablesClient] = None
         self._environments: typing.Optional[EnvironmentsClient] = None
+        self._music: typing.Optional[MusicClient] = None
         self._assets: typing.Optional[AssetsClient] = None
+        self._customer_support: typing.Optional[CustomerSupportClient] = None
         self._flows: typing.Optional[FlowsClient] = None
         self._productions: typing.Optional[ProductionsClient] = None
+        self._reception: typing.Optional[ReceptionClient] = None
         self._tokens: typing.Optional[TokensClient] = None
         self._workspaces: typing.Optional[WorkspacesClient] = None
 
@@ -245,6 +253,22 @@ class BaseElevenLabs:
         return self._studio
 
     @property
+    def audio_native(self):
+        if self._audio_native is None:
+            from .audio_native.client import AudioNativeClient  # noqa: E402
+
+            self._audio_native = AudioNativeClient(client_wrapper=self._client_wrapper)
+        return self._audio_native
+
+    @property
+    def lipsync(self):
+        if self._lipsync is None:
+            from .lipsync.client import LipsyncClient  # noqa: E402
+
+            self._lipsync = LipsyncClient(client_wrapper=self._client_wrapper)
+        return self._lipsync
+
+    @property
     def dubbing(self):
         if self._dubbing is None:
             from .dubbing.client import DubbingClient  # noqa: E402
@@ -261,12 +285,12 @@ class BaseElevenLabs:
         return self._models
 
     @property
-    def audio_native(self):
-        if self._audio_native is None:
-            from .audio_native.client import AudioNativeClient  # noqa: E402
+    def content_provenance(self):
+        if self._content_provenance is None:
+            from .content_provenance.client import ContentProvenanceClient  # noqa: E402
 
-            self._audio_native = AudioNativeClient(client_wrapper=self._client_wrapper)
-        return self._audio_native
+            self._content_provenance = ContentProvenanceClient(client_wrapper=self._client_wrapper)
+        return self._content_provenance
 
     @property
     def usage(self):
@@ -307,14 +331,6 @@ class BaseElevenLabs:
 
             self._webhooks = WebhooksClient(client_wrapper=self._client_wrapper)
         return self._webhooks
-
-    @property
-    def music(self):
-        if self._music is None:
-            from .music.client import MusicClient  # noqa: E402
-
-            self._music = MusicClient(client_wrapper=self._client_wrapper)
-        return self._music
 
     @property
     def speech_to_text(self):
@@ -365,12 +381,28 @@ class BaseElevenLabs:
         return self._environments
 
     @property
+    def music(self):
+        if self._music is None:
+            from .music.client import MusicClient  # noqa: E402
+
+            self._music = MusicClient(client_wrapper=self._client_wrapper)
+        return self._music
+
+    @property
     def assets(self):
         if self._assets is None:
             from .assets.client import AssetsClient  # noqa: E402
 
             self._assets = AssetsClient(client_wrapper=self._client_wrapper)
         return self._assets
+
+    @property
+    def customer_support(self):
+        if self._customer_support is None:
+            from .customer_support.client import CustomerSupportClient  # noqa: E402
+
+            self._customer_support = CustomerSupportClient(client_wrapper=self._client_wrapper)
+        return self._customer_support
 
     @property
     def flows(self):
@@ -387,6 +419,14 @@ class BaseElevenLabs:
 
             self._productions = ProductionsClient(client_wrapper=self._client_wrapper)
         return self._productions
+
+    @property
+    def reception(self):
+        if self._reception is None:
+            from .reception.client import ReceptionClient  # noqa: E402
+
+            self._reception = ReceptionClient(client_wrapper=self._client_wrapper)
+        return self._reception
 
     @property
     def tokens(self):
@@ -487,24 +527,28 @@ class AsyncBaseElevenLabs:
         self._user: typing.Optional[AsyncUserClient] = None
         self._voices: typing.Optional[AsyncVoicesClient] = None
         self._studio: typing.Optional[AsyncStudioClient] = None
+        self._audio_native: typing.Optional[AsyncAudioNativeClient] = None
+        self._lipsync: typing.Optional[AsyncLipsyncClient] = None
         self._dubbing: typing.Optional[AsyncDubbingClient] = None
         self._models: typing.Optional[AsyncModelsClient] = None
-        self._audio_native: typing.Optional[AsyncAudioNativeClient] = None
+        self._content_provenance: typing.Optional[AsyncContentProvenanceClient] = None
         self._usage: typing.Optional[AsyncUsageClient] = None
         self._pronunciation_dictionaries: typing.Optional[AsyncPronunciationDictionariesClient] = None
         self._workspace: typing.Optional[AsyncWorkspaceClient] = None
         self._service_accounts: typing.Optional[AsyncServiceAccountsClient] = None
         self._webhooks: typing.Optional[AsyncWebhooksClient] = None
-        self._music: typing.Optional[AsyncMusicClient] = None
         self._speech_to_text: typing.Optional[AsyncSpeechToTextClient] = None
         self._forced_alignment: typing.Optional[AsyncForcedAlignmentClient] = None
         self._conversational_ai: typing.Optional[AsyncConversationalAiClient] = None
         self._speech_engine: typing.Optional[AsyncSpeechEngineClient] = None
         self._environment_variables: typing.Optional[AsyncEnvironmentVariablesClient] = None
         self._environments: typing.Optional[AsyncEnvironmentsClient] = None
+        self._music: typing.Optional[AsyncMusicClient] = None
         self._assets: typing.Optional[AsyncAssetsClient] = None
+        self._customer_support: typing.Optional[AsyncCustomerSupportClient] = None
         self._flows: typing.Optional[AsyncFlowsClient] = None
         self._productions: typing.Optional[AsyncProductionsClient] = None
+        self._reception: typing.Optional[AsyncReceptionClient] = None
         self._tokens: typing.Optional[AsyncTokensClient] = None
         self._workspaces: typing.Optional[AsyncWorkspacesClient] = None
 
@@ -605,6 +649,22 @@ class AsyncBaseElevenLabs:
         return self._studio
 
     @property
+    def audio_native(self):
+        if self._audio_native is None:
+            from .audio_native.client import AsyncAudioNativeClient  # noqa: E402
+
+            self._audio_native = AsyncAudioNativeClient(client_wrapper=self._client_wrapper)
+        return self._audio_native
+
+    @property
+    def lipsync(self):
+        if self._lipsync is None:
+            from .lipsync.client import AsyncLipsyncClient  # noqa: E402
+
+            self._lipsync = AsyncLipsyncClient(client_wrapper=self._client_wrapper)
+        return self._lipsync
+
+    @property
     def dubbing(self):
         if self._dubbing is None:
             from .dubbing.client import AsyncDubbingClient  # noqa: E402
@@ -621,12 +681,12 @@ class AsyncBaseElevenLabs:
         return self._models
 
     @property
-    def audio_native(self):
-        if self._audio_native is None:
-            from .audio_native.client import AsyncAudioNativeClient  # noqa: E402
+    def content_provenance(self):
+        if self._content_provenance is None:
+            from .content_provenance.client import AsyncContentProvenanceClient  # noqa: E402
 
-            self._audio_native = AsyncAudioNativeClient(client_wrapper=self._client_wrapper)
-        return self._audio_native
+            self._content_provenance = AsyncContentProvenanceClient(client_wrapper=self._client_wrapper)
+        return self._content_provenance
 
     @property
     def usage(self):
@@ -667,14 +727,6 @@ class AsyncBaseElevenLabs:
 
             self._webhooks = AsyncWebhooksClient(client_wrapper=self._client_wrapper)
         return self._webhooks
-
-    @property
-    def music(self):
-        if self._music is None:
-            from .music.client import AsyncMusicClient  # noqa: E402
-
-            self._music = AsyncMusicClient(client_wrapper=self._client_wrapper)
-        return self._music
 
     @property
     def speech_to_text(self):
@@ -725,12 +777,28 @@ class AsyncBaseElevenLabs:
         return self._environments
 
     @property
+    def music(self):
+        if self._music is None:
+            from .music.client import AsyncMusicClient  # noqa: E402
+
+            self._music = AsyncMusicClient(client_wrapper=self._client_wrapper)
+        return self._music
+
+    @property
     def assets(self):
         if self._assets is None:
             from .assets.client import AsyncAssetsClient  # noqa: E402
 
             self._assets = AsyncAssetsClient(client_wrapper=self._client_wrapper)
         return self._assets
+
+    @property
+    def customer_support(self):
+        if self._customer_support is None:
+            from .customer_support.client import AsyncCustomerSupportClient  # noqa: E402
+
+            self._customer_support = AsyncCustomerSupportClient(client_wrapper=self._client_wrapper)
+        return self._customer_support
 
     @property
     def flows(self):
@@ -747,6 +815,14 @@ class AsyncBaseElevenLabs:
 
             self._productions = AsyncProductionsClient(client_wrapper=self._client_wrapper)
         return self._productions
+
+    @property
+    def reception(self):
+        if self._reception is None:
+            from .reception.client import AsyncReceptionClient  # noqa: E402
+
+            self._reception = AsyncReceptionClient(client_wrapper=self._client_wrapper)
+        return self._reception
 
     @property
     def tokens(self):

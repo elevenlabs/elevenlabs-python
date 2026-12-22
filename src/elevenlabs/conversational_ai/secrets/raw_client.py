@@ -32,6 +32,7 @@ class RawSecretsClient:
         page_size: typing.Optional[int] = None,
         dependency_limit: typing.Optional[int] = None,
         search: typing.Optional[str] = None,
+        include_dependencies: typing.Optional[bool] = None,
         cursor: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[GetWorkspaceSecretsResponseModel]:
@@ -48,6 +49,9 @@ class RawSecretsClient:
 
         search : typing.Optional[str]
             If specified, returns only secrets whose names start with this string.
+
+        include_dependencies : typing.Optional[bool]
+            Whether to return the resources that use each secret. If false, used_by is empty and the list returns much faster for workspaces with many secrets.
 
         cursor : typing.Optional[str]
             Used for fetching next page. Cursor is returned in the response.
@@ -67,6 +71,7 @@ class RawSecretsClient:
                 "page_size": page_size,
                 "dependency_limit": dependency_limit,
                 "search": search,
+                "include_dependencies": include_dependencies,
                 "cursor": cursor,
             },
             request_options=request_options,
@@ -409,6 +414,7 @@ class AsyncRawSecretsClient:
         page_size: typing.Optional[int] = None,
         dependency_limit: typing.Optional[int] = None,
         search: typing.Optional[str] = None,
+        include_dependencies: typing.Optional[bool] = None,
         cursor: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[GetWorkspaceSecretsResponseModel]:
@@ -425,6 +431,9 @@ class AsyncRawSecretsClient:
 
         search : typing.Optional[str]
             If specified, returns only secrets whose names start with this string.
+
+        include_dependencies : typing.Optional[bool]
+            Whether to return the resources that use each secret. If false, used_by is empty and the list returns much faster for workspaces with many secrets.
 
         cursor : typing.Optional[str]
             Used for fetching next page. Cursor is returned in the response.
@@ -444,6 +453,7 @@ class AsyncRawSecretsClient:
                 "page_size": page_size,
                 "dependency_limit": dependency_limit,
                 "search": search,
+                "include_dependencies": include_dependencies,
                 "cursor": cursor,
             },
             request_options=request_options,

@@ -5,7 +5,11 @@ import typing
 from ...types.committed_transcript_entities_payload import CommittedTranscriptEntitiesPayload
 from ...types.committed_transcript_payload import CommittedTranscriptPayload
 from ...types.committed_transcript_with_timestamps_payload import CommittedTranscriptWithTimestampsPayload
+from ...types.diarized_transcript import DiarizedTranscript
+from ...types.eager_end_of_turn import EagerEndOfTurn
 from ...types.edited_transcript import EditedTranscript
+from ...types.keyterms_update_rejected import KeytermsUpdateRejected
+from ...types.keyterms_updated import KeytermsUpdated
 from ...types.partial_transcript_payload import PartialTranscriptPayload
 from ...types.redacted_transcript import RedactedTranscript
 from ...types.scribe_auth_error_payload import ScribeAuthErrorPayload
@@ -24,16 +28,26 @@ from ...types.scribe_transcriber_error_payload import ScribeTranscriberErrorPayl
 from ...types.scribe_unaccepted_terms_error_payload import ScribeUnacceptedTermsErrorPayload
 from ...types.scribe_warning import ScribeWarning
 from ...types.session_started_payload import SessionStartedPayload
+from ...types.speaker_names import SpeakerNames
+from ...types.speakers_merged import SpeakersMerged
+from ...types.turn_resumed import TurnResumed
 
 ReceiveTranscription = typing.Union[
     SessionStartedPayload,
     PartialTranscriptPayload,
+    EagerEndOfTurn,
+    TurnResumed,
     CommittedTranscriptPayload,
+    DiarizedTranscript,
+    SpeakersMerged,
+    SpeakerNames,
     CommittedTranscriptWithTimestampsPayload,
     CommittedTranscriptEntitiesPayload,
     RedactedTranscript,
     EditedTranscript,
     ScribeWarning,
+    KeytermsUpdated,
+    KeytermsUpdateRejected,
     ScribeErrorPayload,
     ScribeAuthErrorPayload,
     ScribeQuotaExceededErrorPayload,
