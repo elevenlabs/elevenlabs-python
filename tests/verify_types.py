@@ -64,7 +64,7 @@ except Exception as e:
 
     try:
         result = subprocess.run(
-            ["poetry", "run", "python", "-c", test_code],
+            [sys.executable, "-c", test_code],
             capture_output=True,
             text=True,
             timeout=30,
