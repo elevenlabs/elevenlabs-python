@@ -18,7 +18,7 @@ if typing.TYPE_CHECKING:
     from websockets.asyncio.client import ClientConnection
 
 
-# Set inside async CLOSE handlers (and the tasks they start) to the connection
+# Set inside CLOSE handlers (and the tasks they start) to the connection
 # that emitted the event, so that close() called from there does not wait on itself.
 _closing_connection: "contextvars.ContextVar[typing.Optional[RealtimeConnection]]" = contextvars.ContextVar(
     "elevenlabs_realtime_closing_connection", default=None
@@ -501,6 +501,8 @@ class RealtimeConnection:
         """
         close_info = self._close_info(self.websocket)
         for handler in self._event_handlers.get(RealtimeEvents.CLOSE, []):
+            # Set before calling the handler, so that tasks it creates itself inherit it.
+            token = _closing_connection.set(self)
             try:
                 try:
                     takes_args = len(inspect.signature(handler).parameters) > 0
@@ -510,16 +512,14 @@ class RealtimeConnection:
                     result = handler(close_info)
                 else:
                     result = handler()
-                token = _closing_connection.set(self)
-                try:
-                    task = self._schedule_if_awaitable(result, RealtimeEvents.CLOSE)
-                finally:
-                    _closing_connection.reset(token)
+                task = self._schedule_if_awaitable(result, RealtimeEvents.CLOSE)
                 if task is not None:
                     self._close_tasks.add(task)
                     task.add_done_callback(self._close_tasks.discard)
             except Exception as e:
                 print(f"Error in event handler for {RealtimeEvents.CLOSE}: {e}")
+            finally:
+                _closing_connection.reset(token)
 
     async def send(self, data: typing.Dict[str, typing.Any]) -> None:
         """

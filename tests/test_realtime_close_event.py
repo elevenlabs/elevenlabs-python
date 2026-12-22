@@ -162,3 +162,26 @@ def test_close_waits_for_suspended_async_close_handlers(handler_calls_close):
         assert done == [True, True]
 
     run(main())
+
+
+@pytest.mark.parametrize("as_lambda", [False, True])
+def test_close_from_task_returned_by_sync_close_handler_does_not_deadlock(as_lambda):
+    conn = RealtimeConnection(ClosableWebSocket(), 16000)
+    done = []
+
+    async def cleanup():
+        await conn.close()
+        done.append(True)
+
+    def on_close(info):
+        return asyncio.create_task(cleanup())
+
+    conn.on(RealtimeEvents.CLOSE, (lambda info: asyncio.create_task(cleanup())) if as_lambda else on_close)
+
+    async def main():
+        conn._message_task = asyncio.ensure_future(conn._start_message_handler())
+        await asyncio.sleep(0)
+        await asyncio.wait_for(conn.close(), 1)
+        assert done == [True]
+
+    run(main())
