@@ -358,7 +358,6 @@ class SpeechEngineSession:
                 incoming_event_id is not None
                 and incoming_event_id == self._current_event_id
                 and self._current_task is not None
-                and not self._current_task.done()
             ):
                 self._log(
                     "skipping duplicate transcript, event_id=%s",
