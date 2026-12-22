@@ -7,6 +7,9 @@ RESUME_WINDOW_SECONDS = 600.0
 MAX_RECONNECT_ATTEMPTS = 15
 HANDSHAKE_TIMEOUT_SECONDS = 20.0
 REPLAY_PIECE_BYTES = 8192
+# With 8 KB pieces the diarizer falls behind a resend at REPLAY_SPEED and returns its
+# commits without speakers; larger pieces keep it up.
+DIARIZE_REPLAY_PIECE_SECONDS = 2.0
 REPLAY_SPEED = 8.0
 MIN_COMMIT_AUDIO_SECONDS = 0.3
 
@@ -204,14 +207,20 @@ class SessionResume:
         connect: typing.Callable[[typing.Dict[str, str]], typing.Awaitable[typing.Any]],
         sample_rate: int,
         bytes_per_sample: int,
+        diarize: bool = False,
     ):
         self._connect = connect
+        # A commit's diarized_transcript follows it by a few seconds, so with diarize the
+        # session resumes after the last one received and keeps its commit's audio until then.
+        self.diarize = diarize
         self.audio = SentAudio(sample_rate, bytes_per_sample)
         self.enabled = True
         self.live = True
         self.session_id: typing.Optional[str] = None
         self.token: typing.Optional[str] = None
         self.last_segment_index = -1
+        self.last_diarized_index = -1
+        self._undiarized_commits: typing.Dict[int, float] = {}
         self._delivered: typing.Dict[typing.Tuple[int, str], None] = {}
         self._delivered_details: typing.Deque[str] = collections.deque(maxlen=256)
         self._repeated_commits: typing.Deque[typing.Tuple[str, typing.Set[str]]] = collections.deque(maxlen=32)
@@ -243,6 +252,8 @@ class SessionResume:
         self.session_id = None
         self.token = None
         self.last_segment_index = -1
+        self.last_diarized_index = -1
+        self._undiarized_commits.clear()
         self._delivered.clear()
         self._delivered_details.clear()
         self._repeated_commits.clear()
@@ -274,6 +285,25 @@ class SessionResume:
         if isinstance(index, int):
             self.last_segment_index = index
         return True
+
+    def commit_received(self, index: typing.Any, now: float) -> typing.Optional[float]:
+        """When the new commit arrived, once the audio it covers can be forgotten."""
+        if not self.diarize or not isinstance(index, int):
+            return now
+        self._undiarized_commits[index] = now
+        if len(self._undiarized_commits) > 256:
+            del self._undiarized_commits[next(iter(self._undiarized_commits))]
+        return None
+
+    def diarized_received(self, index: typing.Any) -> typing.Optional[float]:
+        """When its commit arrived, if the audio that commit covers can now be forgotten."""
+        if not isinstance(index, int) or index <= self.last_diarized_index:
+            return None
+        self.last_diarized_index = index
+        committed_at = self._undiarized_commits.get(index)
+        for waiting in [i for i in self._undiarized_commits if i <= index]:
+            del self._undiarized_commits[waiting]
+        return committed_at
 
     def first_delivery(self, index: typing.Optional[int], message_type: str) -> bool:
         if not isinstance(index, int):
@@ -317,6 +347,8 @@ class SessionResume:
             {
                 "xi-session-id": typing.cast(str, self.session_id),
                 "xi-resume-token": typing.cast(str, self.token),
-                "xi-resume-last-segment-index": str(self.last_segment_index),
+                "xi-resume-last-segment-index": str(
+                    self.last_diarized_index if self.diarize else self.last_segment_index
+                ),
             }
         )

@@ -236,11 +236,15 @@ class RealtimeConnection:
                 if not resume.is_new_commit(data):
                     return
                 resume.progressed()
-                if resume.live:
-                    resume.audio.forget_sent_before(time.monotonic() - _resume.COMMIT_LAG_SECONDS)
+                committed_at = resume.commit_received(data.get("segment_index"), time.monotonic())
+                if committed_at is not None and resume.live:
+                    resume.audio.forget_sent_before(committed_at - _resume.COMMIT_LAG_SECONDS)
             elif event is RealtimeEvents.DIARIZED_TRANSCRIPT:
                 if not resume.first_delivery(data.get("segment_index"), event):
                     return
+                committed_at = resume.diarized_received(data.get("segment_index"))
+                if committed_at is not None and resume.live:
+                    resume.audio.forget_sent_before(committed_at - _resume.COMMIT_LAG_SECONDS)
             elif event in _COMMIT_DETAILS and not resume.should_deliver_detail(data):
                 return
 
@@ -396,6 +400,11 @@ class RealtimeConnection:
     ) -> None:
         """Resends the audio and commits after the resume position, then goes live."""
         bytes_per_second = resume.audio.sample_rate * resume.audio.bytes_per_sample
+        piece_bytes = (
+            int(_resume.DIARIZE_REPLAY_PIECE_SECONDS * resume.audio.sample_rate) * resume.audio.bytes_per_sample
+            if resume.diarize
+            else _resume.REPLAY_PIECE_BYTES
+        )
         resume.uncommitted_bytes = 0
         resume.awaiting_first_commit = True
         try:
@@ -403,7 +412,7 @@ class RealtimeConnection:
             if context is not None:
                 await websocket.send(json.dumps(self._audio_message("", context)))
             while True:
-                piece = resume.audio.take(cursor, _resume.REPLAY_PIECE_BYTES, time.monotonic())
+                piece = resume.audio.take(cursor, piece_bytes, time.monotonic())
                 if piece is None:
                     resume.go_live()
                     if resume.session_id or not resume.enabled:

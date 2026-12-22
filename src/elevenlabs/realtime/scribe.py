@@ -297,6 +297,7 @@ class ScribeRealtime:
             ),
             rate,
             bytes_per_sample,
+            diarize=bool(options.get("diarize")),
         )
 
     async def _connect_audio(self, options: RealtimeAudioOptions) -> RealtimeConnection:

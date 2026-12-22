@@ -188,7 +188,7 @@ async def transcribe(chunks) -> None:
 
 ### Session Resume
 
-Pass `"session_resume": True` to keep a session going when its connection drops. After an abnormal close the connection reconnects on its own, the server continues the same session, and the SDK resends the audio the server had not committed yet. Each committed transcript is delivered once, including one the server committed while the connection was down. You can keep calling `send()` and `commit()` while it reconnects. The SDK resends audio at up to 8 times real time, then sends any audio you queued in the meantime, so resume expects audio sent at no more than a few times real time, as live audio is.
+Pass `"session_resume": True` to keep a session going when its connection drops. After an abnormal close the connection reconnects on its own, the server continues the same session, and the SDK resends the audio the server had not committed yet. Each committed transcript is delivered once, including one the server committed while the connection was down. With `diarize`, the audio of a commit whose diarized transcript had not arrived is resent too, so its speakers still arrive. You can keep calling `send()` and `commit()` while it reconnects. The SDK resends audio at up to 8 times real time, then sends any audio you queued in the meantime, so resume expects audio sent at no more than a few times real time, as live audio is.
 
 With manual commits, the first commit after a resume or reset needs at least 0.3 seconds of audio, including replayed audio. If you call `commit()` too early, the SDK keeps the audio for your next `commit()`.
 

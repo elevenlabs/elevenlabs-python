@@ -101,6 +101,10 @@ def committed(index, text=None):
     return {"message_type": "committed_transcript", "segment_index": index, "text": text or f"text {index}"}
 
 
+def diarized(index, text=None):
+    return {"message_type": "diarized_transcript", "segment_index": index, "text": text or f"text {index}", "words": []}
+
+
 def resumed(position_bytes, last=None, token="tok_2"):
     return {
         "message_type": "session_resumed",
@@ -160,7 +164,11 @@ def fast_resume(monkeypatch):
 
 
 async def open_connection(
-    legs, session_resume=True, commit_strategy=CommitStrategy.MANUAL, audio_format=AudioFormat.PCM_16000
+    legs,
+    session_resume=True,
+    commit_strategy=CommitStrategy.MANUAL,
+    audio_format=AudioFormat.PCM_16000,
+    diarize=None,
 ):
     connect = AsyncMock(side_effect=legs)
     patcher = patch("elevenlabs.realtime.scribe.websocket_connect", connect)
@@ -173,6 +181,8 @@ async def open_connection(
     }
     if session_resume is not None:
         options["session_resume"] = session_resume
+    if diarize is not None:
+        options["diarize"] = diarize
     connection = await ScribeRealtime(api_key="test-key").connect(options)
     return connection, connect, patcher
 
@@ -358,6 +368,98 @@ async def test_missed_commit_is_redecoded_once_after_the_server_rewinds():
         leg2.push(committed(2, "third"))
         await until(lambda: len(events.commits()) == 3)
         assert events.commits() == [(0, "first"), (1, "second"), (2, "third")]
+    finally:
+        await connection.close()
+        patcher.stop()
+
+
+@pytest.mark.asyncio
+async def test_with_diarize_a_drop_before_a_commits_speakers_resumes_before_that_commit():
+    leg1, leg2, leg3 = FakeLeg(), FakeLeg(), FakeLeg()
+    connection, connect, patcher = await open_connection([leg1, leg2, leg3], diarize=True)
+    try:
+        events = Recorder(connection)
+        speakers = []
+        connection.on(RealtimeEvents.DIARIZED_TRANSCRIPT, lambda data: speakers.append(data["segment_index"]))
+        leg1.push(started())
+        assert ("diarize", "true") in parse_qsl(urlparse(connect.call_args_list[0].args[0]).query)
+        a, b, c = pcm(4000, 1), pcm(4800, 2), pcm(800, 3)
+        await connection.send({"audio_base_64": b64(a)})
+        await connection.commit()
+        await connection.send({"audio_base_64": b64(b)})
+        await connection.commit()
+        await connection.send({"audio_base_64": b64(c)})
+        leg1.push(committed(0, "first"))
+        leg1.push(diarized(0, "first"))
+        leg1.push(committed(1, "second"))
+        await until(lambda: len(events.commits()) == 2 and speakers == [0])
+        leg1.drop()
+
+        await until(lambda: connect.await_count == 2)
+        assert headers_of(connect.call_args_list[1])["xi-resume-last-segment-index"] == "0"
+        leg2.push(resumed(len(a), last={"segment_index": 0, "text": "first"}))
+        await until(lambda: connection._resume.live)
+
+        assert leg2.kinds() == ["audio", "commit", "audio"]
+        assert leg2.audio() == b + c
+        leg2.push(committed(1, "second"))
+        leg2.push(diarized(1, "second"))
+        leg2.push(committed(2, "third"))
+        leg2.push(diarized(2, "third"))
+        await until(lambda: speakers == [0, 1, 2])
+        assert events.commits() == [(0, "first"), (1, "second"), (2, "third")]
+
+        leg2.drop()
+        await until(lambda: connect.await_count == 3)
+        assert headers_of(connect.call_args_list[2])["xi-resume-last-segment-index"] == "2"
+    finally:
+        await connection.close()
+        patcher.stop()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("speakers_arrived", [False, True])
+async def test_with_diarize_a_commits_audio_is_kept_until_its_speakers_arrive(speakers_arrived, monkeypatch):
+    clock = [0.0]
+    monkeypatch.setattr("elevenlabs.realtime.connection.time", Mock(monotonic=lambda: clock[0]))
+    leg1, leg2 = FakeLeg(), FakeLeg()
+    connection, connect, patcher = await open_connection([leg1, leg2], diarize=True)
+    try:
+        events = Recorder(connection)
+        leg1.push(started())
+        second = pcm(RATE, 1)
+        for i in range(70):
+            clock[0] = float(i)
+            await connection.send({"audio_base_64": b64(second)})
+        clock[0] = 70.0
+        leg1.push(committed(0))
+        if speakers_arrived:
+            leg1.push(diarized(0))
+        await until(lambda: len(events.commits()) == 1)
+        await asyncio.sleep(0.01)
+        assert connection._resume.audio.start == (len(second) * 10 if speakers_arrived else 0)
+    finally:
+        await connection.close()
+        patcher.stop()
+
+
+@pytest.mark.asyncio
+async def test_with_diarize_audio_is_resent_in_two_second_pieces():
+    leg1, leg2 = FakeLeg(), FakeLeg()
+    connection, connect, patcher = await open_connection([leg1, leg2], diarize=True)
+    try:
+        leg1.push(started())
+        audio = pcm(40000, 1)
+        await connection.send({"audio_base_64": b64(audio)})
+        await connection.commit()
+        leg1.drop()
+        await until(lambda: connect.await_count == 2)
+        leg2.push(resumed(0))
+        await until(lambda: connection._resume.live)
+        sizes = [len(base64.b64decode(m["audio_base_64"])) for m in leg2.sent if not m["commit"]]
+        assert sizes == [2 * RATE * 2, len(audio) - 2 * RATE * 2]
+        assert leg2.kinds() == ["audio", "audio", "commit"]
+        assert leg2.audio() == audio
     finally:
         await connection.close()
         patcher.stop()
