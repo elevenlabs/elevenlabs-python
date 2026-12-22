@@ -2,6 +2,6 @@
 
 import typing
 
-RealtimeConversationGroupSharingSummaryEveryoneRole = typing.Union[
+ConversationGroupSharingSummaryEveryoneRole = typing.Union[
     typing.Literal["admin", "editor", "commenter", "viewer"], typing.Any
 ]

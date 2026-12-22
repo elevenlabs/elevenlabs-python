@@ -5,11 +5,11 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.unchecked_base_model import UncheckedBaseModel
-from .realtime_conversation_group_response_model import RealtimeConversationGroupResponseModel
+from .conversation_group_response_model import ConversationGroupResponseModel
 
 
-class RealtimeConversationGroupsResponseModel(UncheckedBaseModel):
-    conversation_groups: typing.List[RealtimeConversationGroupResponseModel]
+class ConversationGroupsResponseModel(UncheckedBaseModel):
+    conversation_groups: typing.List[ConversationGroupResponseModel]
     next_cursor: typing.Optional[str] = pydantic.Field(default=None)
     """
     Cursor to pass to the next request to fetch the following page.

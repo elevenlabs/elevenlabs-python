@@ -39,7 +39,12 @@ class ChaptersClient:
         return self._raw_client
 
     def convert(
-        self, project_id: str, chapter_id: str, *, request_options: typing.Optional[RequestOptions] = None
+        self,
+        project_id: str,
+        chapter_id: str,
+        *,
+        regenerate_outdated: typing.Optional[bool] = None,
+        request_options: typing.Optional[RequestOptions] = None,
     ) -> ConvertChapterResponseModel:
         """
         Starts conversion of a specific chapter.
@@ -51,6 +56,9 @@ class ChaptersClient:
 
         chapter_id : str
             The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
+
+        regenerate_outdated : typing.Optional[bool]
+            Whether to also regenerate the converted paragraphs whose audio no longer matches the current settings.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -70,9 +78,12 @@ class ChaptersClient:
         client.studio.projects.chapters.convert(
             project_id="21m00Tcm4TlvDq8ikWAM",
             chapter_id="21m00Tcm4TlvDq8ikWAM",
+            regenerate_outdated=True,
         )
         """
-        _response = self._raw_client.convert(project_id, chapter_id, request_options=request_options)
+        _response = self._raw_client.convert(
+            project_id, chapter_id, regenerate_outdated=regenerate_outdated, request_options=request_options
+        )
         return _response.data
 
     def list(self, project_id: str, *, request_options: typing.Optional[RequestOptions] = None) -> GetChaptersResponse:
@@ -303,7 +314,12 @@ class AsyncChaptersClient:
         return self._raw_client
 
     async def convert(
-        self, project_id: str, chapter_id: str, *, request_options: typing.Optional[RequestOptions] = None
+        self,
+        project_id: str,
+        chapter_id: str,
+        *,
+        regenerate_outdated: typing.Optional[bool] = None,
+        request_options: typing.Optional[RequestOptions] = None,
     ) -> ConvertChapterResponseModel:
         """
         Starts conversion of a specific chapter.
@@ -315,6 +331,9 @@ class AsyncChaptersClient:
 
         chapter_id : str
             The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
+
+        regenerate_outdated : typing.Optional[bool]
+            Whether to also regenerate the converted paragraphs whose audio no longer matches the current settings.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -339,12 +358,15 @@ class AsyncChaptersClient:
             await client.studio.projects.chapters.convert(
                 project_id="21m00Tcm4TlvDq8ikWAM",
                 chapter_id="21m00Tcm4TlvDq8ikWAM",
+                regenerate_outdated=True,
             )
 
 
         asyncio.run(main())
         """
-        _response = await self._raw_client.convert(project_id, chapter_id, request_options=request_options)
+        _response = await self._raw_client.convert(
+            project_id, chapter_id, regenerate_outdated=regenerate_outdated, request_options=request_options
+        )
         return _response.data
 
     async def list(

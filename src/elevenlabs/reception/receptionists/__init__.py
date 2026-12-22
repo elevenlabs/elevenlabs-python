@@ -6,8 +6,9 @@ import typing
 from importlib import import_module
 
 if typing.TYPE_CHECKING:
-    from . import procedures, rules, transfer_rules
+    from . import conversations, procedures, rules, transfer_rules
 _dynamic_imports: typing.Dict[str, str] = {
+    "conversations": ".conversations",
     "procedures": ".procedures",
     "rules": ".rules",
     "transfer_rules": ".transfer_rules",
@@ -35,4 +36,4 @@ def __dir__():
     return sorted(lazy_attrs)
 
 
-__all__ = ["procedures", "rules", "transfer_rules"]
+__all__ = ["conversations", "procedures", "rules", "transfer_rules"]

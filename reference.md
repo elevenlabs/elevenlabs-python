@@ -5643,7 +5643,7 @@ client.audio_native.update_content_from_url(
 </dl>
 </details>
 
-## Lipsync
+## lipsync
 <details><summary><code>client.lipsync.<a href="src/elevenlabs/lipsync/client.py">create</a>(...) -> LipsyncResponse</code></summary>
 <dl>
 <dd>
@@ -5658,9 +5658,9 @@ client.audio_native.update_content_from_url(
 
 Create a lipsync job, which re-renders the speakers' lip movements in a video to match an audio track: the video's own audio, or separately supplied audio (`audio_file` or `audio_url`) that replaces it.
 
-Returns as soon as the job exists, before the media has been fetched. The job starts `processing`; fetch it until it is `completed`, when `outputs.synced_video` holds the lipsynced video, or `failed`.
+Returns as soon as the job exists, before the media has been fetched. The job starts `preparing`, is `queued` until a lipsync worker picks it up, then `processing`; fetch it until it is `completed`, when `outputs.synced_video` holds the lipsynced video, `rejected` if the source can't be lipsynced, or `failed`.
 
-The video can be at most 60 minutes long. The lipsynced video keeps the source's resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs processing at once, or 5 on an enterprise plan.
+The video can be at most 60 minutes long. The lipsynced video keeps the source's resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs in progress at once, or 5 on an enterprise plan.
 </dd>
 </dl>
 </dd>
@@ -5773,7 +5773,7 @@ client.lipsync.create(
 <dl>
 <dd>
 
-Get a lipsync job's status. Once it is `completed`, `outputs.synced_video` holds a signed download URL for the lipsynced video; if it `failed`, `error` says why.
+Get a lipsync job's status. Once it is `completed`, `outputs.synced_video` holds a signed download URL for the lipsynced video; if it `failed` or was `rejected`, `error` says why.
 </dd>
 </dl>
 </dd>
@@ -16164,7 +16164,7 @@ client.conversational_ai.issues.delete(
 <dl>
 <dd>
 
-Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
 </dd>
 </dl>
 </dd>
@@ -17257,7 +17257,7 @@ client.conversational_ai.triage_tickets.delete(
 <dl>
 <dd>
 
-Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
 </dd>
 </dl>
 </dd>
@@ -23415,7 +23415,7 @@ client.conversational_ai.agents_users.find_by_identity(
 </details>
 
 ## ConversationalAi Realtime
-<details><summary><code>client.conversational_ai.realtime.<a href="src/elevenlabs/conversational_ai/realtime/client.py">list_conversation_groups</a>(...) -> RealtimeConversationGroupsResponseModel</code></summary>
+<details><summary><code>client.conversational_ai.realtime.<a href="src/elevenlabs/conversational_ai/realtime/client.py">list_conversation_groups</a>(...) -> ConversationGroupsResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -23505,7 +23505,7 @@ client.conversational_ai.realtime.list_conversation_groups(
 </dl>
 </details>
 
-<details><summary><code>client.conversational_ai.realtime.<a href="src/elevenlabs/conversational_ai/realtime/client.py">create_conversation_group</a>(...) -> RealtimeConversationGroupResponseModel</code></summary>
+<details><summary><code>client.conversational_ai.realtime.<a href="src/elevenlabs/conversational_ai/realtime/client.py">create_conversation_group</a>(...) -> ConversationGroupResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -23585,7 +23585,7 @@ client.conversational_ai.realtime.create_conversation_group(
 </dl>
 </details>
 
-<details><summary><code>client.conversational_ai.realtime.<a href="src/elevenlabs/conversational_ai/realtime/client.py">get_conversation_group</a>(...) -> RealtimeConversationGroupResponseModel</code></summary>
+<details><summary><code>client.conversational_ai.realtime.<a href="src/elevenlabs/conversational_ai/realtime/client.py">get_conversation_group</a>(...) -> ConversationGroupResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -23729,7 +23729,7 @@ client.conversational_ai.realtime.delete_conversation_group(
 </dl>
 </details>
 
-<details><summary><code>client.conversational_ai.realtime.<a href="src/elevenlabs/conversational_ai/realtime/client.py">update_conversation_group</a>(...) -> RealtimeConversationGroupResponseModel</code></summary>
+<details><summary><code>client.conversational_ai.realtime.<a href="src/elevenlabs/conversational_ai/realtime/client.py">update_conversation_group</a>(...) -> ConversationGroupResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -25577,6 +25577,105 @@ client.conversational_ai.agents.branches.rebase(
 <dd>
 
 **source_tip_id:** `typing.Optional[str]` — Tip version of the branch the changes are pulled from (`source_branch_id`, the main branch by default; `target_tip_version_id` of the rebase preview) the conflicts were resolved against. The request fails with 409 if it moved since.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversational_ai.agents.branches.<a href="src/elevenlabs/conversational_ai/agents/branches/client.py">revert</a>(...) -> typing.Any</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Commit a new version on the branch with the content of an earlier version of the agent. The request fails with 409 if the branch tip is no longer `expected_tip_version_id`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.conversational_ai.agents.branches.revert(
+    agent_id="agent_3701k3ttaq12ewp8b7qv5rfyszkz",
+    branch_id="agtbrch_8901k4t9z5defmb8vh3e9361y7nj",
+    version_id="agtvrsn_0901k4aafjxxfxt93gd841r7tv5t",
+    expected_tip_version_id="agtvrsn_0901k4aafjxxfxt93gd841r7tv5t",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**agent_id:** `str` — The id of an agent. This is returned on agent creation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**branch_id:** `str` — Unique identifier for the branch.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**version_id:** `str` — Version of the agent whose content the branch goes back to.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**expected_tip_version_id:** `str` — Tip version of the branch the caller last saw. If the branch has a different tip when the revert runs, nothing changes and the request fails with 409 `branch_tip_changed`: load the branch again and retry.
     
 </dd>
 </dl>
@@ -49983,6 +50082,286 @@ client.reception.bulk_operations.get(
 </dl>
 </details>
 
+## Reception Conversations
+<details><summary><code>client.reception.conversations.<a href="src/elevenlabs/reception/conversations/client.py">list</a>(...) -> ReceptionConversationsPage</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Page through the workspace's receptionist conversations, newest first.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.conversations.list(
+    agent_id="agent_id",
+    cursor="cursor",
+    page_size=1,
+    call_start_after_unix=1,
+    call_start_before_unix=1,
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**agent_id:** `typing.Optional[str]` — Only this receptionist's conversations
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `typing.Optional[str]` — Pagination cursor from previous response
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**page_size:** `typing.Optional[int]` — Number of conversations per page
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**call_start_after_unix:** `typing.Optional[int]` — Only conversations that started after this Unix time
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**call_start_before_unix:** `typing.Optional[int]` — Only conversations that started before this Unix time
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.conversations.<a href="src/elevenlabs/reception/conversations/client.py">get</a>(...) -> ReceptionConversationDetail</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Read one conversation with its transcript, and the messages and knowledge gaps it left.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.conversations.get(
+    conversation_id="conversation_id",
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**conversation_id:** `str` — ID of the conversation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.conversations.<a href="src/elevenlabs/reception/conversations/client.py">get_recording</a>(...) -> typing.Iterator[bytes]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Stream the conversation's recording.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.conversations.get_recording(
+    conversation_id="conversation_id",
+    xi_workspace_id="xiWorkspaceId",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**conversation_id:** `str` — ID of the conversation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Reception Products Stock
 <details><summary><code>client.reception.products.stock.<a href="src/elevenlabs/reception/products/stock/client.py">set</a>(...) -> ReceptionProduct</code></summary>
 <dl>
@@ -51213,6 +51592,124 @@ client.reception.receptionists.transfer_rules.delete(
 <dd>
 
 **xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reception Receptionists Conversations
+<details><summary><code>client.reception.receptionists.conversations.<a href="src/elevenlabs/reception/receptionists/conversations/client.py">list</a>(...) -> ReceptionConversationsPage</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Page through one receptionist's conversations, newest first.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+
+client.reception.receptionists.conversations.list(
+    agent_id="agent_4801jx8k3m5n7p9q2r4s6t8v0w2y",
+    cursor="cursor",
+    page_size=1,
+    call_start_after_unix=1,
+    call_start_before_unix=1,
+    xi_workspace_id="xi-workspace-id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**agent_id:** `str` — ID of the receptionist. List them with `GET /v1/reception/customer-facing-agents`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**xi_workspace_id:** `str` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `typing.Optional[str]` — Pagination cursor from previous response
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**page_size:** `typing.Optional[int]` — Number of conversations per page
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**call_start_after_unix:** `typing.Optional[int]` — Only conversations that started after this Unix time
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**call_start_before_unix:** `typing.Optional[int]` — Only conversations that started before this Unix time
     
 </dd>
 </dl>
@@ -53942,6 +54439,7 @@ client = ElevenLabs(
 
 client.studio.projects.convert(
     project_id="21m00Tcm4TlvDq8ikWAM",
+    regenerate_outdated=True,
 )
 
 ```
@@ -53959,6 +54457,14 @@ client.studio.projects.convert(
 <dd>
 
 **project_id:** `str` — The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**regenerate_outdated:** `typing.Optional[bool]` — Whether to also regenerate the converted paragraphs whose audio no longer matches the current settings.
     
 </dd>
 </dl>
@@ -54296,6 +54802,7 @@ client = ElevenLabs(
 client.studio.projects.chapters.convert(
     project_id="21m00Tcm4TlvDq8ikWAM",
     chapter_id="21m00Tcm4TlvDq8ikWAM",
+    regenerate_outdated=True,
 )
 
 ```
@@ -54321,6 +54828,14 @@ client.studio.projects.chapters.convert(
 <dd>
 
 **chapter_id:** `str` — The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**regenerate_outdated:** `typing.Optional[bool]` — Whether to also regenerate the converted paragraphs whose audio no longer matches the current settings.
     
 </dd>
 </dl>

@@ -681,6 +681,10 @@ if typing.TYPE_CHECKING:
     from .conversation_deletion_settings import ConversationDeletionSettings
     from .conversation_error_type import ConversationErrorType
     from .conversation_feedback_type import ConversationFeedbackType
+    from .conversation_group_response_model import ConversationGroupResponseModel
+    from .conversation_group_sharing_summary import ConversationGroupSharingSummary
+    from .conversation_group_sharing_summary_everyone_role import ConversationGroupSharingSummaryEveryoneRole
+    from .conversation_groups_response_model import ConversationGroupsResponseModel
     from .conversation_history_analysis_common_model import ConversationHistoryAnalysisCommonModel
     from .conversation_history_batch_call_model import ConversationHistoryBatchCallModel
     from .conversation_history_eleven_assistant_common_model import ConversationHistoryElevenAssistantCommonModel
@@ -968,6 +972,9 @@ if typing.TYPE_CHECKING:
     from .dashboard_criteria_chart_model import DashboardCriteriaChartModel
     from .dashboard_data_collection_chart_model import DashboardDataCollectionChartModel
     from .data_collection_config import DataCollectionConfig
+    from .data_collection_json_schema_property import DataCollectionJsonSchemaProperty
+    from .data_collection_json_schema_property_constant_value import DataCollectionJsonSchemaPropertyConstantValue
+    from .data_collection_json_schema_property_type import DataCollectionJsonSchemaPropertyType
     from .data_collection_policy import DataCollectionPolicy
     from .data_collection_result_common_model import DataCollectionResultCommonModel
     from .data_collection_value_schema import DataCollectionValueSchema
@@ -1017,6 +1024,7 @@ if typing.TYPE_CHECKING:
     from .dependent_available_tool_identifier import DependentAvailableToolIdentifier
     from .dependent_available_tool_identifier_access_level import DependentAvailableToolIdentifierAccessLevel
     from .dependent_branch_info import DependentBranchInfo
+    from .dependent_environment_variable_identifier import DependentEnvironmentVariableIdentifier
     from .dependent_integration_connection_identifier import DependentIntegrationConnectionIdentifier
     from .dependent_phone_number_identifier import DependentPhoneNumberIdentifier
     from .dependent_unknown_agent_identifier import DependentUnknownAgentIdentifier
@@ -2062,6 +2070,7 @@ if typing.TYPE_CHECKING:
     from .preview_audio_db_model import PreviewAudioDbModel
     from .price import Price
     from .pricing_mode import PricingMode
+    from .priority_intent import PriorityIntent
     from .privacy_config_input import PrivacyConfigInput
     from .privacy_config_output import PrivacyConfigOutput
     from .private_key_jwt_response import PrivateKeyJwtResponse
@@ -2224,18 +2233,23 @@ if typing.TYPE_CHECKING:
     from .read_metadata_chapter_db_model import ReadMetadataChapterDbModel
     from .reader_resource_response_model import ReaderResourceResponseModel
     from .reader_resource_response_model_resource_type import ReaderResourceResponseModelResourceType
-    from .realtime_conversation_group_response_model import RealtimeConversationGroupResponseModel
-    from .realtime_conversation_group_sharing_summary import RealtimeConversationGroupSharingSummary
-    from .realtime_conversation_group_sharing_summary_everyone_role import (
-        RealtimeConversationGroupSharingSummaryEveryoneRole,
-    )
-    from .realtime_conversation_groups_response_model import RealtimeConversationGroupsResponseModel
     from .realtime_model import RealtimeModel
     from .realtime_voice_settings import RealtimeVoiceSettings
     from .reception_add_on import ReceptionAddOn
     from .reception_agent_info_response import ReceptionAgentInfoResponse
     from .reception_agent_info_response_currency import ReceptionAgentInfoResponseCurrency
     from .reception_asset_resource import ReceptionAssetResource
+    from .reception_conversation import ReceptionConversation
+    from .reception_conversation_analysis import ReceptionConversationAnalysis
+    from .reception_conversation_caller_message import ReceptionConversationCallerMessage
+    from .reception_conversation_detail import ReceptionConversationDetail
+    from .reception_conversation_detail_direction import ReceptionConversationDetailDirection
+    from .reception_conversation_detail_status import ReceptionConversationDetailStatus
+    from .reception_conversation_direction import ReceptionConversationDirection
+    from .reception_conversation_knowledge_gap import ReceptionConversationKnowledgeGap
+    from .reception_conversation_status import ReceptionConversationStatus
+    from .reception_conversation_usage import ReceptionConversationUsage
+    from .reception_conversations_page import ReceptionConversationsPage
     from .reception_customer_facing_agent_deactivation_reason import ReceptionCustomerFacingAgentDeactivationReason
     from .reception_customer_facing_agent_response import ReceptionCustomerFacingAgentResponse
     from .reception_customer_facing_config_output import ReceptionCustomerFacingConfigOutput
@@ -2243,6 +2257,7 @@ if typing.TYPE_CHECKING:
     from .reception_grant_reason import ReceptionGrantReason
     from .reception_group_membership import ReceptionGroupMembership
     from .reception_intake_question import ReceptionIntakeQuestion
+    from .reception_knowledge_gap_status import ReceptionKnowledgeGapStatus
     from .reception_knowledge_source import ReceptionKnowledgeSource
     from .reception_location_deactivation_reason import ReceptionLocationDeactivationReason
     from .reception_location_response import ReceptionLocationResponse
@@ -2269,8 +2284,11 @@ if typing.TYPE_CHECKING:
     from .reception_staff_resource import ReceptionStaffResource
     from .reception_team_invite_response import ReceptionTeamInviteResponse
     from .reception_team_member_response import ReceptionTeamMemberResponse
+    from .reception_transcript_role import ReceptionTranscriptRole
+    from .reception_transcript_turn import ReceptionTranscriptTurn
     from .reception_transfer_rule import ReceptionTransferRule
     from .reception_turn_eagerness import ReceptionTurnEagerness
+    from .reception_usage_state import ReceptionUsageState
     from .reception_vertical import ReceptionVertical
     from .reception_widget_appearance import ReceptionWidgetAppearance
     from .reception_widget_appearance_placement import ReceptionWidgetAppearancePlacement
@@ -3228,6 +3246,7 @@ if typing.TYPE_CHECKING:
     from .update_keyterms import UpdateKeyterms
     from .update_location_params import UpdateLocationParams
     from .update_member_usage_limit_response_model import UpdateMemberUsageLimitResponseModel
+    from .update_mtls_auth_request import UpdateMtlsAuthRequest
     from .update_o_auth_2_client_creds_request import UpdateOAuth2ClientCredsRequest
     from .update_o_auth_2_jwt_request import UpdateOAuth2JwtRequest
     from .update_o_auth_2_jwt_request_algorithm import UpdateOAuth2JwtRequestAlgorithm
@@ -4257,6 +4276,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ConversationDeletionSettings": ".conversation_deletion_settings",
     "ConversationErrorType": ".conversation_error_type",
     "ConversationFeedbackType": ".conversation_feedback_type",
+    "ConversationGroupResponseModel": ".conversation_group_response_model",
+    "ConversationGroupSharingSummary": ".conversation_group_sharing_summary",
+    "ConversationGroupSharingSummaryEveryoneRole": ".conversation_group_sharing_summary_everyone_role",
+    "ConversationGroupsResponseModel": ".conversation_groups_response_model",
     "ConversationHistoryAnalysisCommonModel": ".conversation_history_analysis_common_model",
     "ConversationHistoryBatchCallModel": ".conversation_history_batch_call_model",
     "ConversationHistoryElevenAssistantCommonModel": ".conversation_history_eleven_assistant_common_model",
@@ -4482,6 +4505,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "DashboardCriteriaChartModel": ".dashboard_criteria_chart_model",
     "DashboardDataCollectionChartModel": ".dashboard_data_collection_chart_model",
     "DataCollectionConfig": ".data_collection_config",
+    "DataCollectionJsonSchemaProperty": ".data_collection_json_schema_property",
+    "DataCollectionJsonSchemaPropertyConstantValue": ".data_collection_json_schema_property_constant_value",
+    "DataCollectionJsonSchemaPropertyType": ".data_collection_json_schema_property_type",
     "DataCollectionPolicy": ".data_collection_policy",
     "DataCollectionResultCommonModel": ".data_collection_result_common_model",
     "DataCollectionValueSchema": ".data_collection_value_schema",
@@ -4531,6 +4557,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "DependentAvailableToolIdentifier": ".dependent_available_tool_identifier",
     "DependentAvailableToolIdentifierAccessLevel": ".dependent_available_tool_identifier_access_level",
     "DependentBranchInfo": ".dependent_branch_info",
+    "DependentEnvironmentVariableIdentifier": ".dependent_environment_variable_identifier",
     "DependentIntegrationConnectionIdentifier": ".dependent_integration_connection_identifier",
     "DependentPhoneNumberIdentifier": ".dependent_phone_number_identifier",
     "DependentUnknownAgentIdentifier": ".dependent_unknown_agent_identifier",
@@ -5468,6 +5495,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PreviewAudioDbModel": ".preview_audio_db_model",
     "Price": ".price",
     "PricingMode": ".pricing_mode",
+    "PriorityIntent": ".priority_intent",
     "PrivacyConfigInput": ".privacy_config_input",
     "PrivacyConfigOutput": ".privacy_config_output",
     "PrivateKeyJwtResponse": ".private_key_jwt_response",
@@ -5606,16 +5634,23 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ReadMetadataChapterDbModel": ".read_metadata_chapter_db_model",
     "ReaderResourceResponseModel": ".reader_resource_response_model",
     "ReaderResourceResponseModelResourceType": ".reader_resource_response_model_resource_type",
-    "RealtimeConversationGroupResponseModel": ".realtime_conversation_group_response_model",
-    "RealtimeConversationGroupSharingSummary": ".realtime_conversation_group_sharing_summary",
-    "RealtimeConversationGroupSharingSummaryEveryoneRole": ".realtime_conversation_group_sharing_summary_everyone_role",
-    "RealtimeConversationGroupsResponseModel": ".realtime_conversation_groups_response_model",
     "RealtimeModel": ".realtime_model",
     "RealtimeVoiceSettings": ".realtime_voice_settings",
     "ReceptionAddOn": ".reception_add_on",
     "ReceptionAgentInfoResponse": ".reception_agent_info_response",
     "ReceptionAgentInfoResponseCurrency": ".reception_agent_info_response_currency",
     "ReceptionAssetResource": ".reception_asset_resource",
+    "ReceptionConversation": ".reception_conversation",
+    "ReceptionConversationAnalysis": ".reception_conversation_analysis",
+    "ReceptionConversationCallerMessage": ".reception_conversation_caller_message",
+    "ReceptionConversationDetail": ".reception_conversation_detail",
+    "ReceptionConversationDetailDirection": ".reception_conversation_detail_direction",
+    "ReceptionConversationDetailStatus": ".reception_conversation_detail_status",
+    "ReceptionConversationDirection": ".reception_conversation_direction",
+    "ReceptionConversationKnowledgeGap": ".reception_conversation_knowledge_gap",
+    "ReceptionConversationStatus": ".reception_conversation_status",
+    "ReceptionConversationUsage": ".reception_conversation_usage",
+    "ReceptionConversationsPage": ".reception_conversations_page",
     "ReceptionCustomerFacingAgentDeactivationReason": ".reception_customer_facing_agent_deactivation_reason",
     "ReceptionCustomerFacingAgentResponse": ".reception_customer_facing_agent_response",
     "ReceptionCustomerFacingConfigOutput": ".reception_customer_facing_config_output",
@@ -5623,6 +5658,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ReceptionGrantReason": ".reception_grant_reason",
     "ReceptionGroupMembership": ".reception_group_membership",
     "ReceptionIntakeQuestion": ".reception_intake_question",
+    "ReceptionKnowledgeGapStatus": ".reception_knowledge_gap_status",
     "ReceptionKnowledgeSource": ".reception_knowledge_source",
     "ReceptionLocationDeactivationReason": ".reception_location_deactivation_reason",
     "ReceptionLocationResponse": ".reception_location_response",
@@ -5647,8 +5683,11 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ReceptionStaffResource": ".reception_staff_resource",
     "ReceptionTeamInviteResponse": ".reception_team_invite_response",
     "ReceptionTeamMemberResponse": ".reception_team_member_response",
+    "ReceptionTranscriptRole": ".reception_transcript_role",
+    "ReceptionTranscriptTurn": ".reception_transcript_turn",
     "ReceptionTransferRule": ".reception_transfer_rule",
     "ReceptionTurnEagerness": ".reception_turn_eagerness",
+    "ReceptionUsageState": ".reception_usage_state",
     "ReceptionVertical": ".reception_vertical",
     "ReceptionWidgetAppearance": ".reception_widget_appearance",
     "ReceptionWidgetAppearancePlacement": ".reception_widget_appearance_placement",
@@ -6470,6 +6509,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateKeyterms": ".update_keyterms",
     "UpdateLocationParams": ".update_location_params",
     "UpdateMemberUsageLimitResponseModel": ".update_member_usage_limit_response_model",
+    "UpdateMtlsAuthRequest": ".update_mtls_auth_request",
     "UpdateOAuth2ClientCredsRequest": ".update_o_auth_2_client_creds_request",
     "UpdateOAuth2JwtRequest": ".update_o_auth_2_jwt_request",
     "UpdateOAuth2JwtRequestAlgorithm": ".update_o_auth_2_jwt_request_algorithm",
@@ -7457,6 +7497,10 @@ __all__ = [
     "ConversationDeletionSettings",
     "ConversationErrorType",
     "ConversationFeedbackType",
+    "ConversationGroupResponseModel",
+    "ConversationGroupSharingSummary",
+    "ConversationGroupSharingSummaryEveryoneRole",
+    "ConversationGroupsResponseModel",
     "ConversationHistoryAnalysisCommonModel",
     "ConversationHistoryBatchCallModel",
     "ConversationHistoryElevenAssistantCommonModel",
@@ -7682,6 +7726,9 @@ __all__ = [
     "DashboardCriteriaChartModel",
     "DashboardDataCollectionChartModel",
     "DataCollectionConfig",
+    "DataCollectionJsonSchemaProperty",
+    "DataCollectionJsonSchemaPropertyConstantValue",
+    "DataCollectionJsonSchemaPropertyType",
     "DataCollectionPolicy",
     "DataCollectionResultCommonModel",
     "DataCollectionValueSchema",
@@ -7731,6 +7778,7 @@ __all__ = [
     "DependentAvailableToolIdentifier",
     "DependentAvailableToolIdentifierAccessLevel",
     "DependentBranchInfo",
+    "DependentEnvironmentVariableIdentifier",
     "DependentIntegrationConnectionIdentifier",
     "DependentPhoneNumberIdentifier",
     "DependentUnknownAgentIdentifier",
@@ -8668,6 +8716,7 @@ __all__ = [
     "PreviewAudioDbModel",
     "Price",
     "PricingMode",
+    "PriorityIntent",
     "PrivacyConfigInput",
     "PrivacyConfigOutput",
     "PrivateKeyJwtResponse",
@@ -8806,16 +8855,23 @@ __all__ = [
     "ReadMetadataChapterDbModel",
     "ReaderResourceResponseModel",
     "ReaderResourceResponseModelResourceType",
-    "RealtimeConversationGroupResponseModel",
-    "RealtimeConversationGroupSharingSummary",
-    "RealtimeConversationGroupSharingSummaryEveryoneRole",
-    "RealtimeConversationGroupsResponseModel",
     "RealtimeModel",
     "RealtimeVoiceSettings",
     "ReceptionAddOn",
     "ReceptionAgentInfoResponse",
     "ReceptionAgentInfoResponseCurrency",
     "ReceptionAssetResource",
+    "ReceptionConversation",
+    "ReceptionConversationAnalysis",
+    "ReceptionConversationCallerMessage",
+    "ReceptionConversationDetail",
+    "ReceptionConversationDetailDirection",
+    "ReceptionConversationDetailStatus",
+    "ReceptionConversationDirection",
+    "ReceptionConversationKnowledgeGap",
+    "ReceptionConversationStatus",
+    "ReceptionConversationUsage",
+    "ReceptionConversationsPage",
     "ReceptionCustomerFacingAgentDeactivationReason",
     "ReceptionCustomerFacingAgentResponse",
     "ReceptionCustomerFacingConfigOutput",
@@ -8823,6 +8879,7 @@ __all__ = [
     "ReceptionGrantReason",
     "ReceptionGroupMembership",
     "ReceptionIntakeQuestion",
+    "ReceptionKnowledgeGapStatus",
     "ReceptionKnowledgeSource",
     "ReceptionLocationDeactivationReason",
     "ReceptionLocationResponse",
@@ -8847,8 +8904,11 @@ __all__ = [
     "ReceptionStaffResource",
     "ReceptionTeamInviteResponse",
     "ReceptionTeamMemberResponse",
+    "ReceptionTranscriptRole",
+    "ReceptionTranscriptTurn",
     "ReceptionTransferRule",
     "ReceptionTurnEagerness",
+    "ReceptionUsageState",
     "ReceptionVertical",
     "ReceptionWidgetAppearance",
     "ReceptionWidgetAppearancePlacement",
@@ -9670,6 +9730,7 @@ __all__ = [
     "UpdateKeyterms",
     "UpdateLocationParams",
     "UpdateMemberUsageLimitResponseModel",
+    "UpdateMtlsAuthRequest",
     "UpdateOAuth2ClientCredsRequest",
     "UpdateOAuth2JwtRequest",
     "UpdateOAuth2JwtRequestAlgorithm",

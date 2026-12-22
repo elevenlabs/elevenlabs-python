@@ -447,7 +447,7 @@ class TriageTicketsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AgentIssueResponseModel:
         """
-        Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+        Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
 
         Parameters
         ----------
@@ -1085,7 +1085,7 @@ class AsyncTriageTicketsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AgentIssueResponseModel:
         """
-        Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+        Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
 
         Parameters
         ----------

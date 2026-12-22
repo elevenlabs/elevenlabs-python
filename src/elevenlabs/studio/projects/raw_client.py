@@ -577,7 +577,11 @@ class RawProjectsClient:
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
     def convert(
-        self, project_id: str, *, request_options: typing.Optional[RequestOptions] = None
+        self,
+        project_id: str,
+        *,
+        regenerate_outdated: typing.Optional[bool] = None,
+        request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[ConvertProjectResponseModel]:
         """
         Starts conversion of a Studio project and all of its chapters.
@@ -586,6 +590,9 @@ class RawProjectsClient:
         ----------
         project_id : str
             The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+
+        regenerate_outdated : typing.Optional[bool]
+            Whether to also regenerate the converted paragraphs whose audio no longer matches the current settings.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -598,6 +605,9 @@ class RawProjectsClient:
         _response = self._client_wrapper.httpx_client.request(
             f"v1/studio/projects/{jsonable_encoder(project_id)}/convert",
             method="POST",
+            params={
+                "regenerate_outdated": regenerate_outdated,
+            },
             request_options=request_options,
         )
         try:
@@ -1234,7 +1244,11 @@ class AsyncRawProjectsClient:
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
     async def convert(
-        self, project_id: str, *, request_options: typing.Optional[RequestOptions] = None
+        self,
+        project_id: str,
+        *,
+        regenerate_outdated: typing.Optional[bool] = None,
+        request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[ConvertProjectResponseModel]:
         """
         Starts conversion of a Studio project and all of its chapters.
@@ -1243,6 +1257,9 @@ class AsyncRawProjectsClient:
         ----------
         project_id : str
             The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+
+        regenerate_outdated : typing.Optional[bool]
+            Whether to also regenerate the converted paragraphs whose audio no longer matches the current settings.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1255,6 +1272,9 @@ class AsyncRawProjectsClient:
         _response = await self._client_wrapper.httpx_client.request(
             f"v1/studio/projects/{jsonable_encoder(project_id)}/convert",
             method="POST",
+            params={
+                "regenerate_outdated": regenerate_outdated,
+            },
             request_options=request_options,
         )
         try:

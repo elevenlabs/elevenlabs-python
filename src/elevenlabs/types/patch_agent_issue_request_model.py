@@ -35,6 +35,11 @@ class PatchAgentIssueRequestModel(UncheckedBaseModel):
     If provided, updates how urgently the agent issue needs attention. Pass null to clear it. Omit to leave unchanged.
     """
 
+    labels: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    """
+    If provided, replaces the agent issue's labels with this list. Pass an empty list to remove them all. Omit to leave unchanged. Each label is trimmed and must be 1 to 50 characters; duplicates are dropped.
+    """
+
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
     else:

@@ -13,9 +13,9 @@ from ...core.serialization import convert_and_respect_annotation_metadata
 from ...core.unchecked_base_model import construct_type
 from ...errors.unprocessable_entity_error import UnprocessableEntityError
 from ...types.client_secret_response import ClientSecretResponse
+from ...types.conversation_group_response_model import ConversationGroupResponseModel
+from ...types.conversation_groups_response_model import ConversationGroupsResponseModel
 from ...types.create_client_secret_request import CreateClientSecretRequest
-from ...types.realtime_conversation_group_response_model import RealtimeConversationGroupResponseModel
-from ...types.realtime_conversation_groups_response_model import RealtimeConversationGroupsResponseModel
 from pydantic import ValidationError
 
 # this is used as the default value for optional parameters
@@ -33,7 +33,7 @@ class RawRealtimeClient:
         search: typing.Optional[str] = None,
         cursor: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> HttpResponse[RealtimeConversationGroupsResponseModel]:
+    ) -> HttpResponse[ConversationGroupsResponseModel]:
         """
         List the realtime conversation groups the current user can view.
 
@@ -53,7 +53,7 @@ class RawRealtimeClient:
 
         Returns
         -------
-        HttpResponse[RealtimeConversationGroupsResponseModel]
+        HttpResponse[ConversationGroupsResponseModel]
             Successful Response
         """
         _response = self._client_wrapper.httpx_client.request(
@@ -69,9 +69,9 @@ class RawRealtimeClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    RealtimeConversationGroupsResponseModel,
+                    ConversationGroupsResponseModel,
                     construct_type(
-                        type_=RealtimeConversationGroupsResponseModel,  # type: ignore
+                        type_=ConversationGroupsResponseModel,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -102,7 +102,7 @@ class RawRealtimeClient:
         title: str,
         description: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> HttpResponse[RealtimeConversationGroupResponseModel]:
+    ) -> HttpResponse[ConversationGroupResponseModel]:
         """
         Create a realtime conversation group owned by the current user.
 
@@ -119,7 +119,7 @@ class RawRealtimeClient:
 
         Returns
         -------
-        HttpResponse[RealtimeConversationGroupResponseModel]
+        HttpResponse[ConversationGroupResponseModel]
             Successful Response
         """
         _response = self._client_wrapper.httpx_client.request(
@@ -138,9 +138,9 @@ class RawRealtimeClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    RealtimeConversationGroupResponseModel,
+                    ConversationGroupResponseModel,
                     construct_type(
-                        type_=RealtimeConversationGroupResponseModel,  # type: ignore
+                        type_=ConversationGroupResponseModel,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -167,7 +167,7 @@ class RawRealtimeClient:
 
     def get_conversation_group(
         self, conversation_group_id: str, *, request_options: typing.Optional[RequestOptions] = None
-    ) -> HttpResponse[RealtimeConversationGroupResponseModel]:
+    ) -> HttpResponse[ConversationGroupResponseModel]:
         """
         Get a realtime conversation group by id.
 
@@ -181,7 +181,7 @@ class RawRealtimeClient:
 
         Returns
         -------
-        HttpResponse[RealtimeConversationGroupResponseModel]
+        HttpResponse[ConversationGroupResponseModel]
             Successful Response
         """
         _response = self._client_wrapper.httpx_client.request(
@@ -192,9 +192,9 @@ class RawRealtimeClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    RealtimeConversationGroupResponseModel,
+                    ConversationGroupResponseModel,
                     construct_type(
-                        type_=RealtimeConversationGroupResponseModel,  # type: ignore
+                        type_=ConversationGroupResponseModel,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -282,7 +282,7 @@ class RawRealtimeClient:
         title: typing.Optional[str] = OMIT,
         description: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> HttpResponse[RealtimeConversationGroupResponseModel]:
+    ) -> HttpResponse[ConversationGroupResponseModel]:
         """
         Rename or re-describe a realtime conversation group.
 
@@ -302,7 +302,7 @@ class RawRealtimeClient:
 
         Returns
         -------
-        HttpResponse[RealtimeConversationGroupResponseModel]
+        HttpResponse[ConversationGroupResponseModel]
             Successful Response
         """
         _response = self._client_wrapper.httpx_client.request(
@@ -321,9 +321,9 @@ class RawRealtimeClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    RealtimeConversationGroupResponseModel,
+                    ConversationGroupResponseModel,
                     construct_type(
-                        type_=RealtimeConversationGroupResponseModel,  # type: ignore
+                        type_=ConversationGroupResponseModel,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -546,7 +546,7 @@ class AsyncRawRealtimeClient:
         search: typing.Optional[str] = None,
         cursor: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AsyncHttpResponse[RealtimeConversationGroupsResponseModel]:
+    ) -> AsyncHttpResponse[ConversationGroupsResponseModel]:
         """
         List the realtime conversation groups the current user can view.
 
@@ -566,7 +566,7 @@ class AsyncRawRealtimeClient:
 
         Returns
         -------
-        AsyncHttpResponse[RealtimeConversationGroupsResponseModel]
+        AsyncHttpResponse[ConversationGroupsResponseModel]
             Successful Response
         """
         _response = await self._client_wrapper.httpx_client.request(
@@ -582,9 +582,9 @@ class AsyncRawRealtimeClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    RealtimeConversationGroupsResponseModel,
+                    ConversationGroupsResponseModel,
                     construct_type(
-                        type_=RealtimeConversationGroupsResponseModel,  # type: ignore
+                        type_=ConversationGroupsResponseModel,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -615,7 +615,7 @@ class AsyncRawRealtimeClient:
         title: str,
         description: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AsyncHttpResponse[RealtimeConversationGroupResponseModel]:
+    ) -> AsyncHttpResponse[ConversationGroupResponseModel]:
         """
         Create a realtime conversation group owned by the current user.
 
@@ -632,7 +632,7 @@ class AsyncRawRealtimeClient:
 
         Returns
         -------
-        AsyncHttpResponse[RealtimeConversationGroupResponseModel]
+        AsyncHttpResponse[ConversationGroupResponseModel]
             Successful Response
         """
         _response = await self._client_wrapper.httpx_client.request(
@@ -651,9 +651,9 @@ class AsyncRawRealtimeClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    RealtimeConversationGroupResponseModel,
+                    ConversationGroupResponseModel,
                     construct_type(
-                        type_=RealtimeConversationGroupResponseModel,  # type: ignore
+                        type_=ConversationGroupResponseModel,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -680,7 +680,7 @@ class AsyncRawRealtimeClient:
 
     async def get_conversation_group(
         self, conversation_group_id: str, *, request_options: typing.Optional[RequestOptions] = None
-    ) -> AsyncHttpResponse[RealtimeConversationGroupResponseModel]:
+    ) -> AsyncHttpResponse[ConversationGroupResponseModel]:
         """
         Get a realtime conversation group by id.
 
@@ -694,7 +694,7 @@ class AsyncRawRealtimeClient:
 
         Returns
         -------
-        AsyncHttpResponse[RealtimeConversationGroupResponseModel]
+        AsyncHttpResponse[ConversationGroupResponseModel]
             Successful Response
         """
         _response = await self._client_wrapper.httpx_client.request(
@@ -705,9 +705,9 @@ class AsyncRawRealtimeClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    RealtimeConversationGroupResponseModel,
+                    ConversationGroupResponseModel,
                     construct_type(
-                        type_=RealtimeConversationGroupResponseModel,  # type: ignore
+                        type_=ConversationGroupResponseModel,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -795,7 +795,7 @@ class AsyncRawRealtimeClient:
         title: typing.Optional[str] = OMIT,
         description: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AsyncHttpResponse[RealtimeConversationGroupResponseModel]:
+    ) -> AsyncHttpResponse[ConversationGroupResponseModel]:
         """
         Rename or re-describe a realtime conversation group.
 
@@ -815,7 +815,7 @@ class AsyncRawRealtimeClient:
 
         Returns
         -------
-        AsyncHttpResponse[RealtimeConversationGroupResponseModel]
+        AsyncHttpResponse[ConversationGroupResponseModel]
             Successful Response
         """
         _response = await self._client_wrapper.httpx_client.request(
@@ -834,9 +834,9 @@ class AsyncRawRealtimeClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    RealtimeConversationGroupResponseModel,
+                    ConversationGroupResponseModel,
                     construct_type(
-                        type_=RealtimeConversationGroupResponseModel,  # type: ignore
+                        type_=ConversationGroupResponseModel,  # type: ignore
                         object_=_response.json(),
                     ),
                 )

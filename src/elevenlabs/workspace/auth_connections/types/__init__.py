@@ -37,6 +37,7 @@ if typing.TYPE_CHECKING:
         AuthConnectionsUpdateRequestBody,
         AuthConnectionsUpdateRequestBody_BasicAuth,
         AuthConnectionsUpdateRequestBody_BearerAuth,
+        AuthConnectionsUpdateRequestBody_Mtls,
         AuthConnectionsUpdateRequestBody_Oauth2ClientCredentials,
         AuthConnectionsUpdateRequestBody_Oauth2Jwt,
     )
@@ -84,6 +85,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AuthConnectionsUpdateRequestBody": ".auth_connections_update_request_body",
     "AuthConnectionsUpdateRequestBody_BasicAuth": ".auth_connections_update_request_body",
     "AuthConnectionsUpdateRequestBody_BearerAuth": ".auth_connections_update_request_body",
+    "AuthConnectionsUpdateRequestBody_Mtls": ".auth_connections_update_request_body",
     "AuthConnectionsUpdateRequestBody_Oauth2ClientCredentials": ".auth_connections_update_request_body",
     "AuthConnectionsUpdateRequestBody_Oauth2Jwt": ".auth_connections_update_request_body",
     "AuthConnectionsUpdateResponse": ".auth_connections_update_response",
@@ -152,6 +154,7 @@ __all__ = [
     "AuthConnectionsUpdateRequestBody",
     "AuthConnectionsUpdateRequestBody_BasicAuth",
     "AuthConnectionsUpdateRequestBody_BearerAuth",
+    "AuthConnectionsUpdateRequestBody_Mtls",
     "AuthConnectionsUpdateRequestBody_Oauth2ClientCredentials",
     "AuthConnectionsUpdateRequestBody_Oauth2Jwt",
     "AuthConnectionsUpdateResponse",

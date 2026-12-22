@@ -19,7 +19,7 @@ class LipsyncResponse(UncheckedBaseModel):
 
     status: LipsyncResponseStatus = pydantic.Field()
     """
-    `processing` while the media is being prepared and lipsynced, `completed` once the lipsynced video is ready, or `failed`.
+    `preparing` while the media is fetched and prepared, `queued` while it waits for a lipsync worker, `processing` while it is lipsynced, `completed` once the lipsynced video is ready, `rejected` when the source can't be lipsynced (too long, no audio, unreadable), or `failed`.
     """
 
     model_id: str = pydantic.Field()
@@ -34,17 +34,17 @@ class LipsyncResponse(UncheckedBaseModel):
 
     duration_s: typing.Optional[float] = pydantic.Field(default=None)
     """
-    Duration of the source video, in seconds; null until the video has been processed.
+    Duration of the source video, in seconds; `null` until the video has been processed.
     """
 
     outputs: typing.Optional[LipsyncOutputs] = pydantic.Field(default=None)
     """
-    Signed output URLs; null unless `status` is `completed`.
+    Signed output URLs; `null` unless `status` is `completed`.
     """
 
     error: typing.Optional[DubbingError] = pydantic.Field(default=None)
     """
-    Why the job failed; null unless `status` is `failed`.
+    Why the job failed; `null` unless `status` is `failed` or `rejected`.
     """
 
     created_at: dt.datetime = pydantic.Field()
@@ -54,12 +54,12 @@ class LipsyncResponse(UncheckedBaseModel):
 
     completed_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    When the job completed or failed; null while it is in progress.
+    When the job completed or failed; `null` while it is in progress.
     """
 
     expires_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    When the job and its output are scheduled for deletion; null while it is in progress.
+    When the job and its output are scheduled for deletion; from then on the job can no longer be fetched. `null` while it is in progress.
     """
 
     if IS_PYDANTIC_V2:

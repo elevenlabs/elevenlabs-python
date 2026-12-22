@@ -5,17 +5,14 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.unchecked_base_model import UncheckedBaseModel
-from .realtime_conversation_group_sharing_summary import RealtimeConversationGroupSharingSummary
-from .resource_access_info import ResourceAccessInfo
 
 
-class RealtimeConversationGroupResponseModel(UncheckedBaseModel):
-    id: str
-    title: str
-    description: typing.Optional[str] = None
-    access_info: ResourceAccessInfo
-    sharing: RealtimeConversationGroupSharingSummary
-    created_at_unix_secs: int
+class UpdateMtlsAuthRequest(UncheckedBaseModel):
+    provider: typing.Optional[str] = None
+    client_certificate: typing.Optional[str] = None
+    client_key: typing.Optional[str] = None
+    ca_certificate: typing.Optional[str] = None
+    key_passphrase: typing.Optional[str] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
