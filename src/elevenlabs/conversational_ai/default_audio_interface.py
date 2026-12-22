@@ -198,6 +198,6 @@ class AsyncDefaultAudioInterface(AsyncAudioInterface):
         while not should_stop.is_set():
             try:
                 audio = await asyncio.wait_for(output_queue.get(), timeout=0.25)
-                out_stream.write(audio)
+                await asyncio.get_running_loop().run_in_executor(None, out_stream.write, audio)
             except asyncio.TimeoutError:
                 pass
