@@ -64,13 +64,17 @@ class ClientToolFunction:
     __name__: str
     __qualname__: str
 
-    def __init__(self, fn: typing.Callable[..., typing.Any], tool: ClientTool) -> None:
+    def __init__(
+        self, fn: typing.Callable[..., typing.Any], tool: ClientTool, none_if_omitted: typing.Sequence[str] = ()
+    ) -> None:
         functools.update_wrapper(self, fn)
         self.fn = fn
         self.tool = tool
         self.is_async = inspect.iscoroutinefunction(fn)
         params = inspect.signature(fn).parameters.values()
         self._takes_kwargs = any(p.kind is inspect.Parameter.VAR_KEYWORD for p in params)
+        # Params the agent may leave out that have no default in the signature.
+        self._none_if_omitted = tuple(none_if_omitted)
         self._names = frozenset(p.name for p in params if p.kind is not inspect.Parameter.VAR_KEYWORD)
 
     @property
@@ -88,13 +92,15 @@ class ClientToolFunction:
     def handler(self) -> typing.Callable[[typing.Dict[str, typing.Any]], typing.Any]:
         """Takes the params dict the agent sends and calls the function with them as keyword arguments.
 
-        Keys the function doesn't declare, such as `tool_call_id`, are dropped unless it takes `**kwargs`.
+        Keys the function doesn't declare, such as `tool_call_id`, are dropped unless it takes `**kwargs`. An
+        `Optional` param with no default is `None` when the agent leaves it out.
         """
 
         def kwargs_from(params: typing.Dict[str, typing.Any]) -> typing.Dict[str, typing.Any]:
-            if self._takes_kwargs:
-                return dict(params)
-            return {k: v for k, v in params.items() if k in self._names}
+            kwargs = {k: v for k, v in params.items() if self._takes_kwargs or k in self._names}
+            for name in self._none_if_omitted:
+                kwargs.setdefault(name, None)
+            return kwargs
 
         if self.is_async:
 
@@ -150,6 +156,7 @@ def client_tool(
             raise TypeError(f"@client_tool {tool_name}: give the function a docstring or pass description=")
         tool = Tool.client(tool_name, tool_description)
         hints = typing_extensions.get_type_hints(f, include_extras=True)
+        none_if_omitted: typing.List[str] = []
         for p in inspect.signature(f).parameters.values():
             if p.kind is inspect.Parameter.VAR_KEYWORD:
                 continue
@@ -161,13 +168,16 @@ def client_tool(
                 schema, optional = _schema_for(hints[p.name], arg_docs.get(p.name))
             except TypeError as e:
                 raise TypeError(f"@client_tool {tool_name}: param '{p.name}': {e}") from None
-            if optional or p.default is not inspect.Parameter.empty:
+            has_default = p.default is not inspect.Parameter.empty
+            if optional or has_default:
                 schema = schema.optional()
+            if optional and not has_default:
+                none_if_omitted.append(p.name)
             tool.param(p.name, schema)
         if options:
             tool.options(**options)
         tool.to_json()  # raises ToolValidationError now rather than at build()
-        return ClientToolFunction(f, tool)
+        return ClientToolFunction(f, tool, none_if_omitted)
 
     return wrap(fn) if fn is not None else wrap
 

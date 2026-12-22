@@ -183,6 +183,32 @@ def test_handler_drops_keys_the_function_does_not_take() -> None:
     assert log.handler({"tool_call_id": "call_2", "message": "hi"}) == {"tool_call_id": "call_2"}
 
 
+def test_optional_param_without_a_default_is_none_when_omitted() -> None:
+    @client_tool
+    def cancel(order_id: str, reason: typing.Optional[str]) -> dict:
+        """Cancel an order.
+
+        Args:
+            order_id: The order
+            reason: Why, if the caller said
+        """
+        return {"order_id": order_id, "reason": reason}
+
+    @client_tool
+    async def log(
+        note: typing.Optional[Annotated[str, Param("What to log")]], **rest: typing.Any
+    ) -> typing.Dict[str, typing.Any]:
+        """Log a note."""
+        return {"note": note, **rest}
+
+    assert cancel.tool.to_json()["parameters"]["required"] == ["order_id"]
+    assert cancel.handler({"order_id": "A1", "tool_call_id": "call_1"}) == {"order_id": "A1", "reason": None}
+    assert cancel.handler({"order_id": "A1", "reason": "late"}) == {"order_id": "A1", "reason": "late"}
+    assert asyncio.run(log.handler({"tool_call_id": "call_2"})) == {"note": None, "tool_call_id": "call_2"}
+    with pytest.raises(TypeError, match="order_id"):
+        cancel.handler({"reason": "late"})
+
+
 def test_register_tools_runs_sync_and_async_functions() -> None:
     @client_tool
     async def cart_total(currency: Annotated[str, Param("ISO currency code")] = "EUR") -> str:
