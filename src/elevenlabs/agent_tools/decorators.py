@@ -175,17 +175,18 @@ def client_tool(
 def _schema_for(hint: typing.Any, description: typing.Optional[str]) -> typing.Tuple[Schema, bool]:
     """Maps a type hint to a schema. Returns the schema and whether the type itself makes it optional."""
     optional = False
-    origin = typing_extensions.get_origin(hint)
-    if origin in _REQUIRED + _NOT_REQUIRED:
-        # TypedDict markers. Read them here: __required_keys__ is wrong under `from __future__ import annotations`.
-        optional = origin in _NOT_REQUIRED
-        (hint,) = typing_extensions.get_args(hint)
-        origin = typing_extensions.get_origin(hint)
-
     param: typing.Optional[Param] = None
-    if origin in _ANNOTATED:
-        hint, *extras = typing_extensions.get_args(hint)
-        param = next((e for e in extras if isinstance(e, Param)), None)
+    origin = typing_extensions.get_origin(hint)
+    # PEP 655 allows a TypedDict marker around `Annotated` or inside it, so unwrap them in whichever order they come.
+    while origin in _REQUIRED + _NOT_REQUIRED + _ANNOTATED:
+        if origin in _ANNOTATED:
+            hint, *extras = typing_extensions.get_args(hint)
+            if param is None:
+                param = next((e for e in extras if isinstance(e, Param)), None)
+        else:
+            # TypedDict markers. Read them here: __required_keys__ is wrong under `from __future__ import annotations`.
+            optional = origin in _NOT_REQUIRED
+            (hint,) = typing_extensions.get_args(hint)
         origin = typing_extensions.get_origin(hint)
 
     if origin in _UNION_TYPES:
@@ -223,7 +224,7 @@ def _schema_for(hint: typing.Any, description: typing.Optional[str]) -> typing.T
         obj = Schema.object()
         for key, field_hint in typing_extensions.get_type_hints(hint, include_extras=True).items():
             field, type_optional = _schema_for(field_hint, field_docs.get(key))
-            marker = typing_extensions.get_origin(field_hint)
+            marker = _marker(field_hint)
             if marker in _REQUIRED:
                 field_optional = False
             elif marker in _NOT_REQUIRED:
@@ -235,6 +236,15 @@ def _schema_for(hint: typing.Any, description: typing.Optional[str]) -> typing.T
     else:
         raise TypeError(f"unsupported type {hint!r}")
     return _with_param(schema, param, description), optional
+
+
+def _marker(hint: typing.Any) -> typing.Any:
+    """A TypedDict field's `Required` or `NotRequired` marker, around `Annotated` or inside it, else `None`."""
+    origin = typing_extensions.get_origin(hint)
+    while origin in _ANNOTATED:
+        hint = typing_extensions.get_args(hint)[0]
+        origin = typing_extensions.get_origin(hint)
+    return origin if origin in _REQUIRED + _NOT_REQUIRED else None
 
 
 def _with_param(schema: Schema, param: typing.Optional[Param], description: typing.Optional[str]) -> Schema:
