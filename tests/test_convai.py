@@ -183,6 +183,73 @@ def test_conversation_with_dynamic_variables():
     assert conversation._conversation_id == TEST_CONVERSATION_ID
 
 
+def _send_initiation_message(config=None):
+    mock_ws = create_mock_websocket()
+    mock_client = MagicMock()
+    mock_client._client_wrapper.get_base_url.return_value = "https://api.elevenlabs.io"
+
+    conversation = Conversation(
+        client=mock_client,
+        config=config,
+        agent_id=TEST_AGENT_ID,
+        requires_auth=False,
+        audio_interface=MockAudioInterface(),
+    )
+
+    with patch("elevenlabs.conversational_ai.conversation.connect") as mock_connect:
+        mock_connect.return_value.__enter__.return_value = mock_ws
+        conversation.start_session()
+        conversation.end_session()
+        conversation.wait_for_session_end()
+
+    send_calls = [call[0][0] for call in mock_ws.send.call_args_list]
+    init_messages = [json.loads(call) for call in send_calls if 'conversation_initiation_client_data' in call]
+    assert len(init_messages) == 1
+    return init_messages[0]
+
+
+def test_conversation_sends_branch_workflow_and_procedure_fields():
+    config = ConversationInitiationData(
+        branch_id="agtbrch_123",
+        starting_workflow_node_id="node_456",
+        procedure_ids=[],
+        start_procedure_ids=["proc_a", "proc_b"],
+    )
+
+    init_message = _send_initiation_message(config)
+
+    assert init_message["branch_id"] == "agtbrch_123"
+    assert init_message["starting_workflow_node_id"] == "node_456"
+    assert init_message["procedure_ids"] == []
+    assert init_message["start_procedure_ids"] == ["proc_a", "proc_b"]
+
+
+def test_conversation_omits_unset_branch_workflow_and_procedure_fields():
+    init_message = _send_initiation_message()
+
+    for key in ("branch_id", "starting_workflow_node_id", "procedure_ids", "start_procedure_ids"):
+        assert key not in init_message
+
+
+def test_conversation_does_not_share_procedure_id_lists_with_config():
+    procedure_ids = ["proc_a"]
+    start_procedure_ids = ["proc_b"]
+    config = ConversationInitiationData(procedure_ids=procedure_ids, start_procedure_ids=start_procedure_ids)
+
+    conversation = Conversation(
+        client=MagicMock(),
+        config=config,
+        agent_id=TEST_AGENT_ID,
+        requires_auth=False,
+        audio_interface=MockAudioInterface(),
+    )
+    procedure_ids.append("proc_c")
+    start_procedure_ids.append("proc_d")
+
+    assert conversation.config.procedure_ids == ["proc_a"]
+    assert conversation.config.start_procedure_ids == ["proc_b"]
+
+
 def test_conversation_with_contextual_update():
     # Mock setup
     mock_ws = create_mock_websocket([])
