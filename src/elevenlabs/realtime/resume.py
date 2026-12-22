@@ -227,6 +227,7 @@ class SessionResume:
         self.uncommitted_bytes = 0
         self.awaiting_first_commit = False
         self.drop_position = 0
+        self.outage_start = 0
         self.streak_started: typing.Optional[float] = None
         self.attempts = 0
         self.resumed_at: typing.Optional[float] = None
@@ -257,8 +258,11 @@ class SessionResume:
         self._delivered.clear()
         self._delivered_details.clear()
         self._repeated_commits.clear()
-        self.audio.restart_from(self.drop_position, now)
+        # With diarize a replay resends commits already delivered, which a new session must not get again.
+        start = max(self.drop_position, self.outage_start) if self.diarize else self.drop_position
+        self.audio.restart_from(start, now)
         self.drop_position = 0
+        self.outage_start = 0
 
     def go_live(self) -> None:
         self.live = True

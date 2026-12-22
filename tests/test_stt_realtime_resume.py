@@ -1373,6 +1373,42 @@ async def test_reset_after_a_dropped_replay_keeps_only_the_unsent_suffix(during_
 
 
 @pytest.mark.asyncio
+async def test_with_diarize_a_reset_after_a_dropped_replay_gets_no_audio_from_before_the_drop():
+    first, second, third = FakeLeg(), FakeLeg(), FakeLeg()
+    connection, connect, patcher = await open_connection([first, second, third], diarize=True)
+    try:
+        events = Recorder(connection)
+        first.push(started())
+        for samples, fill in ((1600, 1), (4096, 2), (2000, 3)):
+            await connection.send({"audio_base_64": b64(pcm(samples, fill))})
+            await connection.commit()
+        first.push(committed(0))
+        first.push(diarized(0))
+        first.push(committed(1))
+        first.push(committed(2))
+        await until(lambda: len(events.commits()) == 3)
+        first.drop()
+        await until(lambda: connect.await_count == 2)
+        await connection.send({"audio_base_64": b64(pcm(1200, 4))})
+
+        async def drop_after_one_piece(raw):
+            await FakeLeg.send(second, raw)
+            second.drop()
+
+        second.send = drop_after_one_piece
+        second.push(resumed(3200, last={"segment_index": 0, "text": "text 0"}))
+        await until(lambda: connect.await_count == 3)
+        third.push(started(session_id="sess_3"))
+        await until(lambda: connection._resume.live)
+        assert second.audio() == pcm(4096, 2)
+        assert third.audio() == pcm(1200, 4)
+        assert "commit" not in third.kinds()
+    finally:
+        await connection.close()
+        patcher.stop()
+
+
+@pytest.mark.asyncio
 async def test_tokenless_replay_rejects_audio_while_the_socket_is_closing():
     first, second = FakeLeg(), FakeLeg()
     connection, connect, patcher = await open_connection([first, second])

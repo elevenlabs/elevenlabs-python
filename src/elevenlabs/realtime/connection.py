@@ -266,7 +266,7 @@ class RealtimeConnection:
         the close is final: asked for, after a server error, or once resuming gives up.
         """
         if resume.live:
-            resume.drop_position = resume.audio.end
+            resume.drop_position = resume.outage_start = resume.audio.end
         self._live.clear()
         resume.live = False
         await self._cancel_replay()
