@@ -1,0 +1,564 @@
+import json
+from urllib.parse import parse_qs, urlparse
+
+import pytest
+import requests
+
+import elevenlabs.net.request_chain.handlers.http_handler as http_handler_module
+from elevenlabs.base_client import BaseElevenLabs
+
+BASE_URL = "https://wire-test.example.com"
+
+# Every request-shape test in this module, asserted against the collected count below. pytest
+# silently skips a file or function whose name does not match its collection globs, so a green
+# run proves nothing on its own -- this makes a dropped test fail the suite instead.
+EXPECTED_REQUEST_TESTS = 2
+
+
+class CapturedRequest:
+    """A single outbound request, as the SDK actually serialized it for `requests`."""
+
+    def __init__(self, method, url, kwargs):
+        self.method = method
+        self.url = url
+        self.headers = kwargs.get("headers") or {}
+        self.json_body = kwargs.get("json")
+        self.data = kwargs.get("data")
+
+    @property
+    def path(self):
+        return urlparse(self.url).path
+
+    @property
+    def query(self):
+        return parse_qs(urlparse(self.url).query)
+
+    @property
+    def cookie_header(self):
+        return self.headers.get("Cookie", "")
+
+
+class _Transport:
+    """Stands in for `requests.request`, recording the call and returning a canned response."""
+
+    def __init__(self, status, body, media_type):
+        self._status = status
+        self._body = body
+        self._media_type = media_type
+        self.captured = []
+
+    def __call__(self, method, url, **kwargs):
+        self.captured.append(CapturedRequest(method, url, kwargs))
+        response = requests.Response()
+        response.status_code = self._status
+        response.url = url
+        response.headers["Content-Type"] = self._media_type
+        response._content = (
+            json.dumps(self._body).encode("utf-8") if self._body is not None else b""
+        )
+        return response
+
+
+@pytest.fixture
+def transport(monkeypatch):
+    def _install(status, body, media_type="application/json"):
+        stub = _Transport(status, body, media_type)
+        monkeypatch.setattr(http_handler_module.requests, "request", stub)
+        return stub
+
+    return _install
+
+
+def test_collects_every_generated_request_test(request):
+    """
+    Guards against pytest silently dropping a generated test from this module.
+
+    Counts what pytest actually COLLECTED from this file, via the session, rather than what the
+    module defines: scanning `globals()` would still pass if `python_functions` stopped matching
+    these names, since the functions would remain defined either way.
+    """
+    collected = [
+        item
+        for item in request.session.items
+        if item.nodeid.startswith(
+            f"{request.node.fspath.relto(request.config.rootdir)}::"
+        )
+        and item.name.endswith("_sends_real_wire_request")
+    ]
+    assert len(collected) == EXPECTED_REQUEST_TESTS
+
+
+def test_get_sends_real_wire_request(transport):
+    stub = transport(
+        200,
+        {
+            "agent_id": "test-value",
+            "name": "test-value",
+            "conversation_config": {
+                "asr": {"keywords": ["test-value"]},
+                "turn": {
+                    "turn_timeout": 1,
+                    "initial_wait_time": 1,
+                    "silence_end_call_timeout": 1,
+                    "speculative_turn": True,
+                    "retranscribe_on_turn_timeout": True,
+                    "interruption_ignore_terms": ["test-value"],
+                    "interruption_ignore_term_languages": ["test-value"],
+                    "merge_with_default_ignore_terms": True,
+                    "transcribe_on_disabled_interruptions": True,
+                    "noisy_environment_detection": True,
+                    "noisy_environment_message": "test-value",
+                },
+                "tts": {},
+                "conversation": {"text_only": True},
+                "language_presets": {"key": {"overrides": {}}},
+                "vad": {},
+                "agent": {},
+            },
+            "metadata": {"created_at_unix_secs": 1, "updated_at_unix_secs": 1},
+            "platform_settings": {
+                "evaluation": {},
+                "widget": {
+                    "bg_color": "test-value",
+                    "text_color": "test-value",
+                    "btn_color": "test-value",
+                    "btn_text_color": "test-value",
+                    "border_color": "test-value",
+                    "focus_color": "test-value",
+                    "border_radius": 1,
+                    "btn_radius": 1,
+                    "action_text": "test-value",
+                    "start_call_text": "test-value",
+                    "end_call_text": "test-value",
+                    "expand_text": "test-value",
+                    "listening_text": "test-value",
+                    "speaking_text": "test-value",
+                    "shareable_page_text": "test-value",
+                    "shareable_page_show_terms": True,
+                    "terms_text": "test-value",
+                    "terms_html": "test-value",
+                    "terms_key": "test-value",
+                    "show_avatar_when_collapsed": True,
+                    "disable_banner": True,
+                    "override_link": "test-value",
+                    "markdown_link_include_www": True,
+                    "markdown_link_allow_http": True,
+                    "mic_muting_enabled": True,
+                    "transcript_enabled": True,
+                    "text_input_enabled": True,
+                    "conversation_mode_toggle_enabled": True,
+                    "default_expanded": True,
+                    "always_expanded": True,
+                    "dismissible": True,
+                    "show_agent_status": True,
+                    "show_conversation_id": True,
+                    "strip_audio_tags": True,
+                    "show_resize_button": True,
+                    "end_confirmation_enabled": True,
+                    "mobile_fullscreen": True,
+                    "transcript_speech_sync_enabled": True,
+                    "language_selector": True,
+                    "supports_text_only": True,
+                    "custom_avatar_path": "test-value",
+                },
+                "data_collection": {
+                    "key": {
+                        "type": "boolean",
+                        "description": "test-value",
+                        "enum": ["test-value"],
+                        "is_system_provided": True,
+                        "dynamic_variable": "test-value",
+                        "allowed_values_dynamic_variable": "test-value",
+                        "is_omitted": True,
+                        "name": "test-value",
+                    }
+                },
+                "data_collection_scopes": {"key": "conversation"},
+                "analysis_items": {},
+                "overrides": {
+                    "custom_llm_extra_body": True,
+                    "enable_conversation_initiation_client_data_from_webhook": True,
+                    "enable_starting_workflow_node_id_from_client": True,
+                    "enable_procedure_ids_from_client": True,
+                },
+                "workspace_overrides": {},
+                "testing": {},
+                "archived": True,
+                "guardrails": {},
+                "summary_language": "test-value",
+                "auto_translate_transcript_to_app_language": True,
+                "auth": {
+                    "enable_auth": True,
+                    "require_origin_header": True,
+                    "shareable_token": "test-value",
+                },
+                "call_limits": {
+                    "agent_concurrency_limit": 1,
+                    "daily_limit": 1,
+                    "bursting_enabled": True,
+                },
+                "queueing_config": {"enabled": True, "wait_timeout_seconds": 1800},
+                "ban": {"withheld": True},
+                "privacy": {"zero_retention_mode": True},
+                "trust_context": "unknown",
+                "analysis_llm": "gpt-5",
+                "analysis_llm_billed": {"withheld": True},
+                "topic_discovery": {},
+                "sentiment_analysis": {},
+                "alerting": {
+                    "auto_resolve_after_inactive_minutes": 1,
+                    "environments": ["test-value"],
+                },
+                "safety": {
+                    "is_blocked_ivc": True,
+                    "is_blocked_non_ivc": True,
+                    "ignore_safety_evaluation": True,
+                },
+            },
+            "phone_numbers": [
+                {
+                    "phone_number": "test-value",
+                    "label": "test-value",
+                    "supports_inbound": True,
+                    "supports_outbound": True,
+                    "phone_number_id": "test-value",
+                    "provider": "twilio",
+                }
+            ],
+            "whatsapp_accounts": [
+                {
+                    "business_account_id": "test-value",
+                    "phone_number_id": "test-value",
+                    "business_account_name": "test-value",
+                    "phone_number_name": "test-value",
+                    "phone_number": "test-value",
+                    "assigned_agent_id": "test-value",
+                    "enable_messaging": True,
+                    "enable_audio_message_response": True,
+                    "enable_typing_indicator": True,
+                    "assigned_agent_name": "test-value",
+                    "is_token_expired": True,
+                }
+            ],
+            "workflow": {
+                "edges": {
+                    "key": {
+                        "source": "test-value",
+                        "target": "test-value",
+                        "forward_condition": {
+                            "label": "test-value",
+                            "type": "unconditional",
+                        },
+                        "backward_condition": {
+                            "label": "test-value",
+                            "type": "unconditional",
+                        },
+                        "reroutes": [{"x": 1, "y": 1}],
+                    }
+                },
+                "nodes": {
+                    "key": {
+                        "type": "start",
+                        "label": "test-value",
+                        "position": {"x": 1, "y": 1},
+                        "edge_order": ["test-value"],
+                    }
+                },
+                "prevent_subagent_loops": True,
+            },
+            "access_info": {
+                "is_creator": True,
+                "creator_name": "test-value",
+                "creator_email": "test-value",
+                "role": "admin",
+                "anonymous_access_level_override": "admin",
+                "access_source": "creator",
+            },
+            "tags": ["test-value"],
+            "version_id": "test-value",
+            "branch_id": "test-value",
+            "main_branch_id": "test-value",
+            "procedures": {
+                "key": {
+                    "procedure_id": "test-value",
+                    "version_id": "test-value",
+                    "name": "test-value",
+                    "type": "free_form",
+                    "trigger": "test-value",
+                    "referenced_tool_ids": ["test-value"],
+                    "referenced_kb_ids": ["test-value"],
+                    "referenced_procedure_ids": ["test-value"],
+                    "referenced_dynamic_variables": ["test-value"],
+                    "written_dynamic_variables": ["test-value"],
+                    "folder_parent_id": "test-value",
+                }
+            },
+            "default_hold_audio_url": "test-value",
+        },
+        "application/json",
+    )
+    service = BaseElevenLabs(base_url=BASE_URL).agents.scoped.agents
+
+    result = service.get(
+        agent_id="test-value",
+        version_id="test-value",
+        branch_id="test-value",
+        include_procedure_generated_workflow_elements=True,
+    )
+
+    assert len(stub.captured) == 1
+    captured = stub.captured[0]
+    assert captured.method == "GET"
+    assert captured.path == "/v1/convai/scoped/agents/test-value"
+    assert captured.query.get("version_id") == ["test-value"]
+    assert captured.query.get("branch_id") == ["test-value"]
+    assert captured.query.get("include_procedure_generated_workflow_elements") == [
+        "true"
+    ]
+    assert result is not None
+
+
+def test_update_sends_real_wire_request(transport):
+    stub = transport(
+        200,
+        {
+            "agent_id": "test-value",
+            "name": "test-value",
+            "conversation_config": {
+                "asr": {"keywords": ["test-value"]},
+                "turn": {
+                    "turn_timeout": 1,
+                    "initial_wait_time": 1,
+                    "silence_end_call_timeout": 1,
+                    "speculative_turn": True,
+                    "retranscribe_on_turn_timeout": True,
+                    "interruption_ignore_terms": ["test-value"],
+                    "interruption_ignore_term_languages": ["test-value"],
+                    "merge_with_default_ignore_terms": True,
+                    "transcribe_on_disabled_interruptions": True,
+                    "noisy_environment_detection": True,
+                    "noisy_environment_message": "test-value",
+                },
+                "tts": {},
+                "conversation": {"text_only": True},
+                "language_presets": {"key": {"overrides": {}}},
+                "vad": {},
+                "agent": {},
+            },
+            "metadata": {"created_at_unix_secs": 1, "updated_at_unix_secs": 1},
+            "platform_settings": {
+                "evaluation": {},
+                "widget": {
+                    "bg_color": "test-value",
+                    "text_color": "test-value",
+                    "btn_color": "test-value",
+                    "btn_text_color": "test-value",
+                    "border_color": "test-value",
+                    "focus_color": "test-value",
+                    "border_radius": 1,
+                    "btn_radius": 1,
+                    "action_text": "test-value",
+                    "start_call_text": "test-value",
+                    "end_call_text": "test-value",
+                    "expand_text": "test-value",
+                    "listening_text": "test-value",
+                    "speaking_text": "test-value",
+                    "shareable_page_text": "test-value",
+                    "shareable_page_show_terms": True,
+                    "terms_text": "test-value",
+                    "terms_html": "test-value",
+                    "terms_key": "test-value",
+                    "show_avatar_when_collapsed": True,
+                    "disable_banner": True,
+                    "override_link": "test-value",
+                    "markdown_link_include_www": True,
+                    "markdown_link_allow_http": True,
+                    "mic_muting_enabled": True,
+                    "transcript_enabled": True,
+                    "text_input_enabled": True,
+                    "conversation_mode_toggle_enabled": True,
+                    "default_expanded": True,
+                    "always_expanded": True,
+                    "dismissible": True,
+                    "show_agent_status": True,
+                    "show_conversation_id": True,
+                    "strip_audio_tags": True,
+                    "show_resize_button": True,
+                    "end_confirmation_enabled": True,
+                    "mobile_fullscreen": True,
+                    "transcript_speech_sync_enabled": True,
+                    "language_selector": True,
+                    "supports_text_only": True,
+                    "custom_avatar_path": "test-value",
+                },
+                "data_collection": {
+                    "key": {
+                        "type": "boolean",
+                        "description": "test-value",
+                        "enum": ["test-value"],
+                        "is_system_provided": True,
+                        "dynamic_variable": "test-value",
+                        "allowed_values_dynamic_variable": "test-value",
+                        "is_omitted": True,
+                        "name": "test-value",
+                    }
+                },
+                "data_collection_scopes": {"key": "conversation"},
+                "analysis_items": {},
+                "overrides": {
+                    "custom_llm_extra_body": True,
+                    "enable_conversation_initiation_client_data_from_webhook": True,
+                    "enable_starting_workflow_node_id_from_client": True,
+                    "enable_procedure_ids_from_client": True,
+                },
+                "workspace_overrides": {},
+                "testing": {},
+                "archived": True,
+                "guardrails": {},
+                "summary_language": "test-value",
+                "auto_translate_transcript_to_app_language": True,
+                "auth": {
+                    "enable_auth": True,
+                    "require_origin_header": True,
+                    "shareable_token": "test-value",
+                },
+                "call_limits": {
+                    "agent_concurrency_limit": 1,
+                    "daily_limit": 1,
+                    "bursting_enabled": True,
+                },
+                "queueing_config": {"enabled": True, "wait_timeout_seconds": 1800},
+                "ban": {"withheld": True},
+                "privacy": {"zero_retention_mode": True},
+                "trust_context": "unknown",
+                "analysis_llm": "gpt-5",
+                "analysis_llm_billed": {"withheld": True},
+                "topic_discovery": {},
+                "sentiment_analysis": {},
+                "alerting": {
+                    "auto_resolve_after_inactive_minutes": 1,
+                    "environments": ["test-value"],
+                },
+                "safety": {
+                    "is_blocked_ivc": True,
+                    "is_blocked_non_ivc": True,
+                    "ignore_safety_evaluation": True,
+                },
+            },
+            "phone_numbers": [
+                {
+                    "phone_number": "test-value",
+                    "label": "test-value",
+                    "supports_inbound": True,
+                    "supports_outbound": True,
+                    "phone_number_id": "test-value",
+                    "provider": "twilio",
+                }
+            ],
+            "whatsapp_accounts": [
+                {
+                    "business_account_id": "test-value",
+                    "phone_number_id": "test-value",
+                    "business_account_name": "test-value",
+                    "phone_number_name": "test-value",
+                    "phone_number": "test-value",
+                    "assigned_agent_id": "test-value",
+                    "enable_messaging": True,
+                    "enable_audio_message_response": True,
+                    "enable_typing_indicator": True,
+                    "assigned_agent_name": "test-value",
+                    "is_token_expired": True,
+                }
+            ],
+            "workflow": {
+                "edges": {
+                    "key": {
+                        "source": "test-value",
+                        "target": "test-value",
+                        "forward_condition": {
+                            "label": "test-value",
+                            "type": "unconditional",
+                        },
+                        "backward_condition": {
+                            "label": "test-value",
+                            "type": "unconditional",
+                        },
+                        "reroutes": [{"x": 1, "y": 1}],
+                    }
+                },
+                "nodes": {
+                    "key": {
+                        "type": "start",
+                        "label": "test-value",
+                        "position": {"x": 1, "y": 1},
+                        "edge_order": ["test-value"],
+                    }
+                },
+                "prevent_subagent_loops": True,
+            },
+            "access_info": {
+                "is_creator": True,
+                "creator_name": "test-value",
+                "creator_email": "test-value",
+                "role": "admin",
+                "anonymous_access_level_override": "admin",
+                "access_source": "creator",
+            },
+            "tags": ["test-value"],
+            "version_id": "test-value",
+            "branch_id": "test-value",
+            "main_branch_id": "test-value",
+            "procedures": {
+                "key": {
+                    "procedure_id": "test-value",
+                    "version_id": "test-value",
+                    "name": "test-value",
+                    "type": "free_form",
+                    "trigger": "test-value",
+                    "referenced_tool_ids": ["test-value"],
+                    "referenced_kb_ids": ["test-value"],
+                    "referenced_procedure_ids": ["test-value"],
+                    "referenced_dynamic_variables": ["test-value"],
+                    "written_dynamic_variables": ["test-value"],
+                    "folder_parent_id": "test-value",
+                }
+            },
+            "default_hold_audio_url": "test-value",
+        },
+        "application/json",
+    )
+    service = BaseElevenLabs(base_url=BASE_URL).agents.scoped.agents
+
+    result = service.update(
+        agent_id="test-value",
+        branch_id="test-value",
+        include_procedure_generated_workflow_elements=True,
+        conversation_config={"key": {}},
+        platform_settings={"key": {}},
+        workflow={"key": {}},
+        name="test-value",
+        tags=["test-value"],
+        version_description="test-value",
+        procedures={"key": {"procedure_id": "test-value", "version_id": "test-value"}},
+    )
+
+    assert len(stub.captured) == 1
+    captured = stub.captured[0]
+    assert captured.method == "PATCH"
+    assert captured.path == "/v1/convai/scoped/agents/test-value"
+    assert captured.query.get("branch_id") == ["test-value"]
+    assert captured.query.get("include_procedure_generated_workflow_elements") == [
+        "true"
+    ]
+    assert captured.json_body == {
+        "conversation_config": {"key": {}},
+        "platform_settings": {"key": {}},
+        "workflow": {"key": {}},
+        "name": "test-value",
+        "tags": ["test-value"],
+        "version_description": "test-value",
+        "procedures": {
+            "key": {"procedure_id": "test-value", "version_id": "test-value"}
+        },
+    }
+    assert result is not None

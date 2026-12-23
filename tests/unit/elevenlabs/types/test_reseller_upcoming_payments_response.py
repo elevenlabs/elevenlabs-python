@@ -1,0 +1,42 @@
+from elevenlabs.types.reseller_upcoming_payments_response import (
+    ResellerUpcomingPaymentsResponse,
+)
+
+
+def _decode_bytes(value):
+    """
+    Recursively decodes `bytes` back to `str`, so a binary field's round-trip compares equal to
+    the wire-shaped `str` it was validated from: pydantic coerces a `str` input into `bytes` for a
+    `bytes`-typed field, and `model_dump_original` returns it as `bytes`, not the original `str`.
+    """
+    if isinstance(value, bytes):
+        return value.decode("utf-8")
+    if isinstance(value, dict):
+        return {key: _decode_bytes(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [_decode_bytes(item) for item in value]
+    return value
+
+
+def test_fully_populated_round_trip():
+    wire = {
+        "payments": [
+            {
+                "workspace_id": "test-value",
+                "workspace_name": "test-value",
+                "subscription": {
+                    "tier_id": "test-value",
+                    "subscription_price_usd": 1,
+                    "billing_period": "monthly_period",
+                    "billing_period_end_unix": 1,
+                    "cancel_at_unix": 1,
+                    "pending_downgrade_tier": "test-value",
+                    "pending_downgrade_at_unix": 1,
+                },
+                "plan_usd": 1,
+                "overage_so_far_usd": 1,
+            }
+        ]
+    }
+    instance = ResellerUpcomingPaymentsResponse.model_validate_original(wire)
+    assert _decode_bytes(instance.model_dump_original()) == wire

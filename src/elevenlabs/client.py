@@ -3,8 +3,10 @@ import typing
 
 import httpx
 
+from .agents_custom import AgentsClient, AsyncAgentsClient
 from .base_client import AsyncBaseElevenLabs, BaseElevenLabs
 from .environment import ElevenLabsEnvironment
+from .flows_custom import AsyncFlowsClient, FlowsClient
 from .music_custom import AsyncMusicClient, MusicClient
 from .speech_engine_custom import AsyncSpeechEngineClient, SpeechEngineClient
 from .webhooks_custom import AsyncWebhooksClient, WebhooksClient
@@ -62,16 +64,36 @@ class ElevenLabs(BaseElevenLabs):
             api_key=api_key,
             headers=headers,
             timeout=timeout,
-            follow_redirects=follow_redirects,
+            follow_redirects=True if follow_redirects is None else follow_redirects,
             httpx_client=httpx_client
         )
         self._webhooks = WebhooksClient(client_wrapper=self._client_wrapper)
         self._music = MusicClient(client_wrapper=self._client_wrapper)
         self._speech_engine = SpeechEngineClient(client_wrapper=self._client_wrapper)
+        self._flows = FlowsClient(client_wrapper=self._client_wrapper)
+        self._agents = AgentsClient(client_wrapper=self._client_wrapper)
+
+
+    @property
+    def webhooks(self) -> WebhooksClient:
+        return typing.cast(WebhooksClient, self._webhooks)
+
+    @property
+    def music(self) -> MusicClient:
+        return typing.cast(MusicClient, self._music)
+
 
     @property
     def speech_engine(self) -> SpeechEngineClient:
         return typing.cast(SpeechEngineClient, self._speech_engine)
+
+    @property
+    def flows(self) -> FlowsClient:
+        return typing.cast(FlowsClient, self._flows)
+
+    @property
+    def agents(self) -> AgentsClient:
+        return typing.cast(AgentsClient, self._agents)
 
 
 class AsyncElevenLabs(AsyncBaseElevenLabs):
@@ -119,13 +141,32 @@ class AsyncElevenLabs(AsyncBaseElevenLabs):
             api_key=api_key,
             headers=headers,
             timeout=timeout,
-            follow_redirects=follow_redirects,
+            follow_redirects=True if follow_redirects is None else follow_redirects,
             httpx_client=httpx_client
         )
         self._webhooks = AsyncWebhooksClient(client_wrapper=self._client_wrapper)
         self._music = AsyncMusicClient(client_wrapper=self._client_wrapper)
         self._speech_engine = AsyncSpeechEngineClient(client_wrapper=self._client_wrapper)
+        self._flows = AsyncFlowsClient(client_wrapper=self._client_wrapper)
+        self._agents = AsyncAgentsClient(client_wrapper=self._client_wrapper)
+
+    @property
+    def webhooks(self) -> AsyncWebhooksClient:
+        return typing.cast(AsyncWebhooksClient, self._webhooks)
+
+    @property
+    def music(self) -> AsyncMusicClient:
+        return typing.cast(AsyncMusicClient, self._music)
+
 
     @property
     def speech_engine(self) -> AsyncSpeechEngineClient:
         return typing.cast(AsyncSpeechEngineClient, self._speech_engine)
+
+    @property
+    def flows(self) -> AsyncFlowsClient:
+        return typing.cast(AsyncFlowsClient, self._flows)
+
+    @property
+    def agents(self) -> AsyncAgentsClient:
+        return typing.cast(AsyncAgentsClient, self._agents)
