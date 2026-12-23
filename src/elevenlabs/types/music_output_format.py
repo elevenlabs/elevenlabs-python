@@ -21,4 +21,4 @@ MusicOutputFormat = Union[str, str, str]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-MusicOutputFormat_adapter = TypeAdapter(MusicOutputFormat)
+MusicOutputFormat_adapter: TypeAdapter[Any] = TypeAdapter(MusicOutputFormat)

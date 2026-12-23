@@ -183,6 +183,7 @@ def test_run_sends_real_wire_request(transport):
                     "whatsapp_phone_number_id": "test-value",
                     "whatsapp_user_id": "test-value",
                     "awaiting_first_user_message": True,
+                    "customer_phone_number": "test-value",
                 },
                 "sms": {
                     "direction": "inbound",
@@ -214,6 +215,7 @@ def test_run_sends_real_wire_request(transport):
                         "rationale": "test-value",
                         "score": 1,
                         "max_score": 1,
+                        "weight": 1,
                     }
                 },
                 "data_collection_results": {
@@ -232,6 +234,7 @@ def test_run_sends_real_wire_request(transport):
                         "rationale": "test-value",
                         "score": 1,
                         "max_score": 1,
+                        "weight": 1,
                     }
                 ],
                 "data_collection_results_list": [
@@ -490,6 +493,7 @@ def test_run_evaluation_sends_real_wire_request(transport):
                     "whatsapp_phone_number_id": "test-value",
                     "whatsapp_user_id": "test-value",
                     "awaiting_first_user_message": True,
+                    "customer_phone_number": "test-value",
                 },
                 "sms": {
                     "direction": "inbound",
@@ -521,6 +525,7 @@ def test_run_evaluation_sends_real_wire_request(transport):
                         "rationale": "test-value",
                         "score": 1,
                         "max_score": 1,
+                        "weight": 1,
                     }
                 },
                 "data_collection_results": {
@@ -539,6 +544,7 @@ def test_run_evaluation_sends_real_wire_request(transport):
                         "rationale": "test-value",
                         "score": 1,
                         "max_score": 1,
+                        "weight": 1,
                     }
                 ],
                 "data_collection_results_list": [

@@ -25,6 +25,7 @@ from ..net.sdk_config import should_validate_response
 from ..net.sdk_config import SdkConfig
 from ..net.environment.environment import ElevenLabsEnvironment
 from ..core.request_options import RequestOptions
+from ..core.file import File as CoreFile
 from ..services.async_.utils.to_async import to_async
 from typing import Awaitable, AsyncGenerator
 import asyncio
@@ -205,7 +206,7 @@ class PronunciationDictionariesClient(BaseService):
         self,
         *,
         name: str,
-        file: Union[bytes, None] = SENTINEL,
+        file: Union[CoreFile, None] = SENTINEL,
         description: Union[str, None] = SENTINEL,
         workspace_access: Union[
             AddPronunciationDictionaryRequestWorkspaceAccess, None
@@ -768,7 +769,7 @@ class RawPronunciationDictionariesClient:
         self,
         *,
         name: str,
-        file: Union[bytes, None] = SENTINEL,
+        file: Union[CoreFile, None] = SENTINEL,
         description: Union[str, None] = SENTINEL,
         workspace_access: Union[
             AddPronunciationDictionaryRequestWorkspaceAccess, None
@@ -936,7 +937,7 @@ class AsyncPronunciationDictionariesClient(PronunciationDictionariesClient):
         self,
         *,
         name: str,
-        file: Union[bytes, None] = SENTINEL,
+        file: Union[CoreFile, None] = SENTINEL,
         description: Union[str, None] = SENTINEL,
         workspace_access: Union[
             AddPronunciationDictionaryRequestWorkspaceAccess, None
@@ -1371,7 +1372,7 @@ class AsyncRawPronunciationDictionariesClient:
         self,
         *,
         name: str,
-        file: Union[bytes, None] = SENTINEL,
+        file: Union[CoreFile, None] = SENTINEL,
         description: Union[str, None] = SENTINEL,
         workspace_access: Union[
             AddPronunciationDictionaryRequestWorkspaceAccess, None

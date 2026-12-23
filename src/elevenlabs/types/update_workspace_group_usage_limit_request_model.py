@@ -18,8 +18,8 @@ UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit = Union[int, str]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit_adapter = TypeAdapter(
-    UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit
+UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit_adapter: TypeAdapter[Any] = (
+    TypeAdapter(UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit)
 )
 
 

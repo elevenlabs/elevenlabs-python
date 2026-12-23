@@ -48,8 +48,8 @@ GetPronunciationDictionaryWithRulesResponseModelRulesItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-GetPronunciationDictionaryWithRulesResponseModelRulesItem_adapter = TypeAdapter(
-    GetPronunciationDictionaryWithRulesResponseModelRulesItem
+GetPronunciationDictionaryWithRulesResponseModelRulesItem_adapter: TypeAdapter[Any] = (
+    TypeAdapter(GetPronunciationDictionaryWithRulesResponseModelRulesItem)
 )
 
 

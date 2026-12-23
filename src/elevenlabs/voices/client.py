@@ -29,6 +29,7 @@ from ..net.sdk_config import should_validate_response
 from ..net.sdk_config import SdkConfig
 from ..net.environment.environment import ElevenLabsEnvironment
 from ..core.request_options import RequestOptions
+from ..core.file import File as CoreFile
 from ..services.async_.utils.to_async import to_async
 from typing import Awaitable
 from typing import Union
@@ -494,7 +495,7 @@ class VoicesClient(BaseService):
         voice_id: str,
         *,
         name: str,
-        files: Optional[List[bytes]] = SENTINEL,
+        files: Optional[List[CoreFile]] = SENTINEL,
         remove_background_noise: Optional[bool] = SENTINEL,
         description: Union[str, None] = SENTINEL,
         labels: Union[EditVoiceRequestLabels, None] = SENTINEL,
@@ -1028,7 +1029,7 @@ class VoicesClient(BaseService):
     def find_similar_voices(
         self,
         *,
-        audio_file: Optional[bytes] = SENTINEL,
+        audio_file: Optional[CoreFile] = SENTINEL,
         similarity_threshold: Union[float, None] = SENTINEL,
         top_k: Union[int, None] = SENTINEL,
         category: Union[FindSimilarVoicesCategory, None] = SENTINEL,
@@ -1436,7 +1437,7 @@ class RawVoicesClient:
         voice_id: str,
         *,
         name: str,
-        files: Optional[List[bytes]] = SENTINEL,
+        files: Optional[List[CoreFile]] = SENTINEL,
         remove_background_noise: Optional[bool] = SENTINEL,
         description: Union[str, None] = SENTINEL,
         labels: Union[EditVoiceRequestLabels, None] = SENTINEL,
@@ -1574,7 +1575,7 @@ class RawVoicesClient:
     def find_similar_voices(
         self,
         *,
-        audio_file: Optional[bytes] = SENTINEL,
+        audio_file: Optional[CoreFile] = SENTINEL,
         similarity_threshold: Union[float, None] = SENTINEL,
         top_k: Union[int, None] = SENTINEL,
         category: Union[FindSimilarVoicesCategory, None] = SENTINEL,
@@ -1877,7 +1878,7 @@ class AsyncVoicesClient(VoicesClient):
         voice_id: str,
         *,
         name: str,
-        files: Optional[List[bytes]] = SENTINEL,
+        files: Optional[List[CoreFile]] = SENTINEL,
         remove_background_noise: Optional[bool] = SENTINEL,
         description: Union[str, None] = SENTINEL,
         labels: Union[EditVoiceRequestLabels, None] = SENTINEL,
@@ -2270,7 +2271,7 @@ class AsyncVoicesClient(VoicesClient):
     def find_similar_voices(  # type: ignore[override]
         self,
         *,
-        audio_file: Optional[bytes] = SENTINEL,
+        audio_file: Optional[CoreFile] = SENTINEL,
         similarity_threshold: Union[float, None] = SENTINEL,
         top_k: Union[int, None] = SENTINEL,
         category: Union[FindSimilarVoicesCategory, None] = SENTINEL,
@@ -2586,7 +2587,7 @@ class AsyncRawVoicesClient:
         voice_id: str,
         *,
         name: str,
-        files: Optional[List[bytes]] = SENTINEL,
+        files: Optional[List[CoreFile]] = SENTINEL,
         remove_background_noise: Optional[bool] = SENTINEL,
         description: Union[str, None] = SENTINEL,
         labels: Union[EditVoiceRequestLabels, None] = SENTINEL,
@@ -2724,7 +2725,7 @@ class AsyncRawVoicesClient:
     async def find_similar_voices(
         self,
         *,
-        audio_file: Optional[bytes] = SENTINEL,
+        audio_file: Optional[CoreFile] = SENTINEL,
         similarity_threshold: Union[float, None] = SENTINEL,
         top_k: Union[int, None] = SENTINEL,
         category: Union[FindSimilarVoicesCategory, None] = SENTINEL,

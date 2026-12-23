@@ -52,9 +52,9 @@ ConversationHistoryTranscriptCommonModelOutputToolResultsItem = Union[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-ConversationHistoryTranscriptCommonModelOutputToolResultsItem_adapter = TypeAdapter(
-    ConversationHistoryTranscriptCommonModelOutputToolResultsItem
-)
+ConversationHistoryTranscriptCommonModelOutputToolResultsItem_adapter: TypeAdapter[
+    Any
+] = TypeAdapter(ConversationHistoryTranscriptCommonModelOutputToolResultsItem)
 
 
 class ConversationHistoryTranscriptCommonModelOutput(BaseModel):

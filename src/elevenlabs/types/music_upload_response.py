@@ -18,7 +18,7 @@ MusicUploadResponseCompositionPlan = Union[MusicPrompt, CompositionPlan]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-MusicUploadResponseCompositionPlan_adapter = TypeAdapter(
+MusicUploadResponseCompositionPlan_adapter: TypeAdapter[Any] = TypeAdapter(
     MusicUploadResponseCompositionPlan
 )
 

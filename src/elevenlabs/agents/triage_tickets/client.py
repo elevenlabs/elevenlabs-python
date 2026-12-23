@@ -1135,7 +1135,7 @@ class TriageTicketsClient(BaseService):
         client.agents.triage_tickets.add_turn_comment(
             agentqa_ticket_id="agentqa_ticket_id",
             request=AddTurnCommentRequestModel(
-                turn_index=5,
+                turn_index=10,
                 comment="comment"
             ),
         )
@@ -2116,7 +2116,7 @@ class AsyncTriageTicketsClient(TriageTicketsClient):
             await client.agents.triage_tickets.add_turn_comment(
                 agentqa_ticket_id="agentqa_ticket_id",
                 request=AddTurnCommentRequestModel(
-                    turn_index=5,
+                    turn_index=10,
                     comment="comment"
                 ),
             )

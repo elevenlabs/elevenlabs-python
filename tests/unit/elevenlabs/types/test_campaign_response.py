@@ -63,6 +63,7 @@ def test_fully_populated_round_trip():
         "variant": "simple",
         "source": "ui",
         "created_at_unix": 1,
+        "created_by_user_id": "test-value",
         "scheduled_time_unix": 1,
         "updated_at_unix": 1,
         "branch_id": "test-value",

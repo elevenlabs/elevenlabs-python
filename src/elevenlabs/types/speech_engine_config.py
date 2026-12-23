@@ -19,7 +19,7 @@ SpeechEngineConfigRequestHeadersValue = Union[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-SpeechEngineConfigRequestHeadersValue_adapter = TypeAdapter(
+SpeechEngineConfigRequestHeadersValue_adapter: TypeAdapter[Any] = TypeAdapter(
     SpeechEngineConfigRequestHeadersValue
 )
 

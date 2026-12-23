@@ -16,6 +16,7 @@ from ...net.sdk_config import should_validate_response
 from ...net.sdk_config import SdkConfig
 from ...net.environment.environment import ElevenLabsEnvironment
 from ...core.request_options import RequestOptions
+from ...core.file import File as CoreFile
 from ...services.async_.utils.to_async import to_async
 from typing import Awaitable
 
@@ -69,7 +70,7 @@ class HoldAudioClient(BaseService):
         self,
         agent_id: str,
         *,
-        hold_audio_file: bytes,
+        hold_audio_file: CoreFile,
         request_options: Optional[RequestOptions] = None,
     ) -> PostAgentHoldAudioResponseModel:
         """
@@ -228,7 +229,7 @@ class RawHoldAudioClient:
         self,
         agent_id: str,
         *,
-        hold_audio_file: bytes,
+        hold_audio_file: CoreFile,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[PostAgentHoldAudioResponseModel]:
         data = HoldAudioClient.create(
@@ -266,7 +267,7 @@ class AsyncHoldAudioClient(HoldAudioClient):
         self,
         agent_id: str,
         *,
-        hold_audio_file: bytes,
+        hold_audio_file: CoreFile,
         request_options: Optional[RequestOptions] = None,
     ) -> Awaitable[PostAgentHoldAudioResponseModel]:
         """
@@ -368,7 +369,7 @@ class AsyncRawHoldAudioClient:
         self,
         agent_id: str,
         *,
-        hold_audio_file: bytes,
+        hold_audio_file: CoreFile,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[PostAgentHoldAudioResponseModel]:
         data = await AsyncHoldAudioClient.create(

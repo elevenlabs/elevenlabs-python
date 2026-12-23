@@ -36,4 +36,6 @@ CreateAnalysisItemsRequestBody = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-CreateAnalysisItemsRequestBody_adapter = TypeAdapter(CreateAnalysisItemsRequestBody)
+CreateAnalysisItemsRequestBody_adapter: TypeAdapter[Any] = TypeAdapter(
+    CreateAnalysisItemsRequestBody
+)

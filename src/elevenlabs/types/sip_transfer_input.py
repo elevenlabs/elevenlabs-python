@@ -43,7 +43,7 @@ SipTransferInputConfig = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-SipTransferInputConfig_adapter = TypeAdapter(SipTransferInputConfig)
+SipTransferInputConfig_adapter: TypeAdapter[Any] = TypeAdapter(SipTransferInputConfig)
 
 
 class SipTransferInput(BaseModel):

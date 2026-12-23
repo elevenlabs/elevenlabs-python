@@ -32,7 +32,9 @@ BookingDetailRowLabelItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-BookingDetailRowLabelItem_adapter = TypeAdapter(BookingDetailRowLabelItem)
+BookingDetailRowLabelItem_adapter: TypeAdapter[Any] = TypeAdapter(
+    BookingDetailRowLabelItem
+)
 
 
 # fernMode variant type for a shared-component member of BookingDetailRowValueItem
@@ -55,7 +57,9 @@ BookingDetailRowValueItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-BookingDetailRowValueItem_adapter = TypeAdapter(BookingDetailRowValueItem)
+BookingDetailRowValueItem_adapter: TypeAdapter[Any] = TypeAdapter(
+    BookingDetailRowValueItem
+)
 
 
 class BookingDetailRow(BaseModel):

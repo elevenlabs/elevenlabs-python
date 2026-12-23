@@ -1,19 +1,57 @@
 from __future__ import annotations
 import typing
+from typing import Union
 from typing import List
 from pydantic import Field
 from typing import Optional
 from typing import Any
-from typing import Union
+from typing import Annotated
+from pydantic import TypeAdapter
+from typing import Literal
 from .utils.base_model import BaseModel
 from .dubbing_voice_settings import DubbingVoiceSettings
 from .dubbing_language_outputs import DubbingLanguageOutputs
 from .dubbing_error_response import DubbingErrorResponse
 from .voices_not_permitted_warning import VoicesNotPermittedWarning
+from .lyrics_not_permitted_warning import LyricsNotPermittedWarning
 
 DubbingLanguageResponseStatus = typing.Union[
     typing.Literal["queued", "processing", "completed", "stale", "failed"], typing.Any
 ]
+
+
+# fernMode variant type for a shared-component member of DubbingLanguageResponseWarningsItem
+class DubbingLanguageResponseWarningsItem_VoicesNotPermitted(VoicesNotPermittedWarning):
+    type: Literal["voices_not_permitted"] = Field(
+        default="voices_not_permitted",
+        description="Identifies this warning; branch on it to read the other fields.",
+    )
+
+
+# fernMode variant type for a shared-component member of DubbingLanguageResponseWarningsItem
+class DubbingLanguageResponseWarningsItem_LyricsNotPermitted(LyricsNotPermittedWarning):
+    type: Literal["lyrics_not_permitted"] = Field(
+        default="lyrics_not_permitted",
+        description="Identifies this warning; branch on it to read the other fields.",
+    )
+
+
+# Union type for DubbingLanguageResponseWarningsItem
+# Pydantic selects the member by the value of its "type" field
+DubbingLanguageResponseWarningsItem = Annotated[
+    Union[
+        DubbingLanguageResponseWarningsItem_VoicesNotPermitted,
+        DubbingLanguageResponseWarningsItem_LyricsNotPermitted,
+    ],
+    Field(discriminator="type"),
+]
+# TypeAdapter for runtime validation of DubbingLanguageResponseWarningsItem
+# This allows validation of Union types which are not directly instantiable
+from pydantic import TypeAdapter
+
+DubbingLanguageResponseWarningsItem_adapter: TypeAdapter[Any] = TypeAdapter(
+    DubbingLanguageResponseWarningsItem
+)
 
 
 class DubbingLanguageResponse(BaseModel):
@@ -40,7 +78,7 @@ class DubbingLanguageResponse(BaseModel):
     :param error: Why this language failed; null unless `status` is `failed`, and also null for the few languages that failed before failure reporting was introduced. A code of `project_failed` means the parent project failed, so read the project for the underlying cause., defaults to None
     :type error: DubbingErrorResponse, optional
     :param warnings: Non-fatal conditions raised while dubbing this language, empty when there are none. Reflects the latest generation. Conditions raised while preparing the source are reported on the project instead., defaults to None
-    :type warnings: List[VoicesNotPermittedWarning], optional
+    :type warnings: List[DubbingLanguageResponseWarningsItem], optional
     :param created_at: When the language target was created.
     :type created_at: str
     :param updated_at: When the language target was last updated.
@@ -78,7 +116,7 @@ class DubbingLanguageResponse(BaseModel):
         default=None,
         description="Why this language failed; null unless `status` is `failed`, and also null for the few languages that failed before failure reporting was introduced. A code of `project_failed` means the parent project failed, so read the project for the underlying cause.",
     )
-    warnings: Optional[List[VoicesNotPermittedWarning]] = Field(
+    warnings: Optional[List[DubbingLanguageResponseWarningsItem]] = Field(
         default=None,
         description="Non-fatal conditions raised while dubbing this language, empty when there are none. Reflects the latest generation. Conditions raised while preparing the source are reported on the project instead.",
     )

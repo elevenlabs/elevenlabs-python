@@ -43,7 +43,9 @@ ExotelTransferOutputConfig = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-ExotelTransferOutputConfig_adapter = TypeAdapter(ExotelTransferOutputConfig)
+ExotelTransferOutputConfig_adapter: TypeAdapter[Any] = TypeAdapter(
+    ExotelTransferOutputConfig
+)
 
 
 class ExotelTransferOutput(BaseModel):

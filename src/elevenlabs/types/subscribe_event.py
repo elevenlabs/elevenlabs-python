@@ -56,4 +56,4 @@ SubscribeEvent = Union[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-SubscribeEvent_adapter = TypeAdapter(SubscribeEvent)
+SubscribeEvent_adapter: TypeAdapter[Any] = TypeAdapter(SubscribeEvent)

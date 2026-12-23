@@ -41,8 +41,8 @@ ExotelColdBlindTransferConfigInputTransferDestination = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-ExotelColdBlindTransferConfigInputTransferDestination_adapter = TypeAdapter(
-    ExotelColdBlindTransferConfigInputTransferDestination
+ExotelColdBlindTransferConfigInputTransferDestination_adapter: TypeAdapter[Any] = (
+    TypeAdapter(ExotelColdBlindTransferConfigInputTransferDestination)
 )
 
 

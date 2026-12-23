@@ -13,4 +13,4 @@ SendAudioChunk = Union[InputAudioChunk, UpdateKeyterms]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-SendAudioChunk_adapter = TypeAdapter(SendAudioChunk)
+SendAudioChunk_adapter: TypeAdapter[Any] = TypeAdapter(SendAudioChunk)

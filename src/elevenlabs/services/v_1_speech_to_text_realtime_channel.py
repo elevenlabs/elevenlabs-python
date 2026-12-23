@@ -41,7 +41,9 @@ from ..types import (
     ScribeUnacceptedTermsError,
     ScribeWarning,
     SendAudioChunk,
+    SessionResumed,
     SessionStarted,
+    SessionStateReset,
     SpeakerNames,
     SpeakersMerged,
     TurnResumed,
@@ -54,6 +56,8 @@ V1SpeechToTextRealtimeSocketClientResponse = typing.Union[
     str,
     None,
     SessionStarted,
+    SessionResumed,
+    SessionStateReset,
     PartialTranscript,
     EagerEndOfTurn,
     TurnResumed,
@@ -83,7 +87,7 @@ V1SpeechToTextRealtimeSocketClientResponse = typing.Union[
     ScribeTranscriberError,
     ReceiveTranscription,
 ]
-_UNDISCRIMINATED_ADAPTER = TypeAdapter(ReceiveTranscription)
+_UNDISCRIMINATED_ADAPTER: TypeAdapter[typing.Any] = TypeAdapter(ReceiveTranscription)
 
 
 class V1SpeechToTextRealtimeSocketClient(EventEmitterMixin):
@@ -166,6 +170,28 @@ class V1SpeechToTextRealtimeSocketClient(EventEmitterMixin):
             except Exception:
                 _logger.warning(
                     "Discarding a malformed SessionStarted WebSocket message."
+                )
+                return None
+        if (
+            isinstance(json_data, dict)
+            and json_data.get("message_type") == "session_resumed"
+        ):
+            try:
+                return SessionResumed._unmap(json_data)
+            except Exception:
+                _logger.warning(
+                    "Discarding a malformed SessionResumed WebSocket message."
+                )
+                return None
+        if (
+            isinstance(json_data, dict)
+            and json_data.get("message_type") == "session_state_reset"
+        ):
+            try:
+                return SessionStateReset._unmap(json_data)
+            except Exception:
+                _logger.warning(
+                    "Discarding a malformed SessionStateReset WebSocket message."
                 )
                 return None
         if (
@@ -544,6 +570,28 @@ class AsyncV1SpeechToTextRealtimeSocketClient(EventEmitterMixin):
             except Exception:
                 _logger.warning(
                     "Discarding a malformed SessionStarted WebSocket message."
+                )
+                return None
+        if (
+            isinstance(json_data, dict)
+            and json_data.get("message_type") == "session_resumed"
+        ):
+            try:
+                return SessionResumed._unmap(json_data)
+            except Exception:
+                _logger.warning(
+                    "Discarding a malformed SessionResumed WebSocket message."
+                )
+                return None
+        if (
+            isinstance(json_data, dict)
+            and json_data.get("message_type") == "session_state_reset"
+        ):
+            try:
+                return SessionStateReset._unmap(json_data)
+            except Exception:
+                _logger.warning(
+                    "Discarding a malformed SessionStateReset WebSocket message."
                 )
                 return None
         if (

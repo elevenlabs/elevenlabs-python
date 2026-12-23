@@ -64,8 +64,8 @@ TicketSecondaryAssigneeChangedEventResponseAuthor = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-TicketSecondaryAssigneeChangedEventResponseAuthor_adapter = TypeAdapter(
-    TicketSecondaryAssigneeChangedEventResponseAuthor
+TicketSecondaryAssigneeChangedEventResponseAuthor_adapter: TypeAdapter[Any] = (
+    TypeAdapter(TicketSecondaryAssigneeChangedEventResponseAuthor)
 )
 
 
@@ -101,8 +101,8 @@ TicketSecondaryAssigneeChangedEventResponseBefore = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-TicketSecondaryAssigneeChangedEventResponseBefore_adapter = TypeAdapter(
-    TicketSecondaryAssigneeChangedEventResponseBefore
+TicketSecondaryAssigneeChangedEventResponseBefore_adapter: TypeAdapter[Any] = (
+    TypeAdapter(TicketSecondaryAssigneeChangedEventResponseBefore)
 )
 
 
@@ -133,8 +133,8 @@ TicketSecondaryAssigneeChangedEventResponseAfter = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-TicketSecondaryAssigneeChangedEventResponseAfter_adapter = TypeAdapter(
-    TicketSecondaryAssigneeChangedEventResponseAfter
+TicketSecondaryAssigneeChangedEventResponseAfter_adapter: TypeAdapter[Any] = (
+    TypeAdapter(TicketSecondaryAssigneeChangedEventResponseAfter)
 )
 
 

@@ -151,7 +151,7 @@ AstNodeInput = Union[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-AstNodeInput_adapter = TypeAdapter(AstNodeInput)
+AstNodeInput_adapter: TypeAdapter[Any] = TypeAdapter(AstNodeInput)
 
 
 from . import _complete_models

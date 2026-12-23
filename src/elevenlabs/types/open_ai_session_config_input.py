@@ -110,7 +110,7 @@ OpenAiSessionConfigInputToolsItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-OpenAiSessionConfigInputToolsItem_adapter = TypeAdapter(
+OpenAiSessionConfigInputToolsItem_adapter: TypeAdapter[Any] = TypeAdapter(
     OpenAiSessionConfigInputToolsItem
 )
 
@@ -122,7 +122,7 @@ OpenAiSessionConfigInputToolChoice = Union[str, OpenAiToolChoiceFunction]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-OpenAiSessionConfigInputToolChoice_adapter = TypeAdapter(
+OpenAiSessionConfigInputToolChoice_adapter: TypeAdapter[Any] = TypeAdapter(
     OpenAiSessionConfigInputToolChoice
 )
 
@@ -137,7 +137,7 @@ OpenAiSessionConfigInputMaxResponseOutputTokens = Union[int, str]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-OpenAiSessionConfigInputMaxResponseOutputTokens_adapter = TypeAdapter(
+OpenAiSessionConfigInputMaxResponseOutputTokens_adapter: TypeAdapter[Any] = TypeAdapter(
     OpenAiSessionConfigInputMaxResponseOutputTokens
 )
 
@@ -149,7 +149,7 @@ OpenAiSessionConfigInputTurnDetection = Union[OpenAiTurnDetection, str]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-OpenAiSessionConfigInputTurnDetection_adapter = TypeAdapter(
+OpenAiSessionConfigInputTurnDetection_adapter: TypeAdapter[Any] = TypeAdapter(
     OpenAiSessionConfigInputTurnDetection
 )
 
@@ -164,7 +164,9 @@ OpenAiSessionConfigInputTracing = Union[str, OpenAiTracingConfiguration]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-OpenAiSessionConfigInputTracing_adapter = TypeAdapter(OpenAiSessionConfigInputTracing)
+OpenAiSessionConfigInputTracing_adapter: TypeAdapter[Any] = TypeAdapter(
+    OpenAiSessionConfigInputTracing
+)
 
 
 # Union type for OpenAiSessionConfigInputTruncation
@@ -174,7 +176,7 @@ OpenAiSessionConfigInputTruncation = Union[str, Dict[str, Any]]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-OpenAiSessionConfigInputTruncation_adapter = TypeAdapter(
+OpenAiSessionConfigInputTruncation_adapter: TypeAdapter[Any] = TypeAdapter(
     OpenAiSessionConfigInputTruncation
 )
 

@@ -46,14 +46,14 @@ class Serializer:
         self.errors: dict[int, Any] = {}
         self.config: Optional["SdkConfig"] = config
 
-        self.headers["User-Agent"] = "elevenlabs/3.0.908"
+        self.headers["User-Agent"] = "elevenlabs/3.0.910"
         self.headers["X-Fern-Language"] = "Python"
         self.headers["X-Fern-Runtime"] = f"python/{platform.python_version()}"
         self.headers["X-Fern-Platform"] = (
             f"{platform.system().lower()}/{platform.release()}"
         )
         self.headers["X-Fern-SDK-Name"] = "elevenlabs"
-        self.headers["X-Fern-SDK-Version"] = "3.0.908"
+        self.headers["X-Fern-SDK-Version"] = "3.0.910"
 
         # Apply default headers, FIRST contributor of a header name winning (FSDK-1671).
         #

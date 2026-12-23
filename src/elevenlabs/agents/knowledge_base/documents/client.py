@@ -35,6 +35,7 @@ from ....net.sdk_config import should_validate_response
 from ....net.sdk_config import SdkConfig
 from ....net.environment.environment import ElevenLabsEnvironment
 from ....core.request_options import RequestOptions
+from ....core.file import File as CoreFile
 from ....services.async_.utils.to_async import to_async
 from typing import Awaitable
 from typing import Union
@@ -480,7 +481,7 @@ class DocumentsClient(BaseService):
     def create_from_file(
         self,
         *,
-        file: bytes,
+        file: CoreFile,
         name: Union[str, None] = SENTINEL,
         parent_folder_id: Union[str, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
@@ -1742,7 +1743,7 @@ class RawDocumentsClient:
     def create_from_file(
         self,
         *,
-        file: bytes,
+        file: CoreFile,
         name: Union[str, None] = SENTINEL,
         parent_folder_id: Union[str, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
@@ -2178,7 +2179,7 @@ class AsyncDocumentsClient(DocumentsClient):
     def create_from_file(  # type: ignore[override]
         self,
         *,
-        file: bytes,
+        file: CoreFile,
         name: Union[str, None] = SENTINEL,
         parent_folder_id: Union[str, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
@@ -3122,7 +3123,7 @@ class AsyncRawDocumentsClient:
     async def create_from_file(
         self,
         *,
-        file: bytes,
+        file: CoreFile,
         name: Union[str, None] = SENTINEL,
         parent_folder_id: Union[str, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,

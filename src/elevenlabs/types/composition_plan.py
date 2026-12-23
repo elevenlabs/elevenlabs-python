@@ -17,7 +17,9 @@ CompositionPlanChunksItem = Union[GenerationChunkInput, AudioRefChunk]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-CompositionPlanChunksItem_adapter = TypeAdapter(CompositionPlanChunksItem)
+CompositionPlanChunksItem_adapter: TypeAdapter[Any] = TypeAdapter(
+    CompositionPlanChunksItem
+)
 
 
 class CompositionPlan(BaseModel):

@@ -155,7 +155,7 @@ def test_fully_populated_round_trip():
                 "zero_retention_mode": True,
             },
             "trust_context": "unknown",
-            "analysis_llm": "gpt-4o-mini",
+            "analysis_llm": "gpt-5",
             "topic_discovery": {},
             "sentiment_analysis": {},
             "alerting": {

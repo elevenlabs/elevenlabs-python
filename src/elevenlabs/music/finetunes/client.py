@@ -25,6 +25,7 @@ from ...net.sdk_config import should_validate_response
 from ...net.sdk_config import SdkConfig
 from ...net.environment.environment import ElevenLabsEnvironment
 from ...core.request_options import RequestOptions
+from ...core.file import File as CoreFile
 from ...services.async_.utils.to_async import to_async
 from typing import Awaitable
 
@@ -220,7 +221,7 @@ class FinetunesClient(BaseService):
         *,
         name: str,
         primary_genre: str,
-        files: Optional[List[bytes]] = SENTINEL,
+        files: Optional[List[CoreFile]] = SENTINEL,
         tags: Optional[List[str]] = SENTINEL,
         visibility: Union[
             BodyCreateMusicFinetuneV1MusicFinetunesPostVisibility, None
@@ -267,7 +268,7 @@ class FinetunesClient(BaseService):
             environment=ElevenLabsEnvironment.PRODUCTION,
         )
         client.music.finetunes.create(
-            name="dolore",
+            name="quis Excepteur",
             primary_genre="primary_genre",
         )
         """
@@ -600,7 +601,7 @@ class RawFinetunesClient:
         *,
         name: str,
         primary_genre: str,
-        files: Optional[List[bytes]] = SENTINEL,
+        files: Optional[List[CoreFile]] = SENTINEL,
         tags: Optional[List[str]] = SENTINEL,
         visibility: Union[
             BodyCreateMusicFinetuneV1MusicFinetunesPostVisibility, None
@@ -779,7 +780,7 @@ class AsyncFinetunesClient(FinetunesClient):
         *,
         name: str,
         primary_genre: str,
-        files: Optional[List[bytes]] = SENTINEL,
+        files: Optional[List[CoreFile]] = SENTINEL,
         tags: Optional[List[str]] = SENTINEL,
         visibility: Union[
             BodyCreateMusicFinetuneV1MusicFinetunesPostVisibility, None
@@ -831,7 +832,7 @@ class AsyncFinetunesClient(FinetunesClient):
 
         async def main() -> None:
             await client.music.finetunes.create(
-                name="dolore",
+                name="quis Excepteur",
                 primary_genre="primary_genre",
             )
 
@@ -1056,7 +1057,7 @@ class AsyncRawFinetunesClient:
         *,
         name: str,
         primary_genre: str,
-        files: Optional[List[bytes]] = SENTINEL,
+        files: Optional[List[CoreFile]] = SENTINEL,
         tags: Optional[List[str]] = SENTINEL,
         visibility: Union[
             BodyCreateMusicFinetuneV1MusicFinetunesPostVisibility, None

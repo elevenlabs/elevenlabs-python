@@ -15,7 +15,7 @@ OTelAttributeValueValue = Union[str, bool, float]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-OTelAttributeValueValue_adapter = TypeAdapter(OTelAttributeValueValue)
+OTelAttributeValueValue_adapter: TypeAdapter[Any] = TypeAdapter(OTelAttributeValueValue)
 
 
 class OTelAttribute(BaseModel):

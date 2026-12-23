@@ -436,7 +436,7 @@ def test_create_sends_real_wire_request(transport):
                     "constant_value": "test-value",
                     "is_omitted": True,
                     "name": "test-value",
-                    "llm": "gpt-4o-mini",
+                    "llm": "gpt-5",
                 }
             },
             "data_collection_scopes": {"key": "conversation"},
@@ -447,7 +447,7 @@ def test_create_sends_real_wire_request(transport):
                         "analysis_item_id": "test-value",
                         "version_id": "test-value",
                         "additional_version_ids": ["test-value"],
-                        "weight": 1,
+                        "weight": 0,
                     }
                 ],
                 "data_collection": [
@@ -532,7 +532,7 @@ def test_create_sends_real_wire_request(transport):
                 "user_memory": {"enabled": True},
             },
             "trust_context": "unknown",
-            "analysis_llm": "gpt-4o-mini",
+            "analysis_llm": "gpt-5",
             "topic_discovery": {},
             "sentiment_analysis": {},
             "alerting": {
@@ -930,7 +930,7 @@ def test_create_sends_real_wire_request(transport):
                     "constant_value": "test-value",
                     "is_omitted": True,
                     "name": "test-value",
-                    "llm": "gpt-4o-mini",
+                    "llm": "gpt-5",
                 }
             },
             "data_collection_scopes": {"key": "conversation"},
@@ -941,7 +941,7 @@ def test_create_sends_real_wire_request(transport):
                         "analysis_item_id": "test-value",
                         "version_id": "test-value",
                         "additional_version_ids": ["test-value"],
-                        "weight": 1,
+                        "weight": 0,
                     }
                 ],
                 "data_collection": [
@@ -1026,7 +1026,7 @@ def test_create_sends_real_wire_request(transport):
                 "user_memory": {"enabled": True},
             },
             "trust_context": "unknown",
-            "analysis_llm": "gpt-4o-mini",
+            "analysis_llm": "gpt-5",
             "topic_discovery": {},
             "sentiment_analysis": {},
             "alerting": {
@@ -1219,7 +1219,7 @@ def test_get_sends_real_wire_request(transport):
                     "zero_retention_mode": True,
                 },
                 "trust_context": "unknown",
-                "analysis_llm": "gpt-4o-mini",
+                "analysis_llm": "gpt-5",
                 "topic_discovery": {},
                 "sentiment_analysis": {},
                 "alerting": {
@@ -1480,7 +1480,7 @@ def test_update_sends_real_wire_request(transport):
                     "zero_retention_mode": True,
                 },
                 "trust_context": "unknown",
-                "analysis_llm": "gpt-4o-mini",
+                "analysis_llm": "gpt-5",
                 "topic_discovery": {},
                 "sentiment_analysis": {},
                 "alerting": {
@@ -1928,7 +1928,7 @@ def test_update_sends_real_wire_request(transport):
                     "constant_value": "test-value",
                     "is_omitted": True,
                     "name": "test-value",
-                    "llm": "gpt-4o-mini",
+                    "llm": "gpt-5",
                 }
             },
             "data_collection_scopes": {"key": "conversation"},
@@ -1939,7 +1939,7 @@ def test_update_sends_real_wire_request(transport):
                         "analysis_item_id": "test-value",
                         "version_id": "test-value",
                         "additional_version_ids": ["test-value"],
-                        "weight": 1,
+                        "weight": 0,
                     }
                 ],
                 "data_collection": [
@@ -2024,7 +2024,7 @@ def test_update_sends_real_wire_request(transport):
                 "user_memory": {"enabled": True},
             },
             "trust_context": "unknown",
-            "analysis_llm": "gpt-4o-mini",
+            "analysis_llm": "gpt-5",
             "topic_discovery": {},
             "sentiment_analysis": {},
             "alerting": {
@@ -2428,7 +2428,7 @@ def test_update_sends_real_wire_request(transport):
                     "constant_value": "test-value",
                     "is_omitted": True,
                     "name": "test-value",
-                    "llm": "gpt-4o-mini",
+                    "llm": "gpt-5",
                 }
             },
             "data_collection_scopes": {"key": "conversation"},
@@ -2439,7 +2439,7 @@ def test_update_sends_real_wire_request(transport):
                         "analysis_item_id": "test-value",
                         "version_id": "test-value",
                         "additional_version_ids": ["test-value"],
-                        "weight": 1,
+                        "weight": 0,
                     }
                 ],
                 "data_collection": [
@@ -2524,7 +2524,7 @@ def test_update_sends_real_wire_request(transport):
                 "user_memory": {"enabled": True},
             },
             "trust_context": "unknown",
-            "analysis_llm": "gpt-4o-mini",
+            "analysis_llm": "gpt-5",
             "topic_discovery": {},
             "sentiment_analysis": {},
             "alerting": {
@@ -2909,7 +2909,7 @@ def test_run_tests_sends_real_wire_request(transport):
                     "zero_retention_mode": True,
                 },
                 "trust_context": "unknown",
-                "analysis_llm": "gpt-4o-mini",
+                "analysis_llm": "gpt-5",
                 "topic_discovery": {},
                 "sentiment_analysis": {},
                 "alerting": {
@@ -3082,7 +3082,7 @@ def test_run_tests_sends_real_wire_request(transport):
                     "zero_retention_mode": True,
                 },
                 "trust_context": "unknown",
-                "analysis_llm": "gpt-4o-mini",
+                "analysis_llm": "gpt-5",
                 "topic_discovery": {},
                 "sentiment_analysis": {},
                 "alerting": {

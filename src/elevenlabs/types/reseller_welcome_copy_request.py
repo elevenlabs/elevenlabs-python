@@ -36,7 +36,7 @@ ResellerWelcomeCopyRequestSubjectItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-ResellerWelcomeCopyRequestSubjectItem_adapter = TypeAdapter(
+ResellerWelcomeCopyRequestSubjectItem_adapter: TypeAdapter[Any] = TypeAdapter(
     ResellerWelcomeCopyRequestSubjectItem
 )
 
@@ -64,7 +64,7 @@ ResellerWelcomeCopyRequestHeadingItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-ResellerWelcomeCopyRequestHeadingItem_adapter = TypeAdapter(
+ResellerWelcomeCopyRequestHeadingItem_adapter: TypeAdapter[Any] = TypeAdapter(
     ResellerWelcomeCopyRequestHeadingItem
 )
 
@@ -92,7 +92,7 @@ ResellerWelcomeCopyRequestGreetingItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-ResellerWelcomeCopyRequestGreetingItem_adapter = TypeAdapter(
+ResellerWelcomeCopyRequestGreetingItem_adapter: TypeAdapter[Any] = TypeAdapter(
     ResellerWelcomeCopyRequestGreetingItem
 )
 
@@ -120,7 +120,7 @@ ResellerWelcomeCopyRequestIntroItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-ResellerWelcomeCopyRequestIntroItem_adapter = TypeAdapter(
+ResellerWelcomeCopyRequestIntroItem_adapter: TypeAdapter[Any] = TypeAdapter(
     ResellerWelcomeCopyRequestIntroItem
 )
 
@@ -148,7 +148,7 @@ ResellerWelcomeCopyRequestBodyItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-ResellerWelcomeCopyRequestBodyItem_adapter = TypeAdapter(
+ResellerWelcomeCopyRequestBodyItem_adapter: TypeAdapter[Any] = TypeAdapter(
     ResellerWelcomeCopyRequestBodyItem
 )
 
@@ -176,7 +176,7 @@ ResellerWelcomeCopyRequestCtaLabelItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-ResellerWelcomeCopyRequestCtaLabelItem_adapter = TypeAdapter(
+ResellerWelcomeCopyRequestCtaLabelItem_adapter: TypeAdapter[Any] = TypeAdapter(
     ResellerWelcomeCopyRequestCtaLabelItem
 )
 
@@ -204,7 +204,7 @@ ResellerWelcomeCopyRequestClosingItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-ResellerWelcomeCopyRequestClosingItem_adapter = TypeAdapter(
+ResellerWelcomeCopyRequestClosingItem_adapter: TypeAdapter[Any] = TypeAdapter(
     ResellerWelcomeCopyRequestClosingItem
 )
 

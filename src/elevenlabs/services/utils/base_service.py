@@ -167,11 +167,13 @@ class BaseService:
         :return: The URL without a trailing slash, or the input unchanged when it is empty.
         :rtype: Optional[str]
         """
+        if isinstance(base_url, Enum):
+            return base_url.value.rstrip("/")
+
         if not base_url:
             return base_url
 
-        resolved = base_url.value if isinstance(base_url, Enum) else base_url
-        return resolved.rstrip("/")
+        return base_url.rstrip("/")
 
     def _resolve_base_url(
         self, resolved_config: Optional["SdkConfig"] = None

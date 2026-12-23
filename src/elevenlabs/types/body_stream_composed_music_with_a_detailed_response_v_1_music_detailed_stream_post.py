@@ -19,7 +19,9 @@ BodyStreamComposedMusicWithADetailedResponseV1MusicDetailedStreamPostComposition
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-BodyStreamComposedMusicWithADetailedResponseV1MusicDetailedStreamPostCompositionPlan_adapter = TypeAdapter(
+BodyStreamComposedMusicWithADetailedResponseV1MusicDetailedStreamPostCompositionPlan_adapter: TypeAdapter[
+    Any
+] = TypeAdapter(
     BodyStreamComposedMusicWithADetailedResponseV1MusicDetailedStreamPostCompositionPlan
 )
 

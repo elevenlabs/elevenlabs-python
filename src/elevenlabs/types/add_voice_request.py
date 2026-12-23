@@ -16,7 +16,7 @@ AddVoiceRequestLabels = Union[Dict[str, str], str]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-AddVoiceRequestLabels_adapter = TypeAdapter(AddVoiceRequestLabels)
+AddVoiceRequestLabels_adapter: TypeAdapter[Any] = TypeAdapter(AddVoiceRequestLabels)
 
 
 class AddVoiceRequest(BaseModel):

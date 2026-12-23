@@ -28,7 +28,7 @@ def test_fully_populated_round_trip():
         "constant_value": "test-value",
         "is_omitted": True,
         "name": "test-value",
-        "llm": "gpt-4o-mini",
+        "llm": "gpt-5",
     }
     instance = AnalysisProperty.model_validate_original(wire)
     assert _decode_bytes(instance.model_dump_original()) == wire

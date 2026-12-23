@@ -21,7 +21,7 @@ WorkspaceGroupResponseModelGroupUsageLimit = Union[int, str]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-WorkspaceGroupResponseModelGroupUsageLimit_adapter = TypeAdapter(
+WorkspaceGroupResponseModelGroupUsageLimit_adapter: TypeAdapter[Any] = TypeAdapter(
     WorkspaceGroupResponseModelGroupUsageLimit
 )
 
@@ -36,7 +36,7 @@ WorkspaceGroupResponseModelGroupPvcLimit = Union[int, str]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-WorkspaceGroupResponseModelGroupPvcLimit_adapter = TypeAdapter(
+WorkspaceGroupResponseModelGroupPvcLimit_adapter: TypeAdapter[Any] = TypeAdapter(
     WorkspaceGroupResponseModelGroupPvcLimit
 )
 
@@ -51,8 +51,8 @@ WorkspaceGroupResponseModelGroupConcurrencyLimit = Union[int, str]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-WorkspaceGroupResponseModelGroupConcurrencyLimit_adapter = TypeAdapter(
-    WorkspaceGroupResponseModelGroupConcurrencyLimit
+WorkspaceGroupResponseModelGroupConcurrencyLimit_adapter: TypeAdapter[Any] = (
+    TypeAdapter(WorkspaceGroupResponseModelGroupConcurrencyLimit)
 )
 
 
@@ -66,8 +66,8 @@ WorkspaceGroupResponseModelGroupDubbingConcurrencyLimit = Union[int, str]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-WorkspaceGroupResponseModelGroupDubbingConcurrencyLimit_adapter = TypeAdapter(
-    WorkspaceGroupResponseModelGroupDubbingConcurrencyLimit
+WorkspaceGroupResponseModelGroupDubbingConcurrencyLimit_adapter: TypeAdapter[Any] = (
+    TypeAdapter(WorkspaceGroupResponseModelGroupDubbingConcurrencyLimit)
 )
 
 
@@ -81,8 +81,8 @@ WorkspaceGroupResponseModelGroupMusicConcurrencyLimit = Union[int, str]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-WorkspaceGroupResponseModelGroupMusicConcurrencyLimit_adapter = TypeAdapter(
-    WorkspaceGroupResponseModelGroupMusicConcurrencyLimit
+WorkspaceGroupResponseModelGroupMusicConcurrencyLimit_adapter: TypeAdapter[Any] = (
+    TypeAdapter(WorkspaceGroupResponseModelGroupMusicConcurrencyLimit)
 )
 
 

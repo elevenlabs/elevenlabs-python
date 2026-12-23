@@ -87,7 +87,7 @@ ProjectExtendedResponseAssetsItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-ProjectExtendedResponseAssetsItem_adapter = TypeAdapter(
+ProjectExtendedResponseAssetsItem_adapter: TypeAdapter[Any] = TypeAdapter(
     ProjectExtendedResponseAssetsItem
 )
 

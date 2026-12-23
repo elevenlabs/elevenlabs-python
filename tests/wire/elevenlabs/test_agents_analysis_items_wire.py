@@ -176,7 +176,7 @@ def test_create_sends_real_wire_request(transport):
         request={
             "name": "test-value",
             "source": "user",
-            "llm": "gpt-4o-mini",
+            "llm": "gpt-5",
             "kind": "evaluation",
             "conversation_goal_prompt": "test-value",
             "use_knowledge_base": True,
@@ -191,7 +191,7 @@ def test_create_sends_real_wire_request(transport):
     assert captured.json_body == {
         "name": "test-value",
         "source": "user",
-        "llm": "gpt-4o-mini",
+        "llm": "gpt-5",
         "kind": "evaluation",
         "conversation_goal_prompt": "test-value",
         "use_knowledge_base": True,
@@ -309,7 +309,7 @@ def test_update_sends_real_wire_request(transport):
         request={
             "name": "test-value",
             "source": "user",
-            "llm": "gpt-4o-mini",
+            "llm": "gpt-5",
             "kind": "evaluation",
             "conversation_goal_prompt": "test-value",
             "use_knowledge_base": True,
@@ -324,7 +324,7 @@ def test_update_sends_real_wire_request(transport):
     assert captured.json_body == {
         "name": "test-value",
         "source": "user",
-        "llm": "gpt-4o-mini",
+        "llm": "gpt-5",
         "kind": "evaluation",
         "conversation_goal_prompt": "test-value",
         "use_knowledge_base": True,

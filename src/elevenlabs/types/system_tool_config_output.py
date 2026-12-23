@@ -125,7 +125,9 @@ SystemToolConfigOutputParams = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-SystemToolConfigOutputParams_adapter = TypeAdapter(SystemToolConfigOutputParams)
+SystemToolConfigOutputParams_adapter: TypeAdapter[Any] = TypeAdapter(
+    SystemToolConfigOutputParams
+)
 
 
 class SystemToolConfigOutput(BaseModel):

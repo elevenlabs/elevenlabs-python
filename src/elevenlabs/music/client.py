@@ -36,6 +36,7 @@ from ..net.sdk_config import should_validate_response
 from ..net.sdk_config import SdkConfig
 from ..net.environment.environment import ElevenLabsEnvironment
 from ..core.request_options import RequestOptions
+from ..core.file import File as CoreFile
 from ..services.async_.utils.to_async import to_async
 from typing import Awaitable, AsyncGenerator
 import asyncio
@@ -252,7 +253,7 @@ class MusicClient(BaseService):
     def video_to_music(
         self,
         *,
-        videos: List[bytes],
+        videos: List[CoreFile],
         description: Union[str, None] = SENTINEL,
         tags: Optional[List[str]] = SENTINEL,
         model_id: Optional[MusicModelId] = SENTINEL,
@@ -969,7 +970,7 @@ class MusicClient(BaseService):
     def upload(
         self,
         *,
-        file: bytes,
+        file: CoreFile,
         extract_composition_plan: Optional[
             BodyUploadMusicV1MusicUploadPostExtractCompositionPlan
         ] = SENTINEL,
@@ -1067,7 +1068,7 @@ class MusicClient(BaseService):
     def separate_stems(
         self,
         *,
-        file: bytes,
+        file: CoreFile,
         stem_variation_id: Optional[
             BodyStemSeparationV1MusicStemSeparationPostStemVariationId
         ] = SENTINEL,
@@ -1185,7 +1186,7 @@ class RawMusicClient:
     def video_to_music(
         self,
         *,
-        videos: List[bytes],
+        videos: List[CoreFile],
         description: Union[str, None] = SENTINEL,
         tags: Optional[List[str]] = SENTINEL,
         model_id: Optional[MusicModelId] = SENTINEL,
@@ -1433,7 +1434,7 @@ class RawMusicClient:
     def upload(
         self,
         *,
-        file: bytes,
+        file: CoreFile,
         extract_composition_plan: Optional[
             BodyUploadMusicV1MusicUploadPostExtractCompositionPlan
         ] = SENTINEL,
@@ -1462,7 +1463,7 @@ class RawMusicClient:
     def separate_stems(
         self,
         *,
-        file: bytes,
+        file: CoreFile,
         stem_variation_id: Optional[
             BodyStemSeparationV1MusicStemSeparationPostStemVariationId
         ] = SENTINEL,
@@ -1541,7 +1542,7 @@ class AsyncMusicClient(MusicClient):
     def video_to_music(  # type: ignore[override]
         self,
         *,
-        videos: List[bytes],
+        videos: List[CoreFile],
         description: Union[str, None] = SENTINEL,
         tags: Optional[List[str]] = SENTINEL,
         model_id: Optional[MusicModelId] = SENTINEL,
@@ -2273,7 +2274,7 @@ class AsyncMusicClient(MusicClient):
     def upload(  # type: ignore[override]
         self,
         *,
-        file: bytes,
+        file: CoreFile,
         extract_composition_plan: Optional[
             BodyUploadMusicV1MusicUploadPostExtractCompositionPlan
         ] = SENTINEL,
@@ -2345,7 +2346,7 @@ class AsyncMusicClient(MusicClient):
     def separate_stems(  # type: ignore[override]
         self,
         *,
-        file: bytes,
+        file: CoreFile,
         stem_variation_id: Optional[
             BodyStemSeparationV1MusicStemSeparationPostStemVariationId
         ] = SENTINEL,
@@ -2463,7 +2464,7 @@ class AsyncRawMusicClient:
     def video_to_music(
         self,
         *,
-        videos: List[bytes],
+        videos: List[CoreFile],
         description: Union[str, None] = SENTINEL,
         tags: Optional[List[str]] = SENTINEL,
         model_id: Optional[MusicModelId] = SENTINEL,
@@ -2711,7 +2712,7 @@ class AsyncRawMusicClient:
     async def upload(
         self,
         *,
-        file: bytes,
+        file: CoreFile,
         extract_composition_plan: Optional[
             BodyUploadMusicV1MusicUploadPostExtractCompositionPlan
         ] = SENTINEL,
@@ -2740,7 +2741,7 @@ class AsyncRawMusicClient:
     def separate_stems(
         self,
         *,
-        file: bytes,
+        file: CoreFile,
         stem_variation_id: Optional[
             BodyStemSeparationV1MusicStemSeparationPostStemVariationId
         ] = SENTINEL,

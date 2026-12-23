@@ -28,8 +28,8 @@ WebhookToolApiSchemaConfigInputRequestHeadersValue = Union[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-WebhookToolApiSchemaConfigInputRequestHeadersValue_adapter = TypeAdapter(
-    WebhookToolApiSchemaConfigInputRequestHeadersValue
+WebhookToolApiSchemaConfigInputRequestHeadersValue_adapter: TypeAdapter[Any] = (
+    TypeAdapter(WebhookToolApiSchemaConfigInputRequestHeadersValue)
 )
 
 
@@ -50,7 +50,7 @@ WebhookToolApiSchemaConfigInputAuthConnection = Union[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-WebhookToolApiSchemaConfigInputAuthConnection_adapter = TypeAdapter(
+WebhookToolApiSchemaConfigInputAuthConnection_adapter: TypeAdapter[Any] = TypeAdapter(
     WebhookToolApiSchemaConfigInputAuthConnection
 )
 

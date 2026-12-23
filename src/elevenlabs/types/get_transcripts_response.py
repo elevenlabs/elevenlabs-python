@@ -17,4 +17,4 @@ GetTranscriptsResponse = Union[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-GetTranscriptsResponse_adapter = TypeAdapter(GetTranscriptsResponse)
+GetTranscriptsResponse_adapter: TypeAdapter[Any] = TypeAdapter(GetTranscriptsResponse)

@@ -25,6 +25,8 @@ class ConversationHistoryEvaluationCriteriaResultCommonModel(BaseModel):
     :type score: int, optional
     :param max_score: max_score, defaults to None
     :type max_score: int, optional
+    :param weight: Relative weight the criterion had on the agent when this result was produced. None counts as the average of the weights that are set; 0 keeps the result out of the conversation's success result and success score., defaults to None
+    :type weight: float, optional
     """
 
     criteria_id: str
@@ -34,3 +36,7 @@ class ConversationHistoryEvaluationCriteriaResultCommonModel(BaseModel):
     scoring_mode: Optional[CriteriaScoringMode] = Field(default=None)
     score: Optional[int] = Field(default=None)
     max_score: Optional[int] = Field(default=None)
+    weight: Optional[float] = Field(
+        default=None,
+        description="Relative weight the criterion had on the agent when this result was produced. None counts as the average of the weights that are set; 0 keeps the result out of the conversation's success result and success score.",
+    )

@@ -21,7 +21,9 @@ LlmLiteralJsonSchemaPropertyType = Union[str, List[str]]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-LlmLiteralJsonSchemaPropertyType_adapter = TypeAdapter(LlmLiteralJsonSchemaPropertyType)
+LlmLiteralJsonSchemaPropertyType_adapter: TypeAdapter[Any] = TypeAdapter(
+    LlmLiteralJsonSchemaPropertyType
+)
 
 
 class LlmLiteralJsonSchemaProperty(BaseModel):

@@ -17,6 +17,7 @@ from ..net.sdk_config import should_validate_response
 from ..net.sdk_config import SdkConfig
 from ..net.environment.environment import ElevenLabsEnvironment
 from ..core.request_options import RequestOptions
+from ..core.file import File as CoreFile
 from ..services.async_.utils.to_async import to_async
 from typing import Awaitable
 
@@ -171,7 +172,7 @@ class AssetsClient(BaseService):
     def create(
         self,
         *,
-        asset: bytes,
+        asset: CoreFile,
         name: str,
         request_options: Optional[RequestOptions] = None,
     ) -> AssetResponse:
@@ -400,7 +401,7 @@ class RawAssetsClient:
     def create(
         self,
         *,
-        asset: bytes,
+        asset: CoreFile,
         name: str,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[AssetResponse]:
@@ -506,7 +507,7 @@ class AsyncAssetsClient(AssetsClient):
     def create(  # type: ignore[override]
         self,
         *,
-        asset: bytes,
+        asset: CoreFile,
         name: str,
         request_options: Optional[RequestOptions] = None,
     ) -> Awaitable[AssetResponse]:
@@ -674,7 +675,7 @@ class AsyncRawAssetsClient:
     async def create(
         self,
         *,
-        asset: bytes,
+        asset: CoreFile,
         name: str,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[AssetResponse]:

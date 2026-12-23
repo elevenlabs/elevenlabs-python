@@ -41,8 +41,8 @@ UpdateAnalysisItemAttachmentsResponseModelResultsItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-UpdateAnalysisItemAttachmentsResponseModelResultsItem_adapter = TypeAdapter(
-    UpdateAnalysisItemAttachmentsResponseModelResultsItem
+UpdateAnalysisItemAttachmentsResponseModelResultsItem_adapter: TypeAdapter[Any] = (
+    TypeAdapter(UpdateAnalysisItemAttachmentsResponseModelResultsItem)
 )
 
 

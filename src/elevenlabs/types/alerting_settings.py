@@ -36,7 +36,9 @@ AlertingSettingsNotifiersItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-AlertingSettingsNotifiersItem_adapter = TypeAdapter(AlertingSettingsNotifiersItem)
+AlertingSettingsNotifiersItem_adapter: TypeAdapter[Any] = TypeAdapter(
+    AlertingSettingsNotifiersItem
+)
 
 
 class AlertingSettings(BaseModel):

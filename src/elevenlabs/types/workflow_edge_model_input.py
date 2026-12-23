@@ -56,7 +56,7 @@ WorkflowEdgeModelInputForwardCondition = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-WorkflowEdgeModelInputForwardCondition_adapter = TypeAdapter(
+WorkflowEdgeModelInputForwardCondition_adapter: TypeAdapter[Any] = TypeAdapter(
     WorkflowEdgeModelInputForwardCondition
 )
 
@@ -100,7 +100,7 @@ WorkflowEdgeModelInputBackwardCondition = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-WorkflowEdgeModelInputBackwardCondition_adapter = TypeAdapter(
+WorkflowEdgeModelInputBackwardCondition_adapter: TypeAdapter[Any] = TypeAdapter(
     WorkflowEdgeModelInputBackwardCondition
 )
 

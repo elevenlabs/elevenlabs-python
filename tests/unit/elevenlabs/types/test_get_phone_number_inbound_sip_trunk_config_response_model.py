@@ -27,6 +27,7 @@ def test_fully_populated_round_trip():
         "username": "test-value",
         "remote_domains": ["test-value"],
         "attributes_to_headers": {"key": "test-value"},
+        "wait_for_ack": True,
     }
     instance = GetPhoneNumberInboundSipTrunkConfigResponseModel.model_validate_original(
         wire

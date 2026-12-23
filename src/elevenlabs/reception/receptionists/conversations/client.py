@@ -104,8 +104,8 @@ class ConversationsClient(BaseService):
             xi_workspace_id="xi-workspace-id",
             cursor="cursor",
             page_size=30,
-            call_start_after_unix=7,
-            call_start_before_unix=8,
+            call_start_after_unix=6,
+            call_start_before_unix=3,
         )
         """
 
@@ -273,8 +273,8 @@ class AsyncConversationsClient(ConversationsClient):
                 xi_workspace_id="xi-workspace-id",
                 cursor="cursor",
                 page_size=30,
-                call_start_after_unix=7,
-                call_start_before_unix=8,
+                call_start_after_unix=6,
+                call_start_before_unix=3,
             )
 
 

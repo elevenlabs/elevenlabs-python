@@ -40,7 +40,9 @@ TicketListItemResponseAssignee = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-TicketListItemResponseAssignee_adapter = TypeAdapter(TicketListItemResponseAssignee)
+TicketListItemResponseAssignee_adapter: TypeAdapter[Any] = TypeAdapter(
+    TicketListItemResponseAssignee
+)
 
 
 # fernMode variant type for a shared-component member of TicketListItemResponseSecondaryAssignee
@@ -68,7 +70,7 @@ TicketListItemResponseSecondaryAssignee = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-TicketListItemResponseSecondaryAssignee_adapter = TypeAdapter(
+TicketListItemResponseSecondaryAssignee_adapter: TypeAdapter[Any] = TypeAdapter(
     TicketListItemResponseSecondaryAssignee
 )
 

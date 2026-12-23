@@ -24,8 +24,10 @@ def _is_bytes_type(input_type: Any) -> bool:
 
 
 def _read_file(data: Any, input_type: Any) -> Any:
-    if data is None or not was_value_set(data) or isinstance(data, _BYTES_LIKE):
+    if data is None or not was_value_set(data) or isinstance(data, bytes):
         return data
+    if isinstance(data, _BYTES_LIKE):
+        return bytes(data)
     # A union that also takes text keeps a `str` as text.
     if (
         isinstance(data, str)
@@ -50,6 +52,7 @@ def _read_files(data: Any, input_type: Any) -> Any:
     Reads Fern's ``File`` values (an open file, ``str`` content or a ``(filename, content[, type])``
     tuple) passed for a binary parameter into bytes that keep the filename.
     """
+    input_type = _without_optional(input_type)
     if _is_bytes_type(input_type):
         return _read_file(data, input_type)
     if (

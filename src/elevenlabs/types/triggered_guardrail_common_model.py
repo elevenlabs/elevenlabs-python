@@ -8,6 +8,7 @@ from pydantic import TypeAdapter
 from typing import Literal
 from .utils.base_model import BaseModel
 from .guardrail_type import GuardrailType
+from .triggered_guardrail_procedure_model import TriggeredGuardrailProcedureModel
 from .guardrail_execution_mode import GuardrailExecutionMode
 from .guardrail_llm_verdict import GuardrailLlmVerdict
 from .guardrail_classifier_verdict import GuardrailClassifierVerdict
@@ -45,7 +46,7 @@ TriggeredGuardrailCommonModelGuardrailDetails = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-TriggeredGuardrailCommonModelGuardrailDetails_adapter = TypeAdapter(
+TriggeredGuardrailCommonModelGuardrailDetails_adapter: TypeAdapter[Any] = TypeAdapter(
     TriggeredGuardrailCommonModelGuardrailDetails
 )
 
@@ -57,6 +58,8 @@ class TriggeredGuardrailCommonModel(BaseModel):
     :type guardrail_type: GuardrailType
     :param guardrail_name: guardrail_name, defaults to None
     :type guardrail_name: str, optional
+    :param procedure: Set when the guardrail is defined on a procedure rather than in the agent's guardrail settings., defaults to None
+    :type procedure: TriggeredGuardrailProcedureModel, optional
     :param execution_mode: `blocking` if the agent's response waited for the guardrail, `streaming` if the guardrail ran while the response was sent., defaults to None
     :type execution_mode: GuardrailExecutionMode, optional
     :param guardrail_details: Why the guardrail triggered: the LLM's rationale for custom guardrails, or the score and threshold for moderation and content guardrails., defaults to None
@@ -65,6 +68,10 @@ class TriggeredGuardrailCommonModel(BaseModel):
 
     guardrail_type: GuardrailType
     guardrail_name: Optional[str] = Field(default=None)
+    procedure: Optional[TriggeredGuardrailProcedureModel] = Field(
+        default=None,
+        description="Set when the guardrail is defined on a procedure rather than in the agent's guardrail settings.",
+    )
     execution_mode: Optional[GuardrailExecutionMode] = Field(
         default=None,
         description="`blocking` if the agent's response waited for the guardrail, `streaming` if the guardrail ran while the response was sent.",

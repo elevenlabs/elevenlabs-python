@@ -56,8 +56,8 @@ ApiIntegrationWebhookOverridesSchemaOverridesValue = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-ApiIntegrationWebhookOverridesSchemaOverridesValue_adapter = TypeAdapter(
-    ApiIntegrationWebhookOverridesSchemaOverridesValue
+ApiIntegrationWebhookOverridesSchemaOverridesValue_adapter: TypeAdapter[Any] = (
+    TypeAdapter(ApiIntegrationWebhookOverridesSchemaOverridesValue)
 )
 
 
@@ -68,8 +68,8 @@ ApiIntegrationWebhookOverridesRequestHeadersValue = Union[str, ConvAiDynamicVari
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-ApiIntegrationWebhookOverridesRequestHeadersValue_adapter = TypeAdapter(
-    ApiIntegrationWebhookOverridesRequestHeadersValue
+ApiIntegrationWebhookOverridesRequestHeadersValue_adapter: TypeAdapter[Any] = (
+    TypeAdapter(ApiIntegrationWebhookOverridesRequestHeadersValue)
 )
 
 

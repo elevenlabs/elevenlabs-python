@@ -20,4 +20,6 @@ ConvertSpeechToTextResponse = Union[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-ConvertSpeechToTextResponse_adapter = TypeAdapter(ConvertSpeechToTextResponse)
+ConvertSpeechToTextResponse_adapter: TypeAdapter[Any] = TypeAdapter(
+    ConvertSpeechToTextResponse
+)

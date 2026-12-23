@@ -43,4 +43,4 @@ OrderItemRequestInput = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-OrderItemRequestInput_adapter = TypeAdapter(OrderItemRequestInput)
+OrderItemRequestInput_adapter: TypeAdapter[Any] = TypeAdapter(OrderItemRequestInput)

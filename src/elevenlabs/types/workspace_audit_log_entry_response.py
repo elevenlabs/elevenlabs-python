@@ -25,7 +25,7 @@ WorkspaceAuditLogEntryResponseActivityId = Union[int, int, int, int, int]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-WorkspaceAuditLogEntryResponseActivityId_adapter = TypeAdapter(
+WorkspaceAuditLogEntryResponseActivityId_adapter: TypeAdapter[Any] = TypeAdapter(
     WorkspaceAuditLogEntryResponseActivityId
 )
 

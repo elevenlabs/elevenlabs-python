@@ -16,6 +16,7 @@ from ..net.sdk_config import should_validate_response
 from ..net.sdk_config import SdkConfig
 from ..net.environment.environment import ElevenLabsEnvironment
 from ..core.request_options import RequestOptions
+from ..core.file import File as CoreFile
 from ..services.async_.utils.to_async import to_async
 from typing import Awaitable
 
@@ -57,7 +58,7 @@ class ContentProvenanceClient(BaseService):
     def watermark(
         self,
         *,
-        file: bytes,
+        file: CoreFile,
         version: Union[str, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> WatermarkCheck:
@@ -150,7 +151,7 @@ class RawContentProvenanceClient:
     def watermark(
         self,
         *,
-        file: bytes,
+        file: CoreFile,
         version: Union[str, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[WatermarkCheck]:
@@ -182,7 +183,7 @@ class AsyncContentProvenanceClient(ContentProvenanceClient):
     def watermark(  # type: ignore[override]
         self,
         *,
-        file: bytes,
+        file: CoreFile,
         version: Union[str, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> Awaitable[WatermarkCheck]:
@@ -246,7 +247,7 @@ class AsyncRawContentProvenanceClient:
     async def watermark(
         self,
         *,
-        file: bytes,
+        file: CoreFile,
         version: Union[str, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[WatermarkCheck]:

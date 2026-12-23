@@ -19,6 +19,7 @@ from ...net.sdk_config import should_validate_response
 from ...net.sdk_config import SdkConfig
 from ...net.environment.environment import ElevenLabsEnvironment
 from ...core.request_options import RequestOptions
+from ...core.file import File as CoreFile
 from ...services.async_.utils.to_async import to_async
 from typing import Awaitable
 from typing import Union
@@ -290,7 +291,7 @@ class ProjectClient(BaseService):
     def create(
         self,
         *,
-        file: Union[bytes, None] = SENTINEL,
+        file: Union[CoreFile, None] = SENTINEL,
         source_url: Union[str, None] = SENTINEL,
         reference: Union[str, None] = SENTINEL,
         source_language: Union[str, None] = SENTINEL,
@@ -301,7 +302,7 @@ class ProjectClient(BaseService):
         webhook_ids: Optional[List[str]] = SENTINEL,
         target_language: Union[str, None] = SENTINEL,
         priority: Optional[int] = SENTINEL,
-        transcript: Union[bytes, None] = SENTINEL,
+        transcript: Union[CoreFile, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> DubbingProjectResponse:
         """
@@ -582,7 +583,7 @@ class RawProjectClient:
     def create(
         self,
         *,
-        file: Union[bytes, None] = SENTINEL,
+        file: Union[CoreFile, None] = SENTINEL,
         source_url: Union[str, None] = SENTINEL,
         reference: Union[str, None] = SENTINEL,
         source_language: Union[str, None] = SENTINEL,
@@ -593,7 +594,7 @@ class RawProjectClient:
         webhook_ids: Optional[List[str]] = SENTINEL,
         target_language: Union[str, None] = SENTINEL,
         priority: Optional[int] = SENTINEL,
-        transcript: Union[bytes, None] = SENTINEL,
+        transcript: Union[CoreFile, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[DubbingProjectResponse]:
         data = ProjectClient.create(
@@ -756,7 +757,7 @@ class AsyncProjectClient(ProjectClient):
     def create(  # type: ignore[override]
         self,
         *,
-        file: Union[bytes, None] = SENTINEL,
+        file: Union[CoreFile, None] = SENTINEL,
         source_url: Union[str, None] = SENTINEL,
         reference: Union[str, None] = SENTINEL,
         source_language: Union[str, None] = SENTINEL,
@@ -767,7 +768,7 @@ class AsyncProjectClient(ProjectClient):
         webhook_ids: Optional[List[str]] = SENTINEL,
         target_language: Union[str, None] = SENTINEL,
         priority: Optional[int] = SENTINEL,
-        transcript: Union[bytes, None] = SENTINEL,
+        transcript: Union[CoreFile, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> Awaitable[DubbingProjectResponse]:
         """
@@ -985,7 +986,7 @@ class AsyncRawProjectClient:
     async def create(
         self,
         *,
-        file: Union[bytes, None] = SENTINEL,
+        file: Union[CoreFile, None] = SENTINEL,
         source_url: Union[str, None] = SENTINEL,
         reference: Union[str, None] = SENTINEL,
         source_language: Union[str, None] = SENTINEL,
@@ -996,7 +997,7 @@ class AsyncRawProjectClient:
         webhook_ids: Optional[List[str]] = SENTINEL,
         target_language: Union[str, None] = SENTINEL,
         priority: Optional[int] = SENTINEL,
-        transcript: Union[bytes, None] = SENTINEL,
+        transcript: Union[CoreFile, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[DubbingProjectResponse]:
         data = await AsyncProjectClient.create(

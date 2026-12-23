@@ -15,7 +15,7 @@ ValidationErrorLocItem = Union[str, int]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-ValidationErrorLocItem_adapter = TypeAdapter(ValidationErrorLocItem)
+ValidationErrorLocItem_adapter: TypeAdapter[Any] = TypeAdapter(ValidationErrorLocItem)
 
 
 class ValidationError(BaseModel):

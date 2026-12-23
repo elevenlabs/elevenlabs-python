@@ -34,4 +34,4 @@ LanguagesResponse = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-LanguagesResponse_adapter = TypeAdapter(LanguagesResponse)
+LanguagesResponse_adapter: TypeAdapter[Any] = TypeAdapter(LanguagesResponse)

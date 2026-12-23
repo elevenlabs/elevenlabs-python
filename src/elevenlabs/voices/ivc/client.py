@@ -17,6 +17,7 @@ from ...net.sdk_config import should_validate_response
 from ...net.sdk_config import SdkConfig
 from ...net.environment.environment import ElevenLabsEnvironment
 from ...core.request_options import RequestOptions
+from ...core.file import File as CoreFile
 from ...services.async_.utils.to_async import to_async
 from typing import Awaitable
 
@@ -59,7 +60,7 @@ class IvcClient(BaseService):
         self,
         *,
         name: str,
-        files: List[bytes],
+        files: List[CoreFile],
         remove_background_noise: Optional[bool] = SENTINEL,
         description: Union[str, None] = SENTINEL,
         labels: Union[AddVoiceRequestLabels, None] = SENTINEL,
@@ -175,7 +176,7 @@ class RawIvcClient:
         self,
         *,
         name: str,
-        files: List[bytes],
+        files: List[CoreFile],
         remove_background_noise: Optional[bool] = SENTINEL,
         description: Union[str, None] = SENTINEL,
         labels: Union[AddVoiceRequestLabels, None] = SENTINEL,
@@ -219,7 +220,7 @@ class AsyncIvcClient(IvcClient):
         self,
         *,
         name: str,
-        files: List[bytes],
+        files: List[CoreFile],
         remove_background_noise: Optional[bool] = SENTINEL,
         description: Union[str, None] = SENTINEL,
         labels: Union[AddVoiceRequestLabels, None] = SENTINEL,
@@ -308,7 +309,7 @@ class AsyncRawIvcClient:
         self,
         *,
         name: str,
-        files: List[bytes],
+        files: List[CoreFile],
         remove_background_noise: Optional[bool] = SENTINEL,
         description: Union[str, None] = SENTINEL,
         labels: Union[AddVoiceRequestLabels, None] = SENTINEL,

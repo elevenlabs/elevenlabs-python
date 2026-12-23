@@ -45,7 +45,7 @@ ConvAiStoredSecretDependenciesToolsItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-ConvAiStoredSecretDependenciesToolsItem_adapter = TypeAdapter(
+ConvAiStoredSecretDependenciesToolsItem_adapter: TypeAdapter[Any] = TypeAdapter(
     ConvAiStoredSecretDependenciesToolsItem
 )
 
@@ -75,7 +75,7 @@ ConvAiStoredSecretDependenciesAgentsItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-ConvAiStoredSecretDependenciesAgentsItem_adapter = TypeAdapter(
+ConvAiStoredSecretDependenciesAgentsItem_adapter: TypeAdapter[Any] = TypeAdapter(
     ConvAiStoredSecretDependenciesAgentsItem
 )
 
@@ -107,7 +107,7 @@ ConvAiStoredSecretDependenciesMcpServersItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-ConvAiStoredSecretDependenciesMcpServersItem_adapter = TypeAdapter(
+ConvAiStoredSecretDependenciesMcpServersItem_adapter: TypeAdapter[Any] = TypeAdapter(
     ConvAiStoredSecretDependenciesMcpServersItem
 )
 

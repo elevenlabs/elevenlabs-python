@@ -9,7 +9,7 @@ from typing import Annotated
 from pydantic import TypeAdapter
 from .utils.base_model import BaseModel
 from .allowed_values import AllowedValues
-from .llm import Llm
+from .analysis_llm import AnalysisLlm
 
 AnalysisPropertyType = typing.Union[
     typing.Literal["boolean", "string", "integer", "number"], typing.Any
@@ -22,7 +22,9 @@ AnalysisPropertyConstantValue = Union[str, int, float, bool]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-AnalysisPropertyConstantValue_adapter = TypeAdapter(AnalysisPropertyConstantValue)
+AnalysisPropertyConstantValue_adapter: TypeAdapter[Any] = TypeAdapter(
+    AnalysisPropertyConstantValue
+)
 
 
 class AnalysisProperty(BaseModel):
@@ -49,7 +51,7 @@ class AnalysisProperty(BaseModel):
     :param name: The name of this data collection item., defaults to None
     :type name: str, optional
     :param llm: LLM model to use for this analysis item. If not set, uses agent's analysis_llm default., defaults to None
-    :type llm: Llm, optional
+    :type llm: AnalysisLlm, optional
     """
 
     type: AnalysisPropertyType
@@ -88,7 +90,7 @@ class AnalysisProperty(BaseModel):
     name: Optional[str] = Field(
         default=None, description="The name of this data collection item."
     )
-    llm: Optional[Llm] = Field(
+    llm: Optional[AnalysisLlm] = Field(
         default=None,
         description="LLM model to use for this analysis item. If not set, uses agent's analysis_llm default.",
     )

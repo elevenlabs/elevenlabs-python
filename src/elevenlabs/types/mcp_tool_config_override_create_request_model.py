@@ -33,8 +33,8 @@ McpToolConfigOverrideCreateRequestModelToolCallSound = Union[str, str]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-McpToolConfigOverrideCreateRequestModelToolCallSound_adapter = TypeAdapter(
-    McpToolConfigOverrideCreateRequestModelToolCallSound
+McpToolConfigOverrideCreateRequestModelToolCallSound_adapter: TypeAdapter[Any] = (
+    TypeAdapter(McpToolConfigOverrideCreateRequestModelToolCallSound)
 )
 
 
@@ -79,8 +79,8 @@ McpToolConfigOverrideCreateRequestModelInputOverridesValue = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-McpToolConfigOverrideCreateRequestModelInputOverridesValue_adapter = TypeAdapter(
-    McpToolConfigOverrideCreateRequestModelInputOverridesValue
+McpToolConfigOverrideCreateRequestModelInputOverridesValue_adapter: TypeAdapter[Any] = (
+    TypeAdapter(McpToolConfigOverrideCreateRequestModelInputOverridesValue)
 )
 
 

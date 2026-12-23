@@ -22,7 +22,9 @@ LiteralJsonSchemaPropertyType = Union[str, List[str]]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-LiteralJsonSchemaPropertyType_adapter = TypeAdapter(LiteralJsonSchemaPropertyType)
+LiteralJsonSchemaPropertyType_adapter: TypeAdapter[Any] = TypeAdapter(
+    LiteralJsonSchemaPropertyType
+)
 
 
 # Union type for LiteralJsonSchemaPropertyConstantValue
@@ -32,7 +34,7 @@ LiteralJsonSchemaPropertyConstantValue = Union[str, int, float, bool]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-LiteralJsonSchemaPropertyConstantValue_adapter = TypeAdapter(
+LiteralJsonSchemaPropertyConstantValue_adapter: TypeAdapter[Any] = TypeAdapter(
     LiteralJsonSchemaPropertyConstantValue
 )
 

@@ -16,6 +16,7 @@ from ....net.sdk_config import should_validate_response
 from ....net.sdk_config import SdkConfig
 from ....net.environment.environment import ElevenLabsEnvironment
 from ....core.request_options import RequestOptions
+from ....core.file import File as CoreFile
 from ....services.async_.utils.to_async import to_async
 from typing import Awaitable
 
@@ -59,7 +60,7 @@ class ContentClient(BaseService):
         project_id: str,
         *,
         from_url: Union[str, None] = SENTINEL,
-        from_document: Union[bytes, None] = SENTINEL,
+        from_document: Union[CoreFile, None] = SENTINEL,
         from_content_json: Optional[str] = SENTINEL,
         auto_convert: Optional[bool] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
@@ -179,7 +180,7 @@ class RawContentClient:
         project_id: str,
         *,
         from_url: Union[str, None] = SENTINEL,
-        from_document: Union[bytes, None] = SENTINEL,
+        from_document: Union[CoreFile, None] = SENTINEL,
         from_content_json: Optional[str] = SENTINEL,
         auto_convert: Optional[bool] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
@@ -223,7 +224,7 @@ class AsyncContentClient(ContentClient):
         project_id: str,
         *,
         from_url: Union[str, None] = SENTINEL,
-        from_document: Union[bytes, None] = SENTINEL,
+        from_document: Union[CoreFile, None] = SENTINEL,
         from_content_json: Optional[str] = SENTINEL,
         auto_convert: Optional[bool] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
@@ -312,7 +313,7 @@ class AsyncRawContentClient:
         project_id: str,
         *,
         from_url: Union[str, None] = SENTINEL,
-        from_document: Union[bytes, None] = SENTINEL,
+        from_document: Union[CoreFile, None] = SENTINEL,
         from_content_json: Optional[str] = SENTINEL,
         auto_convert: Optional[bool] = SENTINEL,
         request_options: Optional[RequestOptions] = None,

@@ -1,5 +1,5 @@
 from .response import Response
-from typing import Any, Dict, Optional
+from typing import Any, Mapping, MutableMapping, Optional
 
 
 class ApiError(Exception):
@@ -11,11 +11,11 @@ class ApiError(Exception):
     ``message`` / ``status`` / ``response`` are retained for internal transport use.
 
     :ivar Optional[int] status_code: The HTTP status code of the error.
-    :ivar Optional[Dict[str, str]] headers: The response headers.
+    :ivar headers: A case-insensitive copy of the response headers, if available.
     :ivar Any body: The (typed, when the endpoint declares one) error body.
     """
 
-    headers: Optional[Dict[str, str]]
+    headers: Optional[MutableMapping[str, str]]
     status_code: Optional[int]
     body: Any
 
@@ -26,7 +26,7 @@ class ApiError(Exception):
         response: Optional[Response] = None,
         *,
         status_code: Optional[int] = None,
-        headers: Optional[Dict[str, str]] = None,
+        headers: Optional[Mapping[str, str]] = None,
         body: Any = None,
     ):
         """
@@ -38,7 +38,12 @@ class ApiError(Exception):
         # Fern-parity surface. status_code falls back to the transport status so a plain
         # ApiError(message, status=...) raise (e.g. timeouts) still exposes status_code.
         self.status_code = status_code if status_code is not None else status
-        self.headers = headers
+        if headers is None:
+            self.headers = None
+        else:
+            from requests.structures import CaseInsensitiveDict
+
+            self.headers = CaseInsensitiveDict(headers)
         self.body = body
         super().__init__(message)
 

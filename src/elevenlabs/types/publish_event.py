@@ -32,4 +32,4 @@ PublishEvent = Union[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-PublishEvent_adapter = TypeAdapter(PublishEvent)
+PublishEvent_adapter: TypeAdapter[Any] = TypeAdapter(PublishEvent)

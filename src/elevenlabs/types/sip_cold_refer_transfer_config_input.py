@@ -47,8 +47,8 @@ SipColdReferTransferConfigInputCustomSipHeadersItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-SipColdReferTransferConfigInputCustomSipHeadersItem_adapter = TypeAdapter(
-    SipColdReferTransferConfigInputCustomSipHeadersItem
+SipColdReferTransferConfigInputCustomSipHeadersItem_adapter: TypeAdapter[Any] = (
+    TypeAdapter(SipColdReferTransferConfigInputCustomSipHeadersItem)
 )
 
 
@@ -93,8 +93,8 @@ SipColdReferTransferConfigInputTransferDestination = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-SipColdReferTransferConfigInputTransferDestination_adapter = TypeAdapter(
-    SipColdReferTransferConfigInputTransferDestination
+SipColdReferTransferConfigInputTransferDestination_adapter: TypeAdapter[Any] = (
+    TypeAdapter(SipColdReferTransferConfigInputTransferDestination)
 )
 
 

@@ -1,6 +1,6 @@
 from .list_summary_mode import ListSummaryMode
 from .list_exclude_statuses import ListExcludeStatuses
-from .get_format import GetFormat
+from .format_1 import Format1
 from .send_conversation_message_request_input_item import (
     SendConversationMessageRequestInputItem,
     SendConversationMessageRequestInputItem_UserMessage,
@@ -17,7 +17,7 @@ from .send_conversation_message_stream_request_input_item import (
 __all__ = [
     "ListSummaryMode",
     "ListExcludeStatuses",
-    "GetFormat",
+    "Format1",
     "SendConversationMessageRequestInputItem",
     "SendConversationMessageRequestInputItem_UserMessage",
     "SendConversationMessageRequestInputItem_ClientToolResult",

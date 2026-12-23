@@ -104,12 +104,12 @@ class HttpHandler(BaseHandler):
                 message=f"Unexpected status code {response.status} from {request.url}",
                 status=response.status,
                 status_code=response.status,
-                headers=dict(response.headers),
+                headers=response.headers,
                 body=error_body,
             )
         return error_class(
             body=error_body,
-            headers=dict(response.headers),
+            headers=response.headers,
         )
 
     def handle(

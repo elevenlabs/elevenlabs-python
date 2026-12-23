@@ -54,8 +54,8 @@ WorkflowPhoneNumberNodeModelOutputCustomSipHeadersItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-WorkflowPhoneNumberNodeModelOutputCustomSipHeadersItem_adapter = TypeAdapter(
-    WorkflowPhoneNumberNodeModelOutputCustomSipHeadersItem
+WorkflowPhoneNumberNodeModelOutputCustomSipHeadersItem_adapter: TypeAdapter[Any] = (
+    TypeAdapter(WorkflowPhoneNumberNodeModelOutputCustomSipHeadersItem)
 )
 
 
@@ -104,8 +104,8 @@ WorkflowPhoneNumberNodeModelOutputTransferDestination = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-WorkflowPhoneNumberNodeModelOutputTransferDestination_adapter = TypeAdapter(
-    WorkflowPhoneNumberNodeModelOutputTransferDestination
+WorkflowPhoneNumberNodeModelOutputTransferDestination_adapter: TypeAdapter[Any] = (
+    TypeAdapter(WorkflowPhoneNumberNodeModelOutputTransferDestination)
 )
 
 
@@ -134,8 +134,8 @@ WorkflowPhoneNumberNodeModelOutputPostDialDigits = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-WorkflowPhoneNumberNodeModelOutputPostDialDigits_adapter = TypeAdapter(
-    WorkflowPhoneNumberNodeModelOutputPostDialDigits
+WorkflowPhoneNumberNodeModelOutputPostDialDigits_adapter: TypeAdapter[Any] = (
+    TypeAdapter(WorkflowPhoneNumberNodeModelOutputPostDialDigits)
 )
 
 
@@ -177,8 +177,8 @@ WorkflowPhoneNumberNodeModelOutputProviderConfigsItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-WorkflowPhoneNumberNodeModelOutputProviderConfigsItem_adapter = TypeAdapter(
-    WorkflowPhoneNumberNodeModelOutputProviderConfigsItem
+WorkflowPhoneNumberNodeModelOutputProviderConfigsItem_adapter: TypeAdapter[Any] = (
+    TypeAdapter(WorkflowPhoneNumberNodeModelOutputProviderConfigsItem)
 )
 
 

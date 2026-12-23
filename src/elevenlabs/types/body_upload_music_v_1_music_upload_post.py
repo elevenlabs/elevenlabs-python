@@ -15,8 +15,8 @@ BodyUploadMusicV1MusicUploadPostExtractCompositionPlan = Union[bool, str]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-BodyUploadMusicV1MusicUploadPostExtractCompositionPlan_adapter = TypeAdapter(
-    BodyUploadMusicV1MusicUploadPostExtractCompositionPlan
+BodyUploadMusicV1MusicUploadPostExtractCompositionPlan_adapter: TypeAdapter[Any] = (
+    TypeAdapter(BodyUploadMusicV1MusicUploadPostExtractCompositionPlan)
 )
 
 

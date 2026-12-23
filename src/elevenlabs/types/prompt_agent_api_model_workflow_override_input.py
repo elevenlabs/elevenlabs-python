@@ -60,8 +60,8 @@ PromptAgentApiModelWorkflowOverrideInputBackupLlmConfig = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-PromptAgentApiModelWorkflowOverrideInputBackupLlmConfig_adapter = TypeAdapter(
-    PromptAgentApiModelWorkflowOverrideInputBackupLlmConfig
+PromptAgentApiModelWorkflowOverrideInputBackupLlmConfig_adapter: TypeAdapter[Any] = (
+    TypeAdapter(PromptAgentApiModelWorkflowOverrideInputBackupLlmConfig)
 )
 
 
@@ -108,8 +108,8 @@ PromptAgentApiModelWorkflowOverrideInputToolsItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-PromptAgentApiModelWorkflowOverrideInputToolsItem_adapter = TypeAdapter(
-    PromptAgentApiModelWorkflowOverrideInputToolsItem
+PromptAgentApiModelWorkflowOverrideInputToolsItem_adapter: TypeAdapter[Any] = (
+    TypeAdapter(PromptAgentApiModelWorkflowOverrideInputToolsItem)
 )
 
 

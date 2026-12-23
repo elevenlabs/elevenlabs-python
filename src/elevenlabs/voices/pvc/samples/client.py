@@ -19,6 +19,7 @@ from ....net.sdk_config import should_validate_response
 from ....net.sdk_config import SdkConfig
 from ....net.environment.environment import ElevenLabsEnvironment
 from ....core.request_options import RequestOptions
+from ....core.file import File as CoreFile
 from ....services.async_.utils.to_async import to_async
 from typing import Awaitable
 from typing import Union
@@ -216,7 +217,7 @@ class SamplesClient(BaseService):
         self,
         voice_id: str,
         *,
-        files: List[bytes],
+        files: List[CoreFile],
         remove_background_noise: Optional[bool] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> List[VoiceSample]:
@@ -518,7 +519,7 @@ class RawSamplesClient:
         self,
         voice_id: str,
         *,
-        files: List[bytes],
+        files: List[CoreFile],
         remove_background_noise: Optional[bool] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[List[VoiceSample]]:
@@ -648,7 +649,7 @@ class AsyncSamplesClient(SamplesClient):
         self,
         voice_id: str,
         *,
-        files: List[bytes],
+        files: List[CoreFile],
         remove_background_noise: Optional[bool] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> Awaitable[List[VoiceSample]]:
@@ -865,7 +866,7 @@ class AsyncRawSamplesClient:
         self,
         voice_id: str,
         *,
-        files: List[bytes],
+        files: List[CoreFile],
         remove_background_noise: Optional[bool] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[List[VoiceSample]]:

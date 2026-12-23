@@ -24,8 +24,8 @@ WorkspaceAnalyticsQueryResponseModelRowsItemItem = Union[str, int, float, bool, 
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-WorkspaceAnalyticsQueryResponseModelRowsItemItem_adapter = TypeAdapter(
-    WorkspaceAnalyticsQueryResponseModelRowsItemItem
+WorkspaceAnalyticsQueryResponseModelRowsItemItem_adapter: TypeAdapter[Any] = (
+    TypeAdapter(WorkspaceAnalyticsQueryResponseModelRowsItemItem)
 )
 
 

@@ -15,6 +15,7 @@ from .....net.sdk_config import should_validate_response
 from .....net.sdk_config import SdkConfig
 from .....net.environment.environment import ElevenLabsEnvironment
 from .....core.request_options import RequestOptions
+from .....core.file import File as CoreFile
 from .....services.async_.utils.to_async import to_async
 from typing import Awaitable, AsyncGenerator
 import asyncio
@@ -125,7 +126,7 @@ class CaptchaClient(BaseService):
         self,
         voice_id: str,
         *,
-        recording: bytes,
+        recording: CoreFile,
         request_options: Optional[RequestOptions] = None,
     ) -> VerifyPvcVoiceCaptchaResponseModel:
         """
@@ -229,7 +230,7 @@ class RawCaptchaClient:
         self,
         voice_id: str,
         *,
-        recording: bytes,
+        recording: CoreFile,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[VerifyPvcVoiceCaptchaResponseModel]:
         data = CaptchaClient.verify(
@@ -325,7 +326,7 @@ class AsyncCaptchaClient(CaptchaClient):
         self,
         voice_id: str,
         *,
-        recording: bytes,
+        recording: CoreFile,
         request_options: Optional[RequestOptions] = None,
     ) -> Awaitable[VerifyPvcVoiceCaptchaResponseModel]:
         """
@@ -397,7 +398,7 @@ class AsyncRawCaptchaClient:
         self,
         voice_id: str,
         *,
-        recording: bytes,
+        recording: CoreFile,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[VerifyPvcVoiceCaptchaResponseModel]:
         data = await AsyncCaptchaClient.verify(

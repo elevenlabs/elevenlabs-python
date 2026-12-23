@@ -100,10 +100,10 @@ class ItemsClient(BaseService):
             environment=ElevenLabsEnvironment.PRODUCTION,
         )
         client.productions.orders.items.upsert(
-            order_id="prodorder_74do761uszhgkfak3ibmtm2sb4",
+            order_id="prodorder_tkprz4u26qye834135e1pgssy3",
             request={
                 "item": {
-                    "media_id": "prodmedia_1qrkhhppc0ii46w5xgt15ruu6z",
+                    "media_id": "prodmedia_rvv33vvqqunnv8fqkjngl2ac05",
                     "source_language": "source_language",
                     "destination_languages": [
                         "destination_languages"
@@ -190,8 +190,8 @@ class ItemsClient(BaseService):
             environment=ElevenLabsEnvironment.PRODUCTION,
         )
         client.productions.orders.items.remove(
-            order_id="prodorder_oh628zaf0yiwyo7wsgb3uo5rsr",
-            item_id="proditem_349lybbnxainmfxeo8ngo1h5p3",
+            order_id="prodorder_7pm6jwz4gil8z907sbpf312fkn",
+            item_id="proditem_s2v2vb5bd43komk06o4dxjs55p",
         )
         """
 
@@ -321,10 +321,10 @@ class AsyncItemsClient(ItemsClient):
 
         async def main() -> None:
             await client.productions.orders.items.upsert(
-                order_id="prodorder_74do761uszhgkfak3ibmtm2sb4",
+                order_id="prodorder_tkprz4u26qye834135e1pgssy3",
                 request={
                     "item": {
-                        "media_id": "prodmedia_1qrkhhppc0ii46w5xgt15ruu6z",
+                        "media_id": "prodmedia_rvv33vvqqunnv8fqkjngl2ac05",
                         "source_language": "source_language",
                         "destination_languages": [
                             "destination_languages"
@@ -382,8 +382,8 @@ class AsyncItemsClient(ItemsClient):
 
         async def main() -> None:
             await client.productions.orders.items.remove(
-                order_id="prodorder_oh628zaf0yiwyo7wsgb3uo5rsr",
-                item_id="proditem_349lybbnxainmfxeo8ngo1h5p3",
+                order_id="prodorder_7pm6jwz4gil8z907sbpf312fkn",
+                item_id="proditem_s2v2vb5bd43komk06o4dxjs55p",
             )
 
 

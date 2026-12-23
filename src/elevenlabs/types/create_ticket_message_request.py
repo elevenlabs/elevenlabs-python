@@ -36,7 +36,9 @@ CreateTicketMessageRequestAuthor = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-CreateTicketMessageRequestAuthor_adapter = TypeAdapter(CreateTicketMessageRequestAuthor)
+CreateTicketMessageRequestAuthor_adapter: TypeAdapter[Any] = TypeAdapter(
+    CreateTicketMessageRequestAuthor
+)
 
 
 class CreateTicketMessageRequest(BaseModel):

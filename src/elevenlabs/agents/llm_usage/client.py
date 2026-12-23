@@ -71,10 +71,7 @@ class LlmUsageClient(BaseService):
         self,
         agent_id: str,
         *,
-        prompt_length: Union[int, None] = SENTINEL,
-        number_of_pages: Union[int, None] = SENTINEL,
-        rag_enabled: Union[bool, None] = SENTINEL,
-        service_tier: Optional[LlmServiceTier] = SENTINEL,
+        request: LlmUsageCalculatorRequestModel,
         request_options: Optional[RequestOptions] = None,
     ) -> LlmUsageCalculatorResponseModel:
         """
@@ -84,17 +81,7 @@ class LlmUsageClient(BaseService):
         ----------
         agent_id : str
 
-        prompt_length : typing.Optional[int]
-            Length of the prompt in characters.
-
-        number_of_pages : typing.Optional[int]
-            Pages of content in pdf documents OR urls in agent's Knowledge Base.
-
-        rag_enabled : typing.Optional[bool]
-            Whether RAG is enabled.
-
-        service_tier : typing.Optional[LlmServiceTier]
-            Service tier to price against. Only affects models that offer the tier; others fall back to their standard price.
+        request : LlmUsageCalculatorRequestModel
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -108,12 +95,16 @@ class LlmUsageClient(BaseService):
         --------
         from elevenlabs import ElevenLabs
         from elevenlabs.environment import ElevenLabsEnvironment
+        from elevenlabs.types import LlmUsageCalculatorRequestModel
 
         client = ElevenLabs(
             environment=ElevenLabsEnvironment.PRODUCTION,
         )
         client.agents.llm_usage.calculate_for_agent(
             agent_id="agent_id",
+            request=LlmUsageCalculatorRequestModel(
+
+            ),
         )
         """
 
@@ -123,21 +114,7 @@ class LlmUsageClient(BaseService):
             self._calculate_for_agent_config, request_options
         )
 
-        request_body = build_request_model(
-            LlmUsageCalculatorRequestModel,
-            **dict[str, Any](
-                {
-                    k: v
-                    for k, v in {
-                        "prompt_length": prompt_length,
-                        "number_of_pages": number_of_pages,
-                        "rag_enabled": rag_enabled,
-                        "service_tier": service_tier,
-                    }.items()
-                    if v is not SENTINEL
-                }
-            ),
-        )
+        request_body = request
         Validator(LlmUsageCalculatorRequestModel).validate(request_body, "request_body")
         serialized_request = (
             Serializer(
@@ -210,8 +187,8 @@ class LlmUsageClient(BaseService):
             environment=ElevenLabsEnvironment.PRODUCTION,
         )
         client.agents.llm_usage.calculate(
-            prompt_length=6,
-            number_of_pages=9,
+            prompt_length=4,
+            number_of_pages=10,
             rag_enabled=True,
         )
         """
@@ -280,28 +257,11 @@ class RawLlmUsageClient:
         self,
         agent_id: str,
         *,
-        prompt_length: Union[int, None] = SENTINEL,
-        number_of_pages: Union[int, None] = SENTINEL,
-        rag_enabled: Union[bool, None] = SENTINEL,
-        service_tier: Optional[LlmServiceTier] = SENTINEL,
+        request: LlmUsageCalculatorRequestModel,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[LlmUsageCalculatorResponseModel]:
         data = LlmUsageClient.calculate_for_agent(
-            self._client,
-            agent_id,
-            **dict[str, Any](
-                {
-                    k: v
-                    for k, v in {
-                        "prompt_length": prompt_length,
-                        "number_of_pages": number_of_pages,
-                        "rag_enabled": rag_enabled,
-                        "service_tier": service_tier,
-                    }.items()
-                    if v is not SENTINEL
-                }
-            ),
-            request_options=request_options,
+            self._client, agent_id, request=request, request_options=request_options
         )
         return HttpResponse(data=data, response=self._client._last_response)
 
@@ -349,10 +309,7 @@ class AsyncLlmUsageClient(LlmUsageClient):
         self,
         agent_id: str,
         *,
-        prompt_length: Union[int, None] = SENTINEL,
-        number_of_pages: Union[int, None] = SENTINEL,
-        rag_enabled: Union[bool, None] = SENTINEL,
-        service_tier: Optional[LlmServiceTier] = SENTINEL,
+        request: LlmUsageCalculatorRequestModel,
         request_options: Optional[RequestOptions] = None,
     ) -> Awaitable[LlmUsageCalculatorResponseModel]:
         """
@@ -362,17 +319,7 @@ class AsyncLlmUsageClient(LlmUsageClient):
         ----------
         agent_id : str
 
-        prompt_length : typing.Optional[int]
-            Length of the prompt in characters.
-
-        number_of_pages : typing.Optional[int]
-            Pages of content in pdf documents OR urls in agent's Knowledge Base.
-
-        rag_enabled : typing.Optional[bool]
-            Whether RAG is enabled.
-
-        service_tier : typing.Optional[LlmServiceTier]
-            Service tier to price against. Only affects models that offer the tier; others fall back to their standard price.
+        request : LlmUsageCalculatorRequestModel
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -388,6 +335,7 @@ class AsyncLlmUsageClient(LlmUsageClient):
 
         from elevenlabs import AsyncElevenLabs
         from elevenlabs.environment import ElevenLabsEnvironment
+        from elevenlabs.types import LlmUsageCalculatorRequestModel
 
         client = AsyncElevenLabs(
             environment=ElevenLabsEnvironment.PRODUCTION,
@@ -397,26 +345,16 @@ class AsyncLlmUsageClient(LlmUsageClient):
         async def main() -> None:
             await client.agents.llm_usage.calculate_for_agent(
                 agent_id="agent_id",
+                request=LlmUsageCalculatorRequestModel(
+
+                ),
             )
 
 
         asyncio.run(main())
         """
         return to_async(super().calculate_for_agent)(
-            agent_id,
-            **dict[str, Any](
-                {
-                    k: v
-                    for k, v in {
-                        "prompt_length": prompt_length,
-                        "number_of_pages": number_of_pages,
-                        "rag_enabled": rag_enabled,
-                        "service_tier": service_tier,
-                    }.items()
-                    if v is not SENTINEL
-                }
-            ),
-            request_options=request_options,
+            agent_id, request=request, request_options=request_options
         )
 
     def calculate(  # type: ignore[override]
@@ -467,8 +405,8 @@ class AsyncLlmUsageClient(LlmUsageClient):
 
         async def main() -> None:
             await client.agents.llm_usage.calculate(
-                prompt_length=6,
-                number_of_pages=9,
+                prompt_length=4,
+                number_of_pages=10,
                 rag_enabled=True,
             )
 
@@ -503,28 +441,11 @@ class AsyncRawLlmUsageClient:
         self,
         agent_id: str,
         *,
-        prompt_length: Union[int, None] = SENTINEL,
-        number_of_pages: Union[int, None] = SENTINEL,
-        rag_enabled: Union[bool, None] = SENTINEL,
-        service_tier: Optional[LlmServiceTier] = SENTINEL,
+        request: LlmUsageCalculatorRequestModel,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[LlmUsageCalculatorResponseModel]:
         data = await AsyncLlmUsageClient.calculate_for_agent(
-            self._client,
-            agent_id,
-            **dict[str, Any](
-                {
-                    k: v
-                    for k, v in {
-                        "prompt_length": prompt_length,
-                        "number_of_pages": number_of_pages,
-                        "rag_enabled": rag_enabled,
-                        "service_tier": service_tier,
-                    }.items()
-                    if v is not SENTINEL
-                }
-            ),
-            request_options=request_options,
+            self._client, agent_id, request=request, request_options=request_options
         )
         return HttpResponse(data=data, response=self._client._last_response)
 

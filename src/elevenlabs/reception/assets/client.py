@@ -231,7 +231,7 @@ class AssetsClient(BaseService):
         )
         client.reception.assets.create(
             xi_workspace_id="xi-workspace-id",
-            name="etirure",
+            name="mollit qui",
         )
         """
 
@@ -820,7 +820,7 @@ class AsyncAssetsClient(AssetsClient):
         async def main() -> None:
             await client.reception.assets.create(
                 xi_workspace_id="xi-workspace-id",
-                name="etirure",
+                name="mollit qui",
             )
 
 

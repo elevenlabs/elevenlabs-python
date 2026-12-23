@@ -46,7 +46,9 @@ BodyAddAPronunciationDictionaryV1PronunciationDictionariesAddFromRulesPostRulesI
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-BodyAddAPronunciationDictionaryV1PronunciationDictionariesAddFromRulesPostRulesItem_adapter = TypeAdapter(
+BodyAddAPronunciationDictionaryV1PronunciationDictionariesAddFromRulesPostRulesItem_adapter: TypeAdapter[
+    Any
+] = TypeAdapter(
     BodyAddAPronunciationDictionaryV1PronunciationDictionariesAddFromRulesPostRulesItem
 )
 

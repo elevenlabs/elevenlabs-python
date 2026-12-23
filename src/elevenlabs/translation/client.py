@@ -73,6 +73,7 @@ class TranslationClient(BaseService):
         output_format: Optional[TranslationRealtimeOutputFormat] = None,
         tts_model_id: Optional[TranslationRealtimeTtsModelId] = None,
         stt_model_id: Optional[TranslationRealtimeSttModelId] = None,
+        keyterms: Optional[List[str]] = None,
         apply_text_normalization: Optional[
             TranslationRealtimeApplyTextNormalization
         ] = None,
@@ -104,6 +105,7 @@ class TranslationClient(BaseService):
             .add_channel_query("output_format", output_format)
             .add_channel_query("tts_model_id", tts_model_id)
             .add_channel_query("stt_model_id", stt_model_id)
+            .add_channel_query("keyterms", keyterms)
             .add_channel_query("apply_text_normalization", apply_text_normalization)
             .add_channel_query(
                 "pronunciation_dictionary_locators", pronunciation_dictionary_locators
@@ -135,8 +137,8 @@ class TranslationClient(BaseService):
             "X-Fern-Runtime": f"python/{_platform.python_version()}",
             "X-Fern-Platform": f"{_platform.system().lower()}/{_platform.release()}",
             "X-Fern-SDK-Name": "elevenlabs",
-            "X-Fern-SDK-Version": "3.0.908",
-            "User-Agent": "elevenlabs/3.0.908",
+            "X-Fern-SDK-Version": "3.0.910",
+            "User-Agent": "elevenlabs/3.0.910",
         }
         headers = merge_handshake_headers(
             identity_headers, global_headers, client_headers, static_headers
@@ -190,6 +192,7 @@ class RawTranslationClient:
         output_format: Optional[TranslationRealtimeOutputFormat] = None,
         tts_model_id: Optional[TranslationRealtimeTtsModelId] = None,
         stt_model_id: Optional[TranslationRealtimeSttModelId] = None,
+        keyterms: Optional[List[str]] = None,
         apply_text_normalization: Optional[
             TranslationRealtimeApplyTextNormalization
         ] = None,
@@ -211,6 +214,7 @@ class RawTranslationClient:
             output_format=output_format,
             tts_model_id=tts_model_id,
             stt_model_id=stt_model_id,
+            keyterms=keyterms,
             apply_text_normalization=apply_text_normalization,
             pronunciation_dictionary_locators=pronunciation_dictionary_locators,
             eagerness=eagerness,
@@ -247,6 +251,7 @@ class AsyncTranslationClient(TranslationClient):
         output_format: Optional[TranslationRealtimeOutputFormat] = None,
         tts_model_id: Optional[TranslationRealtimeTtsModelId] = None,
         stt_model_id: Optional[TranslationRealtimeSttModelId] = None,
+        keyterms: Optional[List[str]] = None,
         apply_text_normalization: Optional[
             TranslationRealtimeApplyTextNormalization
         ] = None,
@@ -275,6 +280,7 @@ class AsyncTranslationClient(TranslationClient):
             .add_channel_query("output_format", output_format)
             .add_channel_query("tts_model_id", tts_model_id)
             .add_channel_query("stt_model_id", stt_model_id)
+            .add_channel_query("keyterms", keyterms)
             .add_channel_query("apply_text_normalization", apply_text_normalization)
             .add_channel_query(
                 "pronunciation_dictionary_locators", pronunciation_dictionary_locators
@@ -306,8 +312,8 @@ class AsyncTranslationClient(TranslationClient):
             "X-Fern-Runtime": f"python/{_platform.python_version()}",
             "X-Fern-Platform": f"{_platform.system().lower()}/{_platform.release()}",
             "X-Fern-SDK-Name": "elevenlabs",
-            "X-Fern-SDK-Version": "3.0.908",
-            "User-Agent": "elevenlabs/3.0.908",
+            "X-Fern-SDK-Version": "3.0.910",
+            "User-Agent": "elevenlabs/3.0.910",
         }
         headers = merge_handshake_headers(
             identity_headers, global_headers, client_headers, static_headers
@@ -355,6 +361,7 @@ class AsyncRawTranslationClient:
         output_format: Optional[TranslationRealtimeOutputFormat] = None,
         tts_model_id: Optional[TranslationRealtimeTtsModelId] = None,
         stt_model_id: Optional[TranslationRealtimeSttModelId] = None,
+        keyterms: Optional[List[str]] = None,
         apply_text_normalization: Optional[
             TranslationRealtimeApplyTextNormalization
         ] = None,
@@ -376,6 +383,7 @@ class AsyncRawTranslationClient:
             output_format=output_format,
             tts_model_id=tts_model_id,
             stt_model_id=stt_model_id,
+            keyterms=keyterms,
             apply_text_normalization=apply_text_normalization,
             pronunciation_dictionary_locators=pronunciation_dictionary_locators,
             eagerness=eagerness,

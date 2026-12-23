@@ -19,9 +19,9 @@ BodyComposeMusicWithADetailedResponseV1MusicDetailedPostCompositionPlan = Union[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-BodyComposeMusicWithADetailedResponseV1MusicDetailedPostCompositionPlan_adapter = (
-    TypeAdapter(BodyComposeMusicWithADetailedResponseV1MusicDetailedPostCompositionPlan)
-)
+BodyComposeMusicWithADetailedResponseV1MusicDetailedPostCompositionPlan_adapter: TypeAdapter[
+    Any
+] = TypeAdapter(BodyComposeMusicWithADetailedResponseV1MusicDetailedPostCompositionPlan)
 
 
 class BodyComposeMusicWithADetailedResponseV1MusicDetailedPost(BaseModel):

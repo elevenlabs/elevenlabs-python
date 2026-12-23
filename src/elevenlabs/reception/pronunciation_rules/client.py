@@ -168,8 +168,8 @@ class PronunciationRulesClient(BaseService):
             xi_workspace_id="xi-workspace-id",
             rules=[
                 {
-                    "word": "exnon aute co",
-                    "pronunciation": "laboris"
+                    "word": "minim elit",
+                    "pronunciation": "suntLorem nisi"
                 }
             ],
         )
@@ -354,8 +354,8 @@ class AsyncPronunciationRulesClient(PronunciationRulesClient):
                 xi_workspace_id="xi-workspace-id",
                 rules=[
                     {
-                        "word": "exnon aute co",
-                        "pronunciation": "laboris"
+                        "word": "minim elit",
+                        "pronunciation": "suntLorem nisi"
                     }
                 ],
             )

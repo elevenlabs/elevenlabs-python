@@ -19,6 +19,7 @@ from ..net.sdk_config import should_validate_response
 from ..net.sdk_config import SdkConfig
 from ..net.environment.environment import ElevenLabsEnvironment
 from ..core.request_options import RequestOptions
+from ..core.file import File as CoreFile
 from ..services.async_.utils.to_async import to_async
 from typing import Awaitable, AsyncGenerator
 import asyncio
@@ -95,7 +96,7 @@ class AudioIsolationClient(BaseService):
     def convert(
         self,
         *,
-        audio: bytes,
+        audio: CoreFile,
         file_format: Union[AudioIsolationRequestFileFormat, None] = SENTINEL,
         preview_b_64: Union[str, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
@@ -311,7 +312,7 @@ class AudioIsolationClient(BaseService):
     def stream(
         self,
         *,
-        audio: bytes,
+        audio: CoreFile,
         file_format: Union[AudioIsolationStreamRequestFileFormat, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> Generator[bytes, None, None]:
@@ -398,7 +399,7 @@ class RawAudioIsolationClient:
     def convert(
         self,
         *,
-        audio: bytes,
+        audio: CoreFile,
         file_format: Union[AudioIsolationRequestFileFormat, None] = SENTINEL,
         preview_b_64: Union[str, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
@@ -459,7 +460,7 @@ class RawAudioIsolationClient:
     def stream(
         self,
         *,
-        audio: bytes,
+        audio: CoreFile,
         file_format: Union[AudioIsolationStreamRequestFileFormat, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[Generator[bytes, None, None]]:
@@ -498,7 +499,7 @@ class AsyncAudioIsolationClient(AudioIsolationClient):
     def convert(  # type: ignore[override]
         self,
         *,
-        audio: bytes,
+        audio: CoreFile,
         file_format: Union[AudioIsolationRequestFileFormat, None] = SENTINEL,
         preview_b_64: Union[str, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
@@ -701,7 +702,7 @@ class AsyncAudioIsolationClient(AudioIsolationClient):
     def stream(  # type: ignore[override]
         self,
         *,
-        audio: bytes,
+        audio: CoreFile,
         file_format: Union[AudioIsolationStreamRequestFileFormat, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> AsyncGenerator[bytes, None]:
@@ -797,7 +798,7 @@ class AsyncRawAudioIsolationClient:
     def convert(
         self,
         *,
-        audio: bytes,
+        audio: CoreFile,
         file_format: Union[AudioIsolationRequestFileFormat, None] = SENTINEL,
         preview_b_64: Union[str, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
@@ -858,7 +859,7 @@ class AsyncRawAudioIsolationClient:
     def stream(
         self,
         *,
-        audio: bytes,
+        audio: CoreFile,
         file_format: Union[AudioIsolationStreamRequestFileFormat, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[AsyncGenerator[bytes, None]]:

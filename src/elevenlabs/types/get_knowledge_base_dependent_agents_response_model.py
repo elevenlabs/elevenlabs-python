@@ -40,8 +40,8 @@ GetKnowledgeBaseDependentAgentsResponseModelAgentsItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-GetKnowledgeBaseDependentAgentsResponseModelAgentsItem_adapter = TypeAdapter(
-    GetKnowledgeBaseDependentAgentsResponseModelAgentsItem
+GetKnowledgeBaseDependentAgentsResponseModelAgentsItem_adapter: TypeAdapter[Any] = (
+    TypeAdapter(GetKnowledgeBaseDependentAgentsResponseModelAgentsItem)
 )
 
 

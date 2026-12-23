@@ -215,7 +215,7 @@ def test_fully_populated_round_trip():
                 "constant_value": "test-value",
                 "is_omitted": True,
                 "name": "test-value",
-                "llm": "gpt-4o-mini",
+                "llm": "gpt-5",
             }
         },
         "data_collection_scopes": {"key": "conversation"},
@@ -226,7 +226,7 @@ def test_fully_populated_round_trip():
                     "analysis_item_id": "test-value",
                     "version_id": "test-value",
                     "additional_version_ids": ["test-value"],
-                    "weight": 1,
+                    "weight": 0,
                 }
             ],
             "data_collection": [
@@ -311,7 +311,7 @@ def test_fully_populated_round_trip():
             "user_memory": {"enabled": True},
         },
         "trust_context": "unknown",
-        "analysis_llm": "gpt-4o-mini",
+        "analysis_llm": "gpt-5",
         "topic_discovery": {},
         "sentiment_analysis": {},
         "alerting": {

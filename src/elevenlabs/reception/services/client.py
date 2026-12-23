@@ -357,10 +357,10 @@ class ServicesClient(BaseService):
             intake_questions=[
                 {
                     "id": "intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-                    "label": "do tempor v"
+                    "label": "amet occae"
                 }
             ],
-            name="incididunt",
+            name="enim ",
             variants=[
                 {
                     "id": "variant_4801jx8k3m5n7p9q2r4s6t8v0w2y",
@@ -371,7 +371,7 @@ class ServicesClient(BaseService):
             add_ons=[
                 {
                     "id": "addon_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-                    "name": "consequ",
+                    "name": "aliquip adip",
                     "add_duration_minutes": 10,
                     "add_price": 5
                 }
@@ -381,7 +381,7 @@ class ServicesClient(BaseService):
             promotions=[
                 {
                     "id": "promo_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-                    "name": "occaecat",
+                    "name": "in ex",
                     "promotional_price": 35,
                     "start_date": "2026-12-01",
                     "end_date": "2026-12-31"
@@ -684,7 +684,7 @@ class ServicesClient(BaseService):
             intake_questions=[
                 {
                     "id": "intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-                    "label": "do tempor v"
+                    "label": "amet occae"
                 }
             ],
             variants=[
@@ -697,7 +697,7 @@ class ServicesClient(BaseService):
             add_ons=[
                 {
                     "id": "addon_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-                    "name": "consequ",
+                    "name": "aliquip adip",
                     "add_duration_minutes": 10,
                     "add_price": 5
                 }
@@ -707,7 +707,7 @@ class ServicesClient(BaseService):
             promotions=[
                 {
                     "id": "promo_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-                    "name": "occaecat",
+                    "name": "in ex",
                     "promotional_price": 35,
                     "start_date": "2026-12-01",
                     "end_date": "2026-12-31"
@@ -1012,7 +1012,7 @@ class ServicesClient(BaseService):
             intake_questions=[
                 {
                     "id": "intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-                    "label": "do tempor v"
+                    "label": "amet occae"
                 }
             ],
             variants=[
@@ -1025,7 +1025,7 @@ class ServicesClient(BaseService):
             add_ons=[
                 {
                     "id": "addon_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-                    "name": "consequ",
+                    "name": "aliquip adip",
                     "add_duration_minutes": 10,
                     "add_price": 5
                 }
@@ -1035,7 +1035,7 @@ class ServicesClient(BaseService):
             promotions=[
                 {
                     "id": "promo_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-                    "name": "occaecat",
+                    "name": "in ex",
                     "promotional_price": 35,
                     "start_date": "2026-12-01",
                     "end_date": "2026-12-31"
@@ -1653,10 +1653,10 @@ class AsyncServicesClient(ServicesClient):
                 intake_questions=[
                     {
                         "id": "intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-                        "label": "do tempor v"
+                        "label": "amet occae"
                     }
                 ],
-                name="incididunt",
+                name="enim ",
                 variants=[
                     {
                         "id": "variant_4801jx8k3m5n7p9q2r4s6t8v0w2y",
@@ -1667,7 +1667,7 @@ class AsyncServicesClient(ServicesClient):
                 add_ons=[
                     {
                         "id": "addon_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-                        "name": "consequ",
+                        "name": "aliquip adip",
                         "add_duration_minutes": 10,
                         "add_price": 5
                     }
@@ -1677,7 +1677,7 @@ class AsyncServicesClient(ServicesClient):
                 promotions=[
                     {
                         "id": "promo_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-                        "name": "occaecat",
+                        "name": "in ex",
                         "promotional_price": 35,
                         "start_date": "2026-12-01",
                         "end_date": "2026-12-31"
@@ -1932,7 +1932,7 @@ class AsyncServicesClient(ServicesClient):
                 intake_questions=[
                     {
                         "id": "intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-                        "label": "do tempor v"
+                        "label": "amet occae"
                     }
                 ],
                 variants=[
@@ -1945,7 +1945,7 @@ class AsyncServicesClient(ServicesClient):
                 add_ons=[
                     {
                         "id": "addon_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-                        "name": "consequ",
+                        "name": "aliquip adip",
                         "add_duration_minutes": 10,
                         "add_price": 5
                     }
@@ -1955,7 +1955,7 @@ class AsyncServicesClient(ServicesClient):
                 promotions=[
                     {
                         "id": "promo_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-                        "name": "occaecat",
+                        "name": "in ex",
                         "promotional_price": 35,
                         "start_date": "2026-12-01",
                         "end_date": "2026-12-31"
@@ -2218,7 +2218,7 @@ class AsyncServicesClient(ServicesClient):
                 intake_questions=[
                     {
                         "id": "intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-                        "label": "do tempor v"
+                        "label": "amet occae"
                     }
                 ],
                 variants=[
@@ -2231,7 +2231,7 @@ class AsyncServicesClient(ServicesClient):
                 add_ons=[
                     {
                         "id": "addon_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-                        "name": "consequ",
+                        "name": "aliquip adip",
                         "add_duration_minutes": 10,
                         "add_price": 5
                     }
@@ -2241,7 +2241,7 @@ class AsyncServicesClient(ServicesClient):
                 promotions=[
                     {
                         "id": "promo_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-                        "name": "occaecat",
+                        "name": "in ex",
                         "promotional_price": 35,
                         "start_date": "2026-12-01",
                         "end_date": "2026-12-31"

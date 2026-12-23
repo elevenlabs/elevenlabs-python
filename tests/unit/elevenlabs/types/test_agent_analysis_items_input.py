@@ -24,7 +24,7 @@ def test_fully_populated_round_trip():
                 "analysis_item_id": "test-value",
                 "version_id": "test-value",
                 "additional_version_ids": ["test-value"],
-                "weight": 1,
+                "weight": 0,
             }
         ],
         "data_collection": [

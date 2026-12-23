@@ -22,6 +22,11 @@ def test_fully_populated_round_trip():
     wire = {
         "guardrail_type": "custom",
         "guardrail_name": "test-value",
+        "procedure": {
+            "procedure_id": "test-value",
+            "version_id": "test-value",
+            "procedure_name": "test-value",
+        },
         "execution_mode": "streaming",
         "guardrail_details": {"rationale": "test-value", "type": "llm"},
     }

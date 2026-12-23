@@ -102,10 +102,12 @@ def test_calculate_for_agent_sends_real_wire_request(transport):
 
     result = service.calculate_for_agent(
         agent_id="test-value",
-        prompt_length=1,
-        number_of_pages=1,
-        rag_enabled=True,
-        service_tier="standard",
+        request={
+            "prompt_length": 1,
+            "number_of_pages": 1,
+            "rag_enabled": True,
+            "service_tier": "standard",
+        },
     )
 
     assert len(stub.captured) == 1

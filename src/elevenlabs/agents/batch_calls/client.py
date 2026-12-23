@@ -605,7 +605,7 @@ class BatchCallsClient(BaseService):
         )
         response = client.agents.batch_calls.export(
             batch_id="batch_id",
-            limit=2,
+            limit=3,
         )
         for chunk in response:
             print(chunk)
@@ -1144,7 +1144,7 @@ class AsyncBatchCallsClient(BatchCallsClient):
         async def main() -> None:
             async for chunk in client.agents.batch_calls.export(
                 batch_id="batch_id",
-                limit=2,
+                limit=3,
             ):
                 print(chunk)
 

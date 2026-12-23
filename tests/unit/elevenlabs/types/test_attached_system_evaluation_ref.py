@@ -21,7 +21,7 @@ def test_fully_populated_round_trip():
         "source": "system",
         "analysis_item_id": "__system_eval_criteria_sentiment",
         "scope": "conversation",
-        "weight": 1,
+        "weight": 0,
     }
     instance = AttachedSystemEvaluationRef.model_validate_original(wire)
     assert _decode_bytes(instance.model_dump_original()) == wire

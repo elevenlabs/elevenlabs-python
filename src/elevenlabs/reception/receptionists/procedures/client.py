@@ -211,8 +211,8 @@ class ProceduresClient(BaseService):
         client.reception.receptionists.procedures.create(
             agent_id="agent_4801jx8k3m5n7p9q2r4s6t8v0w2y",
             xi_workspace_id="xi-workspace-id",
-            name="cillum com",
-            trigger="officia et dolo",
+            name="laborum",
+            trigger="estdolor",
             body="1. Ask for the caller's name and order number.\\n2. Look up the order and read back its status.",
         )
         """
@@ -316,8 +316,8 @@ class ProceduresClient(BaseService):
             agent_id="agent_4801jx8k3m5n7p9q2r4s6t8v0w2y",
             procedure_id="agtprc_4801jx8k3m5n7p9q2r4s6t8v0w2y",
             xi_workspace_id="xi-workspace-id",
-            name="enim qu",
-            trigger="est dolore ad o",
+            name="suntlabo",
+            trigger="non Excepteu",
             body="1. Ask for the caller's name and order number.\\n2. Look up the order and read back its status.",
         )
         """
@@ -653,8 +653,8 @@ class AsyncProceduresClient(ProceduresClient):
             await client.reception.receptionists.procedures.create(
                 agent_id="agent_4801jx8k3m5n7p9q2r4s6t8v0w2y",
                 xi_workspace_id="xi-workspace-id",
-                name="cillum com",
-                trigger="officia et dolo",
+                name="laborum",
+                trigger="estdolor",
                 body="1. Ask for the caller's name and order number.\\n2. Look up the order and read back its status.",
             )
 
@@ -729,8 +729,8 @@ class AsyncProceduresClient(ProceduresClient):
                 agent_id="agent_4801jx8k3m5n7p9q2r4s6t8v0w2y",
                 procedure_id="agtprc_4801jx8k3m5n7p9q2r4s6t8v0w2y",
                 xi_workspace_id="xi-workspace-id",
-                name="enim qu",
-                trigger="est dolore ad o",
+                name="suntlabo",
+                trigger="non Excepteu",
                 body="1. Ask for the caller's name and order number.\\n2. Look up the order and read back its status.",
             )
 

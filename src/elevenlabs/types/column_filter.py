@@ -20,7 +20,7 @@ ColumnFilterValuesItem = Union[str, int, float, str, bool]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-ColumnFilterValuesItem_adapter = TypeAdapter(ColumnFilterValuesItem)
+ColumnFilterValuesItem_adapter: TypeAdapter[Any] = TypeAdapter(ColumnFilterValuesItem)
 
 
 class ColumnFilter(BaseModel):

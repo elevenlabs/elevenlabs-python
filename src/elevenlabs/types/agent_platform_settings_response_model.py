@@ -21,7 +21,7 @@ from .agent_call_limits import AgentCallLimits
 from .agent_queueing_config import AgentQueueingConfig
 from .privacy_config_output import PrivacyConfigOutput
 from .agent_trust_context import AgentTrustContext
-from .llm import Llm
+from .analysis_llm import AnalysisLlm
 from .topic_discovery_settings import TopicDiscoverySettings
 from .sentiment_analysis_settings import SentimentAnalysisSettings
 from .alerting_settings_response import AlertingSettingsResponse
@@ -65,8 +65,8 @@ class AgentPlatformSettingsResponseModel(BaseModel):
     :type privacy: PrivacyConfigOutput, optional
     :param trust_context: The trust context in which the agent operates. UNKNOWN: not yet classified (existing agents created before this feature). LOW: serves untrusted external participants (e.g. customer support, sales) — outputs should be vetted and tool access scoped. HIGH: serves the owner (e.g. personal assistant) — full tool access is appropriate., defaults to None
     :type trust_context: AgentTrustContext, optional
-    :param analysis_llm: analysis_llm, defaults to None
-    :type analysis_llm: Llm, optional
+    :param analysis_llm: A model for post-call analysis. A model marked as deprecated is being retired: it can no longer be selected, and stays only where it is already in use., defaults to None
+    :type analysis_llm: AnalysisLlm, optional
     :param topic_discovery: Per-agent topic-discovery configuration. Cadence and analysis window are managed internally; this only exposes the customer-facing on/off toggle., defaults to None
     :type topic_discovery: TopicDiscoverySettings, optional
     :param sentiment_analysis: sentiment_analysis, defaults to None
@@ -121,7 +121,10 @@ class AgentPlatformSettingsResponseModel(BaseModel):
         default=None,
         description="The trust context in which the agent operates. UNKNOWN: not yet classified (existing agents created before this feature). LOW: serves untrusted external participants (e.g. customer support, sales) — outputs should be vetted and tool access scoped. HIGH: serves the owner (e.g. personal assistant) — full tool access is appropriate.",
     )
-    analysis_llm: Optional[Llm] = Field(default=None)
+    analysis_llm: Optional[AnalysisLlm] = Field(
+        default=None,
+        description="A model for post-call analysis. A model marked as deprecated is being retired: it can no longer be selected, and stays only where it is already in use.",
+    )
     topic_discovery: Optional[TopicDiscoverySettings] = Field(
         default=None,
         description="Per-agent topic-discovery configuration. Cadence and analysis window are managed internally; this only exposes the customer-facing on/off toggle.",

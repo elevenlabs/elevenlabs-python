@@ -22,7 +22,9 @@ BodyCreateServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysPostPe
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-BodyCreateServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysPostPermissions_adapter = TypeAdapter(
+BodyCreateServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysPostPermissions_adapter: TypeAdapter[
+    Any
+] = TypeAdapter(
     BodyCreateServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysPostPermissions
 )
 

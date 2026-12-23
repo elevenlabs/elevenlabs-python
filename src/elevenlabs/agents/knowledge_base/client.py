@@ -371,7 +371,7 @@ class KnowledgeBaseClient(BaseService):
             ],
             parent_folder_id="parent_folder_id",
             ancestor_folder_id="ancestor_folder_id",
-            folders_first=False,
+            folders_first=True,
             sort_direction="asc",
             sort_by="name",
             cursor="cursor",
@@ -479,7 +479,7 @@ class KnowledgeBaseClient(BaseService):
             items=[
                 {
                     "document_id": "document_id",
-                    "create_if_missing": True,
+                    "create_if_missing": False,
                     "model": "e5_mistral_7b_instruct"
                 }
             ],
@@ -893,7 +893,7 @@ class AsyncKnowledgeBaseClient(KnowledgeBaseClient):
                 ],
                 parent_folder_id="parent_folder_id",
                 ancestor_folder_id="ancestor_folder_id",
-                folders_first=False,
+                folders_first=True,
                 sort_direction="asc",
                 sort_by="name",
                 cursor="cursor",
@@ -964,7 +964,7 @@ class AsyncKnowledgeBaseClient(KnowledgeBaseClient):
                 items=[
                     {
                         "document_id": "document_id",
-                        "create_if_missing": True,
+                        "create_if_missing": False,
                         "model": "e5_mistral_7b_instruct"
                     }
                 ],

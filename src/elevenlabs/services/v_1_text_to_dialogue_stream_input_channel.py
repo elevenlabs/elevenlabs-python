@@ -25,7 +25,9 @@ _logger = logging.getLogger(__name__)
 V1TextToDialogueStreamInputSocketClientResponse = typing.Union[
     bytes, str, None, Final, ReceiveTextToDialogueWebsocketMessage
 ]
-_UNDISCRIMINATED_ADAPTER = TypeAdapter(ReceiveTextToDialogueWebsocketMessage)
+_UNDISCRIMINATED_ADAPTER: TypeAdapter[typing.Any] = TypeAdapter(
+    ReceiveTextToDialogueWebsocketMessage
+)
 
 
 class V1TextToDialogueStreamInputSocketClient(EventEmitterMixin):

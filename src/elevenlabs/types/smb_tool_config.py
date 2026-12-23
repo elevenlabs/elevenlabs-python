@@ -835,7 +835,7 @@ SmbToolConfigParams = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-SmbToolConfigParams_adapter = TypeAdapter(SmbToolConfigParams)
+SmbToolConfigParams_adapter: TypeAdapter[Any] = TypeAdapter(SmbToolConfigParams)
 
 
 class SmbToolConfig(BaseModel):

@@ -8,7 +8,7 @@ from typing import Annotated
 from pydantic import TypeAdapter
 from typing import Literal
 from .utils.base_model import BaseModel
-from .llm import Llm
+from .analysis_llm import AnalysisLlm
 from .binary_scoring import BinaryScoring
 from .numeric_uniform_scoring import NumericUniformScoring
 
@@ -40,7 +40,7 @@ UserEvaluationAnalysisItemScoring = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-UserEvaluationAnalysisItemScoring_adapter = TypeAdapter(
+UserEvaluationAnalysisItemScoring_adapter: TypeAdapter[Any] = TypeAdapter(
     UserEvaluationAnalysisItemScoring
 )
 
@@ -53,7 +53,7 @@ class UserEvaluationAnalysisItem(BaseModel):
     :param source: source, defaults to None
     :type source: UserEvaluationAnalysisItemSource, optional
     :param llm: LLM to use for this item. If unset, the attaching agent's analysis_llm default is used., defaults to None
-    :type llm: Llm, optional
+    :type llm: AnalysisLlm, optional
     :param kind: kind, defaults to None
     :type kind: UserEvaluationAnalysisItemKind, optional
     :param conversation_goal_prompt: The prompt used to evaluate the conversation.
@@ -66,7 +66,7 @@ class UserEvaluationAnalysisItem(BaseModel):
 
     name: str
     source: Optional[UserEvaluationAnalysisItemSource] = Field(default=None)
-    llm: Optional[Llm] = Field(
+    llm: Optional[AnalysisLlm] = Field(
         default=None,
         description="LLM to use for this item. If unset, the attaching agent's analysis_llm default is used.",
     )

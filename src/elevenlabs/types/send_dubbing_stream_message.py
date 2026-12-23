@@ -13,4 +13,6 @@ SendDubbingStreamMessage = Union[DubbingInputAudioChunk, DubbingEndOfStream]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-SendDubbingStreamMessage_adapter = TypeAdapter(SendDubbingStreamMessage)
+SendDubbingStreamMessage_adapter: TypeAdapter[Any] = TypeAdapter(
+    SendDubbingStreamMessage
+)

@@ -1129,7 +1129,7 @@ class IssuesClient(BaseService):
         client.agents.issues.add_turn_comment(
             issue_id="issue_id",
             request=AddTurnCommentRequestModel(
-                turn_index=5,
+                turn_index=10,
                 comment="comment"
             ),
         )
@@ -2080,7 +2080,7 @@ class AsyncIssuesClient(IssuesClient):
             await client.agents.issues.add_turn_comment(
                 issue_id="issue_id",
                 request=AddTurnCommentRequestModel(
-                    turn_index=5,
+                    turn_index=10,
                     comment="comment"
                 ),
             )

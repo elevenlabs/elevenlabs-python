@@ -50,7 +50,9 @@ UnitTestRunResponseModelTestInfo = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-UnitTestRunResponseModelTestInfo_adapter = TypeAdapter(UnitTestRunResponseModelTestInfo)
+UnitTestRunResponseModelTestInfo_adapter: TypeAdapter[Any] = TypeAdapter(
+    UnitTestRunResponseModelTestInfo
+)
 
 
 class UnitTestRunResponseModel(BaseModel):

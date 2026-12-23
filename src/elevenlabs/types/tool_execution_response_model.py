@@ -64,7 +64,7 @@ ToolExecutionResponseModelToolCallDetails = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-ToolExecutionResponseModelToolCallDetails_adapter = TypeAdapter(
+ToolExecutionResponseModelToolCallDetails_adapter: TypeAdapter[Any] = TypeAdapter(
     ToolExecutionResponseModelToolCallDetails
 )
 

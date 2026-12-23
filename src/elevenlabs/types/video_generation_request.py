@@ -96,4 +96,4 @@ VideoGenerationRequest = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-VideoGenerationRequest_adapter = TypeAdapter(VideoGenerationRequest)
+VideoGenerationRequest_adapter: TypeAdapter[Any] = TypeAdapter(VideoGenerationRequest)

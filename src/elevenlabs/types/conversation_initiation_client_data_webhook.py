@@ -19,8 +19,8 @@ ConversationInitiationClientDataWebhookRequestHeadersValue = Union[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-ConversationInitiationClientDataWebhookRequestHeadersValue_adapter = TypeAdapter(
-    ConversationInitiationClientDataWebhookRequestHeadersValue
+ConversationInitiationClientDataWebhookRequestHeadersValue_adapter: TypeAdapter[Any] = (
+    TypeAdapter(ConversationInitiationClientDataWebhookRequestHeadersValue)
 )
 
 

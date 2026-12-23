@@ -21,7 +21,7 @@ CustomLlmApiKey = Union[ConvAiSecretLocator, ConvAiEnvVarLocator]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-CustomLlmApiKey_adapter = TypeAdapter(CustomLlmApiKey)
+CustomLlmApiKey_adapter: TypeAdapter[Any] = TypeAdapter(CustomLlmApiKey)
 
 
 # Union type for CustomLlmAuthConnection
@@ -31,7 +31,7 @@ CustomLlmAuthConnection = Union[AuthConnectionLocator, EnvironmentAuthConnection
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-CustomLlmAuthConnection_adapter = TypeAdapter(CustomLlmAuthConnection)
+CustomLlmAuthConnection_adapter: TypeAdapter[Any] = TypeAdapter(CustomLlmAuthConnection)
 
 
 # Union type for CustomLlmMtlsAuthConnection
@@ -43,7 +43,9 @@ CustomLlmMtlsAuthConnection = Union[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-CustomLlmMtlsAuthConnection_adapter = TypeAdapter(CustomLlmMtlsAuthConnection)
+CustomLlmMtlsAuthConnection_adapter: TypeAdapter[Any] = TypeAdapter(
+    CustomLlmMtlsAuthConnection
+)
 
 
 # Union type for CustomLlmRequestHeadersValue
@@ -55,7 +57,9 @@ CustomLlmRequestHeadersValue = Union[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-CustomLlmRequestHeadersValue_adapter = TypeAdapter(CustomLlmRequestHeadersValue)
+CustomLlmRequestHeadersValue_adapter: TypeAdapter[Any] = TypeAdapter(
+    CustomLlmRequestHeadersValue
+)
 
 
 class CustomLlm(BaseModel):

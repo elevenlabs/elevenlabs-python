@@ -34,6 +34,8 @@ class WhatsAppConversationInfo(BaseModel):
     :type call_result: CallResult, optional
     :param opening_message: opening_message, defaults to None
     :type opening_message: WhatsAppOpeningMessage, optional
+    :param customer_phone_number: The customer's phone number in E.164. Null when WhatsApp identifies them only by a business-scoped user ID (username), or when the conversation is redacted., defaults to None
+    :type customer_phone_number: str, optional
     """
 
     direction: Optional[WhatsAppConversationInfoDirection] = Field(default=None)
@@ -46,3 +48,7 @@ class WhatsAppConversationInfo(BaseModel):
     )
     call_result: Optional[CallResult] = Field(default=None)
     opening_message: Optional[WhatsAppOpeningMessage] = Field(default=None)
+    customer_phone_number: Optional[str] = Field(
+        default=None,
+        description="The customer's phone number in E.164. Null when WhatsApp identifies them only by a business-scoped user ID (username), or when the conversation is redacted.",
+    )

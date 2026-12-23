@@ -12,4 +12,4 @@ EntityDetection = Union[str, List[str]]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-EntityDetection_adapter = TypeAdapter(EntityDetection)
+EntityDetection_adapter: TypeAdapter[Any] = TypeAdapter(EntityDetection)

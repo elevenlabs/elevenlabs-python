@@ -39,7 +39,7 @@ AnalysisItemResponseModelDefinition = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-AnalysisItemResponseModelDefinition_adapter = TypeAdapter(
+AnalysisItemResponseModelDefinition_adapter: TypeAdapter[Any] = TypeAdapter(
     AnalysisItemResponseModelDefinition
 )
 

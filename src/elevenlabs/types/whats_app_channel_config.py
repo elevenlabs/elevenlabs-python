@@ -36,7 +36,9 @@ WhatsAppChannelConfigModeConfig = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-WhatsAppChannelConfigModeConfig_adapter = TypeAdapter(WhatsAppChannelConfigModeConfig)
+WhatsAppChannelConfigModeConfig_adapter: TypeAdapter[Any] = TypeAdapter(
+    WhatsAppChannelConfigModeConfig
+)
 
 
 class WhatsAppChannelConfig(BaseModel):

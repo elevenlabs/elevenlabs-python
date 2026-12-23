@@ -22,7 +22,7 @@ def test_fully_populated_round_trip():
     wire = {
         "name": "test-value",
         "source": "user",
-        "llm": "gpt-4o-mini",
+        "llm": "gpt-5",
         "kind": "data_collection",
         "value_schema": {
             "type": "boolean",

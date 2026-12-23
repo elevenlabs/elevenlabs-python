@@ -20,7 +20,7 @@ QueryParamsJsonSchemaInputPropertiesValue = Union[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-QueryParamsJsonSchemaInputPropertiesValue_adapter = TypeAdapter(
+QueryParamsJsonSchemaInputPropertiesValue_adapter: TypeAdapter[Any] = TypeAdapter(
     QueryParamsJsonSchemaInputPropertiesValue
 )
 

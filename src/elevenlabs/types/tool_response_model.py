@@ -52,7 +52,9 @@ ToolResponseModelToolConfig = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-ToolResponseModelToolConfig_adapter = TypeAdapter(ToolResponseModelToolConfig)
+ToolResponseModelToolConfig_adapter: TypeAdapter[Any] = TypeAdapter(
+    ToolResponseModelToolConfig
+)
 
 
 class ToolResponseModel(BaseModel):

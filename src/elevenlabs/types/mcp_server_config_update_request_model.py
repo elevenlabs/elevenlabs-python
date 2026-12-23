@@ -29,8 +29,8 @@ McpServerConfigUpdateRequestModelRequestHeadersValue = Union[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-McpServerConfigUpdateRequestModelRequestHeadersValue_adapter = TypeAdapter(
-    McpServerConfigUpdateRequestModelRequestHeadersValue
+McpServerConfigUpdateRequestModelRequestHeadersValue_adapter: TypeAdapter[Any] = (
+    TypeAdapter(McpServerConfigUpdateRequestModelRequestHeadersValue)
 )
 
 
@@ -49,8 +49,8 @@ McpServerConfigUpdateRequestModelRequestMetaValue = Union[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-McpServerConfigUpdateRequestModelRequestMetaValue_adapter = TypeAdapter(
-    McpServerConfigUpdateRequestModelRequestMetaValue
+McpServerConfigUpdateRequestModelRequestMetaValue_adapter: TypeAdapter[Any] = (
+    TypeAdapter(McpServerConfigUpdateRequestModelRequestMetaValue)
 )
 
 
@@ -63,7 +63,7 @@ McpServerConfigUpdateRequestModelAuthConnection = Union[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-McpServerConfigUpdateRequestModelAuthConnection_adapter = TypeAdapter(
+McpServerConfigUpdateRequestModelAuthConnection_adapter: TypeAdapter[Any] = TypeAdapter(
     McpServerConfigUpdateRequestModelAuthConnection
 )
 

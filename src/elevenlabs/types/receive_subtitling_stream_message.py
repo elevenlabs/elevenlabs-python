@@ -44,4 +44,6 @@ ReceiveSubtitlingStreamMessage = Union[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-ReceiveSubtitlingStreamMessage_adapter = TypeAdapter(ReceiveSubtitlingStreamMessage)
+ReceiveSubtitlingStreamMessage_adapter: TypeAdapter[Any] = TypeAdapter(
+    ReceiveSubtitlingStreamMessage
+)

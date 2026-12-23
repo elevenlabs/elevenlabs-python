@@ -20,7 +20,7 @@ class AttachedSystemEvaluationRef(BaseModel):
     :type analysis_item_id: SystemEvaluationId
     :param scope: scope, defaults to None
     :type scope: AnalysisScope, optional
-    :param weight: Optional relative weight for aggregate scoring., defaults to None
+    :param weight: Relative weight of this evaluation in the conversation's success score: its share is the weight divided by the sum of the weights. Unset counts as the average of the weights that are set; 0 leaves it out of the success result and score., defaults to None
     :type weight: float, optional
     """
 
@@ -28,5 +28,6 @@ class AttachedSystemEvaluationRef(BaseModel):
     analysis_item_id: SystemEvaluationId
     scope: Optional[AnalysisScope] = Field(default=None)
     weight: Optional[float] = Field(
-        default=None, description="Optional relative weight for aggregate scoring."
+        default=None,
+        description="Relative weight of this evaluation in the conversation's success score: its share is the weight divided by the sum of the weights. Unset counts as the average of the weights that are set; 0 leaves it out of the success result and score.",
     )

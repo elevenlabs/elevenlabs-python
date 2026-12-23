@@ -50,4 +50,4 @@ AstllmNodeInput = Union[AstllmNodeInput1, AstllmNodeInput2]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-AstllmNodeInput_adapter = TypeAdapter(AstllmNodeInput)
+AstllmNodeInput_adapter: TypeAdapter[Any] = TypeAdapter(AstllmNodeInput)

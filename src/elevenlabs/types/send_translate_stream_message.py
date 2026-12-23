@@ -13,4 +13,6 @@ SendTranslateStreamMessage = Union[TranslateInputAudioChunk, TranslateEndOfStrea
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-SendTranslateStreamMessage_adapter = TypeAdapter(SendTranslateStreamMessage)
+SendTranslateStreamMessage_adapter: TypeAdapter[Any] = TypeAdapter(
+    SendTranslateStreamMessage
+)

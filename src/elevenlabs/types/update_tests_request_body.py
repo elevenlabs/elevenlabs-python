@@ -39,4 +39,4 @@ UpdateTestsRequestBody = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-UpdateTestsRequestBody_adapter = TypeAdapter(UpdateTestsRequestBody)
+UpdateTestsRequestBody_adapter: TypeAdapter[Any] = TypeAdapter(UpdateTestsRequestBody)

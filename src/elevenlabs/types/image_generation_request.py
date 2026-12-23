@@ -144,4 +144,4 @@ ImageGenerationRequest = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-ImageGenerationRequest_adapter = TypeAdapter(ImageGenerationRequest)
+ImageGenerationRequest_adapter: TypeAdapter[Any] = TypeAdapter(ImageGenerationRequest)

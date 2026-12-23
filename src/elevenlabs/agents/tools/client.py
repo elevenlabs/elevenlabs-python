@@ -259,7 +259,7 @@ class ToolsClient(BaseService):
         )
         client.agents.tools.list(
             search="search",
-            page_size=62,
+            page_size=38,
             show_only_owned_documents=True,
             created_by_user_id="created_by_user_id",
             types=[
@@ -598,7 +598,7 @@ class ToolsClient(BaseService):
         )
         client.agents.tools.delete(
             tool_id="tool_id",
-            force=False,
+            force=True,
         )
         """
 
@@ -957,7 +957,7 @@ class AsyncToolsClient(ToolsClient):
         async def main() -> None:
             await client.agents.tools.list(
                 search="search",
-                page_size=62,
+                page_size=38,
                 show_only_owned_documents=True,
                 created_by_user_id="created_by_user_id",
                 types=[
@@ -1206,7 +1206,7 @@ class AsyncToolsClient(ToolsClient):
         async def main() -> None:
             await client.agents.tools.delete(
                 tool_id="tool_id",
-                force=False,
+                force=True,
             )
 
 

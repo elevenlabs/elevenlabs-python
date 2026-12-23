@@ -43,6 +43,7 @@ def test_fully_populated_round_trip():
             "pricing_category": "test-value",
             "billable": True,
         },
+        "customer_phone_number": "test-value",
     }
     instance = WhatsAppConversationInfo.model_validate_original(wire)
     assert _decode_bytes(instance.model_dump_original()) == wire

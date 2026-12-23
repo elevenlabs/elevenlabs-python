@@ -33,6 +33,7 @@ def test_fully_populated_round_trip():
             "credentials": {"username": "test-value", "password": "test-value"},
             "remote_domains": ["test-value"],
             "attributes_to_headers": {"key": "test-value"},
+            "wait_for_ack": True,
         },
         "outbound_trunk_config": {
             "address": "test-value",

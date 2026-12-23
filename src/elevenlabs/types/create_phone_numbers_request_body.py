@@ -39,4 +39,6 @@ CreatePhoneNumbersRequestBody = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-CreatePhoneNumbersRequestBody_adapter = TypeAdapter(CreatePhoneNumbersRequestBody)
+CreatePhoneNumbersRequestBody_adapter: TypeAdapter[Any] = TypeAdapter(
+    CreatePhoneNumbersRequestBody
+)

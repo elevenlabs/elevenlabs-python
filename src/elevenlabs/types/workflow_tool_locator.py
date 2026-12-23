@@ -51,7 +51,7 @@ WorkflowToolLocatorSchemaOverridesValue = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-WorkflowToolLocatorSchemaOverridesValue_adapter = TypeAdapter(
+WorkflowToolLocatorSchemaOverridesValue_adapter: TypeAdapter[Any] = TypeAdapter(
     WorkflowToolLocatorSchemaOverridesValue
 )
 

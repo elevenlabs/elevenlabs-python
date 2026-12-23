@@ -46,4 +46,4 @@ TemplateInputReference = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-TemplateInputReference_adapter = TypeAdapter(TemplateInputReference)
+TemplateInputReference_adapter: TypeAdapter[Any] = TypeAdapter(TemplateInputReference)

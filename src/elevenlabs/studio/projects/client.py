@@ -28,6 +28,7 @@ from ...net.sdk_config import should_validate_response
 from ...net.sdk_config import SdkConfig
 from ...net.environment.environment import ElevenLabsEnvironment
 from ...core.request_options import RequestOptions
+from ...core.file import File as CoreFile
 from ...services.async_.utils.to_async import to_async
 from typing import Awaitable
 from typing import Union
@@ -356,7 +357,7 @@ class ProjectsClient(BaseService):
         default_paragraph_voice_id: Union[str, None] = SENTINEL,
         default_model_id: Union[str, None] = SENTINEL,
         from_url: Union[str, None] = SENTINEL,
-        from_document: Union[bytes, None] = SENTINEL,
+        from_document: Union[CoreFile, None] = SENTINEL,
         from_content_json: Optional[str] = SENTINEL,
         quality_preset: Optional[QualityPresetType] = SENTINEL,
         title: Union[str, None] = SENTINEL,
@@ -1075,7 +1076,7 @@ class RawProjectsClient:
         default_paragraph_voice_id: Union[str, None] = SENTINEL,
         default_model_id: Union[str, None] = SENTINEL,
         from_url: Union[str, None] = SENTINEL,
-        from_document: Union[bytes, None] = SENTINEL,
+        from_document: Union[CoreFile, None] = SENTINEL,
         from_content_json: Optional[str] = SENTINEL,
         quality_preset: Optional[QualityPresetType] = SENTINEL,
         title: Union[str, None] = SENTINEL,
@@ -1362,7 +1363,7 @@ class AsyncProjectsClient(ProjectsClient):
         default_paragraph_voice_id: Union[str, None] = SENTINEL,
         default_model_id: Union[str, None] = SENTINEL,
         from_url: Union[str, None] = SENTINEL,
-        from_document: Union[bytes, None] = SENTINEL,
+        from_document: Union[CoreFile, None] = SENTINEL,
         from_content_json: Optional[str] = SENTINEL,
         quality_preset: Optional[QualityPresetType] = SENTINEL,
         title: Union[str, None] = SENTINEL,
@@ -1944,7 +1945,7 @@ class AsyncRawProjectsClient:
         default_paragraph_voice_id: Union[str, None] = SENTINEL,
         default_model_id: Union[str, None] = SENTINEL,
         from_url: Union[str, None] = SENTINEL,
-        from_document: Union[bytes, None] = SENTINEL,
+        from_document: Union[CoreFile, None] = SENTINEL,
         from_content_json: Optional[str] = SENTINEL,
         quality_preset: Optional[QualityPresetType] = SENTINEL,
         title: Union[str, None] = SENTINEL,

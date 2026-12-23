@@ -182,7 +182,7 @@ McpToolCallMcpToolCall = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-McpToolCallMcpToolCall_adapter = TypeAdapter(McpToolCallMcpToolCall)
+McpToolCallMcpToolCall_adapter: TypeAdapter[Any] = TypeAdapter(McpToolCallMcpToolCall)
 
 
 McpToolCallType = typing.Union[typing.Literal["mcp_tool_call"], typing.Any]

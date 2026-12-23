@@ -53,7 +53,7 @@ WidgetConfigAvatar = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-WidgetConfigAvatar_adapter = TypeAdapter(WidgetConfigAvatar)
+WidgetConfigAvatar_adapter: TypeAdapter[Any] = TypeAdapter(WidgetConfigAvatar)
 
 
 WidgetConfigSyntaxHighlightTheme = typing.Union[

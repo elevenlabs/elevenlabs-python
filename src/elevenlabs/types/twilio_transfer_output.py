@@ -49,7 +49,9 @@ TwilioTransferOutputConfig = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-TwilioTransferOutputConfig_adapter = TypeAdapter(TwilioTransferOutputConfig)
+TwilioTransferOutputConfig_adapter: TypeAdapter[Any] = TypeAdapter(
+    TwilioTransferOutputConfig
+)
 
 
 class TwilioTransferOutput(BaseModel):

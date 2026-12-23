@@ -192,7 +192,7 @@ SubscriptionMaxCreditLimitExtension = Union[int, str]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-SubscriptionMaxCreditLimitExtension_adapter = TypeAdapter(
+SubscriptionMaxCreditLimitExtension_adapter: TypeAdapter[Any] = TypeAdapter(
     SubscriptionMaxCreditLimitExtension
 )
 
@@ -217,7 +217,9 @@ SubscriptionPendingChange = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-SubscriptionPendingChange_adapter = TypeAdapter(SubscriptionPendingChange)
+SubscriptionPendingChange_adapter: TypeAdapter[Any] = TypeAdapter(
+    SubscriptionPendingChange
+)
 
 
 # Rebuild model to resolve forward references from submodels

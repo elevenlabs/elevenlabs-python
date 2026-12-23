@@ -14,4 +14,4 @@ SendMessage = Union[InitializeConnection, SendText, CloseConnection]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-SendMessage_adapter = TypeAdapter(SendMessage)
+SendMessage_adapter: TypeAdapter[Any] = TypeAdapter(SendMessage)

@@ -114,8 +114,8 @@ class ExecutionsClient(BaseService):
             is_error=False,
             agent_id="agent_id",
             branch_id="branch_id",
-            start_time=9.96,
-            end_time=9.97,
+            start_time=6.66,
+            end_time=7.31,
         )
         """
 
@@ -297,8 +297,8 @@ class AsyncExecutionsClient(ExecutionsClient):
                 is_error=False,
                 agent_id="agent_id",
                 branch_id="branch_id",
-                start_time=9.96,
-                end_time=9.97,
+                start_time=6.66,
+                end_time=7.31,
             )
 
 

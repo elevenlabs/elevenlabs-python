@@ -51,7 +51,7 @@ WorkflowToolResponseModelInputStepsItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-WorkflowToolResponseModelInputStepsItem_adapter = TypeAdapter(
+WorkflowToolResponseModelInputStepsItem_adapter: TypeAdapter[Any] = TypeAdapter(
     WorkflowToolResponseModelInputStepsItem
 )
 

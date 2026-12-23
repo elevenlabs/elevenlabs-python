@@ -13,4 +13,6 @@ SendSubtitlingStreamMessage = Union[SubtitlingInputAudioChunk, SubtitlingEndOfSt
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-SendSubtitlingStreamMessage_adapter = TypeAdapter(SendSubtitlingStreamMessage)
+SendSubtitlingStreamMessage_adapter: TypeAdapter[Any] = TypeAdapter(
+    SendSubtitlingStreamMessage
+)

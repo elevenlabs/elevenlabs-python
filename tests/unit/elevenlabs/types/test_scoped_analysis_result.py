@@ -30,6 +30,7 @@ def test_fully_populated_round_trip():
                 "scoring_mode": "binary",
                 "score": 1,
                 "max_score": 1,
+                "weight": 1,
             }
         },
         "data_collection_results": {

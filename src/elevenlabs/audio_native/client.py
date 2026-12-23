@@ -21,6 +21,7 @@ from ..net.sdk_config import should_validate_response
 from ..net.sdk_config import SdkConfig
 from ..net.environment.environment import ElevenLabsEnvironment
 from ..core.request_options import RequestOptions
+from ..core.file import File as CoreFile
 from ..services.async_.utils.to_async import to_async
 from typing import Awaitable
 
@@ -105,7 +106,7 @@ class AudioNativeClient(BaseService):
         sessionization: Optional[int] = SENTINEL,
         voice_id: Union[str, None] = SENTINEL,
         model_id: Union[str, None] = SENTINEL,
-        file: Optional[bytes] = SENTINEL,
+        file: Optional[CoreFile] = SENTINEL,
         auto_convert: Optional[bool] = SENTINEL,
         apply_text_normalization: Union[
             BodyCreatesAudioNativeEnabledProjectV1AudioNativePostApplyTextNormalization,
@@ -317,7 +318,7 @@ class AudioNativeClient(BaseService):
         self,
         project_id: str,
         *,
-        file: Optional[bytes] = SENTINEL,
+        file: Optional[CoreFile] = SENTINEL,
         auto_convert: Optional[bool] = SENTINEL,
         auto_publish: Optional[bool] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
@@ -529,7 +530,7 @@ class RawAudioNativeClient:
         sessionization: Optional[int] = SENTINEL,
         voice_id: Union[str, None] = SENTINEL,
         model_id: Union[str, None] = SENTINEL,
-        file: Optional[bytes] = SENTINEL,
+        file: Optional[CoreFile] = SENTINEL,
         auto_convert: Optional[bool] = SENTINEL,
         apply_text_normalization: Union[
             BodyCreatesAudioNativeEnabledProjectV1AudioNativePostApplyTextNormalization,
@@ -578,7 +579,7 @@ class RawAudioNativeClient:
         self,
         project_id: str,
         *,
-        file: Optional[bytes] = SENTINEL,
+        file: Optional[CoreFile] = SENTINEL,
         auto_convert: Optional[bool] = SENTINEL,
         auto_publish: Optional[bool] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
@@ -651,7 +652,7 @@ class AsyncAudioNativeClient(AudioNativeClient):
         sessionization: Optional[int] = SENTINEL,
         voice_id: Union[str, None] = SENTINEL,
         model_id: Union[str, None] = SENTINEL,
-        file: Optional[bytes] = SENTINEL,
+        file: Optional[CoreFile] = SENTINEL,
         auto_convert: Optional[bool] = SENTINEL,
         apply_text_normalization: Union[
             BodyCreatesAudioNativeEnabledProjectV1AudioNativePostApplyTextNormalization,
@@ -811,7 +812,7 @@ class AsyncAudioNativeClient(AudioNativeClient):
         self,
         project_id: str,
         *,
-        file: Optional[bytes] = SENTINEL,
+        file: Optional[CoreFile] = SENTINEL,
         auto_convert: Optional[bool] = SENTINEL,
         auto_publish: Optional[bool] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
@@ -962,7 +963,7 @@ class AsyncRawAudioNativeClient:
         sessionization: Optional[int] = SENTINEL,
         voice_id: Union[str, None] = SENTINEL,
         model_id: Union[str, None] = SENTINEL,
-        file: Optional[bytes] = SENTINEL,
+        file: Optional[CoreFile] = SENTINEL,
         auto_convert: Optional[bool] = SENTINEL,
         apply_text_normalization: Union[
             BodyCreatesAudioNativeEnabledProjectV1AudioNativePostApplyTextNormalization,
@@ -1011,7 +1012,7 @@ class AsyncRawAudioNativeClient:
         self,
         project_id: str,
         *,
-        file: Optional[bytes] = SENTINEL,
+        file: Optional[CoreFile] = SENTINEL,
         auto_convert: Optional[bool] = SENTINEL,
         auto_publish: Optional[bool] = SENTINEL,
         request_options: Optional[RequestOptions] = None,

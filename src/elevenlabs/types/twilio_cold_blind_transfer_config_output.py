@@ -43,8 +43,8 @@ TwilioColdBlindTransferConfigOutputTransferDestination = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-TwilioColdBlindTransferConfigOutputTransferDestination_adapter = TypeAdapter(
-    TwilioColdBlindTransferConfigOutputTransferDestination
+TwilioColdBlindTransferConfigOutputTransferDestination_adapter: TypeAdapter[Any] = (
+    TypeAdapter(TwilioColdBlindTransferConfigOutputTransferDestination)
 )
 
 
@@ -73,8 +73,8 @@ TwilioColdBlindTransferConfigOutputPostDialDigits = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-TwilioColdBlindTransferConfigOutputPostDialDigits_adapter = TypeAdapter(
-    TwilioColdBlindTransferConfigOutputPostDialDigits
+TwilioColdBlindTransferConfigOutputPostDialDigits_adapter: TypeAdapter[Any] = (
+    TypeAdapter(TwilioColdBlindTransferConfigOutputPostDialDigits)
 )
 
 

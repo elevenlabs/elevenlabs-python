@@ -21,7 +21,7 @@ _logger = logging.getLogger(__name__)
 V1TextToSpeechVoiceIdStreamInputSocketClientResponse = typing.Union[
     bytes, str, None, FinalOutput, ReceiveMessage
 ]
-_UNDISCRIMINATED_ADAPTER = TypeAdapter(ReceiveMessage)
+_UNDISCRIMINATED_ADAPTER: TypeAdapter[typing.Any] = TypeAdapter(ReceiveMessage)
 
 
 class V1TextToSpeechVoiceIdStreamInputSocketClient(EventEmitterMixin):

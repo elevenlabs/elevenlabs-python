@@ -331,7 +331,7 @@ class McpServersClient(BaseService):
         )
         client.agents.mcp_servers.create(
             config={
-                "url": "cupidatat ni",
+                "url": "reprehende",
                 "name": "name"
             },
         )
@@ -886,7 +886,7 @@ class AsyncMcpServersClient(McpServersClient):
         async def main() -> None:
             await client.agents.mcp_servers.create(
                 config={
-                    "url": "cupidatat ni",
+                    "url": "reprehende",
                     "name": "name"
                 },
             )

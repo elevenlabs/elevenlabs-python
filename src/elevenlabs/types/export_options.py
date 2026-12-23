@@ -60,4 +60,4 @@ ExportOptions = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-ExportOptions_adapter = TypeAdapter(ExportOptions)
+ExportOptions_adapter: TypeAdapter[Any] = TypeAdapter(ExportOptions)

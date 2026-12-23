@@ -16,6 +16,7 @@ from ....net.sdk_config import should_validate_response
 from ....net.sdk_config import SdkConfig
 from ....net.environment.environment import ElevenLabsEnvironment
 from ....core.request_options import RequestOptions
+from ....core.file import File as CoreFile
 from ....services.async_.utils.to_async import to_async
 from typing import Awaitable
 from typing import Union
@@ -139,7 +140,7 @@ class VerificationClient(BaseService):
         self,
         voice_id: str,
         *,
-        files: List[bytes],
+        files: List[CoreFile],
         extra_text: Union[str, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> RequestPvcManualVerificationResponseModel:
@@ -248,7 +249,7 @@ class RawVerificationClient:
         self,
         voice_id: str,
         *,
-        files: List[bytes],
+        files: List[CoreFile],
         extra_text: Union[str, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[RequestPvcManualVerificationResponseModel]:
@@ -301,7 +302,7 @@ class AsyncVerificationClient(VerificationClient):
         self,
         voice_id: str,
         *,
-        files: List[bytes],
+        files: List[CoreFile],
         extra_text: Union[str, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> Awaitable[RequestPvcManualVerificationResponseModel]:
@@ -377,7 +378,7 @@ class AsyncRawVerificationClient:
         self,
         voice_id: str,
         *,
-        files: List[bytes],
+        files: List[CoreFile],
         extra_text: Union[str, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[RequestPvcManualVerificationResponseModel]:

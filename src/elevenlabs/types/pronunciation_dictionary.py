@@ -52,7 +52,9 @@ PronunciationDictionaryRule = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-PronunciationDictionaryRule_adapter = TypeAdapter(PronunciationDictionaryRule)
+PronunciationDictionaryRule_adapter: TypeAdapter[Any] = TypeAdapter(
+    PronunciationDictionaryRule
+)
 
 
 # Rebuild model to resolve forward references from submodels

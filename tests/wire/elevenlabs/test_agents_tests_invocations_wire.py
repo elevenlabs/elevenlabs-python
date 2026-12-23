@@ -529,7 +529,7 @@ def test_resubmit_sends_real_wire_request(transport):
                     "zero_retention_mode": True,
                 },
                 "trust_context": "unknown",
-                "analysis_llm": "gpt-4o-mini",
+                "analysis_llm": "gpt-5",
                 "topic_discovery": {},
                 "sentiment_analysis": {},
                 "alerting": {
@@ -694,7 +694,7 @@ def test_resubmit_sends_real_wire_request(transport):
                     "zero_retention_mode": True,
                 },
                 "trust_context": "unknown",
-                "analysis_llm": "gpt-4o-mini",
+                "analysis_llm": "gpt-5",
                 "topic_discovery": {},
                 "sentiment_analysis": {},
                 "alerting": {

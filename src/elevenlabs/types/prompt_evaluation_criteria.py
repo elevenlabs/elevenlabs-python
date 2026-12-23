@@ -6,7 +6,7 @@ from typing import Any
 from typing import Union
 from .utils.base_model import BaseModel
 from .analysis_scope import AnalysisScope
-from .llm import Llm
+from .analysis_llm import AnalysisLlm
 from .criteria_scoring_mode import CriteriaScoringMode
 
 PromptEvaluationCriteriaType = typing.Union[typing.Literal["prompt"], typing.Any]
@@ -28,7 +28,7 @@ class PromptEvaluationCriteria(BaseModel):
     :param scope: scope, defaults to None
     :type scope: AnalysisScope, optional
     :param llm: LLM model to use for this evaluation criteria. If not set, uses agent's analysis_llm default., defaults to None
-    :type llm: Llm, optional
+    :type llm: AnalysisLlm, optional
     :param scoring_mode: scoring_mode, defaults to None
     :type scoring_mode: CriteriaScoringMode, optional
     :param max_score: Maximum value of the numeric score scale (minimum is always 0). Only used when scoring_mode is 'numeric_uniform'., defaults to None
@@ -50,7 +50,7 @@ class PromptEvaluationCriteria(BaseModel):
         description="When evaluating the prompt, should the agent's knowledge base be used.",
     )
     scope: Optional[AnalysisScope] = Field(default=None)
-    llm: Optional[Llm] = Field(
+    llm: Optional[AnalysisLlm] = Field(
         default=None,
         description="LLM model to use for this evaluation criteria. If not set, uses agent's analysis_llm default.",
     )

@@ -25,6 +25,8 @@ class InboundSipTrunkConfigRequestModel(BaseModel):
     :type remote_domains: List[str], optional
     :param attributes_to_headers: Map of dynamic variable name to header name for attributes_to_headers, defaults to None
     :type attributes_to_headers: Dict[str, str], optional
+    :param wait_for_ack: Whether a call starts only once the caller has confirmed the answer with a SIP ACK., defaults to None
+    :type wait_for_ack: bool, optional
     """
 
     allowed_addresses: Optional[List[str]] = Field(
@@ -47,4 +49,8 @@ class InboundSipTrunkConfigRequestModel(BaseModel):
     attributes_to_headers: Optional[Dict[str, str]] = Field(
         default=None,
         description="Map of dynamic variable name to header name for attributes_to_headers",
+    )
+    wait_for_ack: Optional[bool] = Field(
+        default=None,
+        description="Whether a call starts only once the caller has confirmed the answer with a SIP ACK.",
     )

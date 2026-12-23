@@ -48,7 +48,7 @@ PatchConvAiDashboardSettingsRequestChartsItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-PatchConvAiDashboardSettingsRequestChartsItem_adapter = TypeAdapter(
+PatchConvAiDashboardSettingsRequestChartsItem_adapter: TypeAdapter[Any] = TypeAdapter(
     PatchConvAiDashboardSettingsRequestChartsItem
 )
 

@@ -33,4 +33,6 @@ BulkDeleteDocumentsResponse = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-BulkDeleteDocumentsResponse_adapter = TypeAdapter(BulkDeleteDocumentsResponse)
+BulkDeleteDocumentsResponse_adapter: TypeAdapter[Any] = TypeAdapter(
+    BulkDeleteDocumentsResponse
+)

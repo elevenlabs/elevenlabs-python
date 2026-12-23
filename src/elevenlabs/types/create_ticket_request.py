@@ -48,7 +48,9 @@ CreateTicketRequestRequester = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-CreateTicketRequestRequester_adapter = TypeAdapter(CreateTicketRequestRequester)
+CreateTicketRequestRequester_adapter: TypeAdapter[Any] = TypeAdapter(
+    CreateTicketRequestRequester
+)
 
 
 # fernMode variant type for a shared-component member of CreateTicketRequestAuthor
@@ -71,7 +73,9 @@ CreateTicketRequestAuthor = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-CreateTicketRequestAuthor_adapter = TypeAdapter(CreateTicketRequestAuthor)
+CreateTicketRequestAuthor_adapter: TypeAdapter[Any] = TypeAdapter(
+    CreateTicketRequestAuthor
+)
 
 
 # fernMode variant type for a shared-component member of CreateTicketRequestAssignee
@@ -94,7 +98,9 @@ CreateTicketRequestAssignee = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-CreateTicketRequestAssignee_adapter = TypeAdapter(CreateTicketRequestAssignee)
+CreateTicketRequestAssignee_adapter: TypeAdapter[Any] = TypeAdapter(
+    CreateTicketRequestAssignee
+)
 
 
 # fernMode variant type for a shared-component member of CreateTicketRequestSecondaryAssignee
@@ -120,7 +126,7 @@ CreateTicketRequestSecondaryAssignee = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-CreateTicketRequestSecondaryAssignee_adapter = TypeAdapter(
+CreateTicketRequestSecondaryAssignee_adapter: TypeAdapter[Any] = TypeAdapter(
     CreateTicketRequestSecondaryAssignee
 )
 

@@ -111,7 +111,7 @@ StreamEnvelopeEvent = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-StreamEnvelopeEvent_adapter = TypeAdapter(StreamEnvelopeEvent)
+StreamEnvelopeEvent_adapter: TypeAdapter[Any] = TypeAdapter(StreamEnvelopeEvent)
 
 
 class StreamEnvelope(BaseModel):

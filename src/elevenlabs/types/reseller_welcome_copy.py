@@ -35,7 +35,9 @@ ResellerWelcomeCopySubjectItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-ResellerWelcomeCopySubjectItem_adapter = TypeAdapter(ResellerWelcomeCopySubjectItem)
+ResellerWelcomeCopySubjectItem_adapter: TypeAdapter[Any] = TypeAdapter(
+    ResellerWelcomeCopySubjectItem
+)
 
 
 # fernMode variant type for a shared-component member of ResellerWelcomeCopyHeadingItem
@@ -60,7 +62,9 @@ ResellerWelcomeCopyHeadingItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-ResellerWelcomeCopyHeadingItem_adapter = TypeAdapter(ResellerWelcomeCopyHeadingItem)
+ResellerWelcomeCopyHeadingItem_adapter: TypeAdapter[Any] = TypeAdapter(
+    ResellerWelcomeCopyHeadingItem
+)
 
 
 # fernMode variant type for a shared-component member of ResellerWelcomeCopyGreetingItem
@@ -86,7 +90,9 @@ ResellerWelcomeCopyGreetingItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-ResellerWelcomeCopyGreetingItem_adapter = TypeAdapter(ResellerWelcomeCopyGreetingItem)
+ResellerWelcomeCopyGreetingItem_adapter: TypeAdapter[Any] = TypeAdapter(
+    ResellerWelcomeCopyGreetingItem
+)
 
 
 # fernMode variant type for a shared-component member of ResellerWelcomeCopyIntroItem
@@ -109,7 +115,9 @@ ResellerWelcomeCopyIntroItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-ResellerWelcomeCopyIntroItem_adapter = TypeAdapter(ResellerWelcomeCopyIntroItem)
+ResellerWelcomeCopyIntroItem_adapter: TypeAdapter[Any] = TypeAdapter(
+    ResellerWelcomeCopyIntroItem
+)
 
 
 # fernMode variant type for a shared-component member of ResellerWelcomeCopyBodyItem
@@ -132,7 +140,9 @@ ResellerWelcomeCopyBodyItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-ResellerWelcomeCopyBodyItem_adapter = TypeAdapter(ResellerWelcomeCopyBodyItem)
+ResellerWelcomeCopyBodyItem_adapter: TypeAdapter[Any] = TypeAdapter(
+    ResellerWelcomeCopyBodyItem
+)
 
 
 # fernMode variant type for a shared-component member of ResellerWelcomeCopyCtaLabelItem
@@ -158,7 +168,9 @@ ResellerWelcomeCopyCtaLabelItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-ResellerWelcomeCopyCtaLabelItem_adapter = TypeAdapter(ResellerWelcomeCopyCtaLabelItem)
+ResellerWelcomeCopyCtaLabelItem_adapter: TypeAdapter[Any] = TypeAdapter(
+    ResellerWelcomeCopyCtaLabelItem
+)
 
 
 # fernMode variant type for a shared-component member of ResellerWelcomeCopyClosingItem
@@ -183,7 +195,9 @@ ResellerWelcomeCopyClosingItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-ResellerWelcomeCopyClosingItem_adapter = TypeAdapter(ResellerWelcomeCopyClosingItem)
+ResellerWelcomeCopyClosingItem_adapter: TypeAdapter[Any] = TypeAdapter(
+    ResellerWelcomeCopyClosingItem
+)
 
 
 class ResellerWelcomeCopy(BaseModel):

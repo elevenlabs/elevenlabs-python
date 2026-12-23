@@ -16,4 +16,4 @@ ReceiveUpstreamMessage = Union[Init, UserTranscript, Ping, Close, SpeechEngineEr
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-ReceiveUpstreamMessage_adapter = TypeAdapter(ReceiveUpstreamMessage)
+ReceiveUpstreamMessage_adapter: TypeAdapter[Any] = TypeAdapter(ReceiveUpstreamMessage)

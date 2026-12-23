@@ -56,6 +56,8 @@ class SessionStartedConfig(BaseModel):
     :type end_of_turn_threshold: float, optional
     :param eager_end_of_turn_threshold: eager_end_of_turn_threshold, defaults to None
     :type eager_end_of_turn_threshold: float, optional
+    :param end_of_turn_silence_ms: end_of_turn_silence_ms, defaults to None
+    :type end_of_turn_silence_ms: int, optional
     :param vad_threshold: vad_threshold, defaults to None
     :type vad_threshold: float, optional
     :param min_speech_duration_ms: min_speech_duration_ms, defaults to None
@@ -101,6 +103,7 @@ class SessionStartedConfig(BaseModel):
     vad_silence_threshold_secs: Optional[float] = Field(default=None)
     end_of_turn_threshold: Optional[float] = Field(default=None)
     eager_end_of_turn_threshold: Optional[float] = Field(default=None)
+    end_of_turn_silence_ms: Optional[int] = Field(default=None)
     vad_threshold: Optional[float] = Field(default=None)
     min_speech_duration_ms: Optional[int] = Field(default=None)
     min_silence_duration_ms: Optional[int] = Field(default=None)
@@ -127,8 +130,14 @@ class SessionStarted(BaseModel):
     :type session_id: str
     :param config: config
     :type config: SessionStartedConfig
+    :param resume_token: Present when the session is resumable. Send the latest token in the xi-resume-token header to resume after a dropped connection., defaults to None
+    :type resume_token: str, optional
     """
 
     message_type: Optional[SessionStartedMessageType] = Field(default=None)
     session_id: str
     config: SessionStartedConfig
+    resume_token: Optional[str] = Field(
+        default=None,
+        description="Present when the session is resumable. Send the latest token in the xi-resume-token header to resume after a dropped connection.",
+    )

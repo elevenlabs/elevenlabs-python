@@ -23,7 +23,7 @@ SubscriptionResponseMaxCreditLimitExtension = Union[int, str]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-SubscriptionResponseMaxCreditLimitExtension_adapter = TypeAdapter(
+SubscriptionResponseMaxCreditLimitExtension_adapter: TypeAdapter[Any] = TypeAdapter(
     SubscriptionResponseMaxCreditLimitExtension
 )
 

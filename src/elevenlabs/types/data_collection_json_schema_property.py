@@ -22,7 +22,7 @@ DataCollectionJsonSchemaPropertyType = Union[str, List[str]]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-DataCollectionJsonSchemaPropertyType_adapter = TypeAdapter(
+DataCollectionJsonSchemaPropertyType_adapter: TypeAdapter[Any] = TypeAdapter(
     DataCollectionJsonSchemaPropertyType
 )
 
@@ -34,7 +34,7 @@ DataCollectionJsonSchemaPropertyConstantValue = Union[str, int, float, bool]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-DataCollectionJsonSchemaPropertyConstantValue_adapter = TypeAdapter(
+DataCollectionJsonSchemaPropertyConstantValue_adapter: TypeAdapter[Any] = TypeAdapter(
     DataCollectionJsonSchemaPropertyConstantValue
 )
 

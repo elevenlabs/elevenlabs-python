@@ -156,7 +156,7 @@ AstNodeOutput = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-AstNodeOutput_adapter = TypeAdapter(AstNodeOutput)
+AstNodeOutput_adapter: TypeAdapter[Any] = TypeAdapter(AstNodeOutput)
 
 
 from . import _complete_models

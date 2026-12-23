@@ -49,9 +49,9 @@ GetKnowledgeBaseSummaryTextResponseModelDependentAgentsItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-GetKnowledgeBaseSummaryTextResponseModelDependentAgentsItem_adapter = TypeAdapter(
-    GetKnowledgeBaseSummaryTextResponseModelDependentAgentsItem
-)
+GetKnowledgeBaseSummaryTextResponseModelDependentAgentsItem_adapter: TypeAdapter[
+    Any
+] = TypeAdapter(GetKnowledgeBaseSummaryTextResponseModelDependentAgentsItem)
 
 
 GetKnowledgeBaseSummaryTextResponseModelType = typing.Union[

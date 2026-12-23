@@ -45,7 +45,7 @@ AgentMergeProposalResponseOutcome = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-AgentMergeProposalResponseOutcome_adapter = TypeAdapter(
+AgentMergeProposalResponseOutcome_adapter: TypeAdapter[Any] = TypeAdapter(
     AgentMergeProposalResponseOutcome
 )
 

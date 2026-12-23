@@ -57,4 +57,6 @@ UpdateAuthConnectionsRequestBody = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-UpdateAuthConnectionsRequestBody_adapter = TypeAdapter(UpdateAuthConnectionsRequestBody)
+UpdateAuthConnectionsRequestBody_adapter: TypeAdapter[Any] = TypeAdapter(
+    UpdateAuthConnectionsRequestBody
+)

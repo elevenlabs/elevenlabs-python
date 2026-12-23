@@ -17,6 +17,6 @@ ReceiveTextToDialogueWebsocketMessageMulti = Union[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-ReceiveTextToDialogueWebsocketMessageMulti_adapter = TypeAdapter(
+ReceiveTextToDialogueWebsocketMessageMulti_adapter: TypeAdapter[Any] = TypeAdapter(
     ReceiveTextToDialogueWebsocketMessageMulti
 )

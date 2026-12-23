@@ -614,7 +614,7 @@ class BranchesClient(BaseService):
             agent_id="agent_3701k3ttaq12ewp8b7qv5rfyszkz",
             source_branch_id="agtbrch_8901k4t9z5defmb8vh3e9361y7nj",
             target_branch_id="agtbrch_8901k4t9z5defmb8vh3e9361y7nj",
-            force=False,
+            force=True,
             include_procedure_generated_workflow_elements=True,
         )
         """
@@ -1719,7 +1719,7 @@ class AsyncBranchesClient(BranchesClient):
                 agent_id="agent_3701k3ttaq12ewp8b7qv5rfyszkz",
                 source_branch_id="agtbrch_8901k4t9z5defmb8vh3e9361y7nj",
                 target_branch_id="agtbrch_8901k4t9z5defmb8vh3e9361y7nj",
-                force=False,
+                force=True,
                 include_procedure_generated_workflow_elements=True,
             )
 

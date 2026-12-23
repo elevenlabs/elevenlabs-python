@@ -33,7 +33,7 @@ McpToolConfigOverrideOutputToolCallSound = Union[str, str]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-McpToolConfigOverrideOutputToolCallSound_adapter = TypeAdapter(
+McpToolConfigOverrideOutputToolCallSound_adapter: TypeAdapter[Any] = TypeAdapter(
     McpToolConfigOverrideOutputToolCallSound
 )
 
@@ -75,7 +75,7 @@ McpToolConfigOverrideOutputInputOverridesValue = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-McpToolConfigOverrideOutputInputOverridesValue_adapter = TypeAdapter(
+McpToolConfigOverrideOutputInputOverridesValue_adapter: TypeAdapter[Any] = TypeAdapter(
     McpToolConfigOverrideOutputInputOverridesValue
 )
 

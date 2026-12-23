@@ -23,7 +23,7 @@ def test_fully_populated_round_trip():
         "version_id": "test-value",
         "additional_version_ids": ["test-value"],
         "scope": "conversation",
-        "weight": 1,
+        "weight": 0,
     }
     instance = AttachedUserEvaluationRef.model_validate_original(wire)
     assert _decode_bytes(instance.model_dump_original()) == wire

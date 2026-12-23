@@ -7,13 +7,13 @@ from .net.transport.api_error import (
     ApiError as ApiError,
     ApiTimeoutError as ApiTimeoutError,
 )
-from typing import Any, Dict, Optional, Type
+from typing import Any, Dict, Mapping, Optional, Type
 
 
 class BadRequestError(ApiError):
     """Raised on HTTP 400 responses."""
 
-    def __init__(self, body: Any = None, headers: Optional[Dict[str, str]] = None):
+    def __init__(self, body: Any = None, headers: Optional[Mapping[str, str]] = None):
         super().__init__(
             status=400,
             status_code=400,
@@ -25,7 +25,7 @@ class BadRequestError(ApiError):
 class UnauthorizedError(ApiError):
     """Raised on HTTP 401 responses."""
 
-    def __init__(self, body: Any = None, headers: Optional[Dict[str, str]] = None):
+    def __init__(self, body: Any = None, headers: Optional[Mapping[str, str]] = None):
         super().__init__(
             status=401,
             status_code=401,
@@ -37,7 +37,7 @@ class UnauthorizedError(ApiError):
 class ForbiddenError(ApiError):
     """Raised on HTTP 403 responses."""
 
-    def __init__(self, body: Any = None, headers: Optional[Dict[str, str]] = None):
+    def __init__(self, body: Any = None, headers: Optional[Mapping[str, str]] = None):
         super().__init__(
             status=403,
             status_code=403,
@@ -49,7 +49,7 @@ class ForbiddenError(ApiError):
 class NotFoundError(ApiError):
     """Raised on HTTP 404 responses."""
 
-    def __init__(self, body: Any = None, headers: Optional[Dict[str, str]] = None):
+    def __init__(self, body: Any = None, headers: Optional[Mapping[str, str]] = None):
         super().__init__(
             status=404,
             status_code=404,
@@ -61,7 +61,7 @@ class NotFoundError(ApiError):
 class ConflictError(ApiError):
     """Raised on HTTP 409 responses."""
 
-    def __init__(self, body: Any = None, headers: Optional[Dict[str, str]] = None):
+    def __init__(self, body: Any = None, headers: Optional[Mapping[str, str]] = None):
         super().__init__(
             status=409,
             status_code=409,
@@ -73,7 +73,7 @@ class ConflictError(ApiError):
 class UnprocessableEntityError(ApiError):
     """Raised on HTTP 422 responses."""
 
-    def __init__(self, body: Any = None, headers: Optional[Dict[str, str]] = None):
+    def __init__(self, body: Any = None, headers: Optional[Mapping[str, str]] = None):
         super().__init__(
             status=422,
             status_code=422,
@@ -85,7 +85,7 @@ class UnprocessableEntityError(ApiError):
 class TooEarlyError(ApiError):
     """Raised on HTTP 425 responses."""
 
-    def __init__(self, body: Any = None, headers: Optional[Dict[str, str]] = None):
+    def __init__(self, body: Any = None, headers: Optional[Mapping[str, str]] = None):
         super().__init__(
             status=425,
             status_code=425,

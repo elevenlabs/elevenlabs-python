@@ -55,7 +55,9 @@ TicketCreatedEventResponseAuthor = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-TicketCreatedEventResponseAuthor_adapter = TypeAdapter(TicketCreatedEventResponseAuthor)
+TicketCreatedEventResponseAuthor_adapter: TypeAdapter[Any] = TypeAdapter(
+    TicketCreatedEventResponseAuthor
+)
 
 
 TicketCreatedEventResponseType = typing.Union[

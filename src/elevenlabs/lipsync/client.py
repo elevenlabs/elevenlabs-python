@@ -17,6 +17,7 @@ from ..net.sdk_config import should_validate_response
 from ..net.sdk_config import SdkConfig
 from ..net.environment.environment import ElevenLabsEnvironment
 from ..core.request_options import RequestOptions
+from ..core.file import File as CoreFile
 from ..services.async_.utils.to_async import to_async
 from typing import Awaitable
 
@@ -80,9 +81,9 @@ class LipsyncClient(BaseService):
     def create(
         self,
         *,
-        video_file: Union[bytes, None] = SENTINEL,
+        video_file: Union[CoreFile, None] = SENTINEL,
         video_url: Union[str, None] = SENTINEL,
-        audio_file: Union[bytes, None] = SENTINEL,
+        audio_file: Union[CoreFile, None] = SENTINEL,
         audio_url: Union[str, None] = SENTINEL,
         model_id: Optional[BodyCreateLipsyncJobV1LipsyncPostModelId] = SENTINEL,
         reference: Union[str, None] = SENTINEL,
@@ -317,9 +318,9 @@ class RawLipsyncClient:
     def create(
         self,
         *,
-        video_file: Union[bytes, None] = SENTINEL,
+        video_file: Union[CoreFile, None] = SENTINEL,
         video_url: Union[str, None] = SENTINEL,
-        audio_file: Union[bytes, None] = SENTINEL,
+        audio_file: Union[CoreFile, None] = SENTINEL,
         audio_url: Union[str, None] = SENTINEL,
         model_id: Optional[BodyCreateLipsyncJobV1LipsyncPostModelId] = SENTINEL,
         reference: Union[str, None] = SENTINEL,
@@ -377,9 +378,9 @@ class AsyncLipsyncClient(LipsyncClient):
     def create(  # type: ignore[override]
         self,
         *,
-        video_file: Union[bytes, None] = SENTINEL,
+        video_file: Union[CoreFile, None] = SENTINEL,
         video_url: Union[str, None] = SENTINEL,
-        audio_file: Union[bytes, None] = SENTINEL,
+        audio_file: Union[CoreFile, None] = SENTINEL,
         audio_url: Union[str, None] = SENTINEL,
         model_id: Optional[BodyCreateLipsyncJobV1LipsyncPostModelId] = SENTINEL,
         reference: Union[str, None] = SENTINEL,
@@ -551,9 +552,9 @@ class AsyncRawLipsyncClient:
     async def create(
         self,
         *,
-        video_file: Union[bytes, None] = SENTINEL,
+        video_file: Union[CoreFile, None] = SENTINEL,
         video_url: Union[str, None] = SENTINEL,
-        audio_file: Union[bytes, None] = SENTINEL,
+        audio_file: Union[CoreFile, None] = SENTINEL,
         audio_url: Union[str, None] = SENTINEL,
         model_id: Optional[BodyCreateLipsyncJobV1LipsyncPostModelId] = SENTINEL,
         reference: Union[str, None] = SENTINEL,

@@ -56,7 +56,7 @@ PromptAgentApiModelInputBackupLlmConfig = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-PromptAgentApiModelInputBackupLlmConfig_adapter = TypeAdapter(
+PromptAgentApiModelInputBackupLlmConfig_adapter: TypeAdapter[Any] = TypeAdapter(
     PromptAgentApiModelInputBackupLlmConfig
 )
 
@@ -104,7 +104,7 @@ PromptAgentApiModelInputToolsItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-PromptAgentApiModelInputToolsItem_adapter = TypeAdapter(
+PromptAgentApiModelInputToolsItem_adapter: TypeAdapter[Any] = TypeAdapter(
     PromptAgentApiModelInputToolsItem
 )
 

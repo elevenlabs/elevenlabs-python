@@ -45,6 +45,7 @@ from ..net.sdk_config import should_validate_response
 from ..net.sdk_config import SdkConfig
 from ..net.environment.environment import ElevenLabsEnvironment
 from ..core.request_options import RequestOptions
+from ..core.file import File as CoreFile
 from ..services.async_.utils.to_async import to_async
 from typing import Awaitable, AsyncIterator
 from contextlib import asynccontextmanager
@@ -409,10 +410,10 @@ class DubbingClient(BaseService):
     def create(
         self,
         *,
-        file: Union[bytes, None] = SENTINEL,
-        csv_file: Union[bytes, None] = SENTINEL,
-        foreground_audio_file: Union[bytes, None] = SENTINEL,
-        background_audio_file: Union[bytes, None] = SENTINEL,
+        file: Union[CoreFile, None] = SENTINEL,
+        csv_file: Union[CoreFile, None] = SENTINEL,
+        foreground_audio_file: Union[CoreFile, None] = SENTINEL,
+        background_audio_file: Union[CoreFile, None] = SENTINEL,
         name: Union[str, None] = SENTINEL,
         source_url: Union[str, None] = SENTINEL,
         source_lang: Optional[str] = SENTINEL,
@@ -770,8 +771,8 @@ class DubbingClient(BaseService):
             "X-Fern-Runtime": f"python/{_platform.python_version()}",
             "X-Fern-Platform": f"{_platform.system().lower()}/{_platform.release()}",
             "X-Fern-SDK-Name": "elevenlabs",
-            "X-Fern-SDK-Version": "3.0.908",
-            "User-Agent": "elevenlabs/3.0.908",
+            "X-Fern-SDK-Version": "3.0.910",
+            "User-Agent": "elevenlabs/3.0.910",
         }
         headers = merge_handshake_headers(
             identity_headers, global_headers, client_headers, static_headers
@@ -855,10 +856,10 @@ class RawDubbingClient:
     def create(
         self,
         *,
-        file: Union[bytes, None] = SENTINEL,
-        csv_file: Union[bytes, None] = SENTINEL,
-        foreground_audio_file: Union[bytes, None] = SENTINEL,
-        background_audio_file: Union[bytes, None] = SENTINEL,
+        file: Union[CoreFile, None] = SENTINEL,
+        csv_file: Union[CoreFile, None] = SENTINEL,
+        foreground_audio_file: Union[CoreFile, None] = SENTINEL,
+        background_audio_file: Union[CoreFile, None] = SENTINEL,
         name: Union[str, None] = SENTINEL,
         source_url: Union[str, None] = SENTINEL,
         source_lang: Optional[str] = SENTINEL,
@@ -1140,10 +1141,10 @@ class AsyncDubbingClient(DubbingClient):
     def create(  # type: ignore[override]
         self,
         *,
-        file: Union[bytes, None] = SENTINEL,
-        csv_file: Union[bytes, None] = SENTINEL,
-        foreground_audio_file: Union[bytes, None] = SENTINEL,
-        background_audio_file: Union[bytes, None] = SENTINEL,
+        file: Union[CoreFile, None] = SENTINEL,
+        csv_file: Union[CoreFile, None] = SENTINEL,
+        foreground_audio_file: Union[CoreFile, None] = SENTINEL,
+        background_audio_file: Union[CoreFile, None] = SENTINEL,
         name: Union[str, None] = SENTINEL,
         source_url: Union[str, None] = SENTINEL,
         source_lang: Optional[str] = SENTINEL,
@@ -1429,8 +1430,8 @@ class AsyncDubbingClient(DubbingClient):
             "X-Fern-Runtime": f"python/{_platform.python_version()}",
             "X-Fern-Platform": f"{_platform.system().lower()}/{_platform.release()}",
             "X-Fern-SDK-Name": "elevenlabs",
-            "X-Fern-SDK-Version": "3.0.908",
-            "User-Agent": "elevenlabs/3.0.908",
+            "X-Fern-SDK-Version": "3.0.910",
+            "User-Agent": "elevenlabs/3.0.910",
         }
         headers = merge_handshake_headers(
             identity_headers, global_headers, client_headers, static_headers
@@ -1508,10 +1509,10 @@ class AsyncRawDubbingClient:
     async def create(
         self,
         *,
-        file: Union[bytes, None] = SENTINEL,
-        csv_file: Union[bytes, None] = SENTINEL,
-        foreground_audio_file: Union[bytes, None] = SENTINEL,
-        background_audio_file: Union[bytes, None] = SENTINEL,
+        file: Union[CoreFile, None] = SENTINEL,
+        csv_file: Union[CoreFile, None] = SENTINEL,
+        foreground_audio_file: Union[CoreFile, None] = SENTINEL,
+        background_audio_file: Union[CoreFile, None] = SENTINEL,
         name: Union[str, None] = SENTINEL,
         source_url: Union[str, None] = SENTINEL,
         source_lang: Optional[str] = SENTINEL,

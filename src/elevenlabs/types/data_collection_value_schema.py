@@ -22,7 +22,9 @@ DataCollectionValueSchemaType = Union[str, List[str]]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-DataCollectionValueSchemaType_adapter = TypeAdapter(DataCollectionValueSchemaType)
+DataCollectionValueSchemaType_adapter: TypeAdapter[Any] = TypeAdapter(
+    DataCollectionValueSchemaType
+)
 
 
 # Union type for DataCollectionValueSchemaConstantValue
@@ -32,7 +34,7 @@ DataCollectionValueSchemaConstantValue = Union[str, int, float, bool]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-DataCollectionValueSchemaConstantValue_adapter = TypeAdapter(
+DataCollectionValueSchemaConstantValue_adapter: TypeAdapter[Any] = TypeAdapter(
     DataCollectionValueSchemaConstantValue
 )
 

@@ -35,7 +35,7 @@ DependenciesZeroItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-DependenciesZeroItem_adapter = TypeAdapter(DependenciesZeroItem)
+DependenciesZeroItem_adapter: TypeAdapter[Any] = TypeAdapter(DependenciesZeroItem)
 
 
 # fernMode variant type for a shared-component member of DependenciesOneItem
@@ -58,7 +58,7 @@ DependenciesOneItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-DependenciesOneItem_adapter = TypeAdapter(DependenciesOneItem)
+DependenciesOneItem_adapter: TypeAdapter[Any] = TypeAdapter(DependenciesOneItem)
 
 
 # Union type for GetSecretDependenciesResponseModelDependencies
@@ -72,7 +72,7 @@ GetSecretDependenciesResponseModelDependencies = Union[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-GetSecretDependenciesResponseModelDependencies_adapter = TypeAdapter(
+GetSecretDependenciesResponseModelDependencies_adapter: TypeAdapter[Any] = TypeAdapter(
     GetSecretDependenciesResponseModelDependencies
 )
 

@@ -156,7 +156,7 @@ class HolidaysClient(BaseService):
         )
         client.reception.holidays.list(
             xi_workspace_id="xi-workspace-id",
-            start_unix=10,
+            start_unix=2,
             end_unix=0,
             time_off_type="staff",
             resource_id="resource_id",
@@ -291,7 +291,7 @@ class HolidaysClient(BaseService):
             override_hours=[
                 {
                     "start_hour": 9,
-                    "start_minute": 2,
+                    "start_minute": 1,
                     "end_hour": 17,
                     "end_minute": 30
                 }
@@ -515,7 +515,7 @@ class HolidaysClient(BaseService):
             override_hours=[
                 {
                     "start_hour": 9,
-                    "start_minute": 2,
+                    "start_minute": 1,
                     "end_hour": 17,
                     "end_minute": 30
                 }
@@ -873,7 +873,7 @@ class AsyncHolidaysClient(HolidaysClient):
         async def main() -> None:
             await client.reception.holidays.list(
                 xi_workspace_id="xi-workspace-id",
-                start_unix=10,
+                start_unix=2,
                 end_unix=0,
                 time_off_type="staff",
                 resource_id="resource_id",
@@ -988,7 +988,7 @@ class AsyncHolidaysClient(HolidaysClient):
                 override_hours=[
                     {
                         "start_hour": 9,
-                        "start_minute": 2,
+                        "start_minute": 1,
                         "end_hour": 17,
                         "end_minute": 30
                     }
@@ -1164,7 +1164,7 @@ class AsyncHolidaysClient(HolidaysClient):
                 override_hours=[
                     {
                         "start_hour": 9,
-                        "start_minute": 2,
+                        "start_minute": 1,
                         "end_hour": 17,
                         "end_minute": 30
                     }

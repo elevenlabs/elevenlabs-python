@@ -42,7 +42,7 @@ McpServerResponseModelDependentAgentsItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-McpServerResponseModelDependentAgentsItem_adapter = TypeAdapter(
+McpServerResponseModelDependentAgentsItem_adapter: TypeAdapter[Any] = TypeAdapter(
     McpServerResponseModelDependentAgentsItem
 )
 

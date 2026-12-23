@@ -65,7 +65,7 @@ GetKnowledgeBaseListResponseModelDocumentsItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-GetKnowledgeBaseListResponseModelDocumentsItem_adapter = TypeAdapter(
+GetKnowledgeBaseListResponseModelDocumentsItem_adapter: TypeAdapter[Any] = TypeAdapter(
     GetKnowledgeBaseListResponseModelDocumentsItem
 )
 

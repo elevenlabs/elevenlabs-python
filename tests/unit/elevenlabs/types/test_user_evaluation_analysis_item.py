@@ -20,7 +20,7 @@ def test_fully_populated_round_trip():
     wire = {
         "name": "test-value",
         "source": "user",
-        "llm": "gpt-4o-mini",
+        "llm": "gpt-5",
         "kind": "evaluation",
         "conversation_goal_prompt": "test-value",
         "use_knowledge_base": True,

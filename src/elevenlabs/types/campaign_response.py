@@ -38,7 +38,9 @@ CampaignResponseChannelConfig = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-CampaignResponseChannelConfig_adapter = TypeAdapter(CampaignResponseChannelConfig)
+CampaignResponseChannelConfig_adapter: TypeAdapter[Any] = TypeAdapter(
+    CampaignResponseChannelConfig
+)
 
 
 class CampaignResponse(BaseModel):
@@ -62,6 +64,8 @@ class CampaignResponse(BaseModel):
     :type source: CampaignSource
     :param created_at_unix: created_at_unix
     :type created_at_unix: int
+    :param created_by_user_id: The ID of the workspace member who created the campaign.
+    :type created_by_user_id: str
     :param scheduled_time_unix: When the campaign starts calling; unset to start once created.
     :type scheduled_time_unix: int
     :param updated_at_unix: updated_at_unix
@@ -95,6 +99,9 @@ class CampaignResponse(BaseModel):
         description="Whether the campaign was created in the app or through the API."
     )
     created_at_unix: int
+    created_by_user_id: str = Field(
+        description="The ID of the workspace member who created the campaign."
+    )
     scheduled_time_unix: Optional[int] = Field(
         description="When the campaign starts calling; unset to start once created."
     )

@@ -57,7 +57,9 @@ BodySendAnOutboundMessageViaWhatsAppV1ConvaiWhatsappOutboundMessagePostTemplateP
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-BodySendAnOutboundMessageViaWhatsAppV1ConvaiWhatsappOutboundMessagePostTemplateParamsItem_adapter = TypeAdapter(
+BodySendAnOutboundMessageViaWhatsAppV1ConvaiWhatsappOutboundMessagePostTemplateParamsItem_adapter: TypeAdapter[
+    Any
+] = TypeAdapter(
     BodySendAnOutboundMessageViaWhatsAppV1ConvaiWhatsappOutboundMessagePostTemplateParamsItem
 )
 

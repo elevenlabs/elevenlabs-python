@@ -278,9 +278,9 @@ ConversationHistoryTranscriptSystemToolResultCommonModelInputResult = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-ConversationHistoryTranscriptSystemToolResultCommonModelInputResult_adapter = (
-    TypeAdapter(ConversationHistoryTranscriptSystemToolResultCommonModelInputResult)
-)
+ConversationHistoryTranscriptSystemToolResultCommonModelInputResult_adapter: TypeAdapter[
+    Any
+] = TypeAdapter(ConversationHistoryTranscriptSystemToolResultCommonModelInputResult)
 
 
 class ConversationHistoryTranscriptSystemToolResultCommonModelInput(BaseModel):

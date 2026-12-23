@@ -32,7 +32,7 @@ McpServerConfigInputUrl = Union[str, ConvAiSecretLocator]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-McpServerConfigInputUrl_adapter = TypeAdapter(McpServerConfigInputUrl)
+McpServerConfigInputUrl_adapter: TypeAdapter[Any] = TypeAdapter(McpServerConfigInputUrl)
 
 
 # Union type for McpServerConfigInputSecretToken
@@ -42,7 +42,9 @@ McpServerConfigInputSecretToken = Union[ConvAiSecretLocator, ConvAiUserSecretDbM
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-McpServerConfigInputSecretToken_adapter = TypeAdapter(McpServerConfigInputSecretToken)
+McpServerConfigInputSecretToken_adapter: TypeAdapter[Any] = TypeAdapter(
+    McpServerConfigInputSecretToken
+)
 
 
 # Union type for McpServerConfigInputRequestHeadersValue
@@ -54,7 +56,7 @@ McpServerConfigInputRequestHeadersValue = Union[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-McpServerConfigInputRequestHeadersValue_adapter = TypeAdapter(
+McpServerConfigInputRequestHeadersValue_adapter: TypeAdapter[Any] = TypeAdapter(
     McpServerConfigInputRequestHeadersValue
 )
 
@@ -74,7 +76,7 @@ McpServerConfigInputRequestMetaValue = Union[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-McpServerConfigInputRequestMetaValue_adapter = TypeAdapter(
+McpServerConfigInputRequestMetaValue_adapter: TypeAdapter[Any] = TypeAdapter(
     McpServerConfigInputRequestMetaValue
 )
 
@@ -88,7 +90,7 @@ McpServerConfigInputAuthConnection = Union[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-McpServerConfigInputAuthConnection_adapter = TypeAdapter(
+McpServerConfigInputAuthConnection_adapter: TypeAdapter[Any] = TypeAdapter(
     McpServerConfigInputAuthConnection
 )
 

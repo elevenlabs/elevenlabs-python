@@ -26,4 +26,4 @@ SendMessageMulti = Union[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-SendMessageMulti_adapter = TypeAdapter(SendMessageMulti)
+SendMessageMulti_adapter: TypeAdapter[Any] = TypeAdapter(SendMessageMulti)

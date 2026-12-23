@@ -69,8 +69,8 @@ KnowledgeBaseSummaryBatchSuccessfulResponseModelData = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-KnowledgeBaseSummaryBatchSuccessfulResponseModelData_adapter = TypeAdapter(
-    KnowledgeBaseSummaryBatchSuccessfulResponseModelData
+KnowledgeBaseSummaryBatchSuccessfulResponseModelData_adapter: TypeAdapter[Any] = (
+    TypeAdapter(KnowledgeBaseSummaryBatchSuccessfulResponseModelData)
 )
 
 

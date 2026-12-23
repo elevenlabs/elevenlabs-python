@@ -35,4 +35,4 @@ ImageReference = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-ImageReference_adapter = TypeAdapter(ImageReference)
+ImageReference_adapter: TypeAdapter[Any] = TypeAdapter(ImageReference)

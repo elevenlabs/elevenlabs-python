@@ -46,6 +46,7 @@ from ..net.sdk_config import should_validate_response
 from ..net.sdk_config import SdkConfig
 from ..net.environment.environment import ElevenLabsEnvironment
 from ..core.request_options import RequestOptions
+from ..core.file import File as CoreFile
 from ..services.async_.utils.to_async import to_async
 from typing import Awaitable, AsyncIterator
 from contextlib import asynccontextmanager
@@ -174,7 +175,7 @@ class SpeechToTextClient(BaseService):
         self,
         *,
         model_id: str,
-        file: Union[bytes, None] = SENTINEL,
+        file: Union[CoreFile, None] = SENTINEL,
         language_code: Union[str, None] = SENTINEL,
         secondary_language_codes: Union[List[str], None] = SENTINEL,
         numbers_format: Union[
@@ -438,6 +439,7 @@ class SpeechToTextClient(BaseService):
         commit_strategy: Optional[SpeechToTextRealtimeCommitStrategy] = None,
         end_of_turn_threshold: Optional[float] = None,
         eager_end_of_turn_threshold: Optional[float] = None,
+        end_of_turn_silence_ms: Optional[int] = None,
         vad_threshold: Optional[float] = None,
         vad_silence_threshold_secs: Optional[float] = None,
         min_speech_duration_ms: Optional[int] = None,
@@ -456,6 +458,10 @@ class SpeechToTextClient(BaseService):
         filter_background_audio: Optional[bool] = None,
         keepalive_interval_ms: Optional[int] = None,
         enable_logging: Optional[bool] = None,
+        enable_session_resume: Optional[bool] = None,
+        xi_session_id: Optional[str] = None,
+        xi_resume_token: Optional[str] = None,
+        xi_resume_last_segment_index: Optional[int] = None,
         request_options: Optional[RequestOptions] = None,
     ) -> Iterator["V1SpeechToTextRealtimeSocketClient"]:
         """
@@ -484,6 +490,7 @@ class SpeechToTextClient(BaseService):
             .add_channel_query(
                 "eager_end_of_turn_threshold", eager_end_of_turn_threshold
             )
+            .add_channel_query("end_of_turn_silence_ms", end_of_turn_silence_ms)
             .add_channel_query("vad_threshold", vad_threshold)
             .add_channel_query("vad_silence_threshold_secs", vad_silence_threshold_secs)
             .add_channel_query("min_speech_duration_ms", min_speech_duration_ms)
@@ -502,6 +509,7 @@ class SpeechToTextClient(BaseService):
             .add_channel_query("filter_background_audio", filter_background_audio)
             .add_channel_query("keepalive_interval_ms", keepalive_interval_ms)
             .add_channel_query("enable_logging", enable_logging)
+            .add_channel_query("enable_session_resume", enable_session_resume)
             .serialize()
             .url
         )
@@ -515,6 +523,20 @@ class SpeechToTextClient(BaseService):
                 static_headers, header.get_headers()
             )
         connect_headers = {}
+        if xi_session_id is not None:
+            connect_headers["xi-session-id"] = str(
+                getattr(xi_session_id, "value", xi_session_id)
+            )
+        if xi_resume_token is not None:
+            connect_headers["xi-resume-token"] = str(
+                getattr(xi_resume_token, "value", xi_resume_token)
+            )
+        if xi_resume_last_segment_index is not None:
+            connect_headers["xi-resume-last-segment-index"] = str(
+                getattr(
+                    xi_resume_last_segment_index, "value", xi_resume_last_segment_index
+                )
+            )
         connect_headers.update((request_options or {}).get("additional_headers") or {})
         global_headers = {
             name: value
@@ -526,8 +548,8 @@ class SpeechToTextClient(BaseService):
             "X-Fern-Runtime": f"python/{_platform.python_version()}",
             "X-Fern-Platform": f"{_platform.system().lower()}/{_platform.release()}",
             "X-Fern-SDK-Name": "elevenlabs",
-            "X-Fern-SDK-Version": "3.0.908",
-            "User-Agent": "elevenlabs/3.0.908",
+            "X-Fern-SDK-Version": "3.0.910",
+            "User-Agent": "elevenlabs/3.0.910",
         }
         headers = merge_handshake_headers(
             identity_headers, global_headers, client_headers, static_headers
@@ -573,7 +595,7 @@ class RawSpeechToTextClient:
         self,
         *,
         model_id: str,
-        file: Union[bytes, None] = SENTINEL,
+        file: Union[CoreFile, None] = SENTINEL,
         language_code: Union[str, None] = SENTINEL,
         secondary_language_codes: Union[List[str], None] = SENTINEL,
         numbers_format: Union[
@@ -676,6 +698,7 @@ class RawSpeechToTextClient:
         commit_strategy: Optional[SpeechToTextRealtimeCommitStrategy] = None,
         end_of_turn_threshold: Optional[float] = None,
         eager_end_of_turn_threshold: Optional[float] = None,
+        end_of_turn_silence_ms: Optional[int] = None,
         vad_threshold: Optional[float] = None,
         vad_silence_threshold_secs: Optional[float] = None,
         min_speech_duration_ms: Optional[int] = None,
@@ -694,6 +717,10 @@ class RawSpeechToTextClient:
         filter_background_audio: Optional[bool] = None,
         keepalive_interval_ms: Optional[int] = None,
         enable_logging: Optional[bool] = None,
+        enable_session_resume: Optional[bool] = None,
+        xi_session_id: Optional[str] = None,
+        xi_resume_token: Optional[str] = None,
+        xi_resume_last_segment_index: Optional[int] = None,
         request_options: Optional[RequestOptions] = None,
     ) -> Iterator["V1SpeechToTextRealtimeSocketClient"]:
         """
@@ -710,6 +737,7 @@ class RawSpeechToTextClient:
             commit_strategy=commit_strategy,
             end_of_turn_threshold=end_of_turn_threshold,
             eager_end_of_turn_threshold=eager_end_of_turn_threshold,
+            end_of_turn_silence_ms=end_of_turn_silence_ms,
             vad_threshold=vad_threshold,
             vad_silence_threshold_secs=vad_silence_threshold_secs,
             min_speech_duration_ms=min_speech_duration_ms,
@@ -728,6 +756,10 @@ class RawSpeechToTextClient:
             filter_background_audio=filter_background_audio,
             keepalive_interval_ms=keepalive_interval_ms,
             enable_logging=enable_logging,
+            enable_session_resume=enable_session_resume,
+            xi_session_id=xi_session_id,
+            xi_resume_token=xi_resume_token,
+            xi_resume_last_segment_index=xi_resume_last_segment_index,
             request_options=request_options,
         ) as socket:
             yield socket
@@ -766,7 +798,7 @@ class AsyncSpeechToTextClient(SpeechToTextClient):
         self,
         *,
         model_id: str,
-        file: Union[bytes, None] = SENTINEL,
+        file: Union[CoreFile, None] = SENTINEL,
         language_code: Union[str, None] = SENTINEL,
         secondary_language_codes: Union[List[str], None] = SENTINEL,
         numbers_format: Union[
@@ -994,6 +1026,7 @@ class AsyncSpeechToTextClient(SpeechToTextClient):
         commit_strategy: Optional[SpeechToTextRealtimeCommitStrategy] = None,
         end_of_turn_threshold: Optional[float] = None,
         eager_end_of_turn_threshold: Optional[float] = None,
+        end_of_turn_silence_ms: Optional[int] = None,
         vad_threshold: Optional[float] = None,
         vad_silence_threshold_secs: Optional[float] = None,
         min_speech_duration_ms: Optional[int] = None,
@@ -1012,6 +1045,10 @@ class AsyncSpeechToTextClient(SpeechToTextClient):
         filter_background_audio: Optional[bool] = None,
         keepalive_interval_ms: Optional[int] = None,
         enable_logging: Optional[bool] = None,
+        enable_session_resume: Optional[bool] = None,
+        xi_session_id: Optional[str] = None,
+        xi_resume_token: Optional[str] = None,
+        xi_resume_last_segment_index: Optional[int] = None,
         request_options: Optional[RequestOptions] = None,
     ) -> AsyncIterator["AsyncV1SpeechToTextRealtimeSocketClient"]:
         """
@@ -1037,6 +1074,7 @@ class AsyncSpeechToTextClient(SpeechToTextClient):
             .add_channel_query(
                 "eager_end_of_turn_threshold", eager_end_of_turn_threshold
             )
+            .add_channel_query("end_of_turn_silence_ms", end_of_turn_silence_ms)
             .add_channel_query("vad_threshold", vad_threshold)
             .add_channel_query("vad_silence_threshold_secs", vad_silence_threshold_secs)
             .add_channel_query("min_speech_duration_ms", min_speech_duration_ms)
@@ -1055,6 +1093,7 @@ class AsyncSpeechToTextClient(SpeechToTextClient):
             .add_channel_query("filter_background_audio", filter_background_audio)
             .add_channel_query("keepalive_interval_ms", keepalive_interval_ms)
             .add_channel_query("enable_logging", enable_logging)
+            .add_channel_query("enable_session_resume", enable_session_resume)
             .serialize()
             .url
         )
@@ -1068,6 +1107,20 @@ class AsyncSpeechToTextClient(SpeechToTextClient):
                 static_headers, header.get_headers()
             )
         connect_headers = {}
+        if xi_session_id is not None:
+            connect_headers["xi-session-id"] = str(
+                getattr(xi_session_id, "value", xi_session_id)
+            )
+        if xi_resume_token is not None:
+            connect_headers["xi-resume-token"] = str(
+                getattr(xi_resume_token, "value", xi_resume_token)
+            )
+        if xi_resume_last_segment_index is not None:
+            connect_headers["xi-resume-last-segment-index"] = str(
+                getattr(
+                    xi_resume_last_segment_index, "value", xi_resume_last_segment_index
+                )
+            )
         connect_headers.update((request_options or {}).get("additional_headers") or {})
         global_headers = {
             name: value
@@ -1079,8 +1132,8 @@ class AsyncSpeechToTextClient(SpeechToTextClient):
             "X-Fern-Runtime": f"python/{_platform.python_version()}",
             "X-Fern-Platform": f"{_platform.system().lower()}/{_platform.release()}",
             "X-Fern-SDK-Name": "elevenlabs",
-            "X-Fern-SDK-Version": "3.0.908",
-            "User-Agent": "elevenlabs/3.0.908",
+            "X-Fern-SDK-Version": "3.0.910",
+            "User-Agent": "elevenlabs/3.0.910",
         }
         headers = merge_handshake_headers(
             identity_headers, global_headers, client_headers, static_headers
@@ -1120,7 +1173,7 @@ class AsyncRawSpeechToTextClient:
         self,
         *,
         model_id: str,
-        file: Union[bytes, None] = SENTINEL,
+        file: Union[CoreFile, None] = SENTINEL,
         language_code: Union[str, None] = SENTINEL,
         secondary_language_codes: Union[List[str], None] = SENTINEL,
         numbers_format: Union[
@@ -1223,6 +1276,7 @@ class AsyncRawSpeechToTextClient:
         commit_strategy: Optional[SpeechToTextRealtimeCommitStrategy] = None,
         end_of_turn_threshold: Optional[float] = None,
         eager_end_of_turn_threshold: Optional[float] = None,
+        end_of_turn_silence_ms: Optional[int] = None,
         vad_threshold: Optional[float] = None,
         vad_silence_threshold_secs: Optional[float] = None,
         min_speech_duration_ms: Optional[int] = None,
@@ -1241,6 +1295,10 @@ class AsyncRawSpeechToTextClient:
         filter_background_audio: Optional[bool] = None,
         keepalive_interval_ms: Optional[int] = None,
         enable_logging: Optional[bool] = None,
+        enable_session_resume: Optional[bool] = None,
+        xi_session_id: Optional[str] = None,
+        xi_resume_token: Optional[str] = None,
+        xi_resume_last_segment_index: Optional[int] = None,
         request_options: Optional[RequestOptions] = None,
     ) -> AsyncIterator["AsyncV1SpeechToTextRealtimeSocketClient"]:
         """
@@ -1257,6 +1315,7 @@ class AsyncRawSpeechToTextClient:
             commit_strategy=commit_strategy,
             end_of_turn_threshold=end_of_turn_threshold,
             eager_end_of_turn_threshold=eager_end_of_turn_threshold,
+            end_of_turn_silence_ms=end_of_turn_silence_ms,
             vad_threshold=vad_threshold,
             vad_silence_threshold_secs=vad_silence_threshold_secs,
             min_speech_duration_ms=min_speech_duration_ms,
@@ -1275,6 +1334,10 @@ class AsyncRawSpeechToTextClient:
             filter_background_audio=filter_background_audio,
             keepalive_interval_ms=keepalive_interval_ms,
             enable_logging=enable_logging,
+            enable_session_resume=enable_session_resume,
+            xi_session_id=xi_session_id,
+            xi_resume_token=xi_resume_token,
+            xi_resume_last_segment_index=xi_resume_last_segment_index,
             request_options=request_options,
         ) as socket:
             yield socket

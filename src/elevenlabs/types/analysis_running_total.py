@@ -9,7 +9,7 @@ from .utils.base_model import BaseModel
 class AnalysisRunningTotal(BaseModel):
     """Cumulative LLM cost of running post-call analysis on this conversation.
 
-    :param price: price, defaults to None
+    :param price: USD price of the LLM usage, whether or not it was charged., defaults to None
     :type price: float, optional
     :param charge: charge, defaults to None
     :type charge: int, optional
@@ -21,7 +21,10 @@ class AnalysisRunningTotal(BaseModel):
     :type charge_per_feature: Dict[str, int], optional
     """
 
-    price: Optional[float] = Field(default=None)
+    price: Optional[float] = Field(
+        default=None,
+        description="USD price of the LLM usage, whether or not it was charged.",
+    )
     charge: Optional[int] = Field(default=None)
     runs: Optional[int] = Field(default=None)
     price_per_feature: Optional[Dict[str, float]] = Field(default=None)

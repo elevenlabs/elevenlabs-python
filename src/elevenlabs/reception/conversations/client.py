@@ -132,8 +132,8 @@ class ConversationsClient(BaseService):
             agent_id="agent_id",
             cursor="cursor",
             page_size=30,
-            call_start_after_unix=2,
-            call_start_before_unix=10,
+            call_start_after_unix=5,
+            call_start_before_unix=2,
         )
         """
 
@@ -474,8 +474,8 @@ class AsyncConversationsClient(ConversationsClient):
                 agent_id="agent_id",
                 cursor="cursor",
                 page_size=30,
-                call_start_after_unix=2,
-                call_start_before_unix=10,
+                call_start_after_unix=5,
+                call_start_before_unix=2,
             )
 
 

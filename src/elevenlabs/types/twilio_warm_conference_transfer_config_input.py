@@ -43,8 +43,8 @@ TwilioWarmConferenceTransferConfigInputTransferDestination = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-TwilioWarmConferenceTransferConfigInputTransferDestination_adapter = TypeAdapter(
-    TwilioWarmConferenceTransferConfigInputTransferDestination
+TwilioWarmConferenceTransferConfigInputTransferDestination_adapter: TypeAdapter[Any] = (
+    TypeAdapter(TwilioWarmConferenceTransferConfigInputTransferDestination)
 )
 
 
@@ -75,8 +75,8 @@ TwilioWarmConferenceTransferConfigInputPostDialDigits = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-TwilioWarmConferenceTransferConfigInputPostDialDigits_adapter = TypeAdapter(
-    TwilioWarmConferenceTransferConfigInputPostDialDigits
+TwilioWarmConferenceTransferConfigInputPostDialDigits_adapter: TypeAdapter[Any] = (
+    TypeAdapter(TwilioWarmConferenceTransferConfigInputPostDialDigits)
 )
 
 

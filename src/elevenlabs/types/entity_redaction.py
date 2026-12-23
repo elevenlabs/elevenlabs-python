@@ -12,4 +12,4 @@ EntityRedaction = Union[str, List[str]]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-EntityRedaction_adapter = TypeAdapter(EntityRedaction)
+EntityRedaction_adapter: TypeAdapter[Any] = TypeAdapter(EntityRedaction)

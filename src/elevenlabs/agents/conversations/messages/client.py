@@ -265,13 +265,13 @@ class MessagesClient(BaseService):
                 "triggered_procedure_ids"
             ],
             call_successful="success",
-            call_start_before_unix=7,
+            call_start_before_unix=4,
             call_start_after_unix=4,
-            call_duration_min_secs=5,
-            call_duration_max_secs=10,
-            rating_max=4,
-            rating_min=5,
-            has_feedback_comment=True,
+            call_duration_min_secs=1,
+            call_duration_max_secs=4,
+            rating_max=5,
+            rating_min=2,
+            has_feedback_comment=False,
             user_id="user_id",
             evaluation_params=[
                 "evaluation_params"
@@ -300,7 +300,7 @@ class MessagesClient(BaseService):
             tool_ids_errored=[
                 "tool_ids_errored"
             ],
-            include_invalid_tool_calls=False,
+            include_invalid_tool_calls=True,
             main_languages=[
                 "main_languages"
             ],
@@ -319,7 +319,7 @@ class MessagesClient(BaseService):
             page_size=20,
             summary_mode="exclude",
             conversation_initiation_source="unknown",
-            text_only=True,
+            text_only=False,
             conversation_product_type="agents",
             branch_id="branch_id",
             version_id="version_id",
@@ -953,13 +953,13 @@ class AsyncMessagesClient(MessagesClient):
                     "triggered_procedure_ids"
                 ],
                 call_successful="success",
-                call_start_before_unix=7,
+                call_start_before_unix=4,
                 call_start_after_unix=4,
-                call_duration_min_secs=5,
-                call_duration_max_secs=10,
-                rating_max=4,
-                rating_min=5,
-                has_feedback_comment=True,
+                call_duration_min_secs=1,
+                call_duration_max_secs=4,
+                rating_max=5,
+                rating_min=2,
+                has_feedback_comment=False,
                 user_id="user_id",
                 evaluation_params=[
                     "evaluation_params"
@@ -988,7 +988,7 @@ class AsyncMessagesClient(MessagesClient):
                 tool_ids_errored=[
                     "tool_ids_errored"
                 ],
-                include_invalid_tool_calls=False,
+                include_invalid_tool_calls=True,
                 main_languages=[
                     "main_languages"
                 ],
@@ -1007,7 +1007,7 @@ class AsyncMessagesClient(MessagesClient):
                 page_size=20,
                 summary_mode="exclude",
                 conversation_initiation_source="unknown",
-                text_only=True,
+                text_only=False,
                 conversation_product_type="agents",
                 branch_id="branch_id",
                 version_id="version_id",

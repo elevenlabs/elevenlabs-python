@@ -1,4 +1,6 @@
-from typing import Any, Callable, Dict, Generic, Optional, TypeVar
+from typing import Any, Callable, Generic, Optional, TypeVar
+
+from requests.structures import CaseInsensitiveDict
 
 T = TypeVar("T")
 
@@ -34,11 +36,11 @@ class HttpResponse(Generic[T]):
         return getattr(self._current_response(), "status", None)
 
     @property
-    def headers(self) -> Dict[str, str]:
+    def headers(self) -> "CaseInsensitiveDict[str]":
         response = self._current_response()
         if response is not None and getattr(response, "headers", None) is not None:
-            return dict(response.headers)
-        return {}
+            return CaseInsensitiveDict(response.headers)
+        return CaseInsensitiveDict()
 
     def _current_response(self) -> Any:
         """

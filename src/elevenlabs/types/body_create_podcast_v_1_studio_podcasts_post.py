@@ -43,7 +43,7 @@ BodyCreatePodcastV1StudioPodcastsPostMode = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-BodyCreatePodcastV1StudioPodcastsPostMode_adapter = TypeAdapter(
+BodyCreatePodcastV1StudioPodcastsPostMode_adapter: TypeAdapter[Any] = TypeAdapter(
     BodyCreatePodcastV1StudioPodcastsPostMode
 )
 
@@ -71,7 +71,7 @@ SourceTwoItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-SourceTwoItem_adapter = TypeAdapter(SourceTwoItem)
+SourceTwoItem_adapter: TypeAdapter[Any] = TypeAdapter(SourceTwoItem)
 
 
 # Union type for BodyCreatePodcastV1StudioPodcastsPostSource
@@ -83,7 +83,7 @@ BodyCreatePodcastV1StudioPodcastsPostSource = Union[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-BodyCreatePodcastV1StudioPodcastsPostSource_adapter = TypeAdapter(
+BodyCreatePodcastV1StudioPodcastsPostSource_adapter: TypeAdapter[Any] = TypeAdapter(
     BodyCreatePodcastV1StudioPodcastsPostSource
 )
 

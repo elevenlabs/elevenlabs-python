@@ -28,7 +28,7 @@ EnvironmentVariableResponseValues = Union[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-EnvironmentVariableResponseValues_adapter = TypeAdapter(
+EnvironmentVariableResponseValues_adapter: TypeAdapter[Any] = TypeAdapter(
     EnvironmentVariableResponseValues
 )
 

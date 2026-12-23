@@ -53,7 +53,9 @@ GetTicketResponseAssignee = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-GetTicketResponseAssignee_adapter = TypeAdapter(GetTicketResponseAssignee)
+GetTicketResponseAssignee_adapter: TypeAdapter[Any] = TypeAdapter(
+    GetTicketResponseAssignee
+)
 
 
 # fernMode variant type for a shared-component member of GetTicketResponseSecondaryAssignee
@@ -79,7 +81,7 @@ GetTicketResponseSecondaryAssignee = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-GetTicketResponseSecondaryAssignee_adapter = TypeAdapter(
+GetTicketResponseSecondaryAssignee_adapter: TypeAdapter[Any] = TypeAdapter(
     GetTicketResponseSecondaryAssignee
 )
 
@@ -173,7 +175,9 @@ GetTicketResponseEventsItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-GetTicketResponseEventsItem_adapter = TypeAdapter(GetTicketResponseEventsItem)
+GetTicketResponseEventsItem_adapter: TypeAdapter[Any] = TypeAdapter(
+    GetTicketResponseEventsItem
+)
 
 
 class GetTicketResponse(BaseModel):

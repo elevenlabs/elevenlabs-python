@@ -39,7 +39,7 @@ AgentAnalysisItemsOutputEvaluationCriteriaItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-AgentAnalysisItemsOutputEvaluationCriteriaItem_adapter = TypeAdapter(
+AgentAnalysisItemsOutputEvaluationCriteriaItem_adapter: TypeAdapter[Any] = TypeAdapter(
     AgentAnalysisItemsOutputEvaluationCriteriaItem
 )
 
@@ -69,7 +69,7 @@ AgentAnalysisItemsOutputDataCollectionItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-AgentAnalysisItemsOutputDataCollectionItem_adapter = TypeAdapter(
+AgentAnalysisItemsOutputDataCollectionItem_adapter: TypeAdapter[Any] = TypeAdapter(
     AgentAnalysisItemsOutputDataCollectionItem
 )
 

@@ -17,7 +17,9 @@ AstNumberNodeOutputValue = Union[float, int]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-AstNumberNodeOutputValue_adapter = TypeAdapter(AstNumberNodeOutputValue)
+AstNumberNodeOutputValue_adapter: TypeAdapter[Any] = TypeAdapter(
+    AstNumberNodeOutputValue
+)
 
 
 class AstNumberNodeOutput(BaseModel):

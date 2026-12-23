@@ -19,9 +19,9 @@ BodyGenerateCompositionPlanV1MusicPlanPostSourceCompositionPlan = Union[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-BodyGenerateCompositionPlanV1MusicPlanPostSourceCompositionPlan_adapter = TypeAdapter(
-    BodyGenerateCompositionPlanV1MusicPlanPostSourceCompositionPlan
-)
+BodyGenerateCompositionPlanV1MusicPlanPostSourceCompositionPlan_adapter: TypeAdapter[
+    Any
+] = TypeAdapter(BodyGenerateCompositionPlanV1MusicPlanPostSourceCompositionPlan)
 
 
 class BodyGenerateCompositionPlanV1MusicPlanPost(BaseModel):

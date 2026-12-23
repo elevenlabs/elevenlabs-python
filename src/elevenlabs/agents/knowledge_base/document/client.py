@@ -21,6 +21,7 @@ from ....net.sdk_config import should_validate_response
 from ....net.sdk_config import SdkConfig
 from ....net.environment.environment import ElevenLabsEnvironment
 from ....core.request_options import RequestOptions
+from ....core.file import File as CoreFile
 from ....services.async_.utils.to_async import to_async
 from typing import Awaitable
 
@@ -85,7 +86,7 @@ class DocumentClient(BaseService):
         self,
         documentation_id: str,
         *,
-        file: bytes,
+        file: CoreFile,
         request_options: Optional[RequestOptions] = None,
     ) -> UpdateFileDocumentResponse:
         """
@@ -319,7 +320,7 @@ class RawDocumentClient:
         self,
         documentation_id: str,
         *,
-        file: bytes,
+        file: CoreFile,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[UpdateFileDocumentResponse]:
         data = DocumentClient.update_file(
@@ -366,7 +367,7 @@ class AsyncDocumentClient(DocumentClient):
         self,
         documentation_id: str,
         *,
-        file: bytes,
+        file: CoreFile,
         request_options: Optional[RequestOptions] = None,
     ) -> Awaitable[UpdateFileDocumentResponse]:
         """
@@ -520,7 +521,7 @@ class AsyncRawDocumentClient:
         self,
         documentation_id: str,
         *,
-        file: bytes,
+        file: CoreFile,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[UpdateFileDocumentResponse]:
         data = await AsyncDocumentClient.update_file(

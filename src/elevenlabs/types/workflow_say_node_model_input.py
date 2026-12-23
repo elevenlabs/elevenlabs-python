@@ -43,7 +43,9 @@ WorkflowSayNodeModelInputMessage = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-WorkflowSayNodeModelInputMessage_adapter = TypeAdapter(WorkflowSayNodeModelInputMessage)
+WorkflowSayNodeModelInputMessage_adapter: TypeAdapter[Any] = TypeAdapter(
+    WorkflowSayNodeModelInputMessage
+)
 
 
 class WorkflowSayNodeModelInput(BaseModel):

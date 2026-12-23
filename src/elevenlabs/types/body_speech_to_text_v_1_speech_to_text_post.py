@@ -40,8 +40,8 @@ BodySpeechToTextV1SpeechToTextPostWebhookMetadata = Union[str, Dict[str, Any]]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-BodySpeechToTextV1SpeechToTextPostWebhookMetadata_adapter = TypeAdapter(
-    BodySpeechToTextV1SpeechToTextPostWebhookMetadata
+BodySpeechToTextV1SpeechToTextPostWebhookMetadata_adapter: TypeAdapter[Any] = (
+    TypeAdapter(BodySpeechToTextV1SpeechToTextPostWebhookMetadata)
 )
 
 
@@ -52,8 +52,8 @@ BodySpeechToTextV1SpeechToTextPostEntityDetection = Union[str, List[str]]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-BodySpeechToTextV1SpeechToTextPostEntityDetection_adapter = TypeAdapter(
-    BodySpeechToTextV1SpeechToTextPostEntityDetection
+BodySpeechToTextV1SpeechToTextPostEntityDetection_adapter: TypeAdapter[Any] = (
+    TypeAdapter(BodySpeechToTextV1SpeechToTextPostEntityDetection)
 )
 
 
@@ -64,8 +64,8 @@ BodySpeechToTextV1SpeechToTextPostEntityRedaction = Union[str, List[str]]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-BodySpeechToTextV1SpeechToTextPostEntityRedaction_adapter = TypeAdapter(
-    BodySpeechToTextV1SpeechToTextPostEntityRedaction
+BodySpeechToTextV1SpeechToTextPostEntityRedaction_adapter: TypeAdapter[Any] = (
+    TypeAdapter(BodySpeechToTextV1SpeechToTextPostEntityRedaction)
 )
 
 

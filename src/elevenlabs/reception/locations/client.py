@@ -221,7 +221,7 @@ class LocationsClient(BaseService):
         )
         client.reception.locations.create(
             xi_workspace_id="xi-workspace-id",
-            name="mollit est ali",
+            name="proiden",
             max_concurrent_appointments=3,
         )
         """
@@ -780,7 +780,7 @@ class AsyncLocationsClient(LocationsClient):
         async def main() -> None:
             await client.reception.locations.create(
                 xi_workspace_id="xi-workspace-id",
-                name="mollit est ali",
+                name="proiden",
                 max_concurrent_appointments=3,
             )
 

@@ -214,7 +214,7 @@ class SlaPoliciesClient(BaseService):
             targets=[
                 {
                     "metric": "first_response",
-                    "duration_secs": 10
+                    "duration_secs": 4
                 }
             ],
         )
@@ -647,7 +647,7 @@ class AsyncSlaPoliciesClient(SlaPoliciesClient):
                 targets=[
                     {
                         "metric": "first_response",
-                        "duration_secs": 10
+                        "duration_secs": 4
                     }
                 ],
             )

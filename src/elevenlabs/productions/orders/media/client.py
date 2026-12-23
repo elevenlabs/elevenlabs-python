@@ -17,6 +17,7 @@ from ....net.sdk_config import should_validate_response
 from ....net.sdk_config import SdkConfig
 from ....net.environment.environment import ElevenLabsEnvironment
 from ....core.request_options import RequestOptions
+from ....core.file import File as CoreFile
 from ....services.async_.utils.to_async import to_async
 from typing import Awaitable
 
@@ -71,7 +72,7 @@ class MediaClient(BaseService):
         order_id: str,
         *,
         declared_language: str,
-        media: Union[bytes, None] = SENTINEL,
+        media: Union[CoreFile, None] = SENTINEL,
         media_url: Union[str, None] = SENTINEL,
         media_url_filename: Union[str, None] = SENTINEL,
         media_url_content_type: Union[str, None] = SENTINEL,
@@ -117,7 +118,7 @@ class MediaClient(BaseService):
             environment=ElevenLabsEnvironment.PRODUCTION,
         )
         client.productions.orders.media.register(
-            order_id="prodorder_21rpaf06haiuchf2q7kjg3drgw",
+            order_id="prodorder_pho4mxsgje1g28cquzsdzyupa7",
             declared_language="declared_language",
         )
         """
@@ -210,8 +211,8 @@ class MediaClient(BaseService):
             environment=ElevenLabsEnvironment.PRODUCTION,
         )
         client.productions.orders.media.get(
-            order_id="prodorder_64ur21d241nromcbrf6v2vlat0",
-            media_id="prodmedia_f4g1ydldpxgqfyhv6x2dgcj76l",
+            order_id="prodorder_0fzw8xmr62zyoup5gahjay2rvu",
+            media_id="prodmedia_ufsba855oyuusanwg1r7c8wsng",
         )
         """
 
@@ -266,7 +267,7 @@ class RawMediaClient:
         order_id: str,
         *,
         declared_language: str,
-        media: Union[bytes, None] = SENTINEL,
+        media: Union[CoreFile, None] = SENTINEL,
         media_url: Union[str, None] = SENTINEL,
         media_url_filename: Union[str, None] = SENTINEL,
         media_url_content_type: Union[str, None] = SENTINEL,
@@ -324,7 +325,7 @@ class AsyncMediaClient(MediaClient):
         order_id: str,
         *,
         declared_language: str,
-        media: Union[bytes, None] = SENTINEL,
+        media: Union[CoreFile, None] = SENTINEL,
         media_url: Union[str, None] = SENTINEL,
         media_url_filename: Union[str, None] = SENTINEL,
         media_url_content_type: Union[str, None] = SENTINEL,
@@ -375,7 +376,7 @@ class AsyncMediaClient(MediaClient):
 
         async def main() -> None:
             await client.productions.orders.media.register(
-                order_id="prodorder_21rpaf06haiuchf2q7kjg3drgw",
+                order_id="prodorder_pho4mxsgje1g28cquzsdzyupa7",
                 declared_language="declared_language",
             )
 
@@ -440,8 +441,8 @@ class AsyncMediaClient(MediaClient):
 
         async def main() -> None:
             await client.productions.orders.media.get(
-                order_id="prodorder_64ur21d241nromcbrf6v2vlat0",
-                media_id="prodmedia_f4g1ydldpxgqfyhv6x2dgcj76l",
+                order_id="prodorder_0fzw8xmr62zyoup5gahjay2rvu",
+                media_id="prodmedia_ufsba855oyuusanwg1r7c8wsng",
             )
 
 
@@ -466,7 +467,7 @@ class AsyncRawMediaClient:
         order_id: str,
         *,
         declared_language: str,
-        media: Union[bytes, None] = SENTINEL,
+        media: Union[CoreFile, None] = SENTINEL,
         media_url: Union[str, None] = SENTINEL,
         media_url_filename: Union[str, None] = SENTINEL,
         media_url_content_type: Union[str, None] = SENTINEL,

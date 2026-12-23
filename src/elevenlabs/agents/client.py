@@ -70,6 +70,10 @@ if TYPE_CHECKING:
         DashboardClient as _DashboardClient,
         AsyncDashboardClient as _AsyncDashboardClient,
     )
+    from .scoped.client import (
+        ScopedClient as _ScopedClient,
+        AsyncScopedClient as _AsyncScopedClient,
+    )
     from .twilio.client import (
         TwilioClient as _TwilioClient,
         AsyncTwilioClient as _AsyncTwilioClient,
@@ -220,6 +224,7 @@ class AgentsClient(BaseService):
         self._conversations: Any = None
         self._settings: Any = None
         self._dashboard: Any = None
+        self._scoped: Any = None
         self._twilio: Any = None
         self._exotel: Any = None
         self._whatsapp: Any = None
@@ -309,6 +314,21 @@ class AgentsClient(BaseService):
             _child._update_request_handler()
             self._dashboard = _child
         return self._dashboard
+
+    @property
+    def scoped(self) -> "_ScopedClient":
+        """Lazily construct and return the scoped sub-resource client."""
+        if self._scoped is None:
+            from .scoped.client import ScopedClient
+
+            _child = ScopedClient(base_url=self.base_url)
+            _child._default_headers = self._default_headers.copy()
+            _child._global_headers = self._global_headers
+            _child._timeout = self._timeout
+            _child._service_config = self._service_config
+            _child._update_request_handler()
+            self._scoped = _child
+        return self._scoped
 
     @property
     def twilio(self) -> "_TwilioClient":
@@ -839,6 +859,8 @@ class AgentsClient(BaseService):
             self._settings.set_base_url(base_url)
         if self._dashboard is not None:
             self._dashboard.set_base_url(base_url)
+        if self._scoped is not None:
+            self._scoped.set_base_url(base_url)
         if self._twilio is not None:
             self._twilio.set_base_url(base_url)
         if self._exotel is not None:
@@ -933,6 +955,8 @@ class AgentsClient(BaseService):
             self._settings.set_config(config)
         if self._dashboard is not None:
             self._dashboard.set_config(config)
+        if self._scoped is not None:
+            self._scoped.set_config(config)
         if self._twilio is not None:
             self._twilio.set_config(config)
         if self._exotel is not None:
@@ -1022,6 +1046,8 @@ class AgentsClient(BaseService):
             self._settings.set_timeout(timeout)
         if self._dashboard is not None:
             self._dashboard.set_timeout(timeout)
+        if self._scoped is not None:
+            self._scoped.set_timeout(timeout)
         if self._twilio is not None:
             self._twilio.set_timeout(timeout)
         if self._exotel is not None:
@@ -1746,7 +1772,7 @@ class AgentsClient(BaseService):
         client.agents.list(
             page_size=30,
             search="search",
-            archived=True,
+            archived=False,
             show_only_owned_agents=False,
             created_by_user_id="created_by_user_id",
             tags=[
@@ -2277,8 +2303,8 @@ class AgentsClient(BaseService):
             "X-Fern-Runtime": f"python/{_platform.python_version()}",
             "X-Fern-Platform": f"{_platform.system().lower()}/{_platform.release()}",
             "X-Fern-SDK-Name": "elevenlabs",
-            "X-Fern-SDK-Version": "3.0.908",
-            "User-Agent": "elevenlabs/3.0.908",
+            "X-Fern-SDK-Version": "3.0.910",
+            "User-Agent": "elevenlabs/3.0.910",
         }
         headers = merge_handshake_headers(
             identity_headers, global_headers, client_headers, static_headers
@@ -2617,6 +2643,21 @@ class AsyncAgentsClient(AgentsClient):
             _child._update_request_handler()
             self._dashboard = _child
         return self._dashboard
+
+    @property
+    def scoped(self) -> "_AsyncScopedClient":
+        """Lazily construct and return the async scoped sub-resource client."""
+        if self._scoped is None:
+            from .scoped.client import AsyncScopedClient
+
+            _child = AsyncScopedClient(base_url=self.base_url)
+            _child._default_headers = self._default_headers.copy()
+            _child._global_headers = self._global_headers
+            _child._timeout = self._timeout
+            _child._service_config = self._service_config
+            _child._update_request_handler()
+            self._scoped = _child
+        return self._scoped
 
     @property
     def twilio(self) -> "_AsyncTwilioClient":
@@ -3580,7 +3621,7 @@ class AsyncAgentsClient(AgentsClient):
             await client.agents.list(
                 page_size=30,
                 search="search",
-                archived=True,
+                archived=False,
                 show_only_owned_agents=False,
                 created_by_user_id="created_by_user_id",
                 tags=[
@@ -3956,8 +3997,8 @@ class AsyncAgentsClient(AgentsClient):
             "X-Fern-Runtime": f"python/{_platform.python_version()}",
             "X-Fern-Platform": f"{_platform.system().lower()}/{_platform.release()}",
             "X-Fern-SDK-Name": "elevenlabs",
-            "X-Fern-SDK-Version": "3.0.908",
-            "User-Agent": "elevenlabs/3.0.908",
+            "X-Fern-SDK-Version": "3.0.910",
+            "User-Agent": "elevenlabs/3.0.910",
         }
         headers = merge_handshake_headers(
             identity_headers, global_headers, client_headers, static_headers

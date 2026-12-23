@@ -44,7 +44,7 @@ SendConversationMessageRequestInputItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-SendConversationMessageRequestInputItem_adapter = TypeAdapter(
+SendConversationMessageRequestInputItem_adapter: TypeAdapter[Any] = TypeAdapter(
     SendConversationMessageRequestInputItem
 )
 

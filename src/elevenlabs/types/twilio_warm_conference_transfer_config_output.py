@@ -43,9 +43,9 @@ TwilioWarmConferenceTransferConfigOutputTransferDestination = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-TwilioWarmConferenceTransferConfigOutputTransferDestination_adapter = TypeAdapter(
-    TwilioWarmConferenceTransferConfigOutputTransferDestination
-)
+TwilioWarmConferenceTransferConfigOutputTransferDestination_adapter: TypeAdapter[
+    Any
+] = TypeAdapter(TwilioWarmConferenceTransferConfigOutputTransferDestination)
 
 
 # fernMode variant type for a shared-component member of TwilioWarmConferenceTransferConfigOutputPostDialDigits
@@ -75,8 +75,8 @@ TwilioWarmConferenceTransferConfigOutputPostDialDigits = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-TwilioWarmConferenceTransferConfigOutputPostDialDigits_adapter = TypeAdapter(
-    TwilioWarmConferenceTransferConfigOutputPostDialDigits
+TwilioWarmConferenceTransferConfigOutputPostDialDigits_adapter: TypeAdapter[Any] = (
+    TypeAdapter(TwilioWarmConferenceTransferConfigOutputPostDialDigits)
 )
 
 

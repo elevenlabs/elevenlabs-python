@@ -278,7 +278,7 @@ class AnalysisItemsClient(BaseService):
         )
         client.agents.analysis_items.list(
             search="search",
-            page_size=10,
+            page_size=19,
             kind="evaluation",
             analysis_item_ids=[
                 "analysis_item_ids"
@@ -1098,7 +1098,7 @@ class AsyncAnalysisItemsClient(AnalysisItemsClient):
         async def main() -> None:
             await client.agents.analysis_items.list(
                 search="search",
-                page_size=10,
+                page_size=19,
                 kind="evaluation",
                 analysis_item_ids=[
                     "analysis_item_ids"

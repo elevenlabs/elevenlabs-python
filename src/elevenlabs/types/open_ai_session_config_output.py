@@ -88,7 +88,7 @@ OpenAiSessionConfigOutputToolsItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-OpenAiSessionConfigOutputToolsItem_adapter = TypeAdapter(
+OpenAiSessionConfigOutputToolsItem_adapter: TypeAdapter[Any] = TypeAdapter(
     OpenAiSessionConfigOutputToolsItem
 )
 
@@ -100,7 +100,7 @@ OpenAiSessionConfigOutputToolChoice = Union[str, OpenAiToolChoiceFunction]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-OpenAiSessionConfigOutputToolChoice_adapter = TypeAdapter(
+OpenAiSessionConfigOutputToolChoice_adapter: TypeAdapter[Any] = TypeAdapter(
     OpenAiSessionConfigOutputToolChoice
 )
 
@@ -115,8 +115,8 @@ OpenAiSessionConfigOutputMaxResponseOutputTokens = Union[int, str]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-OpenAiSessionConfigOutputMaxResponseOutputTokens_adapter = TypeAdapter(
-    OpenAiSessionConfigOutputMaxResponseOutputTokens
+OpenAiSessionConfigOutputMaxResponseOutputTokens_adapter: TypeAdapter[Any] = (
+    TypeAdapter(OpenAiSessionConfigOutputMaxResponseOutputTokens)
 )
 
 
@@ -130,7 +130,9 @@ OpenAiSessionConfigOutputTracing = Union[str, OpenAiTracingConfiguration]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-OpenAiSessionConfigOutputTracing_adapter = TypeAdapter(OpenAiSessionConfigOutputTracing)
+OpenAiSessionConfigOutputTracing_adapter: TypeAdapter[Any] = TypeAdapter(
+    OpenAiSessionConfigOutputTracing
+)
 
 
 # Rebuild model to resolve forward references from submodels

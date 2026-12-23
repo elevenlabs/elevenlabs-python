@@ -20,7 +20,7 @@ class CommittedTranscript(BaseModel):
     :type channel_index: int, optional
     :param text: text
     :type text: str
-    :param segment_index: Zero-based commit index when diarize is enabled. Matches the segment_index in the corresponding diarized_transcript., defaults to None
+    :param segment_index: Zero-based commit index, present when diarize is enabled or the session is resumable. Matches the segment_index in the corresponding diarized_transcript., defaults to None
     :type segment_index: int, optional
     """
 
@@ -32,5 +32,5 @@ class CommittedTranscript(BaseModel):
     text: str
     segment_index: Optional[int] = Field(
         default=None,
-        description="Zero-based commit index when diarize is enabled. Matches the segment_index in the corresponding diarized_transcript.",
+        description="Zero-based commit index, present when diarize is enabled or the session is resumable. Matches the segment_index in the corresponding diarized_transcript.",
     )

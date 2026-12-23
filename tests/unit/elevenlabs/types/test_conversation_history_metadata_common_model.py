@@ -184,6 +184,7 @@ def test_fully_populated_round_trip():
                 "pricing_category": "test-value",
                 "billable": True,
             },
+            "customer_phone_number": "test-value",
         },
         "sms": {
             "direction": "inbound",

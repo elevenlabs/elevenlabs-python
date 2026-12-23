@@ -66,7 +66,7 @@ McpToolConfigOutputInputOverridesValue = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-McpToolConfigOutputInputOverridesValue_adapter = TypeAdapter(
+McpToolConfigOutputInputOverridesValue_adapter: TypeAdapter[Any] = TypeAdapter(
     McpToolConfigOutputInputOverridesValue
 )
 

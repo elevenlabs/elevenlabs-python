@@ -3830,8 +3830,8 @@ client = ElevenLabs(
 client.reception.receptionists.rules.create(
     agent_id="agent_4801jx8k3m5n7p9q2r4s6t8v0w2y",
     xi_workspace_id="xi-workspace-id",
-    title="adipisicing",
-    description="enim nis",
+    title="ut sed mag",
+    description="deserunt no",
 )
 ```
 
@@ -3861,8 +3861,8 @@ client.reception.receptionists.rules.update(
     agent_id="agent_4801jx8k3m5n7p9q2r4s6t8v0w2y",
     rule_id="rule_4801jx8k3m5n7p9q2r4s6t8v0w2y",
     xi_workspace_id="xi-workspace-id",
-    title="euproident ",
-    description="ut dolore Duis ",
+    title="minim exe",
+    description="consect",
 )
 ```
 
@@ -5184,12 +5184,12 @@ client.agents.conversations.list(
         "triggered_procedure_ids"
     ],
     call_successful="success",
-    call_start_before_unix=0,
-    call_start_after_unix=4,
-    call_duration_min_secs=8,
-    call_duration_max_secs=5,
-    rating_max=2,
-    rating_min=2,
+    call_start_before_unix=4,
+    call_start_after_unix=0,
+    call_duration_min_secs=10,
+    call_duration_max_secs=10,
+    rating_max=5,
+    rating_min=4,
     has_feedback_comment=True,
     user_id="user_id",
     evaluation_params=[
@@ -5227,7 +5227,7 @@ client.agents.conversations.list(
     tool_ids_errored=[
         "tool_ids_errored"
     ],
-    include_invalid_tool_calls=True,
+    include_invalid_tool_calls=False,
     main_languages=[
         "main_languages"
     ],
@@ -5241,7 +5241,7 @@ client.agents.conversations.list(
     summary_mode="exclude",
     search="search",
     conversation_initiation_source="unknown",
-    text_only=True,
+    text_only=False,
     conversation_product_type="agents",
     branch_id="branch_id",
     version_id="version_id",
@@ -5375,6 +5375,34 @@ client.agents.conversations.resolve(
 
 </details>
 
+<details><summary><code>client.agents.scoped.conversations.resolve(...)</code></summary>
+
+`GET /v1/convai/scoped/conversations/resolve`
+
+Resolve Scoped Conversation Reference
+
+#### 🔌 Usage
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+client.agents.scoped.conversations.resolve(
+    agent_id="agent_3701k3ttaq12ewp8b7qv5rfyszkz",
+    reference="reference",
+)
+```
+
+**Parameters:**
+
+- `agent_id` (required)
+- `reference` (required)
+
+</details>
+
 <details><summary><code>client.agents.conversations.get(...)</code></summary>
 
 `GET /v1/convai/conversations/{conversation_id}`
@@ -5386,7 +5414,7 @@ Get Conversation Details
 ```python
 from elevenlabs import ElevenLabs
 from elevenlabs.environment import ElevenLabsEnvironment
-from elevenlabs.types import GetFormat
+from elevenlabs.types import Format1
 
 client = ElevenLabs(
     environment=ElevenLabsEnvironment.PRODUCTION,
@@ -5427,6 +5455,35 @@ client.agents.conversations.delete(
 **Parameters:**
 
 - `conversation_id` (required)
+
+</details>
+
+<details><summary><code>client.agents.scoped.conversations.get(...)</code></summary>
+
+`GET /v1/convai/scoped/conversations/{conversation_id}`
+
+Get Scoped Conversation Details
+
+#### 🔌 Usage
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+from elevenlabs.types import Format2
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+client.agents.scoped.conversations.get(
+    conversation_id="21m00Tcm4TlvDq8ikWAM",
+    format="json",
+)
+```
+
+**Parameters:**
+
+- `conversation_id` (required)
+- `format`
 
 </details>
 
@@ -5581,7 +5638,7 @@ client = ElevenLabs(
 )
 client.agents.conversations.get_turn(
     conversation_id="conversation_id",
-    turn_id="321856",
+    turn_id="7",
 )
 ```
 
@@ -5639,7 +5696,7 @@ client = ElevenLabs(
 )
 response = client.agents.conversations.stream_turn_events(
     conversation_id="conversation_id",
-    turn_id="81050569316",
+    turn_id="822915",
     last_event_id="Last-Event-ID",
 )
 for chunk in response:
@@ -5674,8 +5731,8 @@ client.reception.conversations.list(
     agent_id="agent_id",
     cursor="cursor",
     page_size=30,
-    call_start_after_unix=2,
-    call_start_before_unix=10,
+    call_start_after_unix=5,
+    call_start_before_unix=2,
 )
 ```
 
@@ -5710,8 +5767,8 @@ client.reception.receptionists.conversations.list(
     xi_workspace_id="xi-workspace-id",
     cursor="cursor",
     page_size=30,
-    call_start_after_unix=7,
-    call_start_before_unix=8,
+    call_start_after_unix=6,
+    call_start_before_unix=3,
 )
 ```
 
@@ -6105,6 +6162,68 @@ client.agents.delete(
 
 </details>
 
+<details><summary><code>client.agents.scoped.agents.get(...)</code></summary>
+
+`GET /v1/convai/scoped/agents/{agent_id}`
+
+Get Scoped Agent
+
+#### 🔌 Usage
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+client.agents.scoped.agents.get(
+    agent_id="agent_3701k3ttaq12ewp8b7qv5rfyszkz",
+    version_id="version_id",
+    branch_id="branch_id",
+    include_procedure_generated_workflow_elements=True,
+)
+```
+
+**Parameters:**
+
+- `agent_id` (required)
+- `version_id`
+- `branch_id`
+- `include_procedure_generated_workflow_elements`
+
+</details>
+
+<details><summary><code>client.agents.scoped.agents.update(...)</code></summary>
+
+`PATCH /v1/convai/scoped/agents/{agent_id}`
+
+Update Scoped Agent
+
+#### 🔌 Usage
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+client.agents.scoped.agents.update(
+    agent_id="agent_3701k3ttaq12ewp8b7qv5rfyszkz",
+    branch_id="branch_id",
+    include_procedure_generated_workflow_elements=True,
+)
+```
+
+**Parameters:**
+
+- `agent_id` (required)
+- `branch_id`
+- `include_procedure_generated_workflow_elements`
+
+</details>
+
 <details><summary><code>client.agents.list(...)</code></summary>
 
 `GET /v1/convai/agents`
@@ -6124,7 +6243,7 @@ client = ElevenLabs(
 client.agents.list(
     page_size=30,
     search="search",
-    archived=True,
+    archived=False,
     show_only_owned_agents=False,
     created_by_user_id="created_by_user_id",
     tags=[
@@ -6600,7 +6719,7 @@ client.agents.knowledge_base.list(
     ],
     parent_folder_id="parent_folder_id",
     ancestor_folder_id="ancestor_folder_id",
-    folders_first=False,
+    folders_first=True,
     sort_direction="asc",
     sort_by="name",
     cursor="cursor",
@@ -6642,7 +6761,7 @@ client.agents.knowledge_base.get_or_create_rag_indexes(
     items=[
         {
             "document_id": "document_id",
-            "create_if_missing": True,
+            "create_if_missing": False,
             "model": "e5_mistral_7b_instruct"
         }
     ],
@@ -6698,12 +6817,46 @@ Calculate Expected Llm Usage For An Agent
 ```python
 from elevenlabs import ElevenLabs
 from elevenlabs.environment import ElevenLabsEnvironment
+from elevenlabs.types import LlmUsageCalculatorRequestModel
 
 client = ElevenLabs(
     environment=ElevenLabsEnvironment.PRODUCTION,
 )
 client.agents.llm_usage.calculate_for_agent(
     agent_id="agent_id",
+    request=LlmUsageCalculatorRequestModel(
+
+    ),
+)
+```
+
+**Parameters:**
+
+- `agent_id` (required)
+
+</details>
+
+<details><summary><code>client.agents.scoped.agents.llm_usage.calculate(...)</code></summary>
+
+`POST /v1/convai/scoped/agent/{agent_id}/llm-usage/calculate`
+
+Calculate Scoped Expected Llm Usage
+
+#### 🔌 Usage
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+from elevenlabs.types import LlmUsageCalculatorRequestModel
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+client.agents.scoped.agents.llm_usage.calculate(
+    agent_id="agent_id",
+    request=LlmUsageCalculatorRequestModel(
+
+    ),
 )
 ```
 
@@ -6729,8 +6882,8 @@ client = ElevenLabs(
     environment=ElevenLabsEnvironment.PRODUCTION,
 )
 client.agents.llm_usage.calculate(
-    prompt_length=6,
-    number_of_pages=9,
+    prompt_length=4,
+    number_of_pages=10,
     rag_enabled=True,
 )
 ```
@@ -7066,8 +7219,52 @@ client.agents.tests.invocations.list(
     branch_id="branch_id",
     created_by_user_id="created_by_user_id",
     test_id="test_id",
-    start_time=4,
-    end_time=5,
+    start_time=0,
+    end_time=6,
+    version_id="version_id",
+    page_size=30,
+    search="search",
+    cursor="cursor",
+)
+```
+
+**Parameters:**
+
+- `agent_id`
+- `branch_id`
+- `created_by_user_id`
+- `test_id`
+- `start_time`
+- `end_time`
+- `version_id`
+- `page_size`
+- `search`
+- `cursor`
+
+</details>
+
+<details><summary><code>client.agents.scoped.tests.invocations.list(...)</code></summary>
+
+`GET /v1/convai/scoped/test-invocations`
+
+List Scoped Test Invocations
+
+#### 🔌 Usage
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+client.agents.scoped.tests.invocations.list(
+    agent_id="agent_id",
+    branch_id="branch_id",
+    created_by_user_id="created_by_user_id",
+    test_id="test_id",
+    start_time=2,
+    end_time=7,
     version_id="version_id",
     page_size=30,
     search="search",
@@ -7134,6 +7331,32 @@ client = ElevenLabs(
 client.agents.tests.invocations.update(
     test_invocation_id="test_invocation_id",
     name="name",
+)
+```
+
+**Parameters:**
+
+- `test_invocation_id` (required)
+
+</details>
+
+<details><summary><code>client.agents.scoped.tests.invocations.get(...)</code></summary>
+
+`GET /v1/convai/scoped/test-invocations/{test_invocation_id}`
+
+Get Scoped Test Invocation
+
+#### 🔌 Usage
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+client.agents.scoped.tests.invocations.get(
+    test_invocation_id="test_invocation_id",
 )
 ```
 
@@ -7253,8 +7476,8 @@ client = ElevenLabs(
 client.agents.users.list(
     agent_id="agent_id",
     branch_id="branch_id",
-    call_start_before_unix=3,
-    call_start_after_unix=7,
+    call_start_before_unix=9,
+    call_start_after_unix=8,
     search="search",
     page_size=30,
     sort_by="last_contact_unix_secs",
@@ -7424,13 +7647,13 @@ client.agents.conversations.messages.text_search(
         "triggered_procedure_ids"
     ],
     call_successful="success",
-    call_start_before_unix=7,
+    call_start_before_unix=4,
     call_start_after_unix=4,
-    call_duration_min_secs=5,
-    call_duration_max_secs=10,
-    rating_max=4,
-    rating_min=5,
-    has_feedback_comment=True,
+    call_duration_min_secs=1,
+    call_duration_max_secs=4,
+    rating_max=5,
+    rating_min=2,
+    has_feedback_comment=False,
     user_id="user_id",
     evaluation_params=[
         "evaluation_params"
@@ -7459,7 +7682,7 @@ client.agents.conversations.messages.text_search(
     tool_ids_errored=[
         "tool_ids_errored"
     ],
-    include_invalid_tool_calls=False,
+    include_invalid_tool_calls=True,
     main_languages=[
         "main_languages"
     ],
@@ -7478,7 +7701,7 @@ client.agents.conversations.messages.text_search(
     page_size=20,
     summary_mode="exclude",
     conversation_initiation_source="unknown",
-    text_only=True,
+    text_only=False,
     conversation_product_type="agents",
     branch_id="branch_id",
     version_id="version_id",
@@ -8197,7 +8420,7 @@ client = ElevenLabs(
 client.agents.issues.add_turn_comment(
     issue_id="issue_id",
     request=AddTurnCommentRequestModel(
-        turn_index=5,
+        turn_index=10,
         comment="comment"
     ),
 )
@@ -8569,7 +8792,7 @@ client = ElevenLabs(
 client.agents.triage_tickets.add_turn_comment(
     agentqa_ticket_id="agentqa_ticket_id",
     request=AddTurnCommentRequestModel(
-        turn_index=5,
+        turn_index=10,
         comment="comment"
     ),
 )
@@ -9657,11 +9880,11 @@ client = ElevenLabs(
 )
 client.agents.conversations.topics.get(
     agent_id="agent_id",
-    page_size=87,
+    page_size=76,
     sort_by="conversations",
     sort_direction="asc",
-    from_unix_secs=3,
-    to_unix_secs=3,
+    from_unix_secs=5,
+    to_unix_secs=8,
     include_evaluation_criteria=True,
     cursor="cursor",
 )
@@ -9700,7 +9923,7 @@ client = ElevenLabs(
 )
 client.agents.tools.list(
     search="search",
-    page_size=62,
+    page_size=38,
     show_only_owned_documents=True,
     created_by_user_id="created_by_user_id",
     types=[
@@ -9839,7 +10062,7 @@ client = ElevenLabs(
 )
 client.agents.tools.delete(
     tool_id="tool_id",
-    force=False,
+    force=True,
 )
 ```
 
@@ -9934,8 +10157,8 @@ client.agents.tools.executions.get(
     is_error=False,
     agent_id="agent_id",
     branch_id="branch_id",
-    start_time=9.96,
-    end_time=9.97,
+    start_time=6.66,
+    end_time=7.31,
 )
 ```
 
@@ -9972,7 +10195,7 @@ client = ElevenLabs(
 )
 client.agents.analysis_items.list(
     search="search",
-    page_size=10,
+    page_size=19,
     kind="evaluation",
     analysis_item_ids=[
         "analysis_item_ids"
@@ -10239,8 +10462,8 @@ client = ElevenLabs(
     environment=ElevenLabsEnvironment.PRODUCTION,
 )
 client.agents.secrets.list(
-    page_size=62,
-    dependency_limit=24,
+    page_size=19,
+    dependency_limit=77,
     search="search",
     include_dependencies=True,
     cursor="cursor",
@@ -10574,7 +10797,7 @@ client = ElevenLabs(
 )
 response = client.agents.batch_calls.export(
     batch_id="batch_id",
-    limit=2,
+    limit=3,
 )
 for chunk in response:
     print(chunk)
@@ -10652,7 +10875,7 @@ client = ElevenLabs(
 )
 client.agents.mcp_servers.create(
     config={
-        "url": "cupidatat ni",
+        "url": "reprehende",
         "name": "name"
     },
 )
@@ -11159,6 +11382,40 @@ client.agents.branches.preview_merge(
     agent_id="agent_3701k3ttaq12ewp8b7qv5rfyszkz",
     source_branch_id="agtbrch_8901k4t9z5defmb8vh3e9361y7nj",
     target_branch_id="agtbrch_8901k4t9z5defmb8vh3e9361y7nj",
+    force=True,
+    include_procedure_generated_workflow_elements=True,
+)
+```
+
+**Parameters:**
+
+- `agent_id` (required)
+- `source_branch_id` (required)
+- `target_branch_id` (required)
+- `force`
+- `include_procedure_generated_workflow_elements`
+
+</details>
+
+<details><summary><code>client.agents.scoped.agents.branches.preview_merge(...)</code></summary>
+
+`GET /v1/convai/scoped/agents/{agent_id}/branches/{source_branch_id}/merge-preview`
+
+Preview Scoped Merged Configuration
+
+#### 🔌 Usage
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+client.agents.scoped.agents.branches.preview_merge(
+    agent_id="agent_3701k3ttaq12ewp8b7qv5rfyszkz",
+    source_branch_id="agtbrch_8901k4t9z5defmb8vh3e9361y7nj",
+    target_branch_id="agtbrch_8901k4t9z5defmb8vh3e9361y7nj",
     force=False,
     include_procedure_generated_workflow_elements=True,
 )
@@ -11226,6 +11483,38 @@ client = ElevenLabs(
     environment=ElevenLabsEnvironment.PRODUCTION,
 )
 client.agents.branches.preview_rebase(
+    agent_id="agent_3701k3ttaq12ewp8b7qv5rfyszkz",
+    branch_id="agtbrch_8901k4t9z5defmb8vh3e9361y7nj",
+    source_branch_id="source_branch_id",
+    include_procedure_generated_workflow_elements=True,
+)
+```
+
+**Parameters:**
+
+- `agent_id` (required)
+- `branch_id` (required)
+- `source_branch_id`
+- `include_procedure_generated_workflow_elements`
+
+</details>
+
+<details><summary><code>client.agents.scoped.agents.branches.preview_rebase(...)</code></summary>
+
+`GET /v1/convai/scoped/agents/{agent_id}/branches/{branch_id}/rebase-preview`
+
+Preview Scoped Rebased Configuration
+
+#### 🔌 Usage
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+client.agents.scoped.agents.branches.preview_rebase(
     agent_id="agent_3701k3ttaq12ewp8b7qv5rfyszkz",
     branch_id="agtbrch_8901k4t9z5defmb8vh3e9361y7nj",
     source_branch_id="source_branch_id",
@@ -11458,6 +11747,38 @@ client = ElevenLabs(
 client.agents.drafts.delete(
     agent_id="agent_3701k3ttaq12ewp8b7qv5rfyszkz",
     branch_id="agtbrch_8901k4t9z5defmb8vh3e9361y7nj",
+)
+```
+
+**Parameters:**
+
+- `agent_id` (required)
+- `branch_id` (required)
+
+</details>
+
+<details><summary><code>client.agents.scoped.agents.drafts.create(...)</code></summary>
+
+`POST /v1/convai/scoped/agents/{agent_id}/drafts`
+
+Create Scoped Agent Draft
+
+#### 🔌 Usage
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.environment import ElevenLabsEnvironment
+
+client = ElevenLabs(
+    environment=ElevenLabsEnvironment.PRODUCTION,
+)
+client.agents.scoped.agents.drafts.create(
+    agent_id="agent_3701k3ttaq12ewp8b7qv5rfyszkz",
+    branch_id="agtbrch_8901k4t9z5defmb8vh3e9361y7nj",
+    conversation_config={},
+    platform_settings={},
+    workflow={},
+    name="name",
 )
 ```
 
@@ -12310,7 +12631,7 @@ client = ElevenLabs(
 )
 client.agents.outbound_campaigns.attention.list(
     campaign_id="campaign_id",
-    include_resolved=False,
+    include_resolved=True,
     page_size=100,
     cursor="cursor",
 )
@@ -12792,8 +13113,8 @@ client = ElevenLabs(
 client.reception.receptionists.procedures.create(
     agent_id="agent_4801jx8k3m5n7p9q2r4s6t8v0w2y",
     xi_workspace_id="xi-workspace-id",
-    name="cillum com",
-    trigger="officia et dolo",
+    name="laborum",
+    trigger="estdolor",
     body="1. Ask for the caller's name and order number.\n2. Look up the order and read back its status.",
 )
 ```
@@ -12824,8 +13145,8 @@ client.reception.receptionists.procedures.update(
     agent_id="agent_4801jx8k3m5n7p9q2r4s6t8v0w2y",
     procedure_id="agtprc_4801jx8k3m5n7p9q2r4s6t8v0w2y",
     xi_workspace_id="xi-workspace-id",
-    name="enim qu",
-    trigger="est dolore ad o",
+    name="suntlabo",
+    trigger="non Excepteu",
     body="1. Ask for the caller's name and order number.\n2. Look up the order and read back its status.",
 )
 ```
@@ -13386,7 +13707,7 @@ client.customer_support.sla_policies.create(
     targets=[
         {
             "metric": "first_response",
-            "duration_secs": 10
+            "duration_secs": 4
         }
     ],
 )
@@ -14136,7 +14457,7 @@ client = ElevenLabs(
     environment=ElevenLabsEnvironment.PRODUCTION,
 )
 client.music.finetunes.create(
-    name="dolore",
+    name="quis Excepteur",
     primary_genre="primary_genre",
 )
 ```
@@ -14240,7 +14561,7 @@ client = ElevenLabs(
 )
 client.productions.orders.list(
     page_size=20,
-    offset=2,
+    offset=1,
     status=[
         "open"
     ],
@@ -14300,7 +14621,7 @@ client = ElevenLabs(
     environment=ElevenLabsEnvironment.PRODUCTION,
 )
 client.productions.orders.get(
-    order_id="prodorder_jcf96ednllfuhozfltew590ksm",
+    order_id="prodorder_4adhfszc7nu7s60nyesec81rrz",
 )
 ```
 
@@ -14326,7 +14647,7 @@ client = ElevenLabs(
     environment=ElevenLabsEnvironment.PRODUCTION,
 )
 client.productions.orders.update(
-    order_id="prodorder_tl9bo97m1huh7fmv7mx174ittp",
+    order_id="prodorder_1lcj89nh3i5dy1e6jf343jbveh",
     request={
         "name": "name"
     },
@@ -14355,7 +14676,7 @@ client = ElevenLabs(
     environment=ElevenLabsEnvironment.PRODUCTION,
 )
 client.productions.orders.submit(
-    order_id="prodorder_ehqrxyrznvsgel90y1kyoxeehf",
+    order_id="prodorder_z1u4kxelgc5dnyb46olii3vd94",
 )
 ```
 
@@ -14383,7 +14704,7 @@ client = ElevenLabs(
     environment=ElevenLabsEnvironment.PRODUCTION,
 )
 client.productions.orders.media.register(
-    order_id="prodorder_21rpaf06haiuchf2q7kjg3drgw",
+    order_id="prodorder_pho4mxsgje1g28cquzsdzyupa7",
     declared_language="declared_language",
 )
 ```
@@ -14410,8 +14731,8 @@ client = ElevenLabs(
     environment=ElevenLabsEnvironment.PRODUCTION,
 )
 client.productions.orders.media.get(
-    order_id="prodorder_64ur21d241nromcbrf6v2vlat0",
-    media_id="prodmedia_f4g1ydldpxgqfyhv6x2dgcj76l",
+    order_id="prodorder_0fzw8xmr62zyoup5gahjay2rvu",
+    media_id="prodmedia_ufsba855oyuusanwg1r7c8wsng",
 )
 ```
 
@@ -14440,10 +14761,10 @@ client = ElevenLabs(
     environment=ElevenLabsEnvironment.PRODUCTION,
 )
 client.productions.orders.items.upsert(
-    order_id="prodorder_74do761uszhgkfak3ibmtm2sb4",
+    order_id="prodorder_tkprz4u26qye834135e1pgssy3",
     request={
         "item": {
-            "media_id": "prodmedia_1qrkhhppc0ii46w5xgt15ruu6z",
+            "media_id": "prodmedia_rvv33vvqqunnv8fqkjngl2ac05",
             "source_language": "source_language",
             "destination_languages": [
                 "destination_languages"
@@ -14477,8 +14798,8 @@ client = ElevenLabs(
     environment=ElevenLabsEnvironment.PRODUCTION,
 )
 client.productions.orders.items.remove(
-    order_id="prodorder_oh628zaf0yiwyo7wsgb3uo5rsr",
-    item_id="proditem_349lybbnxainmfxeo8ngo1h5p3",
+    order_id="prodorder_7pm6jwz4gil8z907sbpf312fkn",
+    item_id="proditem_s2v2vb5bd43komk06o4dxjs55p",
 )
 ```
 
@@ -14507,7 +14828,7 @@ client = ElevenLabs(
     environment=ElevenLabsEnvironment.PRODUCTION,
 )
 client.productions.orders.deliverables.list(
-    order_id="prodorder_g3zckcye116u2cq36n1hb505ak",
+    order_id="prodorder_ry4ureo1oj92ps5l7j4gb2tw32",
 )
 ```
 
@@ -15293,7 +15614,7 @@ client = ElevenLabs(
 )
 client.reception.assets.create(
     xi_workspace_id="xi-workspace-id",
-    name="etirure",
+    name="mollit qui",
 )
 ```
 
@@ -15405,8 +15726,8 @@ client = ElevenLabs(
     environment=ElevenLabsEnvironment.PRODUCTION,
 )
 client.workspace.usage.get_usage_by_product_over_time(
-    start_time=2538330230766999,
-    end_time=678136241572428,
+    start_time=2100293633169404.2,
+    end_time=2147618165437196.2,
     time_zone="UTC",
 )
 ```
@@ -15429,9 +15750,9 @@ client = ElevenLabs(
     environment=ElevenLabsEnvironment.PRODUCTION,
 )
 client.workspace.usage.get_usage(
-    start_time=4117043667601248,
-    end_time=6359919052243265,
-    interval_seconds=2175822763776000,
+    start_time=3232766387114308,
+    end_time=506598528618491.06,
+    interval_seconds=4234032060393600,
 )
 ```
 
@@ -15453,8 +15774,8 @@ client = ElevenLabs(
     environment=ElevenLabsEnvironment.PRODUCTION,
 )
 client.reception.workspaces.usage.list(
-    start_unix=2,
-    end_unix=3,
+    start_unix=4,
+    end_unix=1,
     cursor="cursor",
     page_size=50,
 )
@@ -15486,8 +15807,8 @@ client = ElevenLabs(
 )
 client.reception.workspaces.usage.get(
     workspace_id="3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93",
-    start_unix=3,
-    end_unix=9,
+    start_unix=7,
+    end_unix=6,
 )
 ```
 
@@ -15578,10 +15899,10 @@ client.reception.services.create(
     intake_questions=[
         {
             "id": "intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-            "label": "do tempor v"
+            "label": "amet occae"
         }
     ],
-    name="incididunt",
+    name="enim ",
     variants=[
         {
             "id": "variant_4801jx8k3m5n7p9q2r4s6t8v0w2y",
@@ -15592,7 +15913,7 @@ client.reception.services.create(
     add_ons=[
         {
             "id": "addon_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-            "name": "consequ",
+            "name": "aliquip adip",
             "add_duration_minutes": 10,
             "add_price": 5
         }
@@ -15602,7 +15923,7 @@ client.reception.services.create(
     promotions=[
         {
             "id": "promo_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-            "name": "occaecat",
+            "name": "in ex",
             "promotional_price": 35,
             "start_date": "2026-12-01",
             "end_date": "2026-12-31"
@@ -15666,7 +15987,7 @@ client.reception.services.update(
     intake_questions=[
         {
             "id": "intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-            "label": "do tempor v"
+            "label": "amet occae"
         }
     ],
     variants=[
@@ -15679,7 +16000,7 @@ client.reception.services.update(
     add_ons=[
         {
             "id": "addon_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-            "name": "consequ",
+            "name": "aliquip adip",
             "add_duration_minutes": 10,
             "add_price": 5
         }
@@ -15689,7 +16010,7 @@ client.reception.services.update(
     promotions=[
         {
             "id": "promo_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-            "name": "occaecat",
+            "name": "in ex",
             "promotional_price": 35,
             "start_date": "2026-12-01",
             "end_date": "2026-12-31"
@@ -15755,7 +16076,7 @@ client.reception.services.confirm_update(
     intake_questions=[
         {
             "id": "intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-            "label": "do tempor v"
+            "label": "amet occae"
         }
     ],
     variants=[
@@ -15768,7 +16089,7 @@ client.reception.services.confirm_update(
     add_ons=[
         {
             "id": "addon_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-            "name": "consequ",
+            "name": "aliquip adip",
             "add_duration_minutes": 10,
             "add_price": 5
         }
@@ -15778,7 +16099,7 @@ client.reception.services.confirm_update(
     promotions=[
         {
             "id": "promo_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-            "name": "occaecat",
+            "name": "in ex",
             "promotional_price": 35,
             "start_date": "2026-12-01",
             "end_date": "2026-12-31"
@@ -15847,10 +16168,10 @@ client.reception.products.create(
     intake_questions=[
         {
             "id": "intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-            "label": "do tempor v"
+            "label": "amet occae"
         }
     ],
-    name="proident eiusm",
+    name="dolore ulla",
 )
 ```
 
@@ -15909,7 +16230,7 @@ client.reception.products.update(
     intake_questions=[
         {
             "id": "intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y",
-            "label": "do tempor v"
+            "label": "amet occae"
         }
     ],
 )
@@ -16058,7 +16379,7 @@ client = ElevenLabs(
 )
 client.reception.staff.create(
     xi_workspace_id="xi-workspace-id",
-    name="elit ",
+    name="tempor et quis",
     email="jane@example.com",
 )
 ```
@@ -16269,9 +16590,9 @@ client = ElevenLabs(
 client.reception.receptionists.transfer_rules.create(
     agent_id="agent_4801jx8k3m5n7p9q2r4s6t8v0w2y",
     xi_workspace_id="xi-workspace-id",
-    label="eu Ut",
-    phone_number="dolore ve",
-    condition="anim voluptat",
+    label="dolor sit ",
+    phone_number="cupidatat aute",
+    condition="cupidatat v",
 )
 ```
 
@@ -16301,9 +16622,9 @@ client.reception.receptionists.transfer_rules.update(
     agent_id="agent_4801jx8k3m5n7p9q2r4s6t8v0w2y",
     rule_id="transferrule_4801jx8k3m5n7p9q2r4s6t8v0w2y",
     xi_workspace_id="xi-workspace-id",
-    label="consequat",
-    phone_number="ut exercitati",
-    condition="exercitation ",
+    label="adipi",
+    phone_number="Ut cons",
+    condition="do in",
 )
 ```
 
@@ -16392,8 +16713,8 @@ client.reception.pronunciation_rules.set(
     xi_workspace_id="xi-workspace-id",
     rules=[
         {
-            "word": "exnon aute co",
-            "pronunciation": "laboris"
+            "word": "minim elit",
+            "pronunciation": "suntLorem nisi"
         }
     ],
 )
@@ -16425,7 +16746,7 @@ client = ElevenLabs(
 )
 client.reception.holidays.list(
     xi_workspace_id="xi-workspace-id",
-    start_unix=10,
+    start_unix=2,
     end_unix=0,
     time_off_type="staff",
     resource_id="resource_id",
@@ -16475,7 +16796,7 @@ client.reception.holidays.create(
     override_hours=[
         {
             "start_hour": 9,
-            "start_minute": 2,
+            "start_minute": 1,
             "end_hour": 17,
             "end_minute": 30
         }
@@ -16550,7 +16871,7 @@ client.reception.holidays.update(
     override_hours=[
         {
             "start_hour": 9,
-            "start_minute": 2,
+            "start_minute": 1,
             "end_hour": 17,
             "end_minute": 30
         }
@@ -16638,7 +16959,7 @@ client = ElevenLabs(
 )
 client.reception.locations.create(
     xi_workspace_id="xi-workspace-id",
-    name="mollit est ali",
+    name="proiden",
     max_concurrent_appointments=3,
 )
 ```
@@ -16947,8 +17268,8 @@ client = ElevenLabs(
     environment=ElevenLabsEnvironment.PRODUCTION,
 )
 client.reception.workspaces.billing_periods.list(
-    periods=8,
-    ended_after_unix=9,
+    periods=10,
+    ended_after_unix=6,
     cursor="cursor",
     page_size=50,
 )
@@ -16980,8 +17301,8 @@ client = ElevenLabs(
 )
 client.reception.workspaces.billing_periods.get(
     workspace_id="3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93",
-    periods=9,
-    ended_after_unix=3,
+    periods=10,
+    ended_after_unix=0,
 )
 ```
 

@@ -92,7 +92,7 @@ PhoneNumberTransferCustomSipHeadersItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-PhoneNumberTransferCustomSipHeadersItem_adapter = TypeAdapter(
+PhoneNumberTransferCustomSipHeadersItem_adapter: TypeAdapter[Any] = TypeAdapter(
     PhoneNumberTransferCustomSipHeadersItem
 )
 
@@ -138,7 +138,7 @@ PhoneNumberTransferTransferDestination = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-PhoneNumberTransferTransferDestination_adapter = TypeAdapter(
+PhoneNumberTransferTransferDestination_adapter: TypeAdapter[Any] = TypeAdapter(
     PhoneNumberTransferTransferDestination
 )
 
@@ -166,7 +166,7 @@ PhoneNumberTransferPostDialDigits = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-PhoneNumberTransferPostDialDigits_adapter = TypeAdapter(
+PhoneNumberTransferPostDialDigits_adapter: TypeAdapter[Any] = TypeAdapter(
     PhoneNumberTransferPostDialDigits
 )
 

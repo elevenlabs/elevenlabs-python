@@ -24,7 +24,7 @@ def test_fully_populated_round_trip():
         "conversation_goal_prompt": "test-value",
         "use_knowledge_base": True,
         "scope": "conversation",
-        "llm": "gpt-4o-mini",
+        "llm": "gpt-5",
         "scoring_mode": "binary",
         "max_score": 1,
         "score_instructions": "test-value",

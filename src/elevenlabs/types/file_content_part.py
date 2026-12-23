@@ -34,7 +34,7 @@ FileContentPartSource = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-FileContentPartSource_adapter = TypeAdapter(FileContentPartSource)
+FileContentPartSource_adapter: TypeAdapter[Any] = TypeAdapter(FileContentPartSource)
 
 
 class FileContentPart(BaseModel):

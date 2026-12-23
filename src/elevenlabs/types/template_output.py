@@ -109,7 +109,7 @@ TemplateOutput = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-TemplateOutput_adapter = TypeAdapter(TemplateOutput)
+TemplateOutput_adapter: TypeAdapter[Any] = TypeAdapter(TemplateOutput)
 
 
 from . import _complete_models

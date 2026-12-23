@@ -22,6 +22,7 @@ from ..net.transport.http_response import HttpResponse
 from ..net.sdk_config import SdkConfig
 from ..net.environment.environment import ElevenLabsEnvironment
 from ..core.request_options import RequestOptions
+from ..core.file import File as CoreFile
 from ..services.async_.utils.to_async import to_async
 from typing import Awaitable, AsyncGenerator
 import asyncio
@@ -77,7 +78,7 @@ class SpeechToSpeechClient(BaseService):
         self,
         voice_id: str,
         *,
-        audio: bytes,
+        audio: CoreFile,
         model_id: Optional[str] = SENTINEL,
         voice_settings: Union[str, None] = SENTINEL,
         seed: Union[int, None] = SENTINEL,
@@ -249,7 +250,7 @@ class SpeechToSpeechClient(BaseService):
         self,
         voice_id: str,
         *,
-        audio: bytes,
+        audio: CoreFile,
         model_id: Optional[str] = SENTINEL,
         voice_settings: Union[str, None] = SENTINEL,
         seed: Union[int, None] = SENTINEL,
@@ -436,7 +437,7 @@ class RawSpeechToSpeechClient:
         self,
         voice_id: str,
         *,
-        audio: bytes,
+        audio: CoreFile,
         model_id: Optional[str] = SENTINEL,
         voice_settings: Union[str, None] = SENTINEL,
         seed: Union[int, None] = SENTINEL,
@@ -490,7 +491,7 @@ class RawSpeechToSpeechClient:
         self,
         voice_id: str,
         *,
-        audio: bytes,
+        audio: CoreFile,
         model_id: Optional[str] = SENTINEL,
         voice_settings: Union[str, None] = SENTINEL,
         seed: Union[int, None] = SENTINEL,
@@ -561,7 +562,7 @@ class AsyncSpeechToSpeechClient(SpeechToSpeechClient):
         self,
         voice_id: str,
         *,
-        audio: bytes,
+        audio: CoreFile,
         model_id: Optional[str] = SENTINEL,
         voice_settings: Union[str, None] = SENTINEL,
         seed: Union[int, None] = SENTINEL,
@@ -732,7 +733,7 @@ class AsyncSpeechToSpeechClient(SpeechToSpeechClient):
         self,
         voice_id: str,
         *,
-        audio: bytes,
+        audio: CoreFile,
         model_id: Optional[str] = SENTINEL,
         voice_settings: Union[str, None] = SENTINEL,
         seed: Union[int, None] = SENTINEL,
@@ -915,7 +916,7 @@ class AsyncRawSpeechToSpeechClient:
         self,
         voice_id: str,
         *,
-        audio: bytes,
+        audio: CoreFile,
         model_id: Optional[str] = SENTINEL,
         voice_settings: Union[str, None] = SENTINEL,
         seed: Union[int, None] = SENTINEL,
@@ -969,7 +970,7 @@ class AsyncRawSpeechToSpeechClient:
         self,
         voice_id: str,
         *,
-        audio: bytes,
+        audio: CoreFile,
         model_id: Optional[str] = SENTINEL,
         voice_settings: Union[str, None] = SENTINEL,
         seed: Union[int, None] = SENTINEL,

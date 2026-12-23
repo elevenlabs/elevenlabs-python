@@ -143,7 +143,7 @@ ListAuthConnectionsResponseAuthConnectionsItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-ListAuthConnectionsResponseAuthConnectionsItem_adapter = TypeAdapter(
+ListAuthConnectionsResponseAuthConnectionsItem_adapter: TypeAdapter[Any] = TypeAdapter(
     ListAuthConnectionsResponseAuthConnectionsItem
 )
 

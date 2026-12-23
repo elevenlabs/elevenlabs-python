@@ -35,4 +35,4 @@ AudioReference = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-AudioReference_adapter = TypeAdapter(AudioReference)
+AudioReference_adapter: TypeAdapter[Any] = TypeAdapter(AudioReference)

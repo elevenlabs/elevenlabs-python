@@ -21,7 +21,7 @@ class LipsyncResponse(BaseModel):
 
     :param lipsync_id: Unique identifier of the lipsync job.
     :type lipsync_id: str
-    :param status: `preparing` while the media is fetched and prepared, `queued` while it waits for a lipsync worker, `processing` while it is lipsynced, `completed` once the lipsynced video is ready, `rejected` when the source can't be lipsynced (too long, no audio, unreadable), or `failed`.
+    :param status: `preparing` while the media is fetched and prepared, `queued` while it waits for a lipsync worker, `processing` while it is lipsynced, `completed` once the lipsynced video is ready, `rejected` when the source can't be lipsynced (too long, no audio, unreadable) or the workspace hasn't enough credits for it, or `failed`.
     :type status: LipsyncResponseStatus
     :param model_id: Identifier of the lipsync model used for the job.
     :type model_id: str
@@ -43,7 +43,7 @@ class LipsyncResponse(BaseModel):
 
     lipsync_id: str = Field(description="Unique identifier of the lipsync job.")
     status: LipsyncResponseStatus = Field(
-        description="`preparing` while the media is fetched and prepared, `queued` while it waits for a lipsync worker, `processing` while it is lipsynced, `completed` once the lipsynced video is ready, `rejected` when the source can't be lipsynced (too long, no audio, unreadable), or `failed`."
+        description="`preparing` while the media is fetched and prepared, `queued` while it waits for a lipsync worker, `processing` while it is lipsynced, `completed` once the lipsynced video is ready, `rejected` when the source can't be lipsynced (too long, no audio, unreadable) or the workspace hasn't enough credits for it, or `failed`."
     )
     model_id: str = Field(
         description="Identifier of the lipsync model used for the job."

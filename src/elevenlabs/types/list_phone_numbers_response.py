@@ -43,4 +43,6 @@ ListPhoneNumbersResponse = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-ListPhoneNumbersResponse_adapter = TypeAdapter(ListPhoneNumbersResponse)
+ListPhoneNumbersResponse_adapter: TypeAdapter[Any] = TypeAdapter(
+    ListPhoneNumbersResponse
+)

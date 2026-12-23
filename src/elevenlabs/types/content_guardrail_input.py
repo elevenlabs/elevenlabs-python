@@ -36,7 +36,7 @@ ContentGuardrailInputTriggerAction = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-ContentGuardrailInputTriggerAction_adapter = TypeAdapter(
+ContentGuardrailInputTriggerAction_adapter: TypeAdapter[Any] = TypeAdapter(
     ContentGuardrailInputTriggerAction
 )
 

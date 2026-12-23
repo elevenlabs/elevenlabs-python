@@ -22,7 +22,9 @@ BodyEditServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysApiKeyId
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-BodyEditServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysApiKeyIdPatchIsEnabled_adapter = TypeAdapter(
+BodyEditServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysApiKeyIdPatchIsEnabled_adapter: TypeAdapter[
+    Any
+] = TypeAdapter(
     BodyEditServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysApiKeyIdPatchIsEnabled
 )
 
@@ -39,7 +41,9 @@ BodyEditServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysApiKeyId
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-BodyEditServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysApiKeyIdPatchPermissions_adapter = TypeAdapter(
+BodyEditServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysApiKeyIdPatchPermissions_adapter: TypeAdapter[
+    Any
+] = TypeAdapter(
     BodyEditServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysApiKeyIdPatchPermissions
 )
 
@@ -56,7 +60,9 @@ BodyEditServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysApiKeyId
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-BodyEditServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysApiKeyIdPatchCharacterLimit_adapter = TypeAdapter(
+BodyEditServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysApiKeyIdPatchCharacterLimit_adapter: TypeAdapter[
+    Any
+] = TypeAdapter(
     BodyEditServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysApiKeyIdPatchCharacterLimit
 )
 
@@ -73,7 +79,9 @@ BodyEditServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysApiKeyId
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-BodyEditServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysApiKeyIdPatchAllowedIps_adapter = TypeAdapter(
+BodyEditServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysApiKeyIdPatchAllowedIps_adapter: TypeAdapter[
+    Any
+] = TypeAdapter(
     BodyEditServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysApiKeyIdPatchAllowedIps
 )
 
@@ -92,7 +100,9 @@ BodyEditServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysApiKeyId
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-BodyEditServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysApiKeyIdPatchThirdPartyDisab_adapter = TypeAdapter(
+BodyEditServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysApiKeyIdPatchThirdPartyDisab_adapter: TypeAdapter[
+    Any
+] = TypeAdapter(
     BodyEditServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysApiKeyIdPatchThirdPartyDisab
 )
 
@@ -109,7 +119,9 @@ BodyEditServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysApiKeyId
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-BodyEditServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysApiKeyIdPatchTtsConcurrencyL_adapter = TypeAdapter(
+BodyEditServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysApiKeyIdPatchTtsConcurrencyL_adapter: TypeAdapter[
+    Any
+] = TypeAdapter(
     BodyEditServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysApiKeyIdPatchTtsConcurrencyL
 )
 
@@ -128,7 +140,9 @@ BodyEditServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysApiKeyId
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-BodyEditServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysApiKeyIdPatchDubbingConcurre_adapter = TypeAdapter(
+BodyEditServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysApiKeyIdPatchDubbingConcurre_adapter: TypeAdapter[
+    Any
+] = TypeAdapter(
     BodyEditServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysApiKeyIdPatchDubbingConcurre
 )
 
@@ -147,7 +161,9 @@ BodyEditServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysApiKeyId
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-BodyEditServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysApiKeyIdPatchMusicConcurrenc_adapter = TypeAdapter(
+BodyEditServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysApiKeyIdPatchMusicConcurrenc_adapter: TypeAdapter[
+    Any
+] = TypeAdapter(
     BodyEditServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysApiKeyIdPatchMusicConcurrenc
 )
 
@@ -164,7 +180,9 @@ BodyEditServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysApiKeyId
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-BodyEditServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysApiKeyIdPatchExpiresAtUnix_adapter = TypeAdapter(
+BodyEditServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysApiKeyIdPatchExpiresAtUnix_adapter: TypeAdapter[
+    Any
+] = TypeAdapter(
     BodyEditServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysApiKeyIdPatchExpiresAtUnix
 )
 

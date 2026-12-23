@@ -31,4 +31,4 @@ SummariesGetOkResponse2 = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-SummariesGetOkResponse2_adapter = TypeAdapter(SummariesGetOkResponse2)
+SummariesGetOkResponse2_adapter: TypeAdapter[Any] = TypeAdapter(SummariesGetOkResponse2)

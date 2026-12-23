@@ -14,4 +14,4 @@ SendUpstreamMessage = Union[InitAck, AgentResponse, Pong]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-SendUpstreamMessage_adapter = TypeAdapter(SendUpstreamMessage)
+SendUpstreamMessage_adapter: TypeAdapter[Any] = TypeAdapter(SendUpstreamMessage)

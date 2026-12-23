@@ -45,7 +45,9 @@ BodySetRulesOnThePronunciationDictionaryV1PronunciationDictionariesPronunciation
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-BodySetRulesOnThePronunciationDictionaryV1PronunciationDictionariesPronunciationDictionaryIdSetRules1_adapter = TypeAdapter(
+BodySetRulesOnThePronunciationDictionaryV1PronunciationDictionariesPronunciationDictionaryIdSetRules1_adapter: TypeAdapter[
+    Any
+] = TypeAdapter(
     BodySetRulesOnThePronunciationDictionaryV1PronunciationDictionariesPronunciationDictionaryIdSetRules1
 )
 

@@ -32,6 +32,7 @@ def test_fully_populated_round_trip():
             "vad_silence_threshold_secs": 1,
             "end_of_turn_threshold": 1,
             "eager_end_of_turn_threshold": 1,
+            "end_of_turn_silence_ms": 1,
             "vad_threshold": 1,
             "min_speech_duration_ms": 1,
             "min_silence_duration_ms": 1,
@@ -48,6 +49,7 @@ def test_fully_populated_round_trip():
             "entity_redaction_mode": "test-value",
             "keepalive_interval_ms": 1,
         },
+        "resume_token": "test-value",
     }
     instance = SessionStarted.model_validate_original(wire)
     assert _decode_bytes(instance.model_dump_original()) == wire

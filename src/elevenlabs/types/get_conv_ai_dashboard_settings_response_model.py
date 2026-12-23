@@ -48,8 +48,8 @@ GetConvAiDashboardSettingsResponseModelChartsItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-GetConvAiDashboardSettingsResponseModelChartsItem_adapter = TypeAdapter(
-    GetConvAiDashboardSettingsResponseModelChartsItem
+GetConvAiDashboardSettingsResponseModelChartsItem_adapter: TypeAdapter[Any] = (
+    TypeAdapter(GetConvAiDashboardSettingsResponseModelChartsItem)
 )
 
 

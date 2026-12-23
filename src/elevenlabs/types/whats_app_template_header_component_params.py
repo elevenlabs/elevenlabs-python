@@ -62,8 +62,8 @@ WhatsAppTemplateHeaderComponentParamsParametersItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-WhatsAppTemplateHeaderComponentParamsParametersItem_adapter = TypeAdapter(
-    WhatsAppTemplateHeaderComponentParamsParametersItem
+WhatsAppTemplateHeaderComponentParamsParametersItem_adapter: TypeAdapter[Any] = (
+    TypeAdapter(WhatsAppTemplateHeaderComponentParamsParametersItem)
 )
 
 

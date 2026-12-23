@@ -4,6 +4,8 @@ from typing import Any
 from typing import Annotated
 from pydantic import TypeAdapter
 from .session_started import SessionStarted
+from .session_resumed import SessionResumed
+from .session_state_reset import SessionStateReset
 from .partial_transcript import PartialTranscript
 from .eager_end_of_turn import EagerEndOfTurn
 from .turn_resumed import TurnResumed
@@ -41,6 +43,8 @@ from .scribe_transcriber_error import ScribeTranscriberError
 # Pydantic will attempt to validate against each type in order
 ReceiveTranscription = Union[
     SessionStarted,
+    SessionResumed,
+    SessionStateReset,
     PartialTranscript,
     EagerEndOfTurn,
     TurnResumed,
@@ -74,4 +78,4 @@ ReceiveTranscription = Union[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-ReceiveTranscription_adapter = TypeAdapter(ReceiveTranscription)
+ReceiveTranscription_adapter: TypeAdapter[Any] = TypeAdapter(ReceiveTranscription)

@@ -32,7 +32,9 @@ McpServerConfigOutputUrl = Union[str, ConvAiSecretLocator]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-McpServerConfigOutputUrl_adapter = TypeAdapter(McpServerConfigOutputUrl)
+McpServerConfigOutputUrl_adapter: TypeAdapter[Any] = TypeAdapter(
+    McpServerConfigOutputUrl
+)
 
 
 # Union type for McpServerConfigOutputSecretToken
@@ -42,7 +44,9 @@ McpServerConfigOutputSecretToken = Union[ConvAiSecretLocator, ConvAiUserSecretDb
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-McpServerConfigOutputSecretToken_adapter = TypeAdapter(McpServerConfigOutputSecretToken)
+McpServerConfigOutputSecretToken_adapter: TypeAdapter[Any] = TypeAdapter(
+    McpServerConfigOutputSecretToken
+)
 
 
 # Union type for McpServerConfigOutputRequestHeadersValue
@@ -54,7 +58,7 @@ McpServerConfigOutputRequestHeadersValue = Union[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-McpServerConfigOutputRequestHeadersValue_adapter = TypeAdapter(
+McpServerConfigOutputRequestHeadersValue_adapter: TypeAdapter[Any] = TypeAdapter(
     McpServerConfigOutputRequestHeadersValue
 )
 
@@ -74,7 +78,7 @@ McpServerConfigOutputRequestMetaValue = Union[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-McpServerConfigOutputRequestMetaValue_adapter = TypeAdapter(
+McpServerConfigOutputRequestMetaValue_adapter: TypeAdapter[Any] = TypeAdapter(
     McpServerConfigOutputRequestMetaValue
 )
 
@@ -88,7 +92,7 @@ McpServerConfigOutputAuthConnection = Union[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-McpServerConfigOutputAuthConnection_adapter = TypeAdapter(
+McpServerConfigOutputAuthConnection_adapter: TypeAdapter[Any] = TypeAdapter(
     McpServerConfigOutputAuthConnection
 )
 

@@ -52,8 +52,8 @@ GetPhoneNumbersPageResponseModelPhoneNumbersItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-GetPhoneNumbersPageResponseModelPhoneNumbersItem_adapter = TypeAdapter(
-    GetPhoneNumbersPageResponseModelPhoneNumbersItem
+GetPhoneNumbersPageResponseModelPhoneNumbersItem_adapter: TypeAdapter[Any] = (
+    TypeAdapter(GetPhoneNumbersPageResponseModelPhoneNumbersItem)
 )
 
 

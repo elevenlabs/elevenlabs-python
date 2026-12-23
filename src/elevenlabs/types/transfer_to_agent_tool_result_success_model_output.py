@@ -56,8 +56,8 @@ TransferToAgentToolResultSuccessModelOutputBranchInfo = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-TransferToAgentToolResultSuccessModelOutputBranchInfo_adapter = TypeAdapter(
-    TransferToAgentToolResultSuccessModelOutputBranchInfo
+TransferToAgentToolResultSuccessModelOutputBranchInfo_adapter: TypeAdapter[Any] = (
+    TypeAdapter(TransferToAgentToolResultSuccessModelOutputBranchInfo)
 )
 
 

@@ -38,7 +38,7 @@ MetronomeUsageColumnFilterValuesItem = Union[str, int, float, str, bool]
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-MetronomeUsageColumnFilterValuesItem_adapter = TypeAdapter(
+MetronomeUsageColumnFilterValuesItem_adapter: TypeAdapter[Any] = TypeAdapter(
     MetronomeUsageColumnFilterValuesItem
 )
 

@@ -45,7 +45,7 @@ AuthConnectionDependenciesToolsItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-AuthConnectionDependenciesToolsItem_adapter = TypeAdapter(
+AuthConnectionDependenciesToolsItem_adapter: TypeAdapter[Any] = TypeAdapter(
     AuthConnectionDependenciesToolsItem
 )
 
@@ -77,7 +77,7 @@ AuthConnectionDependenciesMcpServersItem = Annotated[
 # This allows validation of Union types which are not directly instantiable
 from pydantic import TypeAdapter
 
-AuthConnectionDependenciesMcpServersItem_adapter = TypeAdapter(
+AuthConnectionDependenciesMcpServersItem_adapter: TypeAdapter[Any] = TypeAdapter(
     AuthConnectionDependenciesMcpServersItem
 )
 

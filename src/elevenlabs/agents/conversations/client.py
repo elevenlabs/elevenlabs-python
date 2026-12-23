@@ -14,10 +14,10 @@ from ...types import (
     CreateAgentConversationRequest,
     CreateAgentConversationResponse,
     EvaluationResultFilter,
+    Format1,
     GetConversationResponseModel,
     GetConversationsPageResponseModel,
     GetConversationSummaryResponseModel,
-    GetFormat,
     GetSipLogMessagesResponse,
     GuardrailType,
     HttpValidationError,
@@ -905,12 +905,12 @@ class ConversationsClient(BaseService):
                 "triggered_procedure_ids"
             ],
             call_successful="success",
-            call_start_before_unix=0,
-            call_start_after_unix=4,
-            call_duration_min_secs=8,
-            call_duration_max_secs=5,
-            rating_max=2,
-            rating_min=2,
+            call_start_before_unix=4,
+            call_start_after_unix=0,
+            call_duration_min_secs=10,
+            call_duration_max_secs=10,
+            rating_max=5,
+            rating_min=4,
             has_feedback_comment=True,
             user_id="user_id",
             evaluation_params=[
@@ -948,7 +948,7 @@ class ConversationsClient(BaseService):
             tool_ids_errored=[
                 "tool_ids_errored"
             ],
-            include_invalid_tool_calls=True,
+            include_invalid_tool_calls=False,
             main_languages=[
                 "main_languages"
             ],
@@ -962,7 +962,7 @@ class ConversationsClient(BaseService):
             summary_mode="exclude",
             search="search",
             conversation_initiation_source="unknown",
-            text_only=True,
+            text_only=False,
             conversation_product_type="agents",
             branch_id="branch_id",
             version_id="version_id",
@@ -1365,7 +1365,7 @@ class ConversationsClient(BaseService):
         self,
         conversation_id: str,
         *,
-        format: Union[GetFormat, None] = SENTINEL,
+        format: Union[Format1, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> GetConversationResponseModel:
         """
@@ -1376,7 +1376,7 @@ class ConversationsClient(BaseService):
         conversation_id : str
             The id of the conversation you're taking the action on.
 
-        format : typing.Optional[GetFormat]
+        format : typing.Optional[Format1]
             Response format. Defaults to 'json'. Set to 'opentelemetry' for an OTLP-compatible trace payload using the same structure as the post-call webhook.
 
         request_options : typing.Optional[RequestOptions]
@@ -1391,7 +1391,7 @@ class ConversationsClient(BaseService):
         --------
         from elevenlabs import ElevenLabs
         from elevenlabs.environment import ElevenLabsEnvironment
-        from elevenlabs.types import GetFormat
+        from elevenlabs.types import Format1
 
         client = ElevenLabs(
             environment=ElevenLabsEnvironment.PRODUCTION,
@@ -1403,7 +1403,7 @@ class ConversationsClient(BaseService):
         """
 
         Validator(str).validate(conversation_id, "conversation_id")
-        Validator(GetFormat).is_optional().is_nullable().validate(format, "format")
+        Validator(Format1).is_optional().is_nullable().validate(format, "format")
 
         resolved_config = self._get_resolved_config(self._get_config, request_options)
 
@@ -1887,7 +1887,7 @@ class ConversationsClient(BaseService):
         )
         client.agents.conversations.get_turn(
             conversation_id="conversation_id",
-            turn_id="321856",
+            turn_id="7",
         )
         """
 
@@ -2062,7 +2062,7 @@ class ConversationsClient(BaseService):
         )
         response = client.agents.conversations.stream_turn_events(
             conversation_id="conversation_id",
-            turn_id="81050569316",
+            turn_id="822915",
             last_event_id="Last-Event-ID",
         )
         for chunk in response:
@@ -2339,7 +2339,7 @@ class RawConversationsClient:
         self,
         conversation_id: str,
         *,
-        format: Union[GetFormat, None] = SENTINEL,
+        format: Union[Format1, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[GetConversationResponseModel]:
         data = ConversationsClient.get(
@@ -3021,12 +3021,12 @@ class AsyncConversationsClient(ConversationsClient):
                     "triggered_procedure_ids"
                 ],
                 call_successful="success",
-                call_start_before_unix=0,
-                call_start_after_unix=4,
-                call_duration_min_secs=8,
-                call_duration_max_secs=5,
-                rating_max=2,
-                rating_min=2,
+                call_start_before_unix=4,
+                call_start_after_unix=0,
+                call_duration_min_secs=10,
+                call_duration_max_secs=10,
+                rating_max=5,
+                rating_min=4,
                 has_feedback_comment=True,
                 user_id="user_id",
                 evaluation_params=[
@@ -3064,7 +3064,7 @@ class AsyncConversationsClient(ConversationsClient):
                 tool_ids_errored=[
                     "tool_ids_errored"
                 ],
-                include_invalid_tool_calls=True,
+                include_invalid_tool_calls=False,
                 main_languages=[
                     "main_languages"
                 ],
@@ -3078,7 +3078,7 @@ class AsyncConversationsClient(ConversationsClient):
                 summary_mode="exclude",
                 search="search",
                 conversation_initiation_source="unknown",
-                text_only=True,
+                text_only=False,
                 conversation_product_type="agents",
                 branch_id="branch_id",
                 version_id="version_id",
@@ -3294,7 +3294,7 @@ class AsyncConversationsClient(ConversationsClient):
         self,
         conversation_id: str,
         *,
-        format: Union[GetFormat, None] = SENTINEL,
+        format: Union[Format1, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> Awaitable[GetConversationResponseModel]:
         """
@@ -3305,7 +3305,7 @@ class AsyncConversationsClient(ConversationsClient):
         conversation_id : str
             The id of the conversation you're taking the action on.
 
-        format : typing.Optional[GetFormat]
+        format : typing.Optional[Format1]
             Response format. Defaults to 'json'. Set to 'opentelemetry' for an OTLP-compatible trace payload using the same structure as the post-call webhook.
 
         request_options : typing.Optional[RequestOptions]
@@ -3322,7 +3322,7 @@ class AsyncConversationsClient(ConversationsClient):
 
         from elevenlabs import AsyncElevenLabs
         from elevenlabs.environment import ElevenLabsEnvironment
-        from elevenlabs.types import GetFormat
+        from elevenlabs.types import Format1
 
         client = AsyncElevenLabs(
             environment=ElevenLabsEnvironment.PRODUCTION,
@@ -3715,7 +3715,7 @@ class AsyncConversationsClient(ConversationsClient):
         async def main() -> None:
             await client.agents.conversations.get_turn(
                 conversation_id="conversation_id",
-                turn_id="321856",
+                turn_id="7",
             )
 
 
@@ -3822,7 +3822,7 @@ class AsyncConversationsClient(ConversationsClient):
         async def main() -> None:
             async for chunk in client.agents.conversations.stream_turn_events(
                 conversation_id="conversation_id",
-                turn_id="81050569316",
+                turn_id="822915",
                 last_event_id="Last-Event-ID",
             ):
                 print(chunk)
@@ -4105,7 +4105,7 @@ class AsyncRawConversationsClient:
         self,
         conversation_id: str,
         *,
-        format: Union[GetFormat, None] = SENTINEL,
+        format: Union[Format1, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[GetConversationResponseModel]:
         data = await AsyncConversationsClient.get(
