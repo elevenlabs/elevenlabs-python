@@ -32,7 +32,7 @@ def text_chunker(chunks: typing.Iterator[str]) -> typing.Iterator[str]:
         # the block once the next character is known not to be a digit.
         if buffer[-1:].isdigit() and text.startswith(number_separators) and (len(text) == 1 or text[1].isdigit()):
             buffer += text
-        elif buffer[-2:-1].isdigit() and buffer.endswith(number_separators) and text[:1].isdigit():
+        elif buffer[-2:-1].isdigit() and buffer.endswith(number_separators) and (not text or text[0].isdigit()):
             buffer += text
         elif buffer.endswith(splitters):
             yield buffer if buffer.endswith(" ") else buffer + " "
