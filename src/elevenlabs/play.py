@@ -2,7 +2,8 @@ import errno
 import shutil
 import subprocess
 import sys
-from typing import Iterable, Iterator, Union
+from concurrent.futures import ThreadPoolExecutor
+from typing import BinaryIO, Iterable, Iterator, Union
 
 
 def is_installed(lib_name: str) -> bool:
@@ -81,6 +82,17 @@ def _is_closed_pipe(exc: OSError) -> bool:
     return isinstance(exc, BrokenPipeError) or (sys.platform == "win32" and exc.errno == errno.EINVAL)
 
 
+def _read_stderr_tail(stderr: BinaryIO) -> bytes:
+    # Drain continuously, retaining only enough bytes for 2000 UTF-8 characters.
+    tail = b""
+    with stderr:
+        while True:
+            chunk = stderr.read(8192)
+            if not chunk:
+                return tail
+            tail = (tail + chunk)[-8192:]
+
+
 def stream(audio_stream: Iterator[bytes]) -> bytes:
     if not is_installed("mpv"):
         message = (
@@ -100,26 +112,37 @@ def stream(audio_stream: Iterator[bytes]) -> bytes:
 
     audio = b""
 
-    try:
-        for chunk in audio_stream:
-            if chunk is not None:
-                try:
-                    mpv_process.stdin.write(chunk)  # type: ignore
-                    mpv_process.stdin.flush()  # type: ignore
-                except OSError as exc:
-                    if not _is_closed_pipe(exc):
-                        raise
-                    break
-                audio += chunk
-    finally:
-        if mpv_process.stdin:
+    # Drain stderr independently of input writes. Otherwise a full stderr pipe
+    # can stop mpv reading stdin, leaving both processes blocked.
+    with ThreadPoolExecutor(max_workers=1) as executor:
+        stderr = executor.submit(_read_stderr_tail, mpv_process.stderr) if mpv_process.stderr else None
+        try:
             try:
-                mpv_process.stdin.close()
-            except OSError as exc:
-                if not _is_closed_pipe(exc):
-                    raise
-    err = mpv_process.stderr.read() if mpv_process.stderr else b""
-    mpv_process.wait()
+                for chunk in audio_stream:
+                    if chunk is not None:
+                        try:
+                            mpv_process.stdin.write(chunk)  # type: ignore
+                            mpv_process.stdin.flush()  # type: ignore
+                        except OSError as exc:
+                            if not _is_closed_pipe(exc):
+                                raise
+                            break
+                        audio += chunk
+            finally:
+                if mpv_process.stdin:
+                    try:
+                        mpv_process.stdin.close()
+                    except OSError as exc:
+                        if not _is_closed_pipe(exc):
+                            raise
+            mpv_process.wait()
+        except BaseException:
+            # An input iterator or non-pipe I/O failure must not strand the
+            # subprocess (or the stderr reader) waiting for each other.
+            mpv_process.kill()
+            mpv_process.wait()
+            raise
+        err = stderr.result() if stderr else b""
     if mpv_process.returncode != 0:
         detail = err.decode(errors="replace").strip()
         message = f"mpv exited with status {mpv_process.returncode} and did not play the audio."

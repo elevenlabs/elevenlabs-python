@@ -2,6 +2,7 @@ import errno
 import io
 import subprocess
 import sys
+from threading import Timer
 from types import SimpleNamespace
 from unittest.mock import Mock
 
@@ -133,9 +134,47 @@ def test_stream_reports_mpv_failure_after_windows_closed_pipe(monkeypatch, opera
 
 @pytest.mark.parametrize("platform, error_number", [("linux", errno.EINVAL), ("win32", errno.EIO)])
 def test_stream_does_not_swallow_unexpected_pipe_errors(monkeypatch, platform, error_number):
-    _fake_mpv_pipe_error(monkeypatch, platform, "write", error_number)
+    proc = _fake_mpv_pipe_error(monkeypatch, platform, "write", error_number)
 
     with pytest.raises(OSError) as excinfo:
         play_module.stream(iter([b"audio"]))
 
     assert excinfo.value.errno == error_number
+    proc.kill.assert_called_once_with()
+    proc.wait.assert_called_once_with()
+
+
+def test_stream_drains_stderr_while_writing(monkeypatch):
+    # The child deliberately fills its stderr pipe before reading any audio.
+    # Without concurrent draining, both child and parent block on a pipe write.
+    real_popen = subprocess.Popen
+    processes = []
+    watchdogs = []
+
+    def fake_popen(args, **kwargs):
+        script = (
+            "import sys; sys.stderr.buffer.write(b'x' * (1024 * 1024) + b' important error'); "
+            "sys.stderr.flush(); sys.stdin.buffer.read(); sys.exit(7)"
+        )
+        proc = real_popen([sys.executable, "-c", script], **kwargs)
+        processes.append(proc)
+        watchdog = Timer(5, proc.kill)
+        watchdogs.append(watchdog)
+        watchdog.start()
+        return proc
+
+    monkeypatch.setattr(play_module, "is_installed", lambda name: True)
+    monkeypatch.setattr(play_module.subprocess, "Popen", fake_popen)
+    try:
+        with pytest.raises(ValueError, match="mpv exited with status 7") as excinfo:
+            play_module.stream(iter([b"a" * (1024 * 1024)]))
+        assert str(excinfo.value).endswith("important error")
+        assert len(str(excinfo.value)) < 2200
+    finally:
+        for watchdog in watchdogs:
+            watchdog.cancel()
+            watchdog.join()
+        for proc in processes:
+            if proc.poll() is None:
+                proc.kill()
+                proc.wait()
