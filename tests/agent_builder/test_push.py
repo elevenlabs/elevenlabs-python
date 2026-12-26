@@ -125,6 +125,12 @@ class TestPush:
                 support_agent(), agent_id="agent_1", project=AgentProject.from_files({})
             )
 
+    def test_branch_push_requires_an_existing_agent_before_any_api_call(self) -> None:
+        server = FakeServer()
+        with pytest.raises(ValueError, match="branch_id requires an existing agent"):
+            server.client().conversational_ai.agents.push(support_agent(), branch_id="agtbrch_1")
+        assert server.calls == []
+
     def test_sends_version_description_and_branch_only_when_given(self) -> None:
         server = FakeServer()
         client = server.client()
@@ -345,6 +351,12 @@ class TestPushReviewFixes:
 
 
 class TestAsync:
+    async def test_branch_push_requires_an_existing_agent_before_any_api_call(self) -> None:
+        server = FakeServer()
+        with pytest.raises(ValueError, match="branch_id requires an existing agent"):
+            await server.async_client().conversational_ai.agents.push(support_agent(), branch_id="agtbrch_1")
+        assert server.calls == []
+
     async def test_push_creates_then_updates(self) -> None:
         server = FakeServer()
         client = server.async_client()
