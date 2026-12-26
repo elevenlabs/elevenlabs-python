@@ -215,6 +215,9 @@ class RealtimeConnection:
         except json.JSONDecodeError as e:
             self._emit(RealtimeEvents.ERROR, {"error": f"Failed to parse message: {e}"})
             return
+        if not isinstance(data, dict):
+            self._emit(RealtimeEvents.ERROR, {"error": "Invalid realtime message: expected a JSON object"})
+            return
         message_type = data.get("message_type")
         is_error = "error" in data
         try:
