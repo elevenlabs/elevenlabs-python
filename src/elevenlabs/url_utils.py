@@ -16,7 +16,7 @@ def build_ws_url(
     *path_segments* beneath the existing base path, and encodes
     *params* as the query string.
     """
-    parsed = urllib.parse.urlparse(base_url)
+    parsed = urllib.parse.urlsplit(base_url)
     path = "/".join(urllib.parse.quote(str(seg), safe="") for seg in path_segments)
     return urllib.parse.urlunparse((
         _WS_SCHEME.get(parsed.scheme, parsed.scheme),

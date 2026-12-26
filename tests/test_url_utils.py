@@ -78,3 +78,8 @@ class TestPortPreserved:
     def test_custom_port(self):
         url = build_ws_url("http://localhost:9090", ["v1"], {})
         assert url == "ws://localhost:9090/v1"
+
+
+def test_https_base_path_preserves_segment_parameters():
+    url = build_ws_url("https://proxy.example.com/api;version=2", ["v1", "stream"], {"lang": "en"})
+    assert url == "wss://proxy.example.com/api;version=2/v1/stream?lang=en"
