@@ -182,6 +182,27 @@ def headers_of(call):
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("session_resume", [False, True])
+@pytest.mark.parametrize("invalid_frame", [None, [], "unexpected text"])
+async def test_non_object_json_reports_an_error_without_ending_the_session(session_resume, invalid_frame):
+    leg = FakeLeg()
+    connection, connect, patcher = await open_connection([leg], session_resume=session_resume)
+    try:
+        events = Recorder(connection)
+        leg.push(started())
+        leg.push(invalid_frame)
+        leg.push(committed(0))
+        await until(lambda: events.commits() or "close" in events.names())
+
+        assert events.names() == ["session_started", "error", "committed_transcript"]
+        assert "expected a JSON object" in events.events[1][1]["error"]
+        assert connect.await_count == 1
+    finally:
+        await connection.close()
+        patcher.stop()
+
+
+@pytest.mark.asyncio
 async def test_resumes_and_resends_audio_from_the_resume_position():
     leg1, leg2 = FakeLeg(), FakeLeg()
     connection, connect, patcher = await open_connection([leg1, leg2], commit_strategy=CommitStrategy.VAD)
