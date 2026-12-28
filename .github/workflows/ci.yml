@@ -11,6 +11,8 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: 3.8
+      - name: Shorten over-long module filenames
+        run: python .github/scripts/shorten_module_filenames.py
       - name: Bootstrap poetry
         run: |
           curl -sSL https://install.python-poetry.org | python - -y --version 1.5.1
@@ -39,6 +41,8 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
+      - name: Shorten over-long module filenames
+        run: python .github/scripts/shorten_module_filenames.py
       - name: Bootstrap poetry
         if: matrix.lockfile
         run: |
@@ -74,6 +78,8 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: 3.8
+      - name: Shorten over-long module filenames
+        run: python .github/scripts/shorten_module_filenames.py
       - name: Bootstrap poetry
         run: |
           curl -sSL https://install.python-poetry.org | python - -y --version 1.5.1
