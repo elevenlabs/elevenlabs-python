@@ -37,7 +37,10 @@ def _extract_audio(response_bytes: bytes, start: int, boundary: bytes) -> bytes:
     end = response_bytes.find(closing, start)
     if end == -1:
         return response_bytes[start:]
-    if response_bytes[end - 2:end] == b"\r\n":
+    # Only strip the line ending that frames the boundary. On LF-framed parts a trailing
+    # CR byte belongs to the audio itself, even though it looks like CRLF before the newline.
+    crlf_framed = start >= 4 and response_bytes[start - 4:start] == b"\r\n\r\n"
+    if crlf_framed and end >= start + 2 and response_bytes[end - 2:end] == b"\r\n":
         end -= 2
     elif response_bytes[end - 1:end] == b"\n":
         end -= 1
