@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from elevenlabs.music_custom import MusicClient, _find_audio_start
+from elevenlabs.music_custom import MusicClient, _extract_audio, _find_audio_start
 
 SAMPLE_JSON = {"compositionPlan": {"sections": []}, "songMetadata": {"title": "Test"}}
 SAMPLE_AUDIO = bytes(range(256)) * 4
@@ -80,6 +80,14 @@ class TestParseMultipart:
             )
             assert result.audio[: len(SAMPLE_AUDIO)] == SAMPLE_AUDIO
 
+    def test_audio_excludes_closing_boundary(self):
+        for nl in [b"\r\n", b"\n"]:
+            data = _build_multipart(nl)
+            result = self._parse(data)
+            assert result.audio == SAMPLE_AUDIO, (
+                f"Trailing multipart bytes leaked into audio with {nl!r}"
+            )
+
 
 class TestComposeDetailedForwardsEnableLogging:
     class _RawClient:
@@ -111,3 +119,15 @@ class TestComposeDetailedForwardsEnableLogging:
         client = self._client()
         client.compose_detailed(prompt="x", enable_logging=False)
         assert client._raw_client.kwargs["enable_logging"] is False  # type: ignore[attr-defined]
+
+
+class TestExtractAudio:
+    def test_lf_body_keeps_trailing_cr_byte(self):
+        data = b"Header: value\n\naudio\r\n--b--\n"
+        start = data.index(b"audio")
+        assert _extract_audio(data, start, b"--b") == b"audio\r"
+
+    def test_crlf_body_strips_crlf(self):
+        data = b"Header: value\r\n\r\naudio\r\n--b--\r\n"
+        start = data.index(b"audio")
+        assert _extract_audio(data, start, b"--b") == b"audio"
