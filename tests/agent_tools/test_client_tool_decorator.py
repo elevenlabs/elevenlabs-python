@@ -99,6 +99,34 @@ def test_typed_dicts_lists_and_nesting() -> None:
     assert prefs["properties"]["channel"]["enum"] == ["email", "sms"]
 
 
+def test_empty_param_does_not_consume_the_next_description() -> None:
+    @client_tool
+    def book(city: Annotated[str, Param(from_variable="city")], day: str) -> None:
+        """Book a slot.
+
+        :param city:
+        :param day: Day of the booking
+            in local time
+        """
+
+    props = book.tool.to_json()["parameters"]["properties"]
+    assert props["city"] == {"type": "string", "dynamic_variable": "city"}
+    assert props["day"]["description"] == "Day of the booking in local time"
+
+
+def test_param_description_can_start_with_an_indented_paragraph() -> None:
+    @client_tool
+    def book(city: str) -> None:
+        """Book a slot.
+
+        :param city:
+
+            Selected city
+        """
+
+    assert book.tool.to_json()["parameters"]["properties"]["city"]["description"] == "Selected city"
+
+
 def test_name_description_and_constant() -> None:
     @client_tool(name="beep", description="Play a sound on the device")
     def play(

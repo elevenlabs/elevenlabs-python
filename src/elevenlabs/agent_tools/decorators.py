@@ -277,6 +277,7 @@ def _parse_docstring(doc: typing.Optional[str]) -> typing.Tuple[str, typing.Dict
             elif current:
                 args[current] = f"{args[current]} {line.strip()}".strip()
 
-    for hit in re.finditer(r"^:param\s+(?:\S+\s+)?(\w+):\s*((?:.*)(?:\n[ \t]+\S.*)*)", text, re.M):
+    # Only blank or indented lines continue a field. An empty field may be followed by another :param:.
+    for hit in re.finditer(r"^:param[ \t]+(?:\S+[ \t]+)?(\w+):(.*(?:\n(?:[ \t].*|$))*)", text, re.M):
         args.setdefault(hit.group(1), " ".join(hit.group(2).split()))
     return summary, args
