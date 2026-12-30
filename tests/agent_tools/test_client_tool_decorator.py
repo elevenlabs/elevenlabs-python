@@ -99,6 +99,124 @@ def test_typed_dicts_lists_and_nesting() -> None:
     assert prefs["properties"]["channel"]["enum"] == ["email", "sms"]
 
 
+def test_empty_param_does_not_consume_the_next_description() -> None:
+    @client_tool
+    def book(city: Annotated[str, Param(from_variable="city")], day: str) -> None:
+        """Book a slot.
+
+        :param city:
+        :param day: Day of the booking
+            in local time
+        """
+
+    props = book.tool.to_json()["parameters"]["properties"]
+    assert props["city"] == {"type": "string", "dynamic_variable": "city"}
+    assert props["day"]["description"] == "Day of the booking in local time"
+
+
+def test_param_description_can_start_with_an_indented_paragraph() -> None:
+    @client_tool
+    def book(city: str) -> None:
+        """Book a slot.
+
+        :param city:
+
+            Selected city
+        """
+
+    assert book.tool.to_json()["parameters"]["properties"]["city"]["description"] == "Selected city"
+
+
+def test_param_at_start_of_docstring_keeps_its_description_after_cleandoc() -> None:
+    @client_tool(description="Book a slot")
+    def book(city: str) -> None:
+        """:param city:\n    :class:`str` name of the selected city"""
+
+    assert (
+        book.tool.to_json()["parameters"]["properties"]["city"]["description"]
+        == ":class:`str` name of the selected city"
+    )
+
+
+@pytest.mark.parametrize("start", [":param city:\n    Name", ":param city: Name"])
+def test_param_at_start_keeps_wrapped_lines(start: str) -> None:
+    def book(city: str) -> None:
+        pass
+
+    book.__doc__ = f"{start} of the city\n    where the event takes place"
+    tool = client_tool(description="Book a slot")(book)
+    assert tool.tool.to_json()["parameters"]["properties"]["city"]["description"] == (
+        "Name of the city where the event takes place"
+    )
+
+
+@pytest.mark.parametrize(
+    "doc",
+    [
+        ":param city: Selected city.\n\nBook early.",
+        ":param city: Selected city.\n\n        Book early.\n        ",
+        ":param city:\n            Selected city.\n\n        Book early.\n        ",
+        ":param city:\n        Selected city.\n\n        Book early.\n        ",
+        ":param city: Selected city.\n\n        Book early.",
+    ],
+)
+def test_leading_param_stops_at_unindented_prose(doc: str) -> None:
+    def book(city: str) -> None:
+        pass
+
+    book.__doc__ = doc
+    tool = client_tool(description="Book a slot")(book)
+    assert tool.tool.to_json()["parameters"]["properties"]["city"]["description"] == "Selected city."
+
+
+def test_leading_param_preserves_paragraphs_above_the_closing_margin() -> None:
+    def book(city: str) -> None:
+        pass
+
+    book.__doc__ = ":param city:\n            Selected city.\n\n            Use the full name.\n        "
+    tool = client_tool(description="Book a slot")(book)
+    assert tool.tool.to_json()["parameters"]["properties"]["city"]["description"] == (
+        "Selected city. Use the full name."
+    )
+
+
+def test_leading_param_can_return_to_body_indent_after_a_nested_line() -> None:
+    def book(city: str) -> None:
+        pass
+
+    book.__doc__ = ":param city:\n            Selected city.\n                Include the district.\n            Use the full name.\n        "
+    tool = client_tool(description="Book a slot")(book)
+    assert tool.tool.to_json()["parameters"]["properties"]["city"]["description"] == (
+        "Selected city. Include the district. Use the full name."
+    )
+
+
+def test_standalone_param_keeps_the_whole_indented_body() -> None:
+    @client_tool(description="Book a slot")
+    def book(city: str) -> None:
+        """:param city:\n    Selected city.\n\n    Use the full name."""
+
+    assert book.tool.to_json()["parameters"]["properties"]["city"]["description"] == (
+        "Selected city. Use the full name."
+    )
+
+
+def test_param_keeps_indented_paragraphs_until_the_next_field() -> None:
+    @client_tool
+    def book(city: str) -> None:
+        """Book a slot.
+
+        :param city: Selected city.
+
+            Use the full name.
+        :type city: str
+        """
+
+    assert book.tool.to_json()["parameters"]["properties"]["city"]["description"] == (
+        "Selected city. Use the full name."
+    )
+
+
 def test_name_description_and_constant() -> None:
     @client_tool(name="beep", description="Play a sound on the device")
     def play(

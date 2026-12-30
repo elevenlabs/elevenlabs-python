@@ -277,6 +277,38 @@ def _parse_docstring(doc: typing.Optional[str]) -> typing.Tuple[str, typing.Dict
             elif current:
                 args[current] = f"{args[current]} {line.strip()}".strip()
 
-    for hit in re.finditer(r"^:param\s+(?:\S+\s+)?(\w+):\s*((?:.*)(?:\n[ \t]+\S.*)*)", text, re.M):
-        args.setdefault(hit.group(1), " ".join(hit.group(2).split()))
+    param_field = re.compile(r"^:param[ \t]+(?:\S+[ \t]+)?(\w+):[ \t]*(.*)$")
+    field_start = re.compile(r":param[ \t]|:[^:]+:(?:\s|$)")
+    lines = text.splitlines()
+    if doc and doc.startswith(":param"):
+        # cleandoc ignores the first line and blank lines. For a leading
+        # field this can erase the whole body's indent. Use sibling fields
+        # and the closing quotes as anchors before reading continuations.
+        raw = doc.expandtabs().splitlines()
+        margins = [len(line) - len(line.lstrip()) for line in raw[1:] if field_start.match(line.lstrip())]
+        if raw[-1].isspace():
+            margins.append(len(raw[-1]))
+        first = param_field.match(raw[0])
+        if margins or (first and not first.group(2)):
+            margin = " " * min(margins, default=0)
+            lines = [line[len(margin) :] if line.startswith(margin) else line for line in raw]
+
+    for index, line in enumerate(lines):
+        hit = param_field.match(line)
+        if not hit:
+            continue
+        parts = [hit.group(2)]
+        # Python may already have dedented the docstring. Only the first
+        # paragraph can continue at column zero, never a sibling field.
+        first_paragraph = index == 0
+        for offset in range(index + 1, len(lines)):
+            continuation = lines[offset]
+            if not continuation.strip():
+                first_paragraph = False
+                continue
+            if not continuation[0].isspace() and (not first_paragraph or field_start.match(continuation)):
+                break
+            parts.append(continuation)
+        description = " ".join(parts)
+        args.setdefault(hit.group(1), " ".join(description.split()))
     return summary, args
