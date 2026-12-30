@@ -127,6 +127,17 @@ def test_param_description_can_start_with_an_indented_paragraph() -> None:
     assert book.tool.to_json()["parameters"]["properties"]["city"]["description"] == "Selected city"
 
 
+def test_param_at_start_of_docstring_keeps_its_description_after_cleandoc() -> None:
+    @client_tool(description="Book a slot")
+    def book(city: str) -> None:
+        """:param city:\n    :class:`str` name of the selected city"""
+
+    assert (
+        book.tool.to_json()["parameters"]["properties"]["city"]["description"]
+        == ":class:`str` name of the selected city"
+    )
+
+
 def test_name_description_and_constant() -> None:
     @client_tool(name="beep", description="Play a sound on the device")
     def play(

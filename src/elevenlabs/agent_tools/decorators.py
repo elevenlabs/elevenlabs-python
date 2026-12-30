@@ -277,7 +277,9 @@ def _parse_docstring(doc: typing.Optional[str]) -> typing.Tuple[str, typing.Dict
             elif current:
                 args[current] = f"{args[current]} {line.strip()}".strip()
 
-    # Only blank or indented lines continue a field. An empty field may be followed by another :param:.
-    for hit in re.finditer(r"^:param[ \t]+(?:\S+[ \t]+)?(\w+):(.*(?:\n(?:[ \t].*|$))*)", text, re.M):
+    # cleandoc can remove the indentation of a description on the next line.
+    # Skip leading whitespace across lines, but stop before another field.
+    field = r"^:param[ \t]+(?:\S+[ \t]+)?(\w+):(?:[ \t]*\n(?!:param[ \t]|:[^:\n]+:(?:\s|$)))*(.*(?:\n[ \t]+.*)*)"
+    for hit in re.finditer(field, text, re.M):
         args.setdefault(hit.group(1), " ".join(hit.group(2).split()))
     return summary, args
