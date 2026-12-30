@@ -277,9 +277,23 @@ def _parse_docstring(doc: typing.Optional[str]) -> typing.Tuple[str, typing.Dict
             elif current:
                 args[current] = f"{args[current]} {line.strip()}".strip()
 
-    # cleandoc can remove the indentation of a description on the next line.
-    # Skip leading whitespace across lines, but stop before another field.
-    field = r"^:param[ \t]+(?:\S+[ \t]+)?(\w+):(?:[ \t]*\n(?!:param[ \t]|:[^:\n]+:(?:\s|$)))*(.*(?:\n[ \t]+.*)*)"
-    for hit in re.finditer(field, text, re.M):
-        args.setdefault(hit.group(1), " ".join(hit.group(2).split()))
+    lines = text.splitlines()
+    for index, line in enumerate(lines):
+        hit = re.match(r"^:param[ \t]+(?:\S+[ \t]+)?(\w+):[ \t]*(.*)$", line)
+        if not hit:
+            continue
+        parts = [hit.group(2)]
+        # cleandoc can flatten all the wrapped lines below a leading field.
+        # An unindented source line after the first rules out that dedent.
+        flattened = index == 0 and not re.search(r"\n\S", doc or "")
+        for offset in range(index + 1, len(lines)):
+            continuation = lines[offset]
+            if not continuation.strip():
+                continue
+            if not continuation[0].isspace():
+                if not flattened or re.match(r":param[ \t]|:[^:]+:(?:\s|$)", continuation):
+                    break
+            parts.append(continuation)
+        description = " ".join(parts)
+        args.setdefault(hit.group(1), " ".join(description.split()))
     return summary, args

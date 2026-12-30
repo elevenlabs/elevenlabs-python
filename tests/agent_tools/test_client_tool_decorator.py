@@ -138,6 +138,42 @@ def test_param_at_start_of_docstring_keeps_its_description_after_cleandoc() -> N
     )
 
 
+@pytest.mark.parametrize("start", [":param city:\n    Name", ":param city: Name"])
+def test_param_at_start_keeps_wrapped_lines(start: str) -> None:
+    def book(city: str) -> None:
+        pass
+
+    book.__doc__ = f"{start} of the city\n    where the event takes place"
+    tool = client_tool(description="Book a slot")(book)
+    assert tool.tool.to_json()["parameters"]["properties"]["city"]["description"] == (
+        "Name of the city where the event takes place"
+    )
+
+
+def test_leading_param_stops_at_unindented_prose() -> None:
+    @client_tool(description="Book a slot")
+    def book(city: str) -> None:
+        """:param city: Selected city.\n\nBook early."""
+
+    assert book.tool.to_json()["parameters"]["properties"]["city"]["description"] == "Selected city."
+
+
+def test_param_keeps_indented_paragraphs_until_the_next_field() -> None:
+    @client_tool
+    def book(city: str) -> None:
+        """Book a slot.
+
+        :param city: Selected city.
+
+            Use the full name.
+        :type city: str
+        """
+
+    assert book.tool.to_json()["parameters"]["properties"]["city"]["description"] == (
+        "Selected city. Use the full name."
+    )
+
+
 def test_name_description_and_constant() -> None:
     @client_tool(name="beep", description="Play a sound on the device")
     def play(
