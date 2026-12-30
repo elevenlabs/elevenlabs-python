@@ -277,27 +277,36 @@ def _parse_docstring(doc: typing.Optional[str]) -> typing.Tuple[str, typing.Dict
             elif current:
                 args[current] = f"{args[current]} {line.strip()}".strip()
 
+    param_field = re.compile(r"^:param[ \t]+(?:\S+[ \t]+)?(\w+):[ \t]*(.*)$")
+    field_start = re.compile(r":param[ \t]|:[^:]+:(?:\s|$)")
     lines = text.splitlines()
+    if doc and doc.startswith(":param"):
+        # cleandoc ignores the first line and blank lines. For a leading
+        # field this can erase the whole body's indent. Use sibling fields
+        # and the closing quotes as anchors before reading continuations.
+        raw = doc.expandtabs().splitlines()
+        margins = [len(line) - len(line.lstrip()) for line in raw[1:] if field_start.match(line.lstrip())]
+        if raw[-1].isspace():
+            margins.append(len(raw[-1]))
+        first = param_field.match(raw[0])
+        if margins or (first and not first.group(2)):
+            margin = " " * min(margins, default=0)
+            lines = [line[len(margin) :] if line.startswith(margin) else line for line in raw]
+
     for index, line in enumerate(lines):
-        hit = re.match(r"^:param[ \t]+(?:\S+[ \t]+)?(\w+):[ \t]*(.*)$", line)
+        hit = param_field.match(line)
         if not hit:
             continue
         parts = [hit.group(2)]
-        # cleandoc can remove the indent of every line under a leading
-        # field. Once the body dedents, only indented text continues it.
-        flattened = index == 0 and not re.search(r"\n\S", doc or "")
-        # A standalone field with its entire body indented has no closing
-        # source margin. Its paragraphs can all have lost the same indent.
-        standalone = flattened and not parts[0] and not re.search(r"\n[ \t]+\Z", doc or "")
+        # Python may already have dedented the docstring. Only the first
+        # paragraph can continue at column zero, never a sibling field.
+        first_paragraph = index == 0
         for offset in range(index + 1, len(lines)):
             continuation = lines[offset]
             if not continuation.strip():
-                if not standalone and (parts[0] or len(parts) > 1):
-                    flattened = False
+                first_paragraph = False
                 continue
-            if continuation[0].isspace():
-                flattened = False
-            elif not flattened or re.match(r":param[ \t]|:[^:]+:(?:\s|$)", continuation):
+            if not continuation[0].isspace() and (not first_paragraph or field_start.match(continuation)):
                 break
             parts.append(continuation)
         description = " ".join(parts)

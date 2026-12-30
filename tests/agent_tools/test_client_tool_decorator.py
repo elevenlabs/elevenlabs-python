@@ -169,6 +169,28 @@ def test_leading_param_stops_at_unindented_prose(doc: str) -> None:
     assert tool.tool.to_json()["parameters"]["properties"]["city"]["description"] == "Selected city."
 
 
+def test_leading_param_preserves_paragraphs_above_the_closing_margin() -> None:
+    def book(city: str) -> None:
+        pass
+
+    book.__doc__ = ":param city:\n            Selected city.\n\n            Use the full name.\n        "
+    tool = client_tool(description="Book a slot")(book)
+    assert tool.tool.to_json()["parameters"]["properties"]["city"]["description"] == (
+        "Selected city. Use the full name."
+    )
+
+
+def test_leading_param_can_return_to_body_indent_after_a_nested_line() -> None:
+    def book(city: str) -> None:
+        pass
+
+    book.__doc__ = ":param city:\n            Selected city.\n                Include the district.\n            Use the full name.\n        "
+    tool = client_tool(description="Book a slot")(book)
+    assert tool.tool.to_json()["parameters"]["properties"]["city"]["description"] == (
+        "Selected city. Include the district. Use the full name."
+    )
+
+
 def test_standalone_param_keeps_the_whole_indented_body() -> None:
     @client_tool(description="Book a slot")
     def book(city: str) -> None:
