@@ -283,16 +283,22 @@ def _parse_docstring(doc: typing.Optional[str]) -> typing.Tuple[str, typing.Dict
         if not hit:
             continue
         parts = [hit.group(2)]
-        # cleandoc can flatten all the wrapped lines below a leading field.
-        # An unindented source line after the first rules out that dedent.
+        # cleandoc can remove the indent of every line under a leading
+        # field. Once the body dedents, only indented text continues it.
         flattened = index == 0 and not re.search(r"\n\S", doc or "")
+        # A standalone field with its entire body indented has no closing
+        # source margin. Its paragraphs can all have lost the same indent.
+        standalone = flattened and not parts[0] and not re.search(r"\n[ \t]+\Z", doc or "")
         for offset in range(index + 1, len(lines)):
             continuation = lines[offset]
             if not continuation.strip():
+                if not standalone and (parts[0] or len(parts) > 1):
+                    flattened = False
                 continue
-            if not continuation[0].isspace():
-                if not flattened or re.match(r":param[ \t]|:[^:]+:(?:\s|$)", continuation):
-                    break
+            if continuation[0].isspace():
+                flattened = False
+            elif not flattened or re.match(r":param[ \t]|:[^:]+:(?:\s|$)", continuation):
+                break
             parts.append(continuation)
         description = " ".join(parts)
         args.setdefault(hit.group(1), " ".join(description.split()))

@@ -150,12 +150,33 @@ def test_param_at_start_keeps_wrapped_lines(start: str) -> None:
     )
 
 
-def test_leading_param_stops_at_unindented_prose() -> None:
+@pytest.mark.parametrize(
+    "doc",
+    [
+        ":param city: Selected city.\n\nBook early.",
+        ":param city: Selected city.\n\n        Book early.\n        ",
+        ":param city:\n            Selected city.\n\n        Book early.\n        ",
+        ":param city:\n        Selected city.\n\n        Book early.\n        ",
+        ":param city: Selected city.\n\n        Book early.",
+    ],
+)
+def test_leading_param_stops_at_unindented_prose(doc: str) -> None:
+    def book(city: str) -> None:
+        pass
+
+    book.__doc__ = doc
+    tool = client_tool(description="Book a slot")(book)
+    assert tool.tool.to_json()["parameters"]["properties"]["city"]["description"] == "Selected city."
+
+
+def test_standalone_param_keeps_the_whole_indented_body() -> None:
     @client_tool(description="Book a slot")
     def book(city: str) -> None:
-        """:param city: Selected city.\n\nBook early."""
+        """:param city:\n    Selected city.\n\n    Use the full name."""
 
-    assert book.tool.to_json()["parameters"]["properties"]["city"]["description"] == "Selected city."
+    assert book.tool.to_json()["parameters"]["properties"]["city"]["description"] == (
+        "Selected city. Use the full name."
+    )
 
 
 def test_param_keeps_indented_paragraphs_until_the_next_field() -> None:
