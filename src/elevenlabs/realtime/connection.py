@@ -215,6 +215,11 @@ class RealtimeConnection:
         except json.JSONDecodeError as e:
             self._emit(RealtimeEvents.ERROR, {"error": f"Failed to parse message: {e}"})
             return
+        if not isinstance(data, dict):
+            # A frame that parses as JSON but is not an object (null, a list, a string) carries no event; report it
+            # and keep the socket, the same way a frame that does not parse at all is treated.
+            self._emit(RealtimeEvents.ERROR, {"error": f"Failed to parse message: expected a JSON object, got {data!r}"})
+            return
         message_type = data.get("message_type")
         is_error = "error" in data
         try:
