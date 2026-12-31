@@ -127,6 +127,10 @@ class RealtimeTextToSpeechClient(TextToSpeechClient):
             except websockets.exceptions.ConnectionClosedError as ce:
                 raise ApiError(body=ce.reason, status_code=ce.code)
 
+            # The close handler below reads `data`, which is only assigned
+            # once a message has been received; an empty text stream can
+            # close before that happens.
+            data: typing.Dict[str, typing.Any] = {}
             try:
                 for text_chunk in text_chunker(text):
                     data = dict(text=text_chunk, try_trigger_generation=True)
