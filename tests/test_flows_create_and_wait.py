@@ -1,7 +1,9 @@
 """Tests for the flows `create_and_wait` helpers in flows_custom.py."""
 
 import inspect
+import os
 import re
+import time
 import typing
 from unittest.mock import patch
 
@@ -82,6 +84,21 @@ def test_retry_after_accepts_seconds_and_http_dates() -> None:
             assert _poll_delay({"retry-after": "Sun, 09 Sep 2001 01:46:48 GMT"}, 3.0) == pytest.approx(8.0)
             assert _poll_delay({"retry-after": "Sun, 09 Sep 2001 01:46:30 GMT"}, 3.0) == 3.0
     assert _parse_retry_after({"retry-after": "-5"}) is None
+
+
+def test_retry_after_asctime_date_is_utc_whatever_the_local_timezone() -> None:
+    if not hasattr(time, "tzset"):
+        pytest.skip("tzset is not available on this platform")
+    with patch("elevenlabs.flows_custom.time.time", return_value=1_000_000_000.0):
+        # The asctime format has no zone, so the same date must give the same wait in every timezone.
+        for zone in ("UTC", "Asia/Karachi", "America/New_York"):
+            with patch.dict(os.environ, {"TZ": zone}):
+                time.tzset()
+                try:
+                    assert _parse_retry_after({"Retry-After": "Sun Sep  9 01:46:50 2001"}) == pytest.approx(10.0)
+                finally:
+                    os.environ.pop("TZ", None)
+                    time.tzset()
 
 
 def test_image_create_and_wait_polls_until_completed() -> None:
