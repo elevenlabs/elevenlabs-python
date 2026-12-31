@@ -2,6 +2,7 @@
 
 import inspect
 import re
+import time
 import typing
 from unittest.mock import patch
 
@@ -82,6 +83,21 @@ def test_retry_after_accepts_seconds_and_http_dates() -> None:
             assert _poll_delay({"retry-after": "Sun, 09 Sep 2001 01:46:48 GMT"}, 3.0) == pytest.approx(8.0)
             assert _poll_delay({"retry-after": "Sun, 09 Sep 2001 01:46:30 GMT"}, 3.0) == 3.0
     assert _parse_retry_after({"retry-after": "-5"}) is None
+
+
+@pytest.mark.skipif(not hasattr(time, "tzset"), reason="time.tzset is unavailable on this platform")
+@pytest.mark.parametrize("tz", ["UTC", "Asia/Karachi", "America/New_York"])
+def test_retry_after_asctime_date_uses_utc(monkeypatch: pytest.MonkeyPatch, tz: str) -> None:
+    try:
+        with monkeypatch.context() as m:
+            m.setenv("TZ", tz)
+            time.tzset()
+            with patch("elevenlabs.flows_custom.time.time", return_value=1_000_000_000.0):
+                # 2001-09-09T01:46:50Z is 1_000_000_010; asctime omits a zone and must be treated as UTC.
+                assert _parse_retry_after({"Retry-After": "Sun Sep  9 01:46:50 2001"}) == pytest.approx(10.0)
+                assert _parse_retry_after({"Retry-After": "Sun Sep  9 01:46:30 2001"}) == 0.0
+    finally:
+        time.tzset()
 
 
 def test_image_create_and_wait_polls_until_completed() -> None:
