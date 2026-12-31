@@ -125,6 +125,12 @@ class TestPush:
                 support_agent(), agent_id="agent_1", project=AgentProject.from_files({})
             )
 
+    def test_refuses_a_branch_without_an_agent_to_update_it_on(self) -> None:
+        server = FakeServer()
+        with pytest.raises(ValueError, match="branch_id"):
+            server.client().conversational_ai.agents.push(support_agent(), branch_id="agtbrch_1")
+        assert server.writes() == []
+
     def test_sends_version_description_and_branch_only_when_given(self) -> None:
         server = FakeServer()
         client = server.client()
@@ -358,6 +364,12 @@ class TestAsync:
         )
         assert server.writes() == ["PATCH /v1/convai/tools/tool_new_2", f"PATCH /v1/convai/agents/{created.agent_id}"]
         assert updated.tools["get_order"].action == "updated"
+
+    async def test_a_branch_without_an_agent_is_refused_before_any_request(self) -> None:
+        server = FakeServer()
+        with pytest.raises(ValueError, match="branch_id"):
+            await server.async_client().conversational_ai.agents.push(support_agent(), branch_id="agtbrch_1")
+        assert server.writes() == []
 
     async def test_push_reports_what_it_wrote_before_a_failure(self) -> None:
         server = FakeServer()
