@@ -86,6 +86,12 @@ def push_steps(
     tools = agent.tools()
     if project is not None:
         agent_id = project.agent_id(agent)
+    if branch_id is not None and agent_id is None:
+        raise ValueError(
+            "Pass agent_id, or a project that knows the agent, to agents.push() with branch_id: a branch is a "
+            "branch of an agent that already exists, so without one the push would create a new agent on the "
+            "main branch instead"
+        )
     result = PartialAgentPushResult()
     ids: typing.Dict[str, str] = {}
     step = "Couldn't read the agent's tools"
