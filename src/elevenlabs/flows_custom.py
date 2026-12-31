@@ -1,4 +1,5 @@
 import asyncio
+import datetime
 import email.utils
 import math
 import time
@@ -119,6 +120,9 @@ def _parse_retry_after(headers: typing.Mapping[str, str]) -> typing.Optional[flo
         return None
     if retry_date is None:  # Python < 3.10 returns None instead of raising
         return None
+    if retry_date.tzinfo is None:
+        # HTTP asctime dates omit the zone but represent UTC (RFC 9110 section 5.6.7).
+        retry_date = retry_date.replace(tzinfo=datetime.timezone.utc)
     return max(retry_date.timestamp() - time.time(), 0.0)
 
 
