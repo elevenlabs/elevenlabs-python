@@ -77,6 +77,8 @@ def test_retry_after_accepts_seconds_and_http_dates() -> None:
         # 2001-09-09T01:46:50Z is 1_000_000_010
         assert _parse_retry_after({"retry-after": "Sun, 09 Sep 2001 01:46:50 GMT"}) == pytest.approx(10.0)
         assert _parse_retry_after({"retry-after": "Sun, 09 Sep 2001 01:46:30 GMT"}) == 0.0
+        # RFC 9110 asctime dates have no zone and must be treated as UTC, not local time.
+        assert _parse_retry_after({"retry-after": "Sun Sep  9 01:46:50 2001"}) == pytest.approx(10.0)
         with patch("elevenlabs.flows_custom.random", return_value=0.0):
             # A future date sets the wait; a past one falls back to the minimum.
             assert _poll_delay({"retry-after": "Sun, 09 Sep 2001 01:46:48 GMT"}, 3.0) == pytest.approx(8.0)
