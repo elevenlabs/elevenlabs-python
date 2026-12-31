@@ -1296,3 +1296,72 @@ async def test_tokenless_replay_rejects_audio_while_the_socket_is_closing():
     finally:
         await connection.close()
         patcher.stop()
+
+
+@pytest.mark.asyncio
+async def test_reset_replays_audio_whose_send_hit_connection_closed_before_drop():
+    leg1, leg2 = FakeLeg(), FakeLeg()
+    connection, connect, patcher = await open_connection([leg1, leg2])
+    try:
+        leg1.push(started())
+        await until(lambda: connection._resume.resumable)
+        sent = pcm(1600, 1)
+        unsent_a, unsent_b = pcm(1600, 2), pcm(1600, 3)
+        await connection.send({"audio_base_64": b64(sent)})
+
+        # Socket is already dead for sends before the receive task observes the drop.
+        leg1.closed = True
+        await connection.send({"audio_base_64": b64(unsent_a)})
+        await connection.send({"audio_base_64": b64(unsent_b)})
+        leg1.drop()
+
+        await until(lambda: connect.await_count == 2)
+        leg2.push({"message_type": "session_state_reset", "previous_session_id": SESSION_ID, "reason": "expired"})
+        leg2.push(started(token="tok_2", session_id="sess_2"))
+        await until(lambda: connection._resume.live)
+
+        assert leg1.audio() == sent
+        assert leg2.audio() == unsent_a + unsent_b
+    finally:
+        await connection.close()
+        patcher.stop()
+
+
+@pytest.mark.asyncio
+async def test_reset_replays_in_flight_send_that_fails_after_drop_handler_starts():
+    leg1, leg2 = FakeLeg(), FakeLeg()
+    connection, connect, patcher = await open_connection([leg1, leg2])
+    try:
+        leg1.push(started())
+        await until(lambda: connection._resume.resumable)
+        sent = pcm(1600, 1)
+        unsent = pcm(1600, 2)
+        await connection.send({"audio_base_64": b64(sent)})
+
+        in_send = asyncio.Event()
+        release_send = asyncio.Event()
+
+        async def stalled_send(raw):
+            in_send.set()
+            await release_send.wait()
+            raise ConnectionClosedError(None, None)
+
+        leg1.send = stalled_send
+        send_task = asyncio.create_task(connection.send({"audio_base_64": b64(unsent)}))
+        await asyncio.wait_for(in_send.wait(), 1)
+
+        # Receive task sees the drop and sets drop_position while send_task is still in flight.
+        leg1.drop()
+        await until(lambda: not connection._resume.live)
+        release_send.set()
+        await send_task
+
+        await until(lambda: connect.await_count == 2)
+        leg2.push(started(token="tok_2", session_id="sess_2"))
+        await until(lambda: connection._resume.live)
+
+        assert leg1.audio() == sent
+        assert leg2.audio() == unsent
+    finally:
+        await connection.close()
+        patcher.stop()

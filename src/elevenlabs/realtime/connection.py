@@ -516,13 +516,14 @@ class RealtimeConnection:
         if resume is None or not resume.enabled:
             await self.websocket.send(json.dumps(message))
             return
+        pos = resume.audio.end
         try:
             audio = base64.b64decode(audio_base_64)
             resume.audio.add_audio(audio, time.monotonic(), previous_text)
             audio_size = len(audio)
         except (binascii.Error, TypeError, ValueError):
             audio_size = 0
-        await self._send_live(resume, message, audio_size)
+        await self._send_live(resume, message, audio_size, pos)
 
     async def commit(self) -> None:
         """
@@ -553,8 +554,9 @@ class RealtimeConnection:
         if resume is None or not resume.enabled:
             await self.websocket.send(json.dumps(message))
             return
+        pos = resume.audio.end
         resume.audio.add_commit()
-        await self._send_live(resume, message)
+        await self._send_live(resume, message, position=pos)
 
     def _check_sendable(self) -> None:
         resume = self._resume
@@ -566,7 +568,11 @@ class RealtimeConnection:
             raise RuntimeError("WebSocket is not connected")
 
     async def _send_live(
-        self, resume: SessionResume, message: typing.Dict[str, typing.Any], audio_size: int = 0
+        self,
+        resume: SessionResume,
+        message: typing.Dict[str, typing.Any],
+        audio_size: int = 0,
+        position: typing.Optional[int] = None,
     ) -> None:
         """Sends now, or leaves the message buffered for the replay after a reconnect."""
         if not resume.live:
@@ -580,6 +586,13 @@ class RealtimeConnection:
         except ConnectionClosed:
             if not resume.resumable or self._closing:
                 raise
+            if websocket is self.websocket and position is not None:
+                if resume.live:
+                    resume.drop_position = position
+                    resume.live = False
+                    self._live.clear()
+                else:
+                    resume.drop_position = min(resume.drop_position, position)
             return
         if guard_commit and websocket is self.websocket:
             if message["commit"]:
