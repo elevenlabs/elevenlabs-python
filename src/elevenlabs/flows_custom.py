@@ -3,6 +3,7 @@ import email.utils
 import math
 import time
 import typing
+from datetime import timezone
 from random import random
 
 from elevenlabs.core.http_response import AsyncHttpResponse, HttpResponse
@@ -119,6 +120,10 @@ def _parse_retry_after(headers: typing.Mapping[str, str]) -> typing.Optional[flo
         return None
     if retry_date is None:  # Python < 3.10 returns None instead of raising
         return None
+    if retry_date.tzinfo is None:
+        # RFC 9110 §5.6.7 defines asctime HTTP dates (which omit a zone) as UTC;
+        # parsedate_to_datetime returns a naive datetime whose .timestamp() would use local time.
+        retry_date = retry_date.replace(tzinfo=timezone.utc)
     return max(retry_date.timestamp() - time.time(), 0.0)
 
 
