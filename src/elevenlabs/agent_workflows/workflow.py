@@ -343,13 +343,22 @@ def _unresolved_tools(graph: WorkflowGraph, tool_ids: typing.Mapping[str, str]) 
 def _bind_tools(graph: WorkflowGraph, by_id: typing.Mapping[str, Tool]) -> None:
     """Swaps tool ids for the `Tool` objects they stand for. Ids missing from `by_id` stay as they are."""
 
-    def swap(id: str) -> str:
+    def swap(node_id: str, id: str) -> str:
         tool = by_id.get(id)
         if tool is None:
             return id
         key = tool_placeholder(tool.name)
+        known = graph.tool_refs.get(key)
+        # Two Tool objects of one name cannot both stand under the same placeholder, so report it here rather
+        # than let the second one take the first one's place; ref_tools reports the same conflict.
+        if known is not None and known is not tool:
+            graph.issue(
+                "duplicate_tool_name",
+                f'Node "{node_id}" uses a different tool also named "{tool.name}" (tool id "{id}")',
+                node_id,
+            )
         graph.tool_refs[key] = tool
         return key
 
     for node_id, model in list(graph.nodes.items()):
-        graph.nodes[node_id] = map_node_tool_ids(model, swap)
+        graph.nodes[node_id] = map_node_tool_ids(model, lambda id: swap(node_id, id))

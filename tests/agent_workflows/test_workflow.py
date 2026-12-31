@@ -681,6 +681,21 @@ class TestToolObjects:
             "tool_id": "tool_9",
         }
 
+    def test_two_tools_of_one_name_loaded_from_tool_ids_conflict(self) -> None:
+        wf = Workflow()
+        a = wf.converse("a", "A", tool_ids=["tool_a"])
+        b = a.when("next").converse("b", "B", tool_ids=["tool_b"])
+        b.when("done").end()
+        loaded = Workflow.from_json(
+            wf.to_json(),
+            tools_by_id={"tool_a": Tool.client("lookup", "First lookup"),
+                         "tool_b": Tool.client("lookup", "Second lookup")},
+        )
+        with pytest.raises(WorkflowValidationError) as info:
+            loaded.to_json(tool_ids={"lookup": "tool_9"})
+        assert [issue.code for issue in info.value.issues] == ["duplicate_tool_name"]
+
+
     def test_two_tools_with_one_name_in_the_same_node_conflict(self) -> None:
         wf = Workflow()
         wf.tool("lookup", [Tool.client("get_order", "One"), Tool.client("get_order", "Another")])
