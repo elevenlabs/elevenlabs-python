@@ -63,7 +63,9 @@ class ElevenLabs(BaseElevenLabs):
         super().__init__(
             base_url=base_url,
             environment=environment,
-            api_key=api_key,
+            api_key=api_key
+            if api_key is not None
+            else os.getenv("ELEVENLABS_API_KEY"),
             headers=headers,
             timeout=timeout,
             follow_redirects=follow_redirects,
@@ -148,7 +150,9 @@ class AsyncElevenLabs(AsyncBaseElevenLabs):
         super().__init__(
             base_url=base_url,
             environment=environment,
-            api_key=api_key,
+            api_key=api_key
+            if api_key is not None
+            else os.getenv("ELEVENLABS_API_KEY"),
             headers=headers,
             timeout=timeout,
             follow_redirects=follow_redirects,
