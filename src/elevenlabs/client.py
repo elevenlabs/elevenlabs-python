@@ -54,7 +54,7 @@ class ElevenLabs(BaseElevenLabs):
         *,
         base_url: typing.Optional[str] = None,
         environment: ElevenLabsEnvironment = ElevenLabsEnvironment.PRODUCTION,
-        api_key: typing.Optional[str] = os.getenv("ELEVENLABS_API_KEY"),
+        api_key: typing.Optional[str] = None,
         headers: typing.Optional[typing.Dict[str, str]] = None,
         timeout: typing.Optional[float] = 240,
         follow_redirects: typing.Optional[bool] = True,
@@ -63,7 +63,9 @@ class ElevenLabs(BaseElevenLabs):
         super().__init__(
             base_url=base_url,
             environment=environment,
-            api_key=api_key,
+            api_key=api_key
+            if api_key is not None
+            else os.getenv("ELEVENLABS_API_KEY"),
             headers=headers,
             timeout=timeout,
             follow_redirects=follow_redirects,
@@ -139,7 +141,7 @@ class AsyncElevenLabs(AsyncBaseElevenLabs):
         *,
         base_url: typing.Optional[str] = None,
         environment: ElevenLabsEnvironment = ElevenLabsEnvironment.PRODUCTION,
-        api_key: typing.Optional[str] = os.getenv("ELEVENLABS_API_KEY"),
+        api_key: typing.Optional[str] = None,
         headers: typing.Optional[typing.Dict[str, str]] = None,
         timeout: typing.Optional[float] = 240,
         follow_redirects: typing.Optional[bool] = True,
@@ -148,7 +150,9 @@ class AsyncElevenLabs(AsyncBaseElevenLabs):
         super().__init__(
             base_url=base_url,
             environment=environment,
-            api_key=api_key,
+            api_key=api_key
+            if api_key is not None
+            else os.getenv("ELEVENLABS_API_KEY"),
             headers=headers,
             timeout=timeout,
             follow_redirects=follow_redirects,
